@@ -43,30 +43,34 @@ export async function resetStudentAction(_: ResetState, form: FormData): Promise
   return { ok: `Le parcours de ${s.first_name} est revenu à zéro. Les comptes, réglages et thème sont conservés.` };
 }
 
-// Règles et thème : seules les clés modifiées sont fusionnées (pas d'écrasement d'un changement fait ailleurs)
+// Réglages : seules les clés modifiées sont fusionnées (pas d'écrasement d'un changement fait ailleurs)
 export async function saveRulesAction(_: ResetState, form: FormData): Promise<ResetState> {
   const u = await requireUser('parent');
   const s = await assertParentOf(u.id, z.string().uuid().parse(form.get('student')));
-  // objectif par jour (minutes × jours choisis) ou par semaine ; l'objectif de la semaine est toujours enregistré (pages et message du lundi)
-  const mode = form.get('goal_mode') === 'jour' ? 'jour' : 'semaine';
-  // durées libres en heures + minutes (« daily_h » / « daily_m », « week_h » / « week_m »)
-  const hm = (k: string) => Math.round(Number(form.get(`${k}_h`) ?? 0)) * 60 + Math.round(Number(form.get(`${k}_m`) ?? 0));
-  const daily = form.get('daily_h') !== null ? hm('daily') : Number(form.get('daily') ?? 30);
-  const days = [...new Set(form.getAll('goal_days').map(Number).filter(d => Number.isInteger(d) && d >= 1 && d <= 7))].sort();
-  if (mode === 'jour' && !days.length) return { error: 'Choisissez au moins un jour.' };
-  if (mode === 'jour' && !(Number.isInteger(daily) && daily >= 5 && daily <= 480)) return { error: 'Temps par jour : entre 5 min et 8 h.' };
-  const weekly = mode === 'jour' ? daily * days.length : form.get('week_h') !== null ? hm('week') : Math.round(Number(form.get('goal_h') ?? s.settings.weekly_goal_minutes / 60) * 60);
-  if (mode === 'semaine' && !(weekly >= 5 && weekly <= 2400)) return { error: 'Temps par semaine : entre 5 min et 40 h.' };
-  const p = z.object({
-    weekly_goal_minutes: z.coerce.number().int().min(5).max(3360),
-    retry_delay_days: z.coerce.number().int().min(1).max(30),
-    idle_seconds: z.coerce.number().int().min(300).max(900),
-  }).safeParse({ weekly_goal_minutes: weekly, retry_delay_days: form.get('retry'), idle_seconds: form.get('idle') });
-  if (!p.success) return { error: 'Valeurs invalides.' };
-  const goal = mode === 'jour' ? { goal_mode: mode, daily_goal_minutes: daily, goal_days: days } : { goal_mode: mode };
-  const t = form.get('theme');
-  const patch = { ...p.data, ...goal, ...profileFrom(form), eval_requires_approval: form.get('approval') === 'on', ...(isTheme(t) ? { theme: t } : {}) };
-  await sql`update students set settings = settings || ${sql.json(patch)} where id = ${s.id}`;
+  // Réglages rangés en parties (validé le 28/11/2026) : chaque partie n'enregistre que ses propres clés
+  const part = String(form.get('part') ?? '');
+  let patch: Record<string, unknown> = {};
+  if (part === 'profil') patch = { ...profileFrom(form) };
+  else if (part === 'theme') { const t = form.get('theme'); if (!isTheme(t)) return { error: 'Choisissez un thème.' }; patch = { theme: t }; }
+  else if (part === 'evaluations') {
+    const r = z.coerce.number().int().min(1).max(30).safeParse(form.get('retry'));
+    if (!r.success) return { error: 'Délai : entre 1 et 30 jours.' };
+    patch = { retry_delay_days: r.data, eval_requires_approval: form.get('approval') === 'on' };
+  } else if (part === 'temps') {
+    // objectif par jour (minutes × jours choisis) ou par semaine ; l'objectif de la semaine est toujours enregistré (pages et message du lundi)
+    const mode = form.get('goal_mode') === 'jour' ? 'jour' : 'semaine';
+    const hm = (k: string) => Math.round(Number(form.get(`${k}_h`) ?? 0)) * 60 + Math.round(Number(form.get(`${k}_m`) ?? 0));
+    const daily = hm('daily');
+    const days = [...new Set(form.getAll('goal_days').map(Number).filter(d => Number.isInteger(d) && d >= 1 && d <= 7))].sort();
+    if (mode === 'jour' && !days.length) return { error: 'Choisissez au moins un jour.' };
+    if (mode === 'jour' && !(Number.isInteger(daily) && daily >= 5 && daily <= 480)) return { error: 'Temps par jour : entre 5 min et 8 h.' };
+    const weekly = mode === 'jour' ? daily * days.length : hm('week');
+    if (mode === 'semaine' && !(weekly >= 5 && weekly <= 2400)) return { error: 'Temps par semaine : entre 5 min et 40 h.' };
+    const idle = Number(form.get('idle'));
+    if (![300, 600, 900].includes(idle)) return { error: 'Valeurs invalides.' };
+    patch = { weekly_goal_minutes: weekly, idle_seconds: idle, ...(mode === 'jour' ? { goal_mode: mode, daily_goal_minutes: daily, goal_days: days } : { goal_mode: mode }) };
+  } else return { error: 'Partie inconnue.' };
+  await sql`update students set settings = settings || ${sql.json(patch as never)} where id = ${s.id}`;
   revalidatePath('/parent', 'layout');
   revalidatePath('/eleve', 'layout');
   return { ok: 'Règles enregistrées. Elles s’appliquent tout de suite.' };

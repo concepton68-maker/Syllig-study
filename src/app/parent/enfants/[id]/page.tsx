@@ -21,20 +21,27 @@ export const dynamic = 'force-dynamic';
 
 type Row = { course_id: number; title: string; subject: string; mastery: number; best: string | null; attempts: number; minutes: number; last: Date | null };
 type Pub = { course_id: number; title: string; subject: string; mastery: number; forced: string | null };
+const PARTS = [
+  { id: 'profil', label: 'Profil scolaire', sub: 'classe, naissance, tiers-temps' },
+  { id: 'temps', label: 'Temps de travail', sub: 'objectif, pause' },
+  { id: 'evaluations', label: 'Évaluations', sub: 'accord, délai' },
+  { id: 'theme', label: 'Thème', sub: 'couleurs de son espace' },
+] as const;
 const TABS = [
   { id: 'cours', label: 'Cours' },
   { id: 'dossier', label: 'Dossier scolaire' },
-  { id: 'regles', label: 'Règles et thème' },
+  { id: 'regles', label: 'Réglages' },
   { id: 'compte', label: 'Compte' },
   { id: 'zero', label: 'Repartir de zéro' },
 ] as const;
 
 // Fiche d'un enfant : tout ce que le parent règle pour lui, au même endroit
-export default async function ChildSheet({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ onglet?: string; reinitialise?: string; t?: string; p?: string; groupe?: string; refus?: string; niveau?: string }> }) {
+export default async function ChildSheet({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ onglet?: string; partie?: string; reinitialise?: string; t?: string; p?: string; groupe?: string; refus?: string; niveau?: string }> }) {
   const { id } = await params;
   const sp = await searchParams;
   const { onglet } = sp;
   const tab = TABS.some(t => t.id === onglet) ? onglet! : 'cours';
+  const part = (PARTS.find(p => p.id === sp.partie) ?? PARTS[0]).id;
   const u = await requireUser('parent');
   const s = await assertParentOf(u.id, id);
   const [acc] = await sql<{ login: string; last_login_at: Date | null }[]>`select login, last_login_at from users where id = ${s.user_id}`;
@@ -140,7 +147,14 @@ export default async function ChildSheet({ params, searchParams }: { params: Pro
   } else if (tab === 'regles') {
     body = (
       <>
-        <section className="card max-w-[900px]"><RulesForm studentId={s.id} s={s.settings} level={s.level_code} levels={(await allLevels()).map(l => ({ code: l.code, name: l.name }))} /></section>
+        <div className="flex flex-wrap gap-4 items-start" data-reglages>
+          <nav aria-label="Parties des réglages" className="card !p-2 flex flex-col gap-0.5 w-full sm:w-[240px]">
+            {PARTS.map(p => <Link key={p.id} href={`/parent/enfants/${s.id}?onglet=regles&partie=${p.id}`} aria-current={p.id === part ? 'page' : undefined} data-part-link={p.id}
+              className={`flex flex-col px-3 py-2.5 rounded-xl no-underline ${p.id === part ? 'bg-brand-soft text-brand-dark' : 'text-ink hover:bg-surface-2'}`}>
+              <strong className="text-sm">{p.label}</strong><span className="text-xs muted">{p.sub}</span></Link>)}
+          </nav>
+          <section className="card flex-[1_1_480px] max-w-[760px]"><RulesForm key={part} part={part} studentId={s.id} s={s.settings} level={s.level_code} levels={(await allLevels()).map(l => ({ code: l.code, name: l.name }))} /></section>
+        </div>
         <section className="card max-w-[900px] bg-surface-2 flex flex-col gap-2">
           <h2 className="text-lg font-semibold">Ce que Syllig Study ne fait jamais</h2>
           <ul className="m-0 pl-5 list-disc text-sm text-ink-2 flex flex-col gap-1"><li>Filmer, enregistrer le micro ou l’écran</li><li>Lire ce que l’élève fait hors de Syllig Study</li><li>Comparer l’élève à d’autres ou afficher un classement</li></ul>

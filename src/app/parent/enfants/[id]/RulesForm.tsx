@@ -4,7 +4,7 @@ import { THEMES, type StudentSettings } from '@/lib/settings';
 import { saveRulesAction } from './actions';
 import { BirthClassFields } from '../Forms';
 
-export function RulesForm({ studentId, s, levels, level }: { studentId: string; s: StudentSettings; levels: { code: string; name: string }[]; level: string }) {
+export function RulesForm({ studentId, s, levels, level, part }: { studentId: string; s: StudentSettings; levels: { code: string; name: string }[]; level: string; part: 'profil' | 'temps' | 'evaluations' | 'theme' }) {
   const [state, action, pending] = useActionState(saveRulesAction, undefined);
   const [mode, setMode] = useState<'semaine' | 'jour'>(s.goal_mode);
   const [daily, setDaily] = useState(s.daily_goal_minutes);
@@ -12,13 +12,16 @@ export function RulesForm({ studentId, s, levels, level }: { studentId: string; 
   const [week, setWeek] = useState(s.weekly_goal_minutes);
   const fmt = (m: number) => m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${String(m % 60).padStart(2, '0')}` : ''}` : `${m} min`;
   return (
-    <form action={action} className="flex flex-col gap-5">
+    <form action={action} className="flex flex-col gap-5" data-part={part}>
       <input type="hidden" name="student" value={studentId} />
+      <input type="hidden" name="part" value={part} />
+      {part === 'profil' && <>
       <fieldset className="flex flex-col gap-3 border-0 p-0 m-0" data-profile>
         <legend className="text-base font-semibold mb-1">Profil scolaire</legend>
         <BirthClassFields levels={levels} birth={s.birth} gender={s.gender} level={level} extraTime={s.extra_time} fixedLevel />
       </fieldset>
-      <div className="flex flex-wrap gap-4">
+      </>}
+      {part === 'temps' && <>
         <fieldset className="basis-full flex flex-col gap-3 border-0 p-0 m-0" data-goal-form>
           <legend className="text-sm font-semibold mb-1.5">Objectif de temps de travail</legend>
           <div role="radiogroup" className="flex gap-2">
@@ -41,17 +44,21 @@ export function RulesForm({ studentId, s, levels, level }: { studentId: string; 
               <span className="text-xs muted font-normal">Un changement s’applique aussi aux semaines déjà passées dans l’Activité et le Bilan.</span></div>
           )}
         </fieldset>
-        <label className="flex-[1_1_200px] flex flex-col gap-1.5 text-sm font-semibold">Délai avant de retenter une évaluation
-          <select className="field" name="retry" defaultValue={String(Math.max(1, s.retry_delay_days))}>{[1, 2, 3, 5, 7].map(d => <option key={d} value={d}>{d} jour{d > 1 ? 's' : ''}</option>)}</select>
-        </label>
-        <label className="flex-[1_1_200px] flex flex-col gap-1.5 text-sm font-semibold">Pause du temps de travail après
+        <label className="max-w-[340px] flex flex-col gap-1.5 text-sm font-semibold">Pause automatique du temps après
           <select className="field" name="idle" defaultValue={String([300, 600, 900].includes(s.idle_seconds) ? s.idle_seconds : 600)}>{[300, 600, 900].map(d => <option key={d} value={d}>{d / 60} min sans rien toucher</option>)}</select>
         </label>
-      </div>
+        <span className="text-xs muted -mt-3">Au-delà, « Tu es là ? » ; sans réponse, le temps s’arrête au dernier geste.</span>
+      </>}
+      {part === 'evaluations' && <>
       <label className="flex items-start gap-3 text-[15px]">
         <input type="checkbox" name="approval" defaultChecked={s.eval_requires_approval} className="mt-1 w-5 h-5" />
         <span><strong>Évaluation avec mon accord</strong><span className="block muted text-sm">L’élève vous envoie une demande avant chaque évaluation (elle apparaît dans « À faire »). Sinon, l’évaluation s’ouvre dès que les exercices sont faits.</span></span>
       </label>
+        <label className="flex flex-col gap-1.5 text-sm font-semibold">Délai avant une nouvelle tentative
+          <span className="flex items-center gap-2 font-normal"><input className="field w-20 text-right tabular-nums" type="number" inputMode="numeric" min={1} max={30} name="retry" defaultValue={Math.max(1, s.retry_delay_days)} aria-label="Délai en jours" />jour(s)</span>
+          <span className="text-xs muted font-normal">Laisser passer quelques jours permet de vérifier que c’est bien retenu. « Faire refaire » une copie se fait depuis la copie.</span></label>
+      </>}
+      {part === 'theme' && <>
       <fieldset className="flex flex-col gap-2 border-0 p-0 m-0">
         <legend className="text-sm font-semibold mb-1.5">Thème d’affichage de son espace <span className="muted font-normal">(l’élève peut aussi le changer)</span></legend>
         <div className="flex flex-wrap gap-2">
@@ -64,8 +71,10 @@ export function RulesForm({ studentId, s, levels, level }: { studentId: string; 
           ))}
         </div>
       </fieldset>
+      </>}
       <div className="flex items-center gap-3">
         <button className="btn btn-primary" type="submit" disabled={pending}>{pending ? 'Enregistrement…' : 'Enregistrer'}</button>
+        {!state && <span className="text-xs muted">N’enregistre que cette partie.</span>}
         {state?.ok && <span role="status" className="text-sm text-brand-ink">{state.ok}</span>}
         {state?.error && <span role="alert" className="text-sm text-warm-dark">{state.error}</span>}
       </div>

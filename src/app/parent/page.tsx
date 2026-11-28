@@ -75,7 +75,8 @@ export default async function ParentDashboard({ searchParams }: { searchParams: 
           </svg>
           <div className="flex-1 min-w-[240px] flex flex-col gap-2">
             <div className="flex justify-between items-baseline gap-2"><strong className="text-[17px]">Aujourd’hui</strong>
-              <span className="text-[13px] muted">{goal ? `objectif du jour ${duree(goal)}` : gv.mode === 'jour' ? 'pas d’objectif aujourd’hui' : `objectif de la semaine ${duree(gv.week_goal)}`}</span></div>
+              <span className="text-[13px] muted">{goal ? `objectif du jour ${duree(goal)}` : gv.mode === 'jour' ? 'pas d’objectif aujourd’hui' : `objectif de la semaine ${duree(gv.week_goal)}`}
+                {' · '}<Link className="font-semibold no-underline" href={`/parent/enfants/${student.id}?onglet=regles&partie=temps`} data-goal-edit>Modifier</Link></span></div>
             <div className="grid grid-cols-7 gap-1.5">
               {gv.days.map((d, i) => (
                 <span key={d.day} tabIndex={0} data-tip={`${duree(d.minutes)}${d.goal ? ` sur ${duree(d.goal)}` : ''}`}

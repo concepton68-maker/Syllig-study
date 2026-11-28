@@ -694,3 +694,8 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 
 ## 0.74 — 28/11/2026
 - Objectif de temps de travail : saisie libre en heures et minutes (par jour de 5 min à 8 h, par semaine de 5 min à 40 h) au lieu d’une liste de valeurs imposées.
+
+## 0.75 — 28/11/2026
+- **Réglages de l’enfant rangés** (maquette validée le 28/11/2026) : l’onglet « Règles et thème » devient « Réglages », en quatre parties (Profil scolaire · Temps de travail · Évaluations · Thème), chacune avec son propre bouton « Enregistrer » qui n’enregistre qu’elle.
+- Délai avant une nouvelle tentative : saisie libre (1 à 30 jours).
+- Lien « Modifier » à côté de l’objectif de temps (Accueil et Activité), qui mène directement à « Réglages › Temps de travail ».

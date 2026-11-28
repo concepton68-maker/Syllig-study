@@ -34,7 +34,7 @@ const login = async (user, pass, vp) => {
 };
 console.log('Parent : objectif par jour');
 const pa = await login('parent@test.local', 'parent-test-1234', { width: 1366, height: 900 });
-await pa.goto(`${BASE}/parent/enfants/${st.id}?onglet=regles`);
+await pa.goto(`${BASE}/parent/enfants/${st.id}?onglet=regles&partie=temps`);
 await pa.click('[data-goal-form] label:has-text("Par jour")');
 await pa.fill('input[name=daily_h]', '0'); await pa.fill('input[name=daily_m]', '30');
 for (const d of ['samedi', 'dimanche']) await pa.click(`[data-goal-form] label:has(input[aria-label="${d}"])`);
@@ -93,7 +93,7 @@ console.log('Revoir un cours acquis');
 await el.goto(BASE + '/eleve/parcours?onglet=acquis');
 ok(await el.locator(`[data-review-course][href="/eleve/cours/${fr.id}"]`).count() === 1, '« Revoir ce cours » sur le cours acquis');
 console.log('Parent : objectif par semaine');
-await pa.goto(`${BASE}/parent/enfants/${st.id}?onglet=regles`);
+await pa.goto(`${BASE}/parent/enfants/${st.id}?onglet=regles&partie=temps`);
 await pa.click('[data-goal-form] label:has-text("Par semaine")');
 await pa.fill('input[name=week_h]', '4'); await pa.fill('input[name=week_m]', '0');
 await pa.click('button:has-text("Enregistrer")'); await pa.waitForSelector('text=Règles enregistrées');
@@ -113,7 +113,7 @@ const live = await el.evaluate(async (c) => {
 ok(live.today >= 1800 && live.today <= 1803, `signal accepté : total du jour renvoyé par le serveur (${live.today} s)`);
 ok(live.late === 409, 'signal d’une séance fermée refusé : rien n’est ajouté à la barre');
 console.log('Parent : refus du formulaire');
-await pa.goto(`${BASE}/parent/enfants/${st.id}?onglet=regles`);
+await pa.goto(`${BASE}/parent/enfants/${st.id}?onglet=regles&partie=temps`);
 await pa.click('[data-goal-form] label:has-text("Par jour")');
 for (const d of ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']) { const c = pa.locator(`[data-goal-form] input[aria-label="${d}"]`); if (await c.isChecked()) await pa.click(`[data-goal-form] label:has(input[aria-label="${d}"])`); }
 await pa.click('button:has-text("Enregistrer")'); await pa.waitForSelector('text=au moins un jour');

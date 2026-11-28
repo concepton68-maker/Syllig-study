@@ -76,7 +76,7 @@ console.log('Réglage du parent');
 const pa = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
 await pa.goto(BASE + '/connexion'); await pa.fill('input[name=login]', 'parent@test.local'); await pa.fill('input[name=password]', 'parent-test-1234');
 await pa.click('button[type=submit]'); await pa.waitForURL(u => !u.pathname.startsWith('/connexion'));
-await pa.goto(`${BASE}/parent/enfants/${st.id}?onglet=regles`);
+await pa.goto(`${BASE}/parent/enfants/${st.id}?onglet=regles&partie=temps`);
 const opts = await pa.locator('select[name=idle] option').allInnerTexts();
 ok(opts.join('|') === '5 min sans rien toucher|10 min sans rien toucher|15 min sans rien toucher' && await pa.locator('select[name=idle]').inputValue() === '600', `choix 5, 10 ou 15 min, 10 min sélectionné (${opts.join(', ')})`);
 console.log('Le texte suit le réglage choisi (15 min)');

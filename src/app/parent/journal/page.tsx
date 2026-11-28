@@ -104,7 +104,7 @@ export default async function Activite({ searchParams }: { searchParams: Promise
             <circle cx="32" cy="32" r={R} fill="none" stroke="var(--color-track)" strokeWidth="8" />
             {pct > 0 && <circle cx="32" cy="32" r={R} fill="none" stroke="var(--color-brand)" strokeWidth="8" strokeLinecap="round" strokeDasharray={`${pct * L} ${L}`} transform="rotate(-90 32 32)" />}
           </svg>
-          <span className="flex flex-col"><span className="text-[13px] muted">Temps de travail</span><strong className="text-[22px]">{hm(w.active_min)}</strong><span className="text-[13px] muted">objectif {hm(w.goal_min)}</span></span>
+          <span className="flex flex-col"><span className="text-[13px] muted">Temps de travail</span><strong className="text-[22px]">{hm(w.active_min)}</strong><span className="text-[13px] muted">objectif {hm(w.goal_min)} · <Link className="font-semibold no-underline" href={`/parent/enfants/${student.id}?onglet=regles&partie=temps`} data-goal-edit>Modifier</Link></span></span>
         </div>
         <div className="card !py-3 flex flex-col gap-2" data-days>
           <span className="text-[13px] muted">Jours travaillés <span className="text-[12px]">(10 min ou plus)</span></span>
