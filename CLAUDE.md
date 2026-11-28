@@ -12,6 +12,7 @@
 - **Mesurer ce qui est sûr** (décision du propriétaire, 25/11/2026) : n'afficher que des faits mesurés, chacun avec sa définition et sa période ; aucun score composite, profil psychologique, tendance extrapolée ni cause supposée. Tout nouvel indicateur passe par l'agent de conformité (vérification des calculs et de la base scientifique).
 - **Pas de commande à faire taper** au propriétaire pour mettre à jour : pousser sur `main` déploie seul (cron sur le VPS,
   `deploy/auto-update.sh`). Donc ne pousser sur `main` que du code testé (build + `tests/e2e-*.mjs`).
+- **Mise en ligne automatique** (décision du propriétaire, 28/11/2026) : ne pas attendre son accord ; dès que le build et toute la suite de tests sont verts, fusionner dans `main` et pousser, puis vérifier `/api/version`. Les maquettes restent à valider avant de développer.
 
 ## Repères techniques
 - Next.js 15 (App Router, actions serveur), PostgreSQL 16 (postgres.js), Tailwind v4, Docker Compose derrière Caddy.
