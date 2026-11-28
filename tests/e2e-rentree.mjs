@@ -75,7 +75,7 @@ ok(ck.answers.q8 === 3 && ck.answers.q13 === 3, 'réponses exactes enregistrées
 ok(true, 'réponses enregistrées');
 
 console.log('Le parent voit son ressenti');
-await pa.goto(`${BASE}/parent/bilan?eleve=${nora.id}`);
+await pa.goto(`${BASE}/parent/bilan?eleve=${nora.id}&onglet=tests`);
 const card = pa.locator('[data-checkin-card]');
 ok((await card.locator('[data-item="q8"]').innerText()).includes('Tout à fait'), 'le parent lit la réponse exacte (« Les contrôles me stressent beaucoup » : Tout à fait)');
 ok(!/\d+ %/.test(await card.innerText()), 'aucun pourcentage tiré du questionnaire');

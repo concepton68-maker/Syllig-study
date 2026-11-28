@@ -94,7 +94,7 @@ console.log('Côté parent');
 const pa = await (await b.newContext({ viewport: { width: 1366, height: 900 } })).newPage();
 await pa.goto(BASE + '/connexion'); await pa.fill('input[name=login]', 'parent@test.local'); await pa.fill('input[name=password]', 'parent-test-1234');
 await pa.click('button[type=submit]'); await pa.waitForURL(u => !u.pathname.startsWith('/connexion'));
-await pa.goto(BASE + '/parent/bilan');
+await pa.goto(BASE + '/parent/bilan?onglet=temps');
 ok((await pa.locator('[data-revisions-total]').innerText()).includes('5 questions justes sur 10') && (await pa.locator('[data-revisions-total]').innerText()).includes('2 révisions'), 'Bilan : 5 justes sur 10, 2 révisions');
 const rm = (await pa.locator(`[data-revision-course="${ma.id}"]`).innerText()).replace(/\s+/g, ' ');
 const rf = (await pa.locator(`[data-revision-course="${fr.id}"]`).innerText()).replace(/\s+/g, ' ');

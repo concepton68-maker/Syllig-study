@@ -89,6 +89,6 @@ ok((await pa.locator('[data-live]').innerText()).includes('rien touché depuis 1
 ok(await pa.locator('[data-rythm]').count() === 0, 'En direct : pas de rythme affiché sous 5 min de travail mesurées (ici 240 s)');
 await el.clock.resume(); await el.goto(BASE + '/eleve');
 ok((await el.locator('main').innerText()).includes('tu as 15 min sans rien toucher'), 'élève : « tu as 15 min sans rien toucher »');
-ok(await pa.goto(BASE + '/parent/bilan').then(() => pa.locator('[data-rule-note]').count()) >= 1, 'Bilan : note sur le changement de mesure (minutes d’avant non comparables)');
+ok(await pa.goto(BASE + '/parent/bilan?onglet=temps').then(() => pa.locator('[data-rule-note]').count()) >= 1, 'Bilan : note sur le changement de mesure (minutes d’avant non comparables)');
 await b.close(); await sql.end();
 console.log('\nTemps de travail, brouillon compris : OK');

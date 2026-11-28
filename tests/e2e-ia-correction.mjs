@@ -167,7 +167,7 @@ await pa.goto(BASE + '/parent/a-faire');
 await pa.click('button:has-text("Corriger avec l’IA (2)")');
 await pa.waitForSelector('text=correction par l’IA non autorisée');
 ok(calls.length === 0 && (await sql`select count(*)::int as n from ai_requests`)[0].n === 0, 'sans l’accord du parent : rien n’est envoyé à l’IA');
-await pa.goto(BASE + '/parent/bilan#confidentialite');
+await pa.goto(BASE + '/parent/bilan?onglet=confidentialite');
 await pa.check('input[name=ai_correction]'); await pa.click('button:has-text("Enregistrer mes choix")');
 await pa.waitForSelector('text=Choix enregistrés pour Léa');
 ok((await sql`select settings->>'ai_correction' as c from students where id = ${st.id}`)[0].c === 'true', 'le parent autorise la correction par l’IA pour Léa');
@@ -186,7 +186,7 @@ const [p1] = await sql`select proposal from eval_attempts where id = ${ids[0]}`;
 ok(p1.proposal && p1.proposal.general?.comment === 'Bon travail, continue.', 'propositions enregistrées sur la copie 1');
 const [log] = await sql`select provider, eu, payload, student_id from ai_requests order by id limit 1`;
 ok(log.provider === 'mistral' && log.eu === true && log.student_id === st.id && log.payload.includes('[prénom]'), 'envoi consigné dans le journal (fournisseur, Europe, contenu exact)');
-await pa.goto(BASE + '/parent/bilan');
+await pa.goto(BASE + '/parent/bilan?onglet=confidentialite');
 const journal = await pa.locator('section[aria-labelledby="rgpd"]').innerText();
 ok(journal.includes('Correction') && journal.includes('Mistral') && journal.includes('(UE)'), 'le parent voit ce qui a été envoyé, chez qui');
 

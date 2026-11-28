@@ -23,7 +23,7 @@ import { reviewOverview } from '@/lib/revisions';
 import { RevisionsCard } from '@/components/RevisionsCard';
 import { WeeklyBars } from '@/components/TrajectoryChart';
 import { SubjectCards } from '@/components/SubjectCards';
-import { Fold, OpenFromHash } from '@/components/Fold';
+import { TabFromHash } from './TabFromHash';
 import { duree } from '@/lib/duration';
 
 export const metadata = { title: 'Bilan' };
@@ -34,8 +34,11 @@ type Test = { id: string; report_id: string | null; created_at: Date; status: st
   started_at: Date | null; submitted_at: Date | null; results: { matiere: string; notion: string; niveau_origine: string; correct: boolean; vide: boolean }[] | null };
 const day = (d: Date) => d.toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long', year: 'numeric' });
 const fr = (n: number) => n.toLocaleString('fr-FR');
+const TABS = [{ id: 'matieres', label: 'Matières' }, { id: 'temps', label: 'Temps et révisions' }, { id: 'chiffres', label: 'Chiffres détaillés' },
+  { id: 'tests', label: 'Tests et questionnaire' }, { id: 'ia', label: 'Bilan par l’IA' }, { id: 'confidentialite', label: 'Confidentialité' }] as const;
+type TabId = typeof TABS[number]['id'];
 
-export default async function Bilan({ searchParams }: { searchParams: Promise<{ eleve?: string; rapport?: string; erreur?: string; note?: string; test?: string; consentement?: string }> }) {
+export default async function Bilan({ searchParams }: { searchParams: Promise<{ eleve?: string; rapport?: string; erreur?: string; note?: string; test?: string; consentement?: string; onglet?: string }> }) {
   const sp = await searchParams;
   const { students, student } = await requireParent(sp.eleve);
   if (!student) return <Screen top={<PageTitle kicker="Bilan" title="Aucun enfant" />}><p className="muted">Ajoutez d’abord un enfant.</p></Screen>;
@@ -56,19 +59,28 @@ export default async function Bilan({ searchParams }: { searchParams: Promise<{ 
   const consent = { correction: !!student.settings.ai_correction, bilan: !!student.settings.ai_bilan };
   const sent = await sql<{ id: string; task: string; provider: string; model: string; eu: boolean; payload: string; error: string | null; created_at: Date }[]>`
     select id::text, task, provider, model, eu, payload, error, created_at from ai_requests where student_id = ${student.id} order by created_at desc limit 50`;
+  // onglets (validé le 28/11/2026) : un lien par onglet ; les retours d'action ouvrent le bon onglet
+  const tab: TabId = TABS.some(t => t.id === sp.onglet) ? sp.onglet as TabId : sp.consentement ? 'confidentialite' : sp.test ? 'tests' : sp.rapport ? 'ia' : 'matieres';
+  const tabHref = (id: TabId) => `/parent/bilan?${new URLSearchParams({ ...(sp.eleve ? { eleve: sp.eleve } : {}), onglet: id })}`;
   const where = (t: 'correction' | 'bilan') => { const c = ai.tasks[t]; const i = c ? ai.catalog[c.provider] : null; return i ? `${i.name} (${i.eu ? 'Union européenne' : i.where})` : 'aucune IA configurée'; };
 
   return (
     <Screen top={<>
       <ChildPicker students={students} current={student} path="/parent/bilan" />
       <PageTitle kicker="Bilan" title={`Bilan de ${name}`} />
+      <TabFromHash />
+      <nav aria-label="Parties du bilan" className="flex gap-1 border-b border-line overflow-x-auto -mx-1 px-1" data-bilan-tabs>
+        {TABS.map(t => <Link key={t.id} href={tabHref(t.id)} aria-current={t.id === tab ? 'page' : undefined} data-tab={t.id}
+          className={`shrink-0 px-3.5 py-2.5 text-sm font-semibold no-underline border-b-[3px] -mb-px whitespace-nowrap ${t.id === tab ? 'border-brand text-brand-dark' : 'border-transparent text-ink-2 hover:text-ink'}`}>{t.label}</Link>)}
+      </nav>
     </>}>
       {sp.erreur && <p role="alert" className="m-0 rounded-xl bg-warm-soft text-warm-dark px-4 py-3 text-sm">{sp.erreur}</p>}
       {sp.note && <p role="status" className="m-0 rounded-xl bg-soft px-4 py-3 text-sm">{sp.note}</p>}
       {sp.consentement && <p role="status" className="m-0 rounded-xl bg-brand-soft text-brand-ink px-4 py-3 text-sm"><strong>Choix enregistrés pour {name}.</strong> Vous pouvez les changer à tout moment.</p>}
       {sp.test === 'propose' && <p role="status" className="m-0 rounded-xl bg-brand-soft text-brand-ink px-4 py-3 text-sm"><strong>Test proposé à {name}.</strong> Il apparaît dans son espace, rubrique « Aujourd’hui ». Les résultats s’afficheront ici.</p>}
 
-      <SubjectCards s={sum} />
+      {tab === 'matieres' && <SubjectCards s={sum} />}
+      {tab === 'temps' && <>
       <div className="grid gap-4 xl:grid-cols-2 items-start">
       <RevisionsCard r={revs} />
 
@@ -81,10 +93,25 @@ export default async function Bilan({ searchParams }: { searchParams: Promise<{ 
       </section>
       </div>
 
-      <section className="card flex flex-col !py-3" aria-labelledby="plus" data-more>
-        <OpenFromHash />
-        <h2 id="plus" className="text-lg font-semibold m-0 py-2">Pour aller plus loin</h2>
-        <Fold id="test" title="Test de positionnement" sub={tests[0] ? (tests[0].status === 'termine' ? `fait le ${day(tests[0].submitted_at ?? tests[0].created_at)}${tests[0].total ? ` · ${tests[0].score} / ${tests[0].total}` : ''}` : 'proposé, pas encore terminé') : 'pas encore fait'} open={!!sp.test}>
+      </>}
+      {tab === 'chiffres' && <>
+          <EngagementCard f={eng} name={name} idleMin={student.settings.idle_seconds / 60} />
+          <TrajectoryCard tr={traj} name={name} goalMin={student.settings.weekly_goal_minutes} />
+      <section className="card flex flex-col gap-3" aria-labelledby="faits">
+        <h2 id="faits" className="text-xl font-semibold m-0 flex items-center gap-2"><Gauge size={20} aria-hidden="true" />Ce que montrent les chiffres</h2>
+        <p className="muted text-sm m-0">
+          {profile.global.courses} cours commencé{profile.global.courses > 1 ? 's' : ''} · {duree(profile.global.active_min)} de travail sur {profile.global.days_active} jour{profile.global.days_active > 1 ? 's' : ''}
+          {' · '}{profile.global.evaluations ? `moyenne des évaluations ${fr(profile.global.eval_avg!)}/20 (${profile.global.evaluations})` : 'aucune évaluation notée'}
+        </p>
+        {profile.courses.length === 0 ? <p className="m-0 text-sm">Pas encore de travail enregistré.</p> : (
+          <div className="flex flex-col">
+            {profile.courses.map(c => <CourseRow key={c.course_id} c={c} />)}
+          </div>
+        )}
+        <p className="muted text-xs m-0">Temps de travail : page de travail visible à l’écran, réflexion et brouillon compris ; il s’arrête si la page est cachée (autre onglet, fenêtre réduite, écran verrouillé) ou après {student.settings.idle_seconds / 60} min sans rien toucher, et ces minutes ne comptent pas si personne ne répond à « Tu es là ? ». Chiffres depuis l’inscription.</p>
+      </section>
+      </>}
+      {tab === 'tests' && <>
       <section className="card flex flex-col gap-3" aria-labelledby="positionnement">
         <h2 id="positionnement" className="text-xl font-semibold m-0 flex items-center gap-2"><Compass size={20} aria-hidden="true" />Test de positionnement</h2>
         <p className="muted text-sm m-0">Un court test sur les bases des années précédentes, corrigé automatiquement. Il ne compte pas dans les notes. Il donne un score par matière et la liste des questions ratées, à vérifier ensuite.</p>
@@ -107,19 +134,19 @@ export default async function Bilan({ searchParams }: { searchParams: Promise<{ 
           </>
         )}
       </section>
-        </Fold>
-        <Fold id="questionnaire" title="Ses réponses « Comment je travaille »" sub={checkins.length ? `dernières réponses le ${day(checkins[0].created_at)}` : 'pas encore rempli'}>
+          <section className="card flex flex-col gap-3" aria-label="Comment je travaille" id="questionnaire">
           <CheckinCard rows={checkins} name={name} requestAction={requestCheckin.bind(null, student.id)} requested={!!(student.settings as { checkin_requested?: boolean }).checkin_requested} fille={student.settings.gender === 'fille'} />
-        </Fold>
-        <Fold id="bilan-ia-plus" title="Bilan rédigé par l’IA" sub={shown ? `dernier bilan le ${day(shown.created_at)}` : aiOn ? 'demander un bilan' : 'IA non configurée'} open={!!sp.rapport}>
+          </section>
+      </>}
+      {tab === 'ia' && <>
       <section className="card flex flex-col gap-4" aria-labelledby="bilan-ia">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 id="bilan-ia" className="text-xl font-semibold m-0 flex items-center gap-2"><Sparkles size={20} aria-hidden="true" />Bilan par l’IA</h2>
-          {aiOn && !consent.bilan ? <a className="btn" href="#confidentialite">Autoriser le bilan par l’IA</a> : aiOn
+          {aiOn && !consent.bilan ? <Link className="btn" href={tabHref('confidentialite')}>Autoriser le bilan par l’IA</Link> : aiOn
             ? <form action={requestReport.bind(null, student.id)}><AiButton n={0} label={reports.length ? 'Nouveau bilan' : 'Demander un bilan'} busy="Rédaction du bilan… (une à deux minutes)" /></form>
             : <span className="muted text-sm">IA non configurée pour le bilan : Contenu › IA.</span>}
         </div>
-        {!shown ? <p className="m-0 text-sm">Aucun bilan pour l’instant. L’IA lit les chiffres ci-dessus (sans le prénom de {name}) et rédige un bilan pour vous.</p>
+        {!shown ? <p className="m-0 text-sm">Aucun bilan pour l’instant. L’IA lit les chiffres de l’onglet « Chiffres détaillés » (sans le prénom de {name}) et rédige un bilan pour vous.</p>
           : <ReportView r={shown} name={name} />}
       </section>
       {reports.length > 1 && (
@@ -130,30 +157,13 @@ export default async function Bilan({ searchParams }: { searchParams: Promise<{ 
             <div key={r.id} className="flex flex-wrap items-center gap-3 py-2.5 border-t border-soft text-sm">
               <BulkCheck formId="bulk-bilans" value={r.id} label={`bilan du ${day(r.created_at)}`} />
               <span className="flex-1"><strong>{day(r.created_at)}</strong><span className="muted"> · {ai.catalog[r.provider]?.name ?? r.provider}</span>{oldStyle(r) && <span className="block text-[13px] text-warm-dark">Ancienne consigne : ce bilan supposait des causes. Demandez un nouveau bilan.</span>}</span>
-              {r.id === shown?.id ? <span className="pill bg-brand-soft text-brand-dark">Affiché</span> : <Link className="font-semibold" href={`/parent/bilan?eleve=${student.id}&rapport=${r.id}`}>Voir</Link>}
+              {r.id === shown?.id ? <span className="pill bg-brand-soft text-brand-dark">Affiché</span> : <Link className="font-semibold" href={`/parent/bilan?eleve=${student.id}&onglet=ia&rapport=${r.id}`}>Voir</Link>}
             </div>
           ))}
         </section>
       )}
-        </Fold>
-        <Fold id="chiffres" title="Tous les chiffres détaillés" sub="28 jours, 12 semaines, cours par cours">
-          <EngagementCard f={eng} name={name} idleMin={student.settings.idle_seconds / 60} />
-          <TrajectoryCard tr={traj} name={name} goalMin={student.settings.weekly_goal_minutes} />
-      <section className="card flex flex-col gap-3" aria-labelledby="faits">
-        <h2 id="faits" className="text-xl font-semibold m-0 flex items-center gap-2"><Gauge size={20} aria-hidden="true" />Ce que montrent les chiffres</h2>
-        <p className="muted text-sm m-0">
-          {profile.global.courses} cours commencé{profile.global.courses > 1 ? 's' : ''} · {duree(profile.global.active_min)} de travail sur {profile.global.days_active} jour{profile.global.days_active > 1 ? 's' : ''}
-          {' · '}{profile.global.evaluations ? `moyenne des évaluations ${fr(profile.global.eval_avg!)}/20 (${profile.global.evaluations})` : 'aucune évaluation notée'}
-        </p>
-        {profile.courses.length === 0 ? <p className="m-0 text-sm">Pas encore de travail enregistré.</p> : (
-          <div className="flex flex-col">
-            {profile.courses.map(c => <CourseRow key={c.course_id} c={c} />)}
-          </div>
-        )}
-        <p className="muted text-xs m-0">Temps de travail : page de travail visible à l’écran, réflexion et brouillon compris ; il s’arrête si la page est cachée (autre onglet, fenêtre réduite, écran verrouillé) ou après {student.settings.idle_seconds / 60} min sans rien toucher, et ces minutes ne comptent pas si personne ne répond à « Tu es là ? ». Chiffres depuis l’inscription.</p>
-      </section>
-        </Fold>
-        <Fold id="confidentialite" title="Confidentialité et IA" sub={`correction par l’IA : ${consent.correction ? 'oui' : 'non'} · bilan par l’IA : ${consent.bilan ? 'oui' : 'non'}`} open={!!sp.consentement}>
+      </>}
+      {tab === 'confidentialite' && <>
       <section className="card flex flex-col gap-3" aria-labelledby="rgpd">
         <h2 id="rgpd" className="text-xl font-semibold m-0 flex items-center gap-2"><ShieldCheck size={20} aria-hidden="true" />Confidentialité et IA</h2>
         <p className="m-0 text-sm">Rien n’est envoyé à une IA pour {name} sans votre accord. Ce qui part ne contient <strong>jamais</strong> son nom : prénoms, identifiants, e-mails, téléphones et adresses sont retirés des réponses avant l’envoi.</p>
@@ -200,8 +210,7 @@ export default async function Bilan({ searchParams }: { searchParams: Promise<{ 
         )}
         <p className="muted text-xs m-0">Les bilans et ce journal sont effacés automatiquement après {ai.retention_days >= 730 ? '2 ans' : ai.retention_days >= 365 ? '1 an' : '6 mois'}.</p>
       </section>
-        </Fold>
-      </section>
+      </>}
     </Screen>
   );
 }

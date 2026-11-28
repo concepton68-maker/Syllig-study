@@ -127,17 +127,19 @@ console.log('Indicateurs');
 const pa = await page('parent@test.local', 'parent-test-1234');
 // Bilan : les lignes « Pour aller plus loin » sont repliées ; ce test vérifie leur contenu, il les ouvre toutes
 await pa.addInitScript(() => { const f = () => document.querySelectorAll('details[data-fold]:not([open])').forEach(d => { d.open = true; }); new MutationObserver(f).observe(document, { childList: true, subtree: true }); });
-await pa.goto(BASE + '/parent/bilan');
+await pa.goto(BASE + '/parent/bilan?onglet=chiffres');
 const facts = await pa.locator('section[aria-labelledby="faits"]').innerText();
 ok(/00:04 \/ \d\d:\d\d/.test(facts) && !/survol|bâcl|distraction|temps correct/i.test(facts), 'leçon : 4 min de travail à côté de la durée prévue, sans jugement');
 ok(/\/20 · \d\d:\d\d \/ \d\d:\d\d/.test(facts), 'évaluation : note, temps utilisé sur temps accordé, sans jugement');
 ok(/Exercices\s*8\/10/.test(facts.replace(/\n/g, ' ')) || facts.includes('8/10'), 'exercices 8/10 comparés à l’évaluation 2/20');
 
 console.log('Premier bilan (Mistral, Europe)');
+await pa.click('[data-tab="ia"]'); await pa.waitForURL(/onglet=ia/);
 ok(await pa.locator('button:has-text("Demander un bilan")').count() === 0 && await pa.locator('a:has-text("Autoriser le bilan par l’IA")').count() === 1, 'sans l’accord du parent : pas de bilan possible, lien vers l’autorisation');
 await pa.click('a:has-text("Autoriser le bilan par l’IA")');
 await pa.check('input[name=ai_bilan]'); await pa.click('button:has-text("Enregistrer mes choix")');
 await pa.waitForSelector('text=Choix enregistrés pour Léa');
+await pa.click('[data-tab="ia"]'); await pa.waitForURL(/onglet=ia/);
 await pa.click('button:has-text("Demander un bilan")');
 await pa.waitForSelector('text=Synthèse numéro 1');
 const in1 = JSON.parse(inputs[0].user.slice(inputs[0].user.indexOf('{')));
@@ -150,6 +152,7 @@ const view = await pa.locator('section[aria-labelledby="bilan-ia"]').innerText()
 ok(view.includes('Synthèse numéro 1') && view.includes('Dix minutes de calcul mental') && !/Origine probable|Implication de|confiance/.test(view), 'bilan affiché : synthèse et conseils, sans cause ni profil ni confiance');
 
 console.log('Test de positionnement');
+await pa.click('[data-tab="tests"]'); await pa.waitForURL(/onglet=tests/);
 await pa.click('button:has-text("Proposer ce test à Léa")');
 await pa.waitForSelector('text=Test proposé à Léa');
 const [pt] = await sql`select id, total, duration_min from placement_tests where student_id = ${st.id}`;
@@ -172,7 +175,7 @@ ok((await el.textContent('main')).includes('Soustraire −11, c’est ajouter 11
 const [done] = await sql`select status, score, results from placement_tests where id = ${pt.id}`;
 ok(done.status === 'termine' && done.score === 3 && done.results.filter(r => r.vide).length === 2, 'corrigé automatiquement : 3/6, 2 sans réponse');
 
-await pa.goto(BASE + '/parent/bilan');
+await pa.goto(BASE + '/parent/bilan?onglet=tests');
 const tv = await pa.locator('section[aria-labelledby="positionnement"]').innerText();
 ok(tv.includes('Fait : 3/6') && tv.includes('Mathématiques : 3 sur 4') && tv.includes('pistes à vérifier') && tv.includes('niveau 6e'), 'le parent voit le score par matière et les questions ratées comme pistes à vérifier');
 
@@ -190,6 +193,7 @@ await ad.locator('form[data-assign] button:has-text("Enregistrer")').click();
 await ad.locator('form[data-assign] [role=status]').waitFor();
 ok((await sql`select value->'tasks'->'bilan'->>'provider' as p from app_settings where key = 'ia'`)[0].p === 'claude',
   '« Qui fait quoi » : Claude choisi pour le bilan, sa clé collée directement dans la ligne, puis enregistré');
+await pa.click('[data-tab="ia"]'); await pa.waitForURL(/onglet=ia/);
 await pa.click('button:has-text("Nouveau bilan")');
 await pa.waitForSelector('text=Synthèse numéro 2');
 const in2 = JSON.parse(inputs[1].user.slice(inputs[1].user.indexOf('{')));

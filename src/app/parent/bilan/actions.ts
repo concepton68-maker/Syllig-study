@@ -17,10 +17,10 @@ export async function requestReport(studentId: string) {
   const u = await requireUser('parent');
   await assertParentOf(u.id, studentId);
   const r = await generateReport(studentId, u.id);
-  if (r.error || !r.id) redirect(back(studentId, { erreur: r.error ?? 'Bilan impossible.' }));
+  if (r.error || !r.id) redirect(back(studentId, { onglet: 'ia', erreur: r.error ?? 'Bilan impossible.' }));
   await logEvent(studentId, 'bilan_ia', { actorId: u.id, data: { rapport: r.id } });
   revalidatePath('/parent', 'layout'); revalidatePath('/contenu', 'layout');
-  redirect(back(studentId, { rapport: r.id!, ...(r.note ? { note: r.note } : {}) }));
+  redirect(back(studentId, { onglet: 'ia', rapport: r.id!, ...(r.note ? { note: r.note } : {}) }));
 }
 
 // Proposer à l'élève le test de positionnement d'un bilan
@@ -30,9 +30,9 @@ export async function assignPlacement(reportId: string) {
   if (!r) redirect('/parent/bilan');
   await assertParentOf(u.id, r.student_id);
   const res = await assignPlacementFromReport(reportId, u.id);
-  if ('error' in res) redirect(back(r.student_id, { rapport: reportId, erreur: res.error }));
+  if ('error' in res) redirect(back(r.student_id, { onglet: 'tests', rapport: reportId, erreur: res.error }));
   revalidatePath('/parent', 'layout'); revalidatePath('/eleve', 'layout');
-  redirect(back(r.student_id, { rapport: reportId, test: 'propose' }));
+  redirect(back(r.student_id, { onglet: 'tests', rapport: reportId, test: 'propose' }));
 }
 
 // Proposer le test de rentrée de sa classe (sans IA)
@@ -40,9 +40,9 @@ export async function assignEntry(studentId: string) {
   const u = await requireUser('parent');
   await assertParentOf(u.id, studentId);
   const res = await assignEntryTest(studentId, u.id);
-  if ('error' in res) redirect(back(studentId, { erreur: res.error }));
+  if ('error' in res) redirect(back(studentId, { onglet: 'tests', erreur: res.error }));
   revalidatePath('/parent', 'layout'); revalidatePath('/eleve', 'layout');
-  redirect(back(studentId, { test: 'propose' }));
+  redirect(back(studentId, { onglet: 'tests', test: 'propose' }));
 }
 
 // Proposer le questionnaire « Comment je travaille » maintenant (sans attendre les 6 semaines)
@@ -86,7 +86,7 @@ export async function saveAiConsent(studentId: string, form: FormData) {
   if (v.auto_correction) for (const a of await sql<{ id: string }[]>`select id from eval_attempts where student_id = ${studentId} and status = 'submitted' and proposal is null`)
     await enqueue('correction', { attemptId: a.id }, `correction:${a.id}`);
   revalidatePath('/parent', 'layout');
-  redirect(back(studentId, { consentement: '1' }));
+  redirect(back(studentId, { onglet: 'confidentialite', consentement: '1' }));
 }
 
 // Journal des envois : le parent peut en effacer des lignes

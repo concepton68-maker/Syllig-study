@@ -688,3 +688,6 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
   - la copie reste dans l’historique avec la mention « à refaire », mais ne compte plus ni dans la meilleure note ni pour « acquis » ;
   - l’élève voit « Ton parent te demande de refaire ce test » (et le mot du parent), refait une série d’exercices, puis l’évaluation sur l’autre sujet, dès le lendemain ou après le délai habituel ;
   - la demande s’annule tant que l’élève n’a rien refait ; tout est consigné dans le journal.
+
+## 0.73 — 28/11/2026
+- **Bilan en onglets** (maquette validée le 28/11/2026) : Matières · Temps et révisions · Chiffres détaillés · Tests et questionnaire · Bilan par l’IA · Confidentialité. Plus de longue page où tout est empilé ; chaque onglet a son lien, et les anciens liens (ex. « #confidentialite ») ouvrent le bon onglet. Aucun chiffre ajouté ni retiré.
