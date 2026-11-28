@@ -67,7 +67,7 @@ await sql`delete from eval_attempts where student_id = ${st.id} and course_id = 
 console.log('Côté parent');
 const pa = await login('parent@test.local', 'parent-test-1234', { width: 1366, height: 900 });
 await pa.goto(BASE + '/parent/journal');
-const tl = (await pa.locator('main').innerText()).replace(/\s+/g, ' ');
+const tl = (await pa.locator('main').evaluate(e => e.textContent)).replace(/\s+/g, ' ');
 ok(tl.includes('passée pour l’instant') && tl.includes(first), 'Activité : « passée pour l’instant », sans jugement');
 ok(!/abandon|sanction|refus/i.test(tl), 'aucun mot négatif');
 for (const p of [el, pa]) ok(p.errs.length === 0, `aucune erreur JS ni fenêtre native (${p.errs.join(' | ')})`);

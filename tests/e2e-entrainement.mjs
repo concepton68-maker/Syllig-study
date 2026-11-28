@@ -121,7 +121,7 @@ ok(await el.locator('[data-train]').count() === 1 && await el.locator('[data-tra
 console.log('5. Le parent le voit dans l’Activité');
 const pa = await login('parent@test.local', 'parent-test-1234');
 await pa.goto(`${BASE}/parent/journal?eleve=${st.id}`);
-const act = (await pa.locator('main').innerText()).replace(/\s+/g, ' ');
+const act = (await pa.locator('main').evaluate(e => e.textContent)).replace(/\s+/g, ' ');
 ok(act.includes('entraînement (sans note)') && act.includes('4 justes sur 5'), 'Activité : « entraînement (sans note) », 4 justes sur 5');
 for (const x of [el, pa]) ok(x.errs.length === 0, `aucune erreur JS (${x.errs.join(' | ')})`);
 await b.close(); await sql.end();
