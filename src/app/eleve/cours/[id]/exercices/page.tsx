@@ -20,7 +20,8 @@ export default async function ExercisesPage({ params }: { params: Promise<{ id: 
   let [sub] = await sql<{ id: string; version_id: string; answers: Record<string, string>; auto_results: Record<string, boolean> | null; self_check: Record<string, boolean> | null; submitted_at: Date | null; checked_at: Date | null }[]>`
     select id, version_id, answers, auto_results, self_check, submitted_at, checked_at from exercise_submissions
     where student_id = ${student.id} and course_id = ${course.id} order by created_at desc limit 1`;
-  if (!sub) {
+  // « Faire refaire » (demande du parent) : une nouvelle série d'exercices, vierge
+  if (!sub || (progress.redo_at && sub.submitted_at && sub.submitted_at < progress.redo_at)) {
     [sub] = await sql`insert into exercise_submissions (student_id, course_id, version_id) values (${student.id}, ${course.id}, ${version.id})
       returning id, version_id, answers, auto_results, self_check, submitted_at, checked_at`;
   }

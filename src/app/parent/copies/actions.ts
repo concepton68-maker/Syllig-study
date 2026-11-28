@@ -12,6 +12,7 @@ import { getAttempt } from '@/lib/evaluation';
 import { logEvent } from '@/lib/activity';
 import { correctWithAi } from '@/lib/ai';
 import type { Attempt } from '@/lib/evaluation';
+import { requestRedo, cancelRedo } from '@/lib/redo';
 
 export type ImportCorrState = { errors?: string[]; warnings?: string[]; ok?: number } | undefined;
 
@@ -61,7 +62,7 @@ export async function validateGrade(form: FormData) {
     const total = Math.round(Object.values(scores).reduce((x, y) => x + y, 0) * 100) / 100;
     await sql`update eval_attempts set scores = ${sql.json(scores)}, feedback = ${sql.json(feedback)}, final_score = ${total}, graded_by = ${u.id}, graded_at = now() where id = ${a.id}`;
     await logEvent(a.student_id, 'note_modifiee', { courseId: a.course_id, actorId: u.id, data: { tentative: a.attempt_no, ancienne: Number(a.final_score), note: total, motif } });
-    await sql`update course_progress set best_eval_score = (select max(final_score) from eval_attempts where student_id = ${a.student_id} and course_id = ${a.course_id} and status = 'graded'), mastery = 0 where student_id = ${a.student_id} and course_id = ${a.course_id}`;
+    await sql`update course_progress set best_eval_score = (select max(final_score) from eval_attempts where student_id = ${a.student_id} and course_id = ${a.course_id} and status = 'graded' and redo_at is null), mastery = 0 where student_id = ${a.student_id} and course_id = ${a.course_id}`;
     await recomputeMastery(a.student_id, a.course_id);
   }
   revalidatePath('/parent', 'layout');
@@ -110,4 +111,29 @@ export async function validateProposalsBulk(form: FormData) {
   }
   revalidatePath('/parent', 'layout');
   redirect(`/parent/a-faire?validees=${n}`);
+}
+
+// « Faire refaire » (validé le 28/11/2026) : la copie reste, mais ne compte plus ; l'élève refait des exercices puis le test
+export async function requestRedoAction(form: FormData) {
+  const u = await requireUser('parent');
+  const id = z.string().uuid().parse(form.get('attempt'));
+  const a = await getAttempt(id);
+  if (!a) redirect('/parent');
+  const st = await assertParentOf(u.id, a.student_id);
+  const when = form.get('when') === 'delai' ? 'delai' : 'demain';
+  try { await requestRedo(id, u.id, when, st.settings.retry_delay_days, String(form.get('note') ?? '')); }
+  catch (e) { redirect(`/parent/copies/${id}?refaire=${encodeURIComponent((e as Error).message)}#refaire`); }
+  revalidatePath('/parent', 'layout'); revalidatePath('/eleve', 'layout');
+  redirect(`/parent/copies/${id}?refaire=ok#refaire`);
+}
+export async function cancelRedoAction(form: FormData) {
+  const u = await requireUser('parent');
+  const id = z.string().uuid().parse(form.get('attempt'));
+  const a = await getAttempt(id);
+  if (!a) redirect('/parent');
+  await assertParentOf(u.id, a.student_id);
+  try { await cancelRedo(id, u.id); }
+  catch (e) { redirect(`/parent/copies/${id}?refaire=${encodeURIComponent((e as Error).message)}#refaire`); }
+  revalidatePath('/parent', 'layout'); revalidatePath('/eleve', 'layout');
+  redirect(`/parent/copies/${id}?refaire=annule#refaire`);
 }

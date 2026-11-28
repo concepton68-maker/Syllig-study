@@ -13,14 +13,17 @@ export const dynamic = 'force-dynamic';
 export default async function CourseOverview({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { student, course, doc, progress } = await loadCourse(id);
-  const attempts = await sql<{ id: string; attempt_no: number; status: string; final_score: string | null; submitted_at: Date | null }[]>`
-    select id, attempt_no, status, final_score, submitted_at from eval_attempts where student_id = ${student.id} and course_id = ${course.id} order by attempt_no desc`;
+  const attempts = await sql<{ id: string; attempt_no: number; status: string; final_score: string | null; submitted_at: Date | null; redo_at: Date | null }[]>`
+    select id, attempt_no, status, final_score, submitted_at, redo_at from eval_attempts where student_id = ${student.id} and course_id = ${course.id} order by attempt_no desc`;
   const [{ started }] = await sql<{ started: boolean }[]>`select exists (select 1 from checkpoint_answers where student_id = ${student.id} and course_id = ${course.id}) as started`;
   const base = `/eleve/cours/${course.id}`;
+  // « Faire refaire » (demande du parent) : une série d'exercices, puis l'évaluation
+  const [{ redoEx }] = progress.redo_at ? await sql<{ redoEx: boolean }[]>`select exists (select 1 from exercise_submissions where student_id = ${student.id} and course_id = ${course.id} and submitted_at > ${progress.redo_at}) as "redoEx"` : [{ redoEx: false }];
+  const redo = !!progress.redo_at;
   const steps = [
     { n: '①', name: 'Leçon', href: progress.lesson_done_at ? `${base}/lecon?debut=1` : `${base}/lecon`, done: !!progress.lesson_done_at, meta: `${doc.lesson.duration_min} min · ${doc.lesson.parts.length} parties`, open: true },
-    { n: '②', name: 'Exercices', href: `${base}/exercices`, done: !!progress.exercises_done_at, meta: `${doc.exercises.duration_min} min · ${doc.exercises.items.length} exercices${progress.exercises_score !== null ? ` · ${progress.exercises_score}/10` : ''}`, open: !!progress.lesson_done_at },
-    { n: '③', name: 'Évaluation', href: `${base}/evaluation`, done: attempts.some(a => a.status === 'graded'), meta: `${doc.evaluation.duration_min} min chronométrées · sur ${doc.evaluation.total_points}`, open: !!progress.exercises_done_at },
+    { n: '②', name: 'Exercices', href: `${base}/exercices`, done: !!progress.exercises_done_at && (!redo || redoEx), meta: `${doc.exercises.duration_min} min · ${doc.exercises.items.length} exercices${progress.exercises_score !== null ? ` · ${progress.exercises_score}/10` : ''}`, open: !!progress.lesson_done_at },
+    { n: '③', name: 'Évaluation', href: `${base}/evaluation`, done: attempts.some(a => a.status === 'graded' && !a.redo_at), meta: `${doc.evaluation.duration_min} min chronométrées · sur ${doc.evaluation.total_points}`, open: !!progress.exercises_done_at },
   ];
   // action principale : la première étape ouverte et non terminée
   const nextOpen = steps.find(x => x.open && !x.done);
@@ -30,12 +33,17 @@ export default async function CourseOverview({ params }: { params: Promise<{ id:
   const revDue = canTrain && await revisionDueFor(student.id, course.id, student.level_code);
   const av = !nextOpen ? await evalAvailability(student.id, course.id, !!progress.exercises_done_at, student.settings.retry_delay_days) : null;
   const twoSubjects = doc.evaluation.variants.length > 1;
-  const best = attempts.filter(a => a.status === 'graded').reduce((m, a) => Math.max(m, Number(a.final_score)), -1);
+  const best = attempts.filter(a => a.status === 'graded' && !a.redo_at).reduce((m, a) => Math.max(m, Number(a.final_score)), -1);
   return (
     <Screen top={<PageTitle kicker={`${course.subject} · ${course.chapter}${course.code ? ` · ${course.code}` : ''}`} title={course.title}
         sub={<span className="inline-flex items-center gap-2 mt-1"><MasteryPill level={progress.mastery} started={started} /></span>}>
         <Link className="btn" href="/eleve/parcours">‹ Mes cours</Link>
       </PageTitle>}>
+      {redo && <section className="card flex flex-col gap-1.5 !bg-brand-soft" data-redo-banner>
+        <strong className="text-lg">Ton parent te demande de refaire ce test.</strong>
+        {progress.redo_note && <span>« {progress.redo_note} »</span>}
+        <span className="text-sm">{redoEx ? 'Exercices refaits : bravo.' : 'D’abord une série d’exercices pour t’entraîner,'} {redoEx ? 'L’évaluation' : 'puis l’évaluation'} (un autre sujet){progress.redo_after && progress.redo_after.getTime() > Date.now() ? ` à partir du ${progress.redo_after.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' })}` : ''}.</span>
+      </section>}
       <section className="card flex flex-col gap-4">
         {doc.lesson.objectives.length > 0 && (<div><span className="lbl">À la fin de ce cours, je sais</span>
           <ul className="mt-2 mb-0 pl-5 list-disc">{doc.lesson.objectives.map((o, i) => <li key={i}><RichText text={o} /></li>)}</ul></div>)}

@@ -10,16 +10,17 @@ import { versionById } from '@/lib/progress';
 import { evalQuestions } from '@/lib/course-format';
 import { RichText } from '@/components/RichText';
 import { SupportTextView } from '@/components/CourseBlocks';
-import { validateGrade } from '../actions';
+import { validateGrade, requestRedoAction, cancelRedoAction } from '../actions';
+import { redoState } from '@/lib/redo';
 import { Screen } from '@/components/Layout';
 import { duree } from '@/lib/duration';
 import { FigureView } from '@/components/Figure';
 
 export const dynamic = 'force-dynamic';
 
-export default async function CopyReview({ params, searchParams }: { params: Promise<{ attempt: string }>; searchParams: Promise<{ erreur?: string }> }) {
+export default async function CopyReview({ params, searchParams }: { params: Promise<{ attempt: string }>; searchParams: Promise<{ erreur?: string; refaire?: string }> }) {
   const { attempt } = await params;
-  const { erreur } = await searchParams;
+  const { erreur, refaire } = await searchParams;
   const u = await requireUser('parent');
   if (!z.string().uuid().safeParse(attempt).success) notFound();
   const a = await getAttempt(attempt);
@@ -32,6 +33,8 @@ export default async function CopyReview({ params, searchParams }: { params: Pro
   const graded = a.status === 'graded';
   const val = (id: string) => graded ? a.scores?.[id] : a.proposal?.[id]?.points;
   const com = (id: string) => graded ? a.feedback?.[id] : a.proposal?.[id]?.comment;
+  const redo = graded ? await redoState(a.id) : null;
+  const day = (d: Date) => d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' });
   const mins = a.started_at && a.submitted_at ? Math.max(1, Math.round((a.submitted_at.getTime() - a.started_at.getTime()) / 60000)) : null;
 
   return (
@@ -45,6 +48,32 @@ export default async function CopyReview({ params, searchParams }: { params: Pro
         <Link className="btn" href="/parent/a-faire">‹ À faire</Link>
       </div>
     }>
+      {redo && (redo.canRequest || redo.requested) && <section id="refaire" className="card flex flex-col gap-3" data-redo={redo.requested ? 'demande' : 'possible'}>
+        {refaire && refaire !== 'ok' && refaire !== 'annule' && <p role="alert" className="m-0 rounded-xl bg-warm-soft text-warm-dark px-4 py-2 text-sm">{refaire}</p>}
+        {redo.requested ? <>
+          <div className="flex flex-wrap items-center gap-3">
+            <strong className="text-lg">À refaire</strong>
+            <span className="text-sm">Demandé le {day(redo.requested.at)}. {student.first_name} refait d’abord une série d’exercices, puis l’évaluation (autre sujet){redo.requested.after ? ` à partir du ${day(redo.requested.after)}` : ''}. Cette copie ne compte plus dans la meilleure note.</span>
+          </div>
+          {redo.requested.note && <span className="text-sm muted">Votre mot : « {redo.requested.note} »</span>}
+          {redo.requested.canCancel && <form action={cancelRedoAction}><input type="hidden" name="attempt" value={a.id} /><button className="btn btn-sm" type="submit">Annuler la demande</button></form>}
+        </> : <details className="group" open={refaire === 'annule' ? false : undefined}>
+          <summary className="flex flex-wrap items-center gap-3 cursor-pointer list-none">
+            <span className="btn">Faire refaire</span>
+            <span className="text-sm muted">La copie reste dans l’historique mais ne compte plus. {student.first_name} refait une série d’exercices, puis l’évaluation sur l’autre sujet.</span>
+          </summary>
+          <form action={requestRedoAction} className="flex flex-col gap-3 pt-3" data-redo-form>
+            <input type="hidden" name="attempt" value={a.id} />
+            <fieldset className="m-0 p-0 border-0 flex flex-wrap gap-x-5 gap-y-2 text-sm"><legend className="font-semibold mb-1">Nouvelle évaluation possible</legend>
+              <label className="flex items-center gap-2"><input type="radio" name="when" value="demain" defaultChecked />dès demain</label>
+              <label className="flex items-center gap-2"><input type="radio" name="when" value="delai" />dans {student.settings.retry_delay_days} jour{student.settings.retry_delay_days > 1 ? 's' : ''} (délai habituel)</label>
+            </fieldset>
+            <span className="text-xs muted">Pas le jour même : repasser aussitôt mesure surtout la correction qu’on vient de lire. Réviser puis laisser passer au moins une nuit aide à retenir.</span>
+            <label className="flex flex-col gap-1 text-sm font-semibold">Un mot pour {student.first_name} (facultatif)<input className="field" name="note" maxLength={300} placeholder="Prends ton temps et relis-toi." /></label>
+            <button className="btn btn-primary self-start" type="submit">Demander de refaire</button>
+          </form>
+        </details>}
+      </section>}
       {!graded && !a.proposal && <p className="m-0 rounded-xl bg-soft px-4 py-3 text-sm">Pas encore de proposition de Claude pour cette copie : vous pouvez l’exporter depuis la page précédente, ou corriger vous-même avec le corrigé et le barème.</p>}
       {erreur && <p role="alert" className="m-0 rounded-xl bg-warm-soft text-warm-dark px-4 py-3 text-sm">{erreur === 'motif' ? 'Indiquez le motif de la modification.' : `Points invalides pour ${erreur.toUpperCase()}.`}</p>}
 

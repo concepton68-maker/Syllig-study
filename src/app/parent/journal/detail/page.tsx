@@ -19,7 +19,7 @@ const EVENT: Record<string, string> = {
   evaluation_sortie_fenetre: 'Sortie de la fenêtre', evaluation_retour_fenetre: 'Retour dans la fenêtre', evaluation_coller_bloque: 'Collage bloqué',
   revision_faite: 'Révision faite (exercices refaits)', revision_espacee: 'Révision espacée', entrainement: 'Entraînement (sans note)', questionnaire_rempli: 'Questionnaire « Comment je travaille » rempli', evaluation_notee: 'Évaluation notée', evaluation_demandee: 'Évaluation demandée', evaluation_autorisee: 'Évaluation autorisée',
   evaluation_reportee: 'Évaluation reportée', niveau_atteint: 'Niveau atteint', copies_exportees: 'Copies exportées pour correction',
-  corrections_importees: 'Corrections importées', note_modifiee: 'Note modifiée',
+  corrections_importees: 'Corrections importées', note_modifiee: 'Note modifiée', evaluation_a_refaire: 'Évaluation à refaire (demandée par le parent)', evaluation_a_refaire_annulee: 'Demande de refaire annulée',
   cours_reinitialise: 'Cours réinitialisé', parcours_reinitialise: 'Parcours réinitialisé',
   niveau_corrige: 'Niveau corrigé', annee_scolaire_commencee: 'Nouvelle année scolaire',
 };

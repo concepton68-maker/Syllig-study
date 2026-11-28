@@ -57,11 +57,13 @@ ok(/Français 00:40/.test(subj) && /Mathématiques 00:35/.test(subj), `par mati�
 
 console.log('Ce qui a été fait, jour par jour');
 const monday = await pa.locator('[data-day]').first();
-const mt = (await monday.innerText()).replace(/\s+/g, ' ');
+const mt = (await monday.evaluate(e => e.textContent)).replace(/\s+/g, ' ');   // détail replié : on lit tout le texte du jour
+const frRow = (await monday.locator('[data-course-row="Classes de mots et fonctions dans la phrase"] > summary').innerText()).replace(/\s+/g, ' ');
+ok(await monday.evaluate(e => e.open) && /terminée.*0 juste sur 1.*Revoir/.test(frRow), `jour ouvert, une ligne par cours : leçon terminée, exercices 0 juste sur 1 (« ${frRow} »)`);
 ok(mt.includes('01:15'), 'total du lundi : 1 h 15');
 const emptyN = (await pa.locator('[data-empty-days]').evaluateAll(xs => xs.map(x => Number(x.getAttribute('data-empty-days'))))).reduce((a, b) => a + b, 0);
 ok(await pa.locator('[data-day]').count() + emptyN === 7, `les 7 jours sont couverts (${await pa.locator('[data-day]').count()} avec activité, ${emptyN} sans, regroupés)`);
-ok(/09:00 L .*leçon terminée · 00:40/.test(mt), `leçon de français à 09:00, terminée, 40 min (« ${mt.slice(0, 200)} »)`);
+ok(/09:00 ?Leçon · leçon terminée · 00:40/.test(mt), `leçon de français à 09:00, terminée, 40 min (« ${mt.slice(0, 200)} »)`);
 ok(/exercices, pas encore remis · 00:20/.test(mt), 'exercices de maths commencés, non remis : 20 min');
 ok(mt.includes(`évaluation rendue en 00:02 sur 00:30 · ${qs.length - 1} sans réponse · 00:15`) && mt.includes('3/20'), 'évaluation : rendue en 2 min sur 30, questions sans réponse, 3/20');
 ok(await monday.locator('[data-item="exercises"] >> text=0 juste sur 1').count() === 2, 'les deux séries d’exercices de français : 0 juste sur 1');
@@ -69,7 +71,7 @@ await pa.click('[data-type="evaluations"]'); await pa.waitForURL(/type=evaluatio
 ok(await pa.locator('[data-item]').count() === 1 && await pa.locator('[data-item="evaluation"]').count() === 1, 'filtre « Évaluations » : seulement la copie');
 
 console.log('Revoir ensemble : la copie');
-await pa.click('[data-item="evaluation"] >> text=Revoir'); await pa.waitForURL(/revoir\/copie\//);
+await pa.click('[data-cell="Évaluation"] a:has-text("Revoir")'); await pa.waitForURL(/revoir\/copie\//);
 const reviewUrl = pa.url();
 ok((await txt('[data-review-score]')).includes('3 /20'), 'note 3/20');
 const chips = await txt('[data-review-chips]');
@@ -84,7 +86,7 @@ ok(await pa.isVisible('text=Motif de la modification'), '« Modifier la note » 
 await pa.goBack(); await pa.click('text=‹ La semaine'); await pa.waitForURL(/journal\?/);
 
 console.log('Revoir ensemble : les exercices');
-await pa.locator('[data-item="exercises"] >> text=Revoir').first().click(); await pa.waitForURL(/revoir\/exercices\//);
+await pa.locator('[data-cell="Exercices"] a:has-text("Revoir")').first().click(); await pa.waitForURL(/revoir\/exercices\//);
 ok((await txt('[data-review-score]')).includes('0/1 justes') && (await txt('[data-review-chips]')).includes('1 fausse'), 'exercices : 0/1 juste, 1 fausse');
 ok(!/hausse|baisse|motivation|implication|concentration/i.test(await pa.locator('main').innerText()), 'aucune interprétation');
 

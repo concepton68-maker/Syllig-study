@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { requireParent } from '@/lib/access';
 import { weekReport, hm } from '@/lib/week';
-import { weekTimeline, type Kind } from '@/lib/review';
+import { weekTimeline, type Kind, type TimelineItem } from '@/lib/review';
 import { pauseRuleSince, ruleNote } from '@/lib/time-rule';
 import { PageTitle } from '@/components/Shell';
 import { ChildPicker } from '@/components/ChildPicker';
@@ -36,6 +36,42 @@ function groupEmpty<T extends TDay>(days: T[]): ({ day: T } | { empty: T[] })[] 
   return out;
 }
 
+type CellV = { value: string; sub?: string; href?: string | null; warn?: boolean; redo?: boolean } | null;
+type Row = { key: string; courseId: number | null; title: string; subject: string; minutes: number; items: TimelineItem[]; lesson: CellV; exercises: CellV; evaluation: CellV; review: CellV };
+/** Une ligne par cours du jour : leçon, exercices, évaluation (et révision), d'après les faits du fil (le dernier de chaque sorte). */
+function courseRows(items: TimelineItem[]): Row[] {
+  const by = new Map<string, Row>();
+  for (const it of items) {
+    const k = it.courseId === null || it.courseId === undefined ? `x-${it.title}` : `c-${it.courseId}`;
+    const r = by.get(k) ?? { key: k, courseId: it.courseId ?? null, title: it.title, subject: it.subject, minutes: 0, items: [], lesson: null, exercises: null, evaluation: null, review: null };
+    r.items.push(it); r.minutes += it.minutes ?? 0; by.set(k, r);
+  }
+  for (const r of by.values()) {
+    const last = (k: Kind) => [...r.items].reverse().find(i => i.kind === k);
+    const all = (k: Kind) => r.items.filter(i => i.kind === k);
+    const l = all('lesson'), lr = l.find(i => i.result);
+    r.lesson = lr ? { value: lr.result!.replace(/^contrôles (\d+)\/(\d+)$/, '$1 sur $2'), sub: 'contrôles réussis' }
+      : l.some(i => i.what === 'leçon terminée') ? { value: 'terminée' } : l.some(i => i.what.startsWith('passée')) ? { value: 'passée' } : l.length ? { value: 'commencée' } : null;
+    const ex = all('exercises'), exDone = [...ex].reverse().find(i => i.href);
+    r.exercises = exDone ? { value: exDone.result ?? 'remis', href: exDone.href, sub: ex.filter(i => i.href).length > 1 ? `${ex.filter(i => i.href).length} séries` : undefined } : ex.length ? { value: 'commencés' } : null;
+    const ev = last('evaluation');
+    r.evaluation = ev ? (ev.href ? { value: ev.result ?? 'remise', href: ev.href, warn: ev.warn, redo: ev.redo } : { value: 'commencée' }) : null;
+    const rv = last('review');
+    r.review = rv ? { value: rv.result ?? '—', sub: rv.what.startsWith('entraînement') ? 'entraînement' : undefined, warn: rv.warn } : null;
+  }
+  return [...by.values()];
+}
+function Cell({ label, c }: { label: string; c: CellV }) {
+  return (
+    <span className="min-w-0 flex flex-col leading-tight text-[13.5px]" data-cell={label}>
+      <span className="sm:hidden text-[11px] muted uppercase tracking-wide">{label}</span>
+      {c ? <><strong className={`tabular-nums ${c.warn ? 'text-warm-dark' : ''}`}>{c.value}{c.redo && <span className="ml-1.5 pill !py-0 text-[11px] bg-warm-soft text-warm-dark">à refaire</span>}</strong>
+        {c.href ? <Link className="text-xs font-semibold no-underline" href={c.href}>Revoir ›</Link> : c.sub ? <span className="text-xs muted">{c.sub}</span> : null}</>
+        : <span className="muted">—</span>}
+    </span>
+  );
+}
+
 export default async function Activite({ searchParams }: { searchParams: Promise<{ eleve?: string; semaine?: string; type?: string }> }) {
   const { eleve, semaine, type } = await searchParams;
   const { students, student } = await requireParent(eleve);
@@ -63,14 +99,14 @@ export default async function Activite({ searchParams }: { searchParams: Promise
       </PageTitle>
     </>}>
       <section aria-label="La semaine en chiffres" className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(240px,1fr))]">
-        <div className="card flex items-center gap-4" data-goal>
+        <div className="card !py-3 flex items-center gap-4" data-goal>
           <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label={`${hm(w.active_min)} sur ${hm(w.goal_min)}, ${Math.floor(pct * 100)} %`} className="shrink-0">
             <circle cx="32" cy="32" r={R} fill="none" stroke="var(--color-track)" strokeWidth="8" />
             {pct > 0 && <circle cx="32" cy="32" r={R} fill="none" stroke="var(--color-brand)" strokeWidth="8" strokeLinecap="round" strokeDasharray={`${pct * L} ${L}`} transform="rotate(-90 32 32)" />}
           </svg>
           <span className="flex flex-col"><span className="text-[13px] muted">Temps de travail</span><strong className="text-[22px]">{hm(w.active_min)}</strong><span className="text-[13px] muted">objectif {hm(w.goal_min)}</span></span>
         </div>
-        <div className="card flex flex-col gap-2.5" data-days>
+        <div className="card !py-3 flex flex-col gap-2" data-days>
           <span className="text-[13px] muted">Jours travaillés <span className="text-[12px]">(10 min ou plus)</span></span>
           <span className="flex items-center gap-3 flex-wrap"><strong className="text-[22px]">{w.days_worked} / 7</strong>
             <span className="flex gap-1.5">{w.days.map(d => (
@@ -79,7 +115,7 @@ export default async function Activite({ searchParams }: { searchParams: Promise
             ))}</span>
           </span>
         </div>
-        <div className="card flex flex-col gap-2.5" data-subjects>
+        <div className="card !py-3 flex flex-col gap-2" data-subjects>
           <span className="text-[13px] muted">Par matière</span>
           {w.bySubject.length === 0 ? <span className="text-sm muted">Pas de temps de travail.</span> : (
             <ul className="list-none m-0 p-0 flex flex-col gap-1.5 text-[13px]">
@@ -104,35 +140,69 @@ export default async function Activite({ searchParams }: { searchParams: Promise
               className={`btn rounded-full min-h-10 px-3.5 text-sm ${f.id === filter.id ? 'btn-primary' : ''}`}>{f.label}</Link>)}
           </nav>
         </div>
-        {groupEmpty(timeline).map(g => {
+        {(() => {
+          // jour ouvert par défaut : le dernier jour travaillé (tous les jours quand un filtre est choisi)
+          const lastActive = [...timeline].reverse().find(d => d.items.length)?.day;
+          return groupEmpty(timeline).map(g => {
           if ('empty' in g) {   // jours sans activité qui se suivent : une seule ligne
             if (filter.kind) return null;
             const names = g.empty.map(d => dayName(d.day));
-            return <div key={g.empty[0].day} className="border-t border-line py-2.5 flex justify-between gap-3 text-sm muted" data-empty-days={g.empty.length}>
+            return <div key={g.empty[0].day} className="border-t border-line py-2.5 pl-6 flex justify-between gap-3 text-sm muted" data-empty-days={g.empty.length}>
               <span>{names.length === 1 ? names[0] : names.length === 2 ? `${names[0]}, ${names[1].toLowerCase()}` : `${names[0]} → ${names[names.length - 1].toLowerCase()}`}</span><span>{names.length > 1 ? 'rien ces jours-là' : 'rien ce jour-là'}</span></div>;
           }
           const d = g.day;
           const items = d.items.filter(i => !filter.kind || i.kind === filter.kind);
           if (filter.kind && items.length === 0) return null;
+          const rows = courseRows(items);
+          const withReview = rows.some(r => r.review);
+          const nEval = items.filter(i => i.kind === 'evaluation').length, nRev = items.filter(i => i.kind === 'review').length, nCourses = rows.filter(r => r.courseId !== null).length;
+          const summary = [nCourses ? `${nCourses} cours` : '', nEval ? `${nEval} évaluation${nEval > 1 ? 's' : ''}` : '', nRev ? `${nRev} révision${nRev > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
+          const cols = withReview ? 'sm:grid-cols-[16px_minmax(0,1fr)_repeat(4,minmax(0,120px))_56px]' : 'sm:grid-cols-[16px_minmax(0,1fr)_repeat(3,minmax(0,130px))_56px]';
           return (
-            <div key={d.day} className="border-t border-line py-3 flex flex-col gap-1.5" data-day={d.day}>
-              <div className="flex justify-between text-sm"><strong>{dayName(d.day)}</strong><span className="muted">{d.minutes ? hm(d.minutes) : ''}</span></div>
-              {items.length === 0 && <span className="text-sm muted">Rien ce jour-là</span>}
-              {items.map(it => (
-                <div key={it.key} data-item={it.kind} className="grid grid-cols-[44px_36px_minmax(0,1fr)] sm:grid-cols-[52px_36px_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-2.5 py-2 rounded-xl bg-surface-2">
-                  <span className="text-[13px] muted tabular-nums">{it.time}</span>
-                  <span className={`size-9 rounded-[10px] grid place-items-center font-bold ${ICON[it.kind].cls}`} aria-label={ICON[it.kind].label}>{ICON[it.kind].letter}</span>
-                  <span className="min-w-0 flex flex-col"><span className="text-[15px] font-semibold leading-snug">{it.title}</span>
-                    <span className="text-[13px] muted">{[it.subject, it.what, it.minutes === null ? null : it.minutes ? hm(it.minutes) : 'moins d’1 min'].filter(Boolean).join(' · ')}</span></span>
-                  <span className="flex items-center gap-2.5 justify-end col-span-3 sm:col-span-1">
-                    {it.result && <strong className={`text-[15px] tabular-nums whitespace-nowrap ${it.warn ? 'text-warm-dark' : ''}`} data-result>{it.result}</strong>}
-                    {it.href && <Link className="btn btn-primary min-h-10" href={it.href}>Revoir</Link>}
-                  </span>
+            <details key={d.day} className="border-t border-line group/day" data-day={d.day} open={!!filter.kind || d.day === lastActive}>
+              <summary className="list-none cursor-pointer grid grid-cols-[16px_minmax(0,1fr)_auto] sm:grid-cols-[16px_150px_minmax(0,1fr)_56px] items-center gap-x-2.5 py-2.5 text-sm">
+                <span className="muted transition-transform group-open/day:rotate-90" aria-hidden="true">›</span>
+                <strong>{dayName(d.day)}</strong>
+                <span className="muted text-[13px] hidden sm:block">{summary}</span>
+                <strong className="text-right tabular-nums">{d.minutes ? hm(d.minutes) : ''}</strong>
+              </summary>
+              {items.length === 0 ? <span className="block pb-3 pl-6 text-sm muted">Rien ce jour-là</span> : <div className="pb-2 sm:pl-6">
+                <div className={`hidden sm:grid ${cols} gap-x-2.5 px-2 py-1 text-[11.5px] font-semibold uppercase tracking-wide muted`}>
+                  <span /><span>Cours</span><span>Leçon</span><span>Exercices</span><span>Évaluation</span>{withReview && <span>Révision</span>}<span className="text-right">Temps</span>
                 </div>
-              ))}
-            </div>
+                {rows.map(r => (
+                  <details key={r.key} className="border-t border-soft group/row" data-course-row={r.title}>
+                    <summary className={`list-none cursor-pointer grid grid-cols-[16px_minmax(0,1fr)_auto] ${cols} items-center gap-x-2.5 gap-y-1.5 px-2 py-2 rounded-lg hover:bg-surface-2`}>
+                      <span className="muted transition-transform group-open/row:rotate-90" aria-hidden="true">›</span>
+                      <span className="min-w-0 flex flex-col leading-snug"><strong className="text-[14.5px] sm:truncate">{r.title}</strong><span className="text-[13px] muted">{r.subject}</span></span>
+                      <span className="row-start-1 col-start-3 sm:row-auto sm:col-auto sm:order-last text-right tabular-nums text-sm muted">{r.minutes ? hm(r.minutes) : ''}</span>
+                      <span className="col-span-3 sm:col-span-1 grid grid-cols-3 gap-2 sm:contents">
+                        <Cell label="Leçon" c={r.lesson} />
+                        <Cell label="Exercices" c={r.exercises} />
+                        <Cell label="Évaluation" c={r.evaluation} />
+                        {withReview && <Cell label="Révision" c={r.review} />}
+                      </span>
+                    </summary>
+                    <div className="mb-2 ml-6 sm:ml-8 border-l-2 border-brand-soft pl-3 flex flex-col">
+                      {r.items.map(it => (
+                        <div key={it.key} data-item={it.kind} className="grid grid-cols-[44px_minmax(0,1fr)] sm:grid-cols-[48px_minmax(0,1fr)_auto_auto] items-center gap-x-3 gap-y-1 py-1.5 text-[13px]">
+                          <span className="muted tabular-nums">{it.time}</span>
+                          <span className="min-w-0"><strong className="font-semibold">{ICON[it.kind].label}</strong> · {[it.what, it.minutes === null ? null : it.minutes ? hm(it.minutes) : 'moins d’1 min'].filter(Boolean).join(' · ')}</span>
+                          <span className="col-start-2 sm:col-auto flex items-center gap-3">{it.result && <strong className={`tabular-nums ${it.warn ? 'text-warm-dark' : ''}`} data-result>{it.result}</strong>}{it.redo && <span className="pill !py-0 text-xs bg-warm-soft text-warm-dark">à refaire</span>}</span>
+                          <span className="col-start-2 sm:col-auto flex items-center gap-3">
+                            {it.href && <Link className="font-semibold no-underline" href={it.href}>Revoir ›</Link>}
+                            {it.kind === 'evaluation' && it.attemptId && !it.redo && it.result?.endsWith('/20') && <Link className="font-semibold no-underline text-warm-dark" href={`/parent/copies/${it.attemptId}#refaire`} data-redo-link>Faire refaire</Link>}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </details>
+                ))}
+              </div>}
+            </details>
           );
-        })}
+        });
+        })()}
         <Link className="text-sm font-semibold self-start pt-2" href={`/parent/journal/detail?${new URLSearchParams({ ...(eleve ? { eleve } : {}), avant: w.next ?? '' }).toString().replace(/&?avant=$/, '')}`}>Voir le détail minute par minute</Link>
       </section>
     </Screen>

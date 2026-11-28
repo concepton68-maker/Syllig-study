@@ -678,3 +678,13 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 
 ## 0.71 — 28/11/2026
 - Catalogue : les lignes ne se chevauchent plus quand un cours est en cours de rédaction par l’IA. Le statut tient sur une ligne (« Rédaction IA · en attente », détail au survol), le bouton « Préparer la consigne » n’apparaît plus pendant la rédaction, et le résultat de relecture devient « Relu : N problèmes ».
+
+## 0.72 — 28/11/2026
+- **Activité de la semaine repliée** (maquette validée le 28/11/2026) :
+  - un jour = une ligne (nombre de cours, d’évaluations, temps) ; seul le dernier jour travaillé est ouvert ;
+  - dans un jour, un tableau avec une ligne par cours et des colonnes nommées : Leçon, Exercices, Évaluation (et Révision s’il y en a), Temps, avec « Revoir » sous chaque note ;
+  - on ouvre un cours pour voir l’heure, la durée et le résultat de chaque étape. Les lettres L / E / É disparaissent. Aucun nouveau chiffre.
+- **Faire refaire une évaluation** (validé le 28/11/2026), depuis la copie ou depuis l’Activité :
+  - la copie reste dans l’historique avec la mention « à refaire », mais ne compte plus ni dans la meilleure note ni pour « acquis » ;
+  - l’élève voit « Ton parent te demande de refaire ce test » (et le mot du parent), refait une série d’exercices, puis l’évaluation sur l’autre sujet, dès le lendemain ou après le délai habituel ;
+  - la demande s’annule tant que l’élève n’a rien refait ; tout est consigné dans le journal.

@@ -13,6 +13,7 @@ export type Kind = 'lesson' | 'exercises' | 'evaluation' | 'review' | 'other';
 export type TimelineItem = {
   key: string; at: number; time: string; kind: Kind; title: string; subject: string;
   what: string; minutes: number | null; result: string | null; warn: boolean; href: string | null;
+  courseId?: number | null; redo?: boolean; attemptId?: string;
 };
 export type TimelineDay = { day: string; minutes: number; items: TimelineItem[] };
 
@@ -34,8 +35,8 @@ export async function weekTimeline(studentId: string, monday: string): Promise<T
     join courses c on c.id = e.course_id join chapters ch on ch.id = c.chapter_id join subjects sj on sj.id = ch.subject_id
     where e.student_id = ${studentId} and e.submitted_at >= ${start} and e.submitted_at < ${end} order by e.submitted_at`;
   const atts = await sql<{ id: string; course_id: number; version_id: string; variant: number; status: string; answers: Record<string, string>; final_score: string | null;
-    started_at: Date | null; submitted_at: Date; deadline_at: Date | null; title: string; subject: string }[]>`
-    select a.id, a.course_id, a.version_id, a.variant, a.status, a.answers, a.final_score, a.started_at, a.submitted_at, a.deadline_at, c.title, sj.name as subject
+    started_at: Date | null; submitted_at: Date; deadline_at: Date | null; redo_at: Date | null; title: string; subject: string }[]>`
+    select a.id, a.course_id, a.version_id, a.variant, a.status, a.answers, a.final_score, a.started_at, a.submitted_at, a.deadline_at, a.redo_at, c.title, sj.name as subject
     from eval_attempts a join courses c on c.id = a.course_id join chapters ch on ch.id = c.chapter_id join subjects sj on sj.id = ch.subject_id
     where a.student_id = ${studentId} and a.status in ('submitted', 'graded') and a.submitted_at >= ${start} and a.submitted_at < ${end} order by a.submitted_at`;
   // contrôles de leçon : premier essai de chaque partie, compté le jour où il a été fait
@@ -72,7 +73,7 @@ export async function weekTimeline(studentId: string, monday: string): Promise<T
     const day = dayOf(e.submitted_at);
     const last = !subs.slice(i + 1).some(x => x.course_id === e.course_id && dayOf(x.submitted_at) === day);
     const k = Object.keys(e.auto ?? {}), ok = k.filter(id => e.auto![id]).length;
-    items.push({ key: `ex-${e.id}`, at: e.submitted_at.getTime(), time: hhmm(e.submitted_at), kind: 'exercises', title: e.title, subject: e.subject,
+    items.push({ key: `ex-${e.id}`, courseId: e.course_id, at: e.submitted_at.getTime(), time: hhmm(e.submitted_at), kind: 'exercises', title: e.title, subject: e.subject,
       what: 'exercices remis', minutes: last ? take(day, e.course_id, 'exercises') : null,
       result: k.length ? `${ok} juste${ok > 1 ? 's' : ''} sur ${k.length}` : null, warn: false, href: `/parent/revoir/exercices/${e.id}` });
   }
@@ -86,7 +87,7 @@ export async function weekTimeline(studentId: string, monday: string): Promise<T
     const used = a.started_at ? Math.max(1, Math.round((a.submitted_at.getTime() - a.started_at.getTime()) / 60000)) : allowed;
     const start0 = a.started_at ?? a.submitted_at;
     const m = last ? take(day, a.course_id, 'evaluation') : null;
-    items.push({ key: `ev-${a.id}`, at: start0.getTime(), time: hhmm(start0), kind: 'evaluation', title: a.title, subject: a.subject,
+    items.push({ key: `ev-${a.id}`, courseId: a.course_id, redo: !!a.redo_at, attemptId: a.id, at: start0.getTime(), time: hhmm(start0), kind: 'evaluation', title: a.title, subject: a.subject,
       what: `évaluation rendue en ${duree(used)} sur ${duree(allowed)}${blank ? ` · ${blank} sans réponse` : ''}`, minutes: m === null ? null : m,
       result: a.status === 'graded' && a.final_score !== null ? `${fr(Number(a.final_score))}/20` : 'en correction', warn: blank > 0, href: `/parent/revoir/copie/${a.id}` });
   }
@@ -97,7 +98,7 @@ export async function weekTimeline(studentId: string, monday: string): Promise<T
     join chapters ch on ch.id = c.chapter_id join subjects sj on sj.id = ch.subject_id
     where r.student_id = ${studentId} and r.at >= ${start} and r.at < ${end} order by r.at`;
   for (const r of revs) {
-    items.push({ key: `rev-${r.course_id}-${r.at.getTime()}`, at: r.at.getTime(), time: hhmm(r.at), kind: 'review', title: r.title, subject: r.subject,
+    items.push({ key: `rev-${r.course_id}-${r.at.getTime()}`, courseId: r.course_id, at: r.at.getTime(), time: hhmm(r.at), kind: 'review', title: r.title, subject: r.subject,
       what: 'révision', minutes: null, result: `${r.ok}/${r.total}`, warn: r.ok < Math.ceil(r.total * 0.8), href: null });
   }
   // entraînements (« M'entraîner » sur un cours) : résultat sans note, temps rattaché (séance de révision liée au cours)
@@ -110,14 +111,14 @@ export async function weekTimeline(studentId: string, monday: string): Promise<T
   for (const [i, t] of trains.entries()) {
     const day = dayOf(t.at);
     const last = !trains.slice(i + 1).some(x => x.course_id === t.course_id && dayOf(x.at) === day);
-    items.push({ key: `tr-${t.id}`, at: t.at.getTime(), time: hhmm(t.at), kind: 'review', title: t.title, subject: t.subject,
+    items.push({ key: `tr-${t.id}`, courseId: t.course_id, at: t.at.getTime(), time: hhmm(t.at), kind: 'review', title: t.title, subject: t.subject,
       what: 'entraînement (sans note)', minutes: last ? take(day, t.course_id, 'review') : null, result: `${t.ok} juste${t.ok > 1 ? 's' : ''} sur ${t.total}`, warn: false, href: null });
   }
   for (const g of [...groups.values()].filter(g => g.sec > 0)) {   // une séance sans aucune seconde active n'est pas une activité
     const cp = g.course_id === null ? [] : cps.filter(c => c.course_id === g.course_id && dayOf(c.at) === g.day);
     const finished = g.kind === 'lesson' && done.some(d => d.course_id === g.course_id && dayOf(d.at) === g.day);
     const okN = cp.filter(c => c.ok).length;
-    items.push({ key: `g-${g.day}-${g.course_id}-${g.kind}`, at: g.first.getTime(), time: hhmm(g.first), kind: g.kind, title: g.title, subject: g.subject,
+    items.push({ key: `g-${g.day}-${g.course_id}-${g.kind}`, courseId: g.course_id, at: g.first.getTime(), time: hhmm(g.first), kind: g.kind, title: g.title, subject: g.subject,
       what: g.kind === 'lesson' ? (finished ? 'leçon terminée' : 'leçon') : g.kind === 'exercises' ? 'exercices, pas encore remis' : g.kind === 'evaluation' ? 'évaluation, pas encore remise' : g.kind === 'review' ? (g.course_id === null ? 'temps de révision' : 'entraînement, pas terminé') : 'autre page',
       minutes: g.minutes, result: g.kind === 'lesson' && cp.length ? `contrôles ${okN}/${cp.length}` : null, warn: false, href: null });
   }
@@ -126,7 +127,7 @@ export async function weekTimeline(studentId: string, monday: string): Promise<T
     select l.course_id, l.at, c.title, sj.name as subject from activity_log l join courses c on c.id = l.course_id
     join chapters ch on ch.id = c.chapter_id join subjects sj on sj.id = ch.subject_id
     where l.student_id = ${studentId} and l.event = 'lecon_passee' and l.at >= ${start} and l.at < ${end}`;
-  for (const k of skips) items.push({ key: `skip-${k.course_id}-${k.at.getTime()}`, at: k.at.getTime(), time: hhmm(k.at), kind: 'lesson', title: k.title, subject: k.subject,
+  for (const k of skips) items.push({ key: `skip-${k.course_id}-${k.at.getTime()}`, courseId: k.course_id, at: k.at.getTime(), time: hhmm(k.at), kind: 'lesson', title: k.title, subject: k.subject,
     what: 'passée pour l’instant', minutes: null, result: null, warn: false, href: null });
   const shown = items;
   return weekDays.map(d => ({ day: d, minutes: dayTotal.get(d) ?? 0, items: shown.filter(i => dayOf(new Date(i.at)) === d).sort((a, b) => a.at - b.at) }));

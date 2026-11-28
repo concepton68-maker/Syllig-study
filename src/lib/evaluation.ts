@@ -62,7 +62,13 @@ export async function evalAvailability(studentId: string, courseId: number, exer
   const [pending] = await sql<{ id: string; status: string }[]>`select id, status from eval_attempts where student_id = ${studentId} and course_id = ${courseId}
     and status in ('requested','approved','in_progress','submitted') order by attempt_no desc limit 1`;
   if (pending) return { ok: false as const, pending };
-  const [last] = await sql<{ graded_at: Date }[]>`select graded_at from eval_attempts where student_id = ${studentId} and course_id = ${courseId} and status = 'graded' order by graded_at desc limit 1`;
+  // « Faire refaire » (demande du parent) : une série d'exercices d'abord, puis l'évaluation à partir de la date prévue
+  const [redo] = await sql<{ redo_after: Date | null; ex_done: boolean }[]>`select p.redo_after,
+      exists (select 1 from exercise_submissions e where e.student_id = p.student_id and e.course_id = p.course_id and e.submitted_at > p.redo_at) as ex_done
+    from course_progress p where p.student_id = ${studentId} and p.course_id = ${courseId} and p.redo_at is not null`;
+  if (redo && !redo.ex_done) return { ok: false as const, reason: 'Refais d’abord une série d’exercices.' };
+  if (redo?.redo_after && redo.redo_after.getTime() > Date.now()) return { ok: false as const, readyAt: redo.redo_after };
+  const [last] = await sql<{ graded_at: Date }[]>`select graded_at from eval_attempts where student_id = ${studentId} and course_id = ${courseId} and status = 'graded' and redo_at is null order by graded_at desc limit 1`;
   if (last) {
     const readyAt = new Date(last.graded_at.getTime() + retryDelayDays * 864e5);
     if (readyAt.getTime() > Date.now()) return { ok: false as const, readyAt };

@@ -19,6 +19,7 @@ export type Progress = {
   student_id: string; course_id: number; lesson_done_at: Date | null; exercises_done_at: Date | null;
   exercises_score: number | null; best_eval_score: string | null; mastery: number; forced: 'now' | 'later' | null;
   next_review_at: Date | null; points_awarded: Record<string, boolean>;
+  redo_at: Date | null; redo_after: Date | null; redo_note: string | null;
 };
 
 export async function getProgress(studentId: string, courseId: number): Promise<Progress> {
@@ -37,11 +38,13 @@ export async function awardOnce(studentId: string, courseId: number, key: string
 }
 
 // Niveau de maîtrise (section 5 du cadrage). Il ne baisse jamais par ce calcul.
-export async function recomputeMastery(studentId: string, courseId: number) {
+/** exact : recalcule sans garder le niveau déjà atteint (après « Faire refaire », la copie à refaire ne compte plus). */
+export async function recomputeMastery(studentId: string, courseId: number, exact = false) {
   const p = await getProgress(studentId, courseId);
+  if (exact) p.mastery = 0;
   const attempts = await sql<{ final_score: string; started_at: Date }[]>`
     select final_score, started_at from eval_attempts
-    where student_id = ${studentId} and course_id = ${courseId} and status = 'graded'`;
+    where student_id = ${studentId} and course_id = ${courseId} and status = 'graded' and redo_at is null`;
   const best = attempts.length ? Math.max(...attempts.map(a => Number(a.final_score))) : null;
   let m = 0;
   if (p.lesson_done_at) m = 1;
@@ -53,7 +56,7 @@ export async function recomputeMastery(studentId: string, courseId: number) {
     a.started_at.getTime() - p.lesson_done_at!.getTime() >= MASTERY.masteredDelayDays * 864e5)) m = 5;
   const mastery = Math.max(m, p.mastery);
   if (mastery > p.mastery) await logEvent(studentId, 'niveau_atteint', { courseId, data: { niveau: mastery, avant: p.mastery, libelle: MASTERY.labels[mastery] } });
-  await sql`update course_progress set mastery = greatest(mastery, ${mastery}), best_eval_score = ${best}, updated_at = now()
+  await sql`update course_progress set mastery = ${exact ? sql`${mastery}` : sql`greatest(mastery, ${mastery})`}, best_eval_score = ${best}, updated_at = now()
     where student_id = ${studentId} and course_id = ${courseId}`;
   return mastery;
 }
@@ -68,6 +71,7 @@ export type ParcoursItem = {
   subject: string; chapter: string; published: boolean; mastery: number;
   lesson_done: boolean; lesson_started: boolean; exercises_done: boolean; forced: string | null; skipped: boolean; next_review_at: Date | null;
   pending_attempt: string | null; graded_count: number; last_graded_at: Date | null; best: string | null;
+  redo: boolean; redo_ex_done: boolean; redo_after: Date | null;
   durations: { lesson: number; exercises: number; evaluation: number } | null;
 };
 
@@ -80,8 +84,10 @@ export async function parcours(studentId: string, levelCode: string): Promise<Pa
       p.forced, (p.skipped_at is not null) as skipped, p.next_review_at, p.best_eval_score as best,
       (select a.status from eval_attempts a where a.student_id = ${studentId} and a.course_id = c.id
         and a.status in ('requested','approved','in_progress','submitted') order by a.attempt_no desc limit 1) as pending_attempt,
-      (select count(*)::int from eval_attempts a where a.student_id = ${studentId} and a.course_id = c.id and a.status = 'graded') as graded_count,
-      (select max(a.graded_at) from eval_attempts a where a.student_id = ${studentId} and a.course_id = c.id and a.status = 'graded') as last_graded_at,
+      (select count(*)::int from eval_attempts a where a.student_id = ${studentId} and a.course_id = c.id and a.status = 'graded' and a.redo_at is null) as graded_count,
+      (select max(a.graded_at) from eval_attempts a where a.student_id = ${studentId} and a.course_id = c.id and a.status = 'graded' and a.redo_at is null) as last_graded_at,
+      (p.redo_at is not null) as redo, p.redo_after,
+      (p.redo_at is not null and exists (select 1 from exercise_submissions e where e.student_id = ${studentId} and e.course_id = c.id and e.submitted_at > p.redo_at)) as redo_ex_done,
       case when v.id is null then null else jsonb_build_object(
         'lesson', (v.document->'lesson'->>'duration_min')::int,
         'exercises', (v.document->'exercises'->>'duration_min')::int,
@@ -108,6 +114,9 @@ export function nextStep(c: ParcoursItem, retryDelayDays: number): Step {
   if (!c.published) return { kind: 'soon', label: 'Bientôt disponible' };
   if (!c.lesson_done) return { kind: 'lesson', label: '① Leçon', minutes: c.durations?.lesson };
   if (!c.exercises_done) return { kind: 'exercises', label: '② Exercices', minutes: c.durations?.exercises };
+  // « Faire refaire » (demande du parent) : une série d'exercices, puis l'évaluation à partir de la date prévue
+  if (c.redo && !c.redo_ex_done) return { kind: 'exercises', label: '② Exercices (à refaire)', minutes: c.durations?.exercises };
+  if (c.redo && !c.pending_attempt && c.redo_after && new Date(c.redo_after).getTime() > Date.now()) return { kind: 'retry', label: 'Nouvelle tentative bientôt', minutes: c.durations?.evaluation };
   if (c.pending_attempt === 'submitted') return { kind: 'waiting', label: 'Évaluation en correction' };
   if (c.pending_attempt === 'requested') return { kind: 'waiting', label: 'Évaluation demandée : en attente de l’accord' };
   if (c.pending_attempt) return { kind: 'evaluation', label: '③ Évaluation', minutes: c.durations?.evaluation };
@@ -145,6 +154,9 @@ export async function gradeAttemptFinal(attemptId: string, scores: Record<string
   const before = prev.best === null ? null : Number(prev.best);
   if (before === null) await addPoints(a.student_id, 50, 'Première évaluation notée', a.course_id);
   else if (total > before) await addPoints(a.student_id, Math.round((total - before) * 10), `Progression : +${(total - before).toLocaleString('fr-FR')} point(s)`, a.course_id);
+  // « Faire refaire » : la nouvelle copie notée clôt la demande du parent
+  await sql`update course_progress set redo_at = null, redo_after = null, redo_note = null
+    where student_id = ${a.student_id} and course_id = ${a.course_id} and redo_at is not null`;
   await recomputeMastery(a.student_id, a.course_id);
   return total;
 }
