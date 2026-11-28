@@ -691,3 +691,6 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 
 ## 0.73 — 28/11/2026
 - **Bilan en onglets** (maquette validée le 28/11/2026) : Matières · Temps et révisions · Chiffres détaillés · Tests et questionnaire · Bilan par l’IA · Confidentialité. Plus de longue page où tout est empilé ; chaque onglet a son lien, et les anciens liens (ex. « #confidentialite ») ouvrent le bon onglet. Aucun chiffre ajouté ni retiré.
+
+## 0.74 — 28/11/2026
+- Objectif de temps de travail : saisie libre en heures et minutes (par jour de 5 min à 8 h, par semaine de 5 min à 40 h) au lieu d’une liste de valeurs imposées.

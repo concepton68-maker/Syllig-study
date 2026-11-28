@@ -36,7 +36,7 @@ console.log('Parent : objectif par jour');
 const pa = await login('parent@test.local', 'parent-test-1234', { width: 1366, height: 900 });
 await pa.goto(`${BASE}/parent/enfants/${st.id}?onglet=regles`);
 await pa.click('[data-goal-form] label:has-text("Par jour")');
-await pa.selectOption('select[name=daily]', '30');
+await pa.fill('input[name=daily_h]', '0'); await pa.fill('input[name=daily_m]', '30');
 for (const d of ['samedi', 'dimanche']) await pa.click(`[data-goal-form] label:has(input[aria-label="${d}"])`);
 ok((await pa.locator('[data-goal-week]').innerText()).includes('3 h 30 par semaine'), 'calcul affiché : 30 min × 7 jours = 3 h 30 par semaine');
 await pa.click('button:has-text("Enregistrer")'); await pa.waitForSelector('text=Règles enregistrées');
@@ -95,7 +95,7 @@ ok(await el.locator(`[data-review-course][href="/eleve/cours/${fr.id}"]`).count(
 console.log('Parent : objectif par semaine');
 await pa.goto(`${BASE}/parent/enfants/${st.id}?onglet=regles`);
 await pa.click('[data-goal-form] label:has-text("Par semaine")');
-await pa.selectOption('select[name=goal_h]', '4');
+await pa.fill('input[name=week_h]', '4'); await pa.fill('input[name=week_m]', '0');
 await pa.click('button:has-text("Enregistrer")'); await pa.waitForSelector('text=Règles enregistrées');
 const [s2] = await sql`select settings from students where id = ${st.id}`;
 ok(s2.settings.goal_mode === 'semaine' && s2.settings.weekly_goal_minutes === 240, 'par semaine : 4 h');

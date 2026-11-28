@@ -49,12 +49,16 @@ export async function saveRulesAction(_: ResetState, form: FormData): Promise<Re
   const s = await assertParentOf(u.id, z.string().uuid().parse(form.get('student')));
   // objectif par jour (minutes × jours choisis) ou par semaine ; l'objectif de la semaine est toujours enregistré (pages et message du lundi)
   const mode = form.get('goal_mode') === 'jour' ? 'jour' : 'semaine';
-  const daily = Number(form.get('daily') ?? 30);
+  // durées libres en heures + minutes (« daily_h » / « daily_m », « week_h » / « week_m »)
+  const hm = (k: string) => Math.round(Number(form.get(`${k}_h`) ?? 0)) * 60 + Math.round(Number(form.get(`${k}_m`) ?? 0));
+  const daily = form.get('daily_h') !== null ? hm('daily') : Number(form.get('daily') ?? 30);
   const days = [...new Set(form.getAll('goal_days').map(Number).filter(d => Number.isInteger(d) && d >= 1 && d <= 7))].sort();
-  if (mode === 'jour' && (!days.length || !(Number.isInteger(daily) && daily >= 10 && daily <= 240))) return { error: 'Choisissez un temps par jour et au moins un jour.' };
-  const weekly = mode === 'jour' ? daily * days.length : Math.round(Number(form.get('goal_h') ?? s.settings.weekly_goal_minutes / 60) * 60);
+  if (mode === 'jour' && !days.length) return { error: 'Choisissez au moins un jour.' };
+  if (mode === 'jour' && !(Number.isInteger(daily) && daily >= 5 && daily <= 480)) return { error: 'Temps par jour : entre 5 min et 8 h.' };
+  const weekly = mode === 'jour' ? daily * days.length : form.get('week_h') !== null ? hm('week') : Math.round(Number(form.get('goal_h') ?? s.settings.weekly_goal_minutes / 60) * 60);
+  if (mode === 'semaine' && !(weekly >= 5 && weekly <= 2400)) return { error: 'Temps par semaine : entre 5 min et 40 h.' };
   const p = z.object({
-    weekly_goal_minutes: z.coerce.number().int().min(10).max(1680),
+    weekly_goal_minutes: z.coerce.number().int().min(5).max(3360),
     retry_delay_days: z.coerce.number().int().min(1).max(30),
     idle_seconds: z.coerce.number().int().min(300).max(900),
   }).safeParse({ weekly_goal_minutes: weekly, retry_delay_days: form.get('retry'), idle_seconds: form.get('idle') });

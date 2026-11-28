@@ -9,6 +9,7 @@ export function RulesForm({ studentId, s, levels, level }: { studentId: string; 
   const [mode, setMode] = useState<'semaine' | 'jour'>(s.goal_mode);
   const [daily, setDaily] = useState(s.daily_goal_minutes);
   const [days, setDays] = useState<number[]>(s.goal_days);
+  const [week, setWeek] = useState(s.weekly_goal_minutes);
   const fmt = (m: number) => m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${String(m % 60).padStart(2, '0')}` : ''}` : `${m} min`;
   return (
     <form action={action} className="flex flex-col gap-5">
@@ -25,8 +26,8 @@ export function RulesForm({ studentId, s, levels, level }: { studentId: string; 
           </div>
           {mode === 'jour' ? (<>
             <div className="flex flex-wrap gap-4 items-end">
-              <label className="flex flex-col gap-1.5 text-sm font-semibold">Temps par jour
-                <select className="field" name="daily" value={daily} onChange={e => setDaily(Number(e.target.value))}>{[15, 20, 30, 45, 60, 90, 120].map(m => <option key={m} value={m}>{fmt(m)}</option>)}</select></label>
+              <div className="flex flex-col gap-1.5 text-sm font-semibold">Temps par jour
+                <Hm name="daily" value={daily} onChange={setDaily} maxH={8} /></div>
               <div className="flex flex-col gap-1.5 text-sm font-semibold">Les jours concernés
                 <div className="flex gap-1.5">{['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((l, i) => { const d = i + 1, on = days.includes(d); return (
                   <label key={d} className={`size-11 rounded-[10px] grid place-items-center cursor-pointer font-semibold ${on ? 'bg-brand text-white' : 'border border-line-strong'}`}>
@@ -35,9 +36,9 @@ export function RulesForm({ studentId, s, levels, level }: { studentId: string; 
             </div>
             <span className="text-sm text-ink-2" data-goal-week>Soit <strong>{fmt(daily * days.length)} par semaine</strong> ({fmt(daily)} × {days.length} jour{days.length > 1 ? 's' : ''}) : c’est ce chiffre qu’affichent l’Activité, le Bilan et le message du lundi. Un changement s’applique aussi aux jours déjà passés.</span>
           </>) : (
-            <label className="flex flex-col gap-1.5 text-sm font-semibold max-w-[260px]">Temps de travail visé par semaine
-              <select className="field" name="goal_h" defaultValue={String(s.weekly_goal_minutes / 60)}>{[...new Set([2, 3, 4, 5, 6, 7, 8, 10, s.weekly_goal_minutes / 60])].sort((a, b) => a - b).map(h => <option key={h} value={h}>{fmt(Math.round(h * 60))}</option>)}</select>
-              <span className="text-xs muted font-normal">Un changement s’applique aussi aux semaines déjà passées dans l’Activité et le Bilan.</span></label>
+            <div className="flex flex-col gap-1.5 text-sm font-semibold">Temps de travail visé par semaine
+              <Hm name="week" value={week} onChange={setWeek} maxH={40} />
+              <span className="text-xs muted font-normal">Un changement s’applique aussi aux semaines déjà passées dans l’Activité et le Bilan.</span></div>
           )}
         </fieldset>
         <label className="flex-[1_1_200px] flex flex-col gap-1.5 text-sm font-semibold">Délai avant de retenter une évaluation
@@ -69,5 +70,19 @@ export function RulesForm({ studentId, s, levels, level }: { studentId: string; 
         {state?.error && <span role="alert" className="text-sm text-warm-dark">{state.error}</span>}
       </div>
     </form>
+  );
+}
+
+// Durée libre en heures et minutes (pas de liste imposée) ; seules des bornes contre les fautes de frappe
+function Hm({ name, value, onChange, maxH }: { name: string; value: number; onChange: (m: number) => void; maxH: number }) {
+  const h = Math.floor(value / 60), m = value % 60;
+  const set = (hh: number, mm: number) => onChange(Math.max(0, Math.min(maxH * 60, (Number.isFinite(hh) ? hh : 0) * 60 + (Number.isFinite(mm) ? mm : 0))));
+  return (
+    <span className="flex items-center gap-1.5 font-normal" data-duration={name}>
+      <input className="field w-20 text-right tabular-nums" type="number" inputMode="numeric" min={0} max={maxH} step={1} name={`${name}_h`} value={h} aria-label={`${name === 'daily' ? 'Par jour' : 'Par semaine'} : heures`}
+        onChange={e => set(Math.floor(Number(e.target.value)), m)} /><span>h</span>
+      <input className="field w-20 text-right tabular-nums" type="number" inputMode="numeric" min={0} max={59} step={5} name={`${name}_m`} value={String(m).padStart(2, '0')} aria-label={`${name === 'daily' ? 'Par jour' : 'Par semaine'} : minutes`}
+        onChange={e => set(h, Math.floor(Number(e.target.value)))} /><span>min</span>
+    </span>
   );
 }
