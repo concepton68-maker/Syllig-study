@@ -1,5 +1,6 @@
 import type { Block, SupportText } from '@/lib/course-format';
 import { RichText } from './RichText';
+import { texHtml } from './MathText';
 import { FigureView } from './Figure';
 
 const CALLOUT: Record<string, { label: string; cls: string }> = {
@@ -43,7 +44,7 @@ export function BlockView({ block }: { block: Block }) {
     case 'quote':
       return <blockquote className="prose-lesson italic border-l-4 border-brand-mid pl-4 m-0"><RichText text={block.text} />{block.source && <footer className="not-italic text-sm muted mt-1">{block.source}</footer>}</blockquote>;
     case 'formula':
-      return <pre className="bg-soft rounded-lg px-4 py-3 overflow-x-auto text-[15px]">{block.latex}</pre>;
+      return <div className="bg-soft rounded-lg px-4 py-3 overflow-x-auto text-[17px] whitespace-pre-line" data-formula>{block.latex.includes('\\') ? <span dangerouslySetInnerHTML={{ __html: texHtml(block.latex, true) }} /> : <RichText text={block.latex} />}</div>;
     case 'image':
       // eslint-disable-next-line @next/next/no-img-element
       return <img src={block.url} alt={block.alt} className="max-w-full rounded-lg" />;

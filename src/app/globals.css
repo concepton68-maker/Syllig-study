@@ -612,3 +612,6 @@ section.card > h2, section.card > div > h2, section.card h2.text-xl { font-size:
 .menu-item { display: block; width: 100%; text-align: left; padding: 9px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--color-ink, #1b1f3b);
   background: none; border: 0; cursor: pointer; text-decoration: none; }
 .menu-item:hover, .menu-item:focus-visible { background: var(--color-surface-2, #f3f5fb); outline: none; }
+
+/* écriture mathématique (KaTeX) : un peu plus grande que le texte, fractions lisibles */
+.math .katex { font-size: 1.12em; }

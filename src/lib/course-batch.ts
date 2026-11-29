@@ -2,7 +2,7 @@ import 'server-only';
 import { sql } from './db';
 import { importCourse, publishVersion } from './import-course';
 import { diffCourse, changeSummary } from './course-diff';
-import { FIGURE_RULE } from './prompt-builder';
+import { FIGURE_RULE, MATH_RULE } from './prompt-builder';
 
 // Relecture groupée par Claude (demande du propriétaire, 27/11/2026) : un seul fichier avec la consigne et les cours choisis,
 // Claude le renvoie corrigé, on le réimporte. Tout ou rien : si un cours est refusé, aucun n'est enregistré.
@@ -20,6 +20,7 @@ Pour chaque cours de « cours », vérifie et corrige :
 4. les schémas : ajoute ceux qui manquent quand une notion se comprend mal sans dessin, et corrige ceux qui sont faux.
 
 ${FIGURE_RULE}
+${MATH_RULE}
 
 Règles :
 - Renvoie UNIQUEMENT un fichier JSON de la forme { "format": "syllig-cours-lot/1", "cours": [ … ] }, sans texte avant ou après.

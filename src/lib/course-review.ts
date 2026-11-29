@@ -4,7 +4,7 @@ import { sql } from './db';
 import { aiConfigFor, askJson, askText, logAiRequest } from './ai';
 import { enqueue, progressReporter } from './jobs';
 import { importCourse } from './import-course';
-import { FIGURE_RULE } from './prompt-builder';
+import { FIGURE_RULE, MATH_RULE } from './prompt-builder';
 import type { CourseDocument } from './course-format';
 
 // Relecture d'un cours existant par l'IA (comme un inspecteur pédagogique) : erreurs de fond, corrigés faux, barèmes,
@@ -36,7 +36,8 @@ Règles : ne signale que des problèmes réels et vérifiés, avec l'endroit pr�
 
 const SYSTEM_FIX = `Tu es auteur de cours pour Syllig Study. Tu corriges un cours existant. Tu réponds UNIQUEMENT par le document JSON complet du cours corrigé (format syllig-course/1), sans texte avant ou après, sans balises de code. Garde exactement la même structure, le même code, le même niveau, la même matière, le même chapitre et le même titre ; ne modifie que ce qui est nécessaire pour corriger les problèmes listés. Un schéma manquant s'ajoute en bloc « figure ».
 
-${FIGURE_RULE}`;
+${FIGURE_RULE}
+${MATH_RULE}`;
 
 export async function requestReview(courseId: number) {
   const [v] = await sql<{ id: string }[]>`select id from course_versions where course_id = ${courseId} and status in ('draft', 'published') order by status = 'draft' desc, version desc limit 1`;

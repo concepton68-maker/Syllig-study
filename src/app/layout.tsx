@@ -4,6 +4,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/source-serif-4';
 import '@fontsource-variable/quicksand';
+import 'katex/dist/katex.min.css';
 import './globals.css';
 import { DeployGuard } from '@/components/DeployGuard';
 import { DialogHost, FieldHints } from '@/components/Dialog';

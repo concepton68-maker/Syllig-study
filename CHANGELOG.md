@@ -708,3 +708,7 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 ## 0.77 — 29/11/2026
 - Copie : le temps est plafonné au temps accordé (une copie fermée automatiquement à la fin du temps affiche « Rendue à la fin du temps (00:30) » et non plus le temps écoulé jusqu’à son enregistrement) ; le temps hors de la page s’affiche en HH:MM.
 - « Faire refaire » possible aussi sur une copie pas encore notée : elle est renvoyée sans note (« non notée, à refaire »), sort des copies à valider, et l’élève refait exercices puis évaluation.
+
+## 0.78 — 29/11/2026
+- **Affichage mathématique** (maquette validée le 29/11/2026) : fractions empilées, puissances et formules s’affichent comme en maths partout (leçons, exercices, évaluations, corrigés, copies, « Revoir ensemble », réponses des élèves), avec KaTeX (bibliothèque libre, sans service extérieur). Les contenus ne changent pas : l’écriture au clavier (36/9, (3 × 4)/(5 × 4), 10^-3) est reconnue avec prudence (jamais une date, une unité ni un génotype) ; le LaTeX entre $…$ est accepté. 1 395 formules des cours vérifiées, aucune erreur.
+- Règle d’écriture mathématique donnée à l’IA pour les nouveaux cours et les relectures.

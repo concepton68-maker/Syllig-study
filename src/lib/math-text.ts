@@ -1,0 +1,94 @@
+// Écriture mathématique dans les textes (maquette validée le 29/11/2026).
+// Les contenus écrivent les maths « au clavier » : 36/9, (3 × 4)/(5 × 4), √(25/4), 10^-3, x². On les affiche comme en maths
+// (fractions empilées, puissances) avec KaTeX, sans rien changer aux données. Une formule LaTeX explicite s'écrit entre $…$.
+// Règles prudentes : une fraction n'est reconnue que collée à ses deux opérandes (« 36/9 », pas « 36 / 9 »), jamais dans une date
+// (24/11/2026) ni entre deux mots (km/h, et/ou).
+
+export type MathSeg = { t: 'text'; v: string } | { t: 'math'; latex: string };
+
+const NUM = String.raw`[−-]?\d+(?:[.,]\d+)?`;
+// opérande : groupe entre parenthèses (équilibré, sans retour à la ligne), racine, nombre éventuellement suivi d'une lettre, lettre seule
+const closeParen = (s: string, i: number) => { let d = 0; for (let j = i; j < s.length; j++) { if (s[j] === '\n') return -1; if (s[j] === '(') d++; else if (s[j] === ')' && --d === 0) return j; } return -1; };
+const openParen = (s: string, i: number) => { let d = 0; for (let j = i; j >= 0; j--) { if (s[j] === '\n') return -1; if (s[j] === ')') d++; else if (s[j] === '(' && --d === 0) return j; } return -1; };
+
+/** Opérande qui finit juste avant la position `end` (exclue) : renvoie son début, ou -1. */
+function leftOperand(s: string, end: number): number {
+  let i = end - 1;
+  if (i < 0) return -1;
+  while (i >= 0 && /[²³]/.test(s[i])) i--;
+  if (s[i] === ')') { const o = openParen(s, i); if (o < 0) return -1; let st = o; if (s[st - 1] === '√') st--; else if (/[−-]/.test(s[st - 1] ?? '') && !/[\p{L}\d)]/u.test(s[st - 2] ?? '')) st--; return st; }
+  const m = s.slice(Math.max(0, end - 24), end).match(new RegExp(String.raw`√?(?:${NUM}|\d*[a-zA-Z])[²³]*$`, 'u'));
+  if (!m) return -1;
+  let st = end - m[0].length;
+  const word = m[0].replace(/[²³]/g, '');
+  if (/^[a-zA-Z]{2,}$/.test(word)) return -1;                       // un mot (km/h)
+  // le signe moins n'est gardé que s'il ne suit pas un opérande (4−5/9 : le « − » est une soustraction)
+  if (/^[−-]/.test(m[0]) && /[\p{L}\d)²³]/u.test(s[st - 1] ?? '')) st++;
+  if (/[\p{L}]/u.test(s[st - 1] ?? '')) return -1;                    // collé à un mot
+  if (s[st - 1] === '/' || /\d/.test(s[st - 1] ?? '')) return -1;    // date, ou suite de chiffres
+  if (/^[a-zA-Z]$/.test(word) && /\d\s$/.test(s.slice(Math.max(0, st - 2), st))) return -1;   // unité après un nombre (3 m/s)
+  return st;
+}
+/** Opérande qui commence à `start` : renvoie sa fin (exclue), ou -1. */
+function rightOperand(s: string, start: number): number {
+  let i = start;
+  if (s[i] === '√') i++;
+  if (s[i] === '(') { const c = closeParen(s, i); if (c < 0) return -1; i = c + 1; }
+  else {
+    const m = s.slice(i, i + 24).match(new RegExp(String.raw`^(?:${NUM}[a-zA-Z]?|[a-zA-Z](?![a-zA-Z]))`, 'u'));
+    if (!m) return -1;
+    i += m[0].length;
+  }
+  while (/[²³]/.test(s[i] ?? '')) i++;
+  if (s[i] === '/' || /[\p{L}\d]/u.test(s[i] ?? '')) return -1;      // date (24/11/2026) ou mot collé
+  return i;
+}
+
+/** Texte « au clavier » → LaTeX (pour une opérande ou une réponse d'élève). */
+export function plainToLatex(x: string): string {
+  let s = x.trim();
+  if (s.startsWith('(') && closeParen(s, 0) === s.length - 1) s = s.slice(1, -1);
+  return s
+    .replace(/√\(([^()]*)\)/g, (_, a) => `\\sqrt{${a}}`).replace(/√(\d+(?:[.,]\d+)?|[a-zA-Z])/g, (_, a) => `\\sqrt{${a}}`)
+    .replace(/×/g, '\\times ').replace(/÷/g, '\\div ').replace(/−/g, '-').replace(/²/g, '^{2}').replace(/³/g, '^{3}')
+    .replace(/(\d),(\d)/g, '$1{,}$2').replace(/π/g, '\\pi ');
+}
+
+/** Découpe un texte en morceaux de texte et de maths (fractions et puissances au clavier, LaTeX entre $…$). */
+export function mathSegments(text: string): MathSeg[] {
+  const out: MathSeg[] = [];
+  const push = (v: string) => { if (!v) return; const l = out[out.length - 1]; if (l?.t === 'text') l.v += v; else out.push({ t: 'text', v }); };
+  // 1) LaTeX explicite
+  const parts = text.split(/(\$[^$\n]+\$)/g);
+  for (const part of parts) {
+    if (part.length > 2 && part.startsWith('$') && part.endsWith('$')) { out.push({ t: 'math', latex: part.slice(1, -1) }); continue; }
+    // 2) fractions et puissances écrites au clavier
+    let last = 0;
+    const re = /\/|\^/g;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(part))) {
+      const k = m.index;
+      if (k < last) continue;
+      const a = leftOperand(part, k);
+      if (a < last || a < 0) continue;
+      if (m[0] === '/') {
+        const b = rightOperand(part, k + 1);
+        if (b < 0) continue;
+        if (/^[A-Z]$/.test(part.slice(a, k)) && /^[A-Z]$/.test(part.slice(k + 1, b))) continue;   // génotype (A/O), pas une fraction
+        push(part.slice(last, a));
+        out.push({ t: 'math', latex: `\\dfrac{${plainToLatex(part.slice(a, k))}}{${plainToLatex(part.slice(k + 1, b))}}` });
+        last = b; re.lastIndex = b;
+      } else {
+        const e = part.slice(k + 1).match(/^(?:\([^()\n]*\)|[−-]?\d+|[a-zA-Z])/);
+        if (!e) continue;
+        push(part.slice(last, a));
+        out.push({ t: 'math', latex: `${plainToLatex(part.slice(a, k))}^{${plainToLatex(e[0])}}` });
+        last = k + 1 + e[0].length; re.lastIndex = last;
+      }
+    }
+    push(part.slice(last));
+  }
+  return out;
+}
+
+export const hasMath = (text: string) => /[/^$]/.test(text);

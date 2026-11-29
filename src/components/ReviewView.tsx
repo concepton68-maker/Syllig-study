@@ -5,6 +5,7 @@ import { PageTitle } from './Shell';
 import type { Review, Status } from '@/lib/review';
 import type { SupportText } from '@/lib/course-format';
 import { FigureView } from './Figure';
+import { MathText } from './MathText';
 
 // « Revoir ensemble » : chaque question, sa réponse à côté du corrigé (maquette validée le 26/11/2026).
 const TONE: Record<Status | 'info', string> = {
@@ -54,7 +55,7 @@ export function ReviewView({ r, name, back, all, base }: { r: Review; name: stri
             <div className="grid gap-2.5 sm:grid-cols-2">
               <div className={`rounded-xl px-3.5 py-3 flex flex-col gap-1 ${ANSWER_BG[q.status] ?? 'bg-surface-2'}`}>
                 <span className="lbl">Réponse de {name}</span>
-                <span className="text-[15px] whitespace-pre-wrap">{q.answerIsOption ? <RichText text={q.answer} /> : q.answer}</span>
+                <span className="text-[15px] whitespace-pre-wrap">{q.answerIsOption ? <RichText text={q.answer} /> : <MathText text={q.answer} />}</span>
               </div>
               <div className="rounded-xl px-3.5 py-3 flex flex-col gap-1 bg-brand-soft">
                 <span className="lbl text-brand-dark">Corrigé</span>

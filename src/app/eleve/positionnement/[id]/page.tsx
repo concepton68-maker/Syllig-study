@@ -8,6 +8,7 @@ import { Screen } from '@/components/Layout';
 import { RichText } from '@/components/RichText';
 import { startPlacement } from './actions';
 import { PlacementRunner } from './Runner';
+import { MathText } from '@/components/MathText';
 
 export const metadata = { title: 'Test de positionnement' };
 export const dynamic = 'force-dynamic';
@@ -55,7 +56,7 @@ export default async function Placement({ params }: { params: Promise<{ id: stri
           <section key={q.id} className={`card flex flex-col gap-2 border-l-4 ${r?.correct ? 'border-l-[var(--color-brand)]' : 'border-l-[var(--color-warm)]'}`}>
             <span className="text-sm muted">Question {i + 1} · {q.matiere} · {q.notion}</span>
             <p className="m-0 font-medium"><RichText text={q.prompt} /></p>
-            <p className="m-0 text-sm">Ta réponse : <strong>{q.type === 'qcm' && t.answers[q.id] ? q.options?.[Number(t.answers[q.id])] ?? '—' : t.answers[q.id] || '(vide)'}</strong> {r?.correct ? '✓' : '✗'}</p>
+            <p className="m-0 text-sm">Ta réponse : <strong>{q.type === 'qcm' && t.answers[q.id] ? q.options?.[Number(t.answers[q.id])] ?? '—' : <MathText text={t.answers[q.id] || '(vide)'} />}</strong> {r?.correct ? '✓' : '✗'}</p>
             <p className="m-0 text-sm rounded-lg bg-surface-2 px-3 py-2"><RichText text={q.explication} /></p>
           </section>
         );
