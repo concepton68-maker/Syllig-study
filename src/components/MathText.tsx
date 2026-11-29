@@ -9,5 +9,5 @@ export function texHtml(latex: string, display = false) {
 export function MathText({ text }: { text: string }) {
   if (!hasMath(text)) return <>{text}</>;
   return <>{mathSegments(text).map((s, i) => s.t === 'text' ? <Fragment key={i}>{s.v}</Fragment>
-    : <span key={i} className="math" data-math dangerouslySetInnerHTML={{ __html: texHtml(s.latex) }} />)}</>;
+    : <span key={i} className="math" data-math data-src={s.src} role="img" aria-label={s.src} dangerouslySetInnerHTML={{ __html: texHtml(s.latex) }} />)}</>;
 }

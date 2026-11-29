@@ -3,6 +3,7 @@
 // Prérequis : base de test (tests/reset-db.sh), puis `node scripts/seed.mjs` (bibliothèque publiée).
 // Usage : BASE=… DATABASE_URL=… COURS=TG034,TG145 node tests/e2e-cours-complet.mjs
 import { createRequire } from 'node:module';
+import { fillAnswer as typeAnswer } from './lib-answer.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const postgres = require('postgres');
@@ -27,7 +28,7 @@ const pa = await page('parent@test.local', 'parent-test-1234');
 const goodShort = q => (q.type === 'numeric' ? String(q.answer).replace('.', ',') : q.answer[0]);
 const fillAnswer = async (p, q) => {
   if (q.type === 'qcm') { await p.locator(`input[name="${q.id}"][value="${Array.isArray(q.answer) ? q.answer[0] : q.answer}"]`).check(); return; }
-  await p.locator(`[aria-label="Ta réponse à ${q.id}"]`).fill(q.type === 'open' ? `Réponse rédigée de test (${q.id}).` : goodShort(q));
+  await typeAnswer(p, q.id, q.type === 'open' ? `Réponse rédigée de test (${q.id}).` : goodShort(q));
 };
 
 for (const code of CODES) {
@@ -44,8 +45,10 @@ for (const code of CODES) {
     const cp = doc.lesson.parts[part].checkpoint;
     if (!cp) { await el.click('button:has-text("Suivant ›")'); continue; }
     await el.waitForSelector(`section[aria-label="Point de contrôle"] >> text=partie ${part + 1} sur`);
-    const prompt = await el.locator('section[aria-label="Point de contrôle"] strong.text-base').innerText();
-    const quote = (await el.locator('section[aria-label="Point de contrôle"] p.italic').allInnerTexts()).join('');
+    // texte tel qu'écrit dans le cours : les formules affichées en maths sont remplacées par leur écriture d'origine (data-src)
+    const plain = e => { const c = e.cloneNode(true); c.querySelectorAll('[data-src]').forEach(m => m.replaceWith(m.getAttribute('data-src'))); return c.textContent; };
+    const prompt = await el.locator('section[aria-label="Point de contrôle"] strong.text-base').evaluate(plain);
+    const quote = (await el.locator('section[aria-label="Point de contrôle"] p.italic').evaluateAll((xs, f) => xs.map(x => { const c = x.cloneNode(true); c.querySelectorAll('[data-src]').forEach(m => m.replaceWith(m.getAttribute('data-src'))); return c.textContent; }))).join('');
     const v = cp.variants.find(x => x.prompt.replace(/\*\*/g, '').replace(/\*/g, '').trim() === prompt.trim() && (!x.quote || quote.includes(x.quote.slice(0, 20))))
       ?? cp.variants.find(x => prompt.includes(x.prompt.replace(/[*]/g, '').slice(0, 25)));
     if (!v) throw new Error(`${code} partie ${part + 1} : variante introuvable « ${prompt} »`);

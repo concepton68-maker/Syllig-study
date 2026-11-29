@@ -5,6 +5,7 @@
 // Usage : BASE=… DATABASE_URL=… node tests/e2e-eleve-scenarios.mjs
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
+import { fillAnswer, answerValue } from './lib-answer.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const postgres = require('postgres');
@@ -71,7 +72,7 @@ for (const s of variant.sections) {
   await el.click(`[role=tab]:has-text("${s.label.split(' (')[0].slice(0, 30)}")`);
   for (const q of s.questions) {
     if (q.type === 'qcm') await el.locator(`input[name="${q.id}"][value="${q.answer}"]`).check();
-    else await el.locator(`[aria-label="Ta réponse à ${q.id}"]`).fill(q.type === 'open' ? `Réponse rédigée (${q.id}).` : String(q.type === 'numeric' ? q.answer : q.answer[0]));
+    else await fillAnswer(el, q.id, q.type === 'open' ? `Réponse rédigée (${q.id}).` : String(q.type === 'numeric' ? q.answer : q.answer[0]));
   }
 }
 await el.waitForTimeout(11_000);                                  // la sauvegarde automatique passe (toutes les 10 s)

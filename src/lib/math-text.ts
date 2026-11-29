@@ -4,7 +4,7 @@
 // Règles prudentes : une fraction n'est reconnue que collée à ses deux opérandes (« 36/9 », pas « 36 / 9 »), jamais dans une date
 // (24/11/2026) ni entre deux mots (km/h, et/ou).
 
-export type MathSeg = { t: 'text'; v: string } | { t: 'math'; latex: string };
+export type MathSeg = { t: 'text'; v: string } | { t: 'math'; latex: string; src: string };
 
 const NUM = String.raw`[−-]?\d+(?:[.,]\d+)?`;
 // opérande : groupe entre parenthèses (équilibré, sans retour à la ligne), racine, nombre éventuellement suivi d'une lettre, lettre seule
@@ -61,7 +61,7 @@ export function mathSegments(text: string): MathSeg[] {
   // 1) LaTeX explicite
   const parts = text.split(/(\$[^$\n]+\$)/g);
   for (const part of parts) {
-    if (part.length > 2 && part.startsWith('$') && part.endsWith('$')) { out.push({ t: 'math', latex: part.slice(1, -1) }); continue; }
+    if (part.length > 2 && part.startsWith('$') && part.endsWith('$')) { out.push({ t: 'math', latex: part.slice(1, -1), src: part }); continue; }
     // 2) fractions et puissances écrites au clavier
     let last = 0;
     const re = /\/|\^/g;
@@ -76,13 +76,13 @@ export function mathSegments(text: string): MathSeg[] {
         if (b < 0) continue;
         if (/^[A-Z]$/.test(part.slice(a, k)) && /^[A-Z]$/.test(part.slice(k + 1, b))) continue;   // génotype (A/O), pas une fraction
         push(part.slice(last, a));
-        out.push({ t: 'math', latex: `\\dfrac{${plainToLatex(part.slice(a, k))}}{${plainToLatex(part.slice(k + 1, b))}}` });
+        out.push({ t: 'math', latex: `\\dfrac{${plainToLatex(part.slice(a, k))}}{${plainToLatex(part.slice(k + 1, b))}}`, src: part.slice(a, b) });
         last = b; re.lastIndex = b;
       } else {
         const e = part.slice(k + 1).match(/^(?:\([^()\n]*\)|[−-]?\d+|[a-zA-Z])/);
         if (!e) continue;
         push(part.slice(last, a));
-        out.push({ t: 'math', latex: `${plainToLatex(part.slice(a, k))}^{${plainToLatex(e[0])}}` });
+        out.push({ t: 'math', latex: `${plainToLatex(part.slice(a, k))}^{${plainToLatex(e[0])}}`, src: part.slice(a, k + 1 + e[0].length) });
         last = k + 1 + e[0].length; re.lastIndex = last;
       }
     }
@@ -95,3 +95,11 @@ export const hasMath = (text: string) => /[/^$]/.test(text);
 
 /** Matières où la réponse se saisit en écriture mathématique (champ maths et touches). */
 export const isMathSubject = (subject: string | null | undefined) => /math|physique|scientifique/i.test(subject ?? '');
+
+/** Questions dont la réponse se saisit en maths : numériques, ou courtes dont toutes les réponses attendues sont des écritures
+ *  mathématiques (chiffres, lettres isolées, signes), jamais des mots (« positif »). */
+export function mathQuestionIds(subject: string | null | undefined, qs: { id: string; type: string; answer?: unknown }[]): string[] {
+  if (!isMathSubject(subject)) return [];
+  return qs.filter(q => q.type === 'numeric' || (q.type === 'short' && Array.isArray(q.answer) && q.answer.length > 0 &&
+    q.answer.every(a => typeof a === 'string' && /[\d√π²³^/]/.test(a) && !/[a-zA-Zéèàùç]{3,}/.test(a)))).map(q => q.id);
+}

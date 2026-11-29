@@ -2,6 +2,7 @@
 // Prérequis : tests/reset-db.sh puis `node scripts/seed.mjs`.
 // Usage : BASE=… DATABASE_URL=… node tests/e2e-sauvegarde.mjs
 import { createRequire } from 'node:module';
+import { fillAnswer, answerValue } from './lib-answer.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const postgres = require('postgres');
@@ -25,7 +26,7 @@ await p.route('**/api/activity', r => r.fulfill({ status: 200, body: '{}' }));
 await p.goto(BASE + '/connexion'); await p.fill('input[name=login]', 'lea'); await p.fill('input[name=password]', 'lea-test-1234');
 await p.click('button[type=submit]'); await p.waitForURL(u => !u.pathname.startsWith('/connexion'));
 const exUrl = `${BASE}/eleve/cours/${c.id}/exercices`;
-const fill = async q => { if (q.type === 'qcm') await p.locator(`input[name="${q.id}"][value="0"]`).check(); else await p.locator(`[aria-label="Ta réponse à ${q.id}"]`).fill(typed(q)); };
+const fill = async q => { if (q.type === 'qcm') await p.locator(`input[name="${q.id}"][value="0"]`).check(); else await fillAnswer(p, q.id, typed(q)); };
 const visibleItems = async () => { const out = []; for (const q of items) if (await p.locator(`[aria-label="Ta réponse à ${q.id}"], input[name="${q.id}"]`).first().isVisible().catch(() => false)) out.push(q); return out; };
 const dbEx = async () => (await sql`select answers from exercise_submissions where student_id = ${st.id} and course_id = ${c.id} order by created_at desc limit 1`)[0]?.answers ?? {};
 
@@ -33,13 +34,13 @@ console.log('Exercices');
 await p.goto(exUrl);
 let vis = await visibleItems();
 const txt = vis.find(q => q.type !== 'qcm');
-await p.locator(`[aria-label="Ta réponse à ${txt.id}"]`).fill(typed(txt));
+await fillAnswer(p, txt.id, typed(txt));
 await p.click('a:has-text("Quitter")');                       // départ immédiat (avant la fin de l'attente de frappe)
 await p.waitForURL(/\/eleve\/cours\/\d+$/);
 await p.waitForTimeout(800);
 ok((await dbEx())[txt.id] === typed(txt), 'réponse tapée puis « Quitter » aussitôt : enregistrée');
 await p.goto(exUrl);
-ok(await p.locator(`[aria-label="Ta réponse à ${txt.id}"]`).inputValue() === typed(txt), 'au retour, la réponse est affichée');
+ok(await answerValue(p, txt.id) === typed(txt), 'au retour, la réponse est affichée');
 
 for (const tab of await p.locator('[role=tab]').all()) { await tab.click(); for (const q of await visibleItems()) await fill(q); }
 await p.reload();                                             // rechargement juste après la saisie rapide de tout
@@ -66,11 +67,11 @@ await p.click('button:has-text("Commencer")');
 await p.waitForSelector('[role=timer]');
 const [att] = await sql`select id, variant from eval_attempts where student_id = ${st.id} and course_id = ${c.id} order by attempt_no desc limit 1`;
 const secs = c.doc.evaluation.variants[att.variant].sections;
-const fillE = async q => { if (q.type === 'qcm') await p.locator(`input[name="${q.id}"][value="0"]`).check(); else await p.locator(`[aria-label="Ta réponse à ${q.id}"]`).fill(typed(q)); };
+const fillE = async q => { if (q.type === 'qcm') await p.locator(`input[name="${q.id}"][value="0"]`).check(); else await fillAnswer(p, q.id, typed(q)); };
 for (const q of secs[0].questions) await fillE(q);
 await p.reload();                                             // rechargement aussitôt après la saisie
 await p.waitForSelector('[role=timer]'); await p.waitForTimeout(1500);
-const shownA = await Promise.all(secs[0].questions.filter(q => q.type !== 'qcm').map(async q => (await p.locator(`[aria-label="Ta réponse à ${q.id}"]`).inputValue()) === typed(q)));
+const shownA = await Promise.all(secs[0].questions.filter(q => q.type !== 'qcm').map(async q => (await answerValue(p, q.id)) === typed(q)));
 ok(shownA.every(Boolean), 'rechargement aussitôt après la saisie : les réponses de la section A sont réaffichées');
 await p.click(`[role=tab]:has-text("${secs[1].label.split(' (')[0].slice(0, 30)}")`);
 await fillE(secs[1].questions[0]);

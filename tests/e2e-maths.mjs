@@ -79,7 +79,8 @@ ok(await pa.locator('[data-review-scratch]').count() === 1, '« Revoir ensemble 
 console.log('4. Exercices');
 await sql`update course_progress set exercises_done_at = null where student_id = ${st.id} and course_id = ${c.id}`;
 await el.goto(`${BASE}/eleve/cours/${c.id}/exercices`);
-ok(await el.locator('[data-math-field]').count() >= 1 && await el.locator('[data-scratch-open]').count() >= 1, 'exercices de maths : champ maths et brouillon');
+let mfs = 0; for (const tab of await el.locator('[role=tab]').all()) { await tab.click(); await el.waitForTimeout(300); mfs += await el.locator('[data-math-field]').count(); }
+ok(mfs >= 1 && await el.locator('[data-scratch-open]').count() >= 1, `exercices de maths : champ maths (${mfs}) et brouillon`);
 ok(errs.length === 0, 'aucune erreur de page ni fenêtre native' + (errs.length ? ' : ' + errs.join(' | ') : ''));
 await b.close(); await sql.end();
 console.log('OK');

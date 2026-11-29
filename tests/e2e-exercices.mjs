@@ -2,6 +2,7 @@
 // mais n'empêchent ni d'enregistrer le résultat ni de passer à l'évaluation.
 // Prérequis : tests/reset-db.sh puis `node scripts/seed.mjs`. Usage : BASE=… DATABASE_URL=… node tests/e2e-exercices.mjs
 import { createRequire } from 'node:module';
+import { fillAnswer, answerValue } from './lib-answer.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const postgres = require('postgres');
@@ -28,7 +29,7 @@ await el.goto(`${BASE}/eleve/cours/${c.id}/exercices`);
 // une seule réponse rédigée, rien d'autre
 const tabOf = q => q.stars ?? 0;
 await el.locator('[role=tab]').nth([...new Set(c.doc.exercises.items.map(tabOf))].sort().indexOf(tabOf(open[0]))).click();
-await el.locator(`[aria-label="Ta réponse à ${open[0].id}"]`).fill('Une réponse rédigée.');
+await fillAnswer(el, open[0].id, 'Une réponse rédigée.');
 await el.waitForTimeout(900);
 await el.click('button:has-text("Valider mes réponses et voir les corrigés")');
 await el.click('button:has-text("Oui, voir les corrigés")');

@@ -9,6 +9,7 @@ import { RichText } from '@/components/RichText';
 import { startPlacement } from './actions';
 import { PlacementRunner } from './Runner';
 import { MathText } from '@/components/MathText';
+import { mathQuestionIds } from '@/lib/math-text';
 
 export const metadata = { title: 'Test de positionnement' };
 export const dynamic = 'force-dynamic';
@@ -41,7 +42,7 @@ export default async function Placement({ params }: { params: Promise<{ id: stri
     const remaining = Math.max(0, Math.round(((deadline(t) ?? Date.now()) - Date.now()) / 1000));
     return (
       <Screen top={<PageTitle kicker="Test de positionnement" title="Réponds à ton rythme" sub="Tes réponses sont enregistrées au fur et à mesure. Si tu ne sais pas, laisse vide." />} className="lg:overflow-hidden">
-        <PlacementRunner id={t.id} items={items.map(q => ({ ...publicQuestion(q), matiere: q.matiere }))} initial={t.answers} remaining={remaining} />
+        <PlacementRunner id={t.id} items={items.map(q => ({ ...publicQuestion(q), matiere: q.matiere, math: mathQuestionIds(q.matiere, [q]).length > 0 }))} initial={t.answers} remaining={remaining} />
       </Screen>
     );
   }

@@ -10,7 +10,7 @@ import { ActivityTracker } from '@/components/ActivityTracker';
 import { PaneScreen } from '@/components/Layout';
 import { ExercisesPlayer, type Solved } from './Player';
 import { restartExercises } from './actions';
-import { isMathSubject } from '@/lib/math-text';
+import { mathQuestionIds } from '@/lib/math-text';
 import { scratchOf } from '@/lib/scratch';
 
 export const dynamic = 'force-dynamic';
@@ -48,7 +48,7 @@ export default async function ExercisesPage({ params }: { params: Promise<{ id: 
         {!sub.checked_at && <ActivityTracker kind="exercises" courseId={course.id} where={`${course.title} · ② Exercices`} idleSeconds={student.settings.idle_seconds} {...(await todayInfo(student.id, student.settings))} />}
       </div>
     }>
-      <ExercisesPlayer pointsJustEarned={fresh} key={sub.id} courseId={id} math={isMathSubject(course.subject)} submissionId={sub.id} scratch={await scratchOf('exercises', sub.id)} items={ex.items.map(publicQuestion)} texts={ex.texts} initial={sub.answers} submitted={!!sub.submitted_at}
+      <ExercisesPlayer pointsJustEarned={fresh} key={sub.id} courseId={id} mathIds={mathQuestionIds(course.subject, ex.items)} submissionId={sub.id} scratch={await scratchOf('exercises', sub.id)} items={ex.items.map(publicQuestion)} texts={ex.texts} initial={sub.answers} submitted={!!sub.submitted_at}
         solved={solved} checked={!!sub.checked_at} initialSelf={sub.self_check ?? {}} threshold={ex.pass_threshold}
         instructions={<>{ex.instructions ? `${ex.instructions} ` : ''}Ici, pas de note : tu t’entraînes.</>}
         after={

@@ -1,5 +1,4 @@
 'use client';
-import { isMathSubject } from '@/lib/math-text';
 import { startTransition, useCallback, useEffect, useRef, useState, useTransition } from 'react';
 import type { PublicQuestion } from '@/lib/course-format';
 import { RichText } from '@/components/RichText';
@@ -8,7 +7,7 @@ import { AnswerInput } from '../../cours/[id]/exercices/Player';
 import { submitPlacement } from './actions';
 
 // Test de positionnement : questions à la suite, réponses enregistrées au fil de l'eau, remise à la fin du temps
-export function PlacementRunner({ id, items, initial, remaining }: { id: string; items: (PublicQuestion & { matiere: string })[]; initial: Record<string, string>; remaining: number }) {
+export function PlacementRunner({ id, items, initial, remaining }: { id: string; items: (PublicQuestion & { matiere: string; math?: boolean })[]; initial: Record<string, string>; remaining: number }) {
   const [answers, setAnswers] = useState(initial);
   const [left, setLeft] = useState(remaining);
   const [confirming, setConfirming] = useState(false);
@@ -39,7 +38,7 @@ export function PlacementRunner({ id, items, initial, remaining }: { id: string;
           <section key={q.id} id={`q-${q.id}`} className={`rounded-2xl border p-5 flex flex-col gap-3 bg-white scroll-mt-4 ${(answers[q.id] ?? '').trim() ? 'border-brand-mid' : 'border-line'}`}>
             <div className="flex gap-2 items-center text-sm"><strong>Question {i + 1}</strong><span className="pill bg-soft text-ink-2">{q.matiere}</span></div>
             <p className="m-0 text-[16px] font-medium"><RichText text={q.prompt} /></p>
-            <AnswerInput q={q} value={answers[q.id] ?? ''} onChange={v => set(q.id, v)} math={isMathSubject(q.matiere)} />
+            <AnswerInput q={q} value={answers[q.id] ?? ''} onChange={v => set(q.id, v)} math={!!q.math} />
           </section>
         ))}
       </div>

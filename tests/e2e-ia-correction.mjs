@@ -5,6 +5,7 @@
 // Prérequis : tests/reset-db.sh puis `node scripts/seed.mjs`. Usage : BASE=… DATABASE_URL=… node tests/e2e-ia-correction.mjs
 import http from 'node:http';
 import { createRequire } from 'node:module';
+import { fillAnswer, answerValue } from './lib-answer.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const postgres = require('postgres');
@@ -88,7 +89,7 @@ for (const code of ['TG001', 'TG034']) {
     await el.click(`[role=tab]:has-text("${s.label.split(' (')[0].slice(0, 30)}")`);
     for (const q of s.questions) {
       if (q.type === 'qcm') await el.locator(`input[name="${q.id}"][value="${q.answer}"]`).check();
-      else await el.locator(`[aria-label="Ta réponse à ${q.id}"]`).fill(q.type === 'open' ? `Ma réponse rédigée (${q.id}). Signé Léa, lea.dupont@exemple.fr, 06 12 34 56 78, 12 rue des Lilas.` : String(q.type === 'numeric' ? q.answer : q.answer[0]));
+      else await fillAnswer(el, q.id, q.type === 'open' ? `Ma réponse rédigée (${q.id}). Signé Léa, lea.dupont@exemple.fr, 06 12 34 56 78, 12 rue des Lilas.` : String(q.type === 'numeric' ? q.answer : q.answer[0]));
     }
   }
   await el.click('text=Remettre ma copie'); await el.click('button:has-text("Oui, remettre")'); await el.waitForURL(/bilan/);

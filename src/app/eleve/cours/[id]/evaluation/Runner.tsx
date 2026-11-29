@@ -12,9 +12,9 @@ import { FigureView } from '@/components/Figure';
 
 type Section = { label: string; questions: PublicQuestion[] };
 
-export function EvalRunner({ courseId, attemptId, remaining, sections, texts, initial, total, math, scratch = {} }: {
+export function EvalRunner({ courseId, attemptId, remaining, sections, texts, initial, total, mathIds = [], scratch = {} }: {
   courseId: string; attemptId: string; remaining: number; sections: Section[]; texts: SupportText[]; initial: Record<string, string>; total: number;
-  math?: boolean; scratch?: Record<string, ScratchData>;
+  mathIds?: string[]; scratch?: Record<string, ScratchData>;
 }) {
   const [answers, setAnswers] = useState(initial);
   const [left, setLeft] = useState(remaining);
@@ -160,7 +160,7 @@ export function EvalRunner({ courseId, attemptId, remaining, sections, texts, in
               <div className="flex gap-2 items-center text-sm"><strong>{q.id.toUpperCase()}</strong><span className="pill bg-soft text-ink-2">{q.points} pt{(q.points ?? 0) > 1 ? 's' : ''}</span></div>
               <p className="m-0 text-[16px] font-medium"><RichText text={q.prompt} /></p>
               {q.figure && <FigureView f={q.figure} />}
-              <AnswerInput q={q} value={answers[q.id] ?? ''} onChange={v => set(q.id, v)} noPaste math={math}
+              <AnswerInput q={q} value={answers[q.id] ?? ''} onChange={v => set(q.id, v)} noPaste math={mathIds.includes(q.id)}
                 onPasteBlocked={() => { post({ action: 'paste_blocked' }); setNotice('Le collage est désactivé pendant l’évaluation : écris ta réponse toi-même.'); }} />
               <Scratchpad kind="eval" owner={attemptId} q={q.id} initial={scratch[q.id]} />
             </section>

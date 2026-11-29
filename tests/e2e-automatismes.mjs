@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import http from 'node:http';
 import { createRequire } from 'node:module';
+import { fillAnswer, answerValue } from './lib-answer.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const postgres = require('postgres');
@@ -164,7 +165,7 @@ await el.goto(`${BASE}/eleve/cours/${c1.id}/evaluation`); await el.click('button
 const [att] = await sql`select id, variant from eval_attempts where student_id = ${st.id} and course_id = ${c1.id} order by attempt_no desc limit 1`;
 for (const s of c1.doc.evaluation.variants[att.variant].sections) {
   await el.click(`[role=tab]:has-text("${s.label.split(' (')[0].slice(0, 30)}")`);
-  for (const q of s.questions) if (q.type === 'open') await el.locator(`[aria-label="Ta réponse à ${q.id}"]`).fill('Ma réponse.');
+  for (const q of s.questions) if (q.type === 'open') await fillAnswer(el, q.id, 'Ma réponse.');
 }
 await el.click('text=Remettre ma copie'); await el.click('button:has-text("Oui, remettre")'); await el.waitForURL(/bilan/);
 const prop = await until(async () => (await sql`select proposal from eval_attempts where id = ${att.id}`)[0].proposal);

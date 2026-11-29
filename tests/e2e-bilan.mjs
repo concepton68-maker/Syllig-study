@@ -4,6 +4,7 @@
 // Prérequis : tests/reset-db.sh puis `node scripts/seed.mjs`. Usage : BASE=… DATABASE_URL=… node tests/e2e-bilan.mjs
 import http from 'node:http';
 import { createRequire } from 'node:module';
+import { fillAnswer, answerValue } from './lib-answer.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const postgres = require('postgres');
@@ -84,7 +85,7 @@ const el = await page('lea', 'lea-test-1234', true);
 await el.goto(`${BASE}/eleve/cours/${c.id}/evaluation`); await el.click('button:has-text("Commencer")'); await el.waitForSelector('[role=timer]');
 const [att] = await sql`select id, variant from eval_attempts where student_id = ${st.id} and course_id = ${c.id} order by attempt_no desc limit 1`;
 const q0 = c.doc.evaluation.variants[att.variant].sections[0].questions.find(q => q.type !== 'qcm');
-await el.locator(`[aria-label="Ta réponse à ${q0.id}"]`).fill('12');
+await fillAnswer(el, q0.id, '12');
 await el.click('text=Remettre ma copie'); await el.click('button:has-text("Oui, remettre")'); await el.waitForURL(/bilan/);
 await sql`update eval_attempts set status = 'graded', final_score = 2, scores = coalesce(auto_scores, '{}'::jsonb), graded_at = now() where id = ${att.id}`;
 
@@ -163,12 +164,12 @@ await el.click('button:has-text("Commencer le test")');
 await el.waitForSelector('[role=timer]');
 ok(await el.locator('.tabbar').isHidden(), 'mode concentration pendant le test');
 await el.locator('#q-p1 input[value="1"]').check();
-await el.locator('[aria-label="Ta réponse à p2"]').fill('−18');
-await el.locator('[aria-label="Ta réponse à p3"]').fill('adjectif');
-await el.locator('[aria-label="Ta réponse à p5"]').fill('0,75');
+await fillAnswer(el, 'p2', '−18');
+await fillAnswer(el, 'p3', 'adjectif');
+await fillAnswer(el, 'p5', '0,75');
 await el.waitForTimeout(1200);
 await el.reload(); await el.waitForSelector('[role=timer]');
-ok(await el.locator('[aria-label="Ta réponse à p2"]').inputValue() === '−18', 'réponses enregistrées au fil de l’eau (rechargement sans perte)');
+ok(await answerValue(el, 'p2') === '-18', 'réponses enregistrées au fil de l’eau (rechargement sans perte)');
 await el.click('button:has-text("Terminer le test")'); await el.click('button:has-text("Oui, terminer")');
 await el.waitForSelector('text=3 bonnes réponses sur 6');
 ok((await el.textContent('main')).includes('Soustraire −11, c’est ajouter 11'), 'l’élève voit sa correction expliquée');
