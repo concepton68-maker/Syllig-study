@@ -44,19 +44,3 @@ export function PickList({ id, title, items, action, hidden, nounPlural, onClose
     </form>
   );
 }
-
-/** Bouton qui ouvre la liste dans un panneau flottant, fermé par Échap, un clic dehors ou « Annuler ». */
-export function PickPopover({ label, align = 'right', width = 360, ...p }: { label: string; align?: 'left' | 'right'; width?: number } & Omit<Parameters<typeof PickList>[0], 'onClose'>) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="relative" onKeyDown={e => { if (e.key === 'Escape') setOpen(false); }}>
-      <button type="button" className="btn btn-sm btn-primary" aria-expanded={open} onClick={() => setOpen(o => !o)} data-pick-open={p.id}>{label}</button>
-      {open && <>
-        <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} aria-hidden="true" />
-        <div className={`absolute ${align === 'right' ? 'right-0' : 'left-0'} z-20 mt-2 bg-white border border-line rounded-xl shadow-xl`} style={{ width }}>
-          <PickList {...p} onClose={() => setOpen(false)} />
-        </div>
-      </>}
-    </div>
-  );
-}

@@ -59,7 +59,7 @@ const mock = http.createServer((req, res) => {
     }
     json(404, { error: 'inconnu' });
   });
-}).listen(3999);
+}).listen(Number(process.env.FAKE_AI_PORT ?? 3999));
 
 const [st] = await sql`select id from students limit 1`;
 await sql`update students set level_code = 'troisieme-generale', settings = settings || '{"eval_requires_approval": false}'::jsonb`;
@@ -107,12 +107,14 @@ ok(await pa.locator('button:has-text("Corriger avec l’IA")').count() === 0, 's
 
 // ── réglages de l'IA (espace Contenu)
 const ad = await page('admin@test.local', 'admin-test-1234');
-// Contenu › IA › Mes clés : clé déjà enregistrée → « Changer la clé » ; sinon « + Ajouter une clé », fournisseur dans la liste, clé
+// Contenu › IA › Clés : clé déjà enregistrée → « ⋯ › Changer la clé » ; sinon « + Ajouter une clé », fournisseur dans la liste, clé
 const setKey = async (provider, key, extra = {}) => {
-  await ad.goto(BASE + '/contenu/ia');
+  await ad.goto(BASE + '/contenu/ia?onglet=cles');
   let f = ad.locator(`form[data-provider="${provider}"]`);
-  if (await f.count()) await ad.locator(`details:has(form[data-provider="${provider}"]) > summary`).click();   // « Remplacer la clé »
-  else {
+  if (await ad.locator(`[data-key-row="${provider}"]`).count()) {   // clé déjà là : « ⋯ › Changer la clé »
+    await ad.locator(`[data-key-row="${provider}"] [aria-label="Autres actions"]`).click();
+    await ad.locator(`[data-key-row="${provider}"] [data-menu-open^="Changer la clé"]`).click();
+  } else {
     if (!(await ad.locator('form[data-slot]').count())) await ad.click('button:has-text("Ajouter une clé")');
     f = ad.locator('form[data-slot]').last();
     await f.locator('select[name=preset]').selectOption(provider);
@@ -127,7 +129,7 @@ const setKey = async (provider, key, extra = {}) => {
 };
 // Réglages généraux (dérogation hors UE) et fonctions d'un fournisseur (« Utilisé pour » sur sa carte)
 const setGeneral = async ({ allowNonEu }) => {
-  await ad.goto(BASE + '/contenu/ia');
+  await ad.goto(BASE + '/contenu/ia?onglet=reglages');
   await ad.setChecked('input[name=allow_non_eu]', allowNonEu);
   await ad.click('button:has-text("Enregistrer les réglages")'); await ad.waitForSelector('text=Réglages enregistrés');
 };

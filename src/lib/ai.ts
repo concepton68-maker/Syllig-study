@@ -129,10 +129,10 @@ export async function storedKey(provider: Provider) {
 export async function aiOverview() {
   const s = await loadAiSettings();
   const providers = Object.fromEntries(Object.entries(s.providers).map(([k, v]) => [k, { key_hint: v!.key_hint, models: v!.models, checked_at: v!.checked_at }])) as Partial<Record<Provider, { key_hint: string; models: Model[]; checked_at: string }>>;
-  const ready = (t: Task) => taskProblem(s, t) === null;
   const ids = [...Object.keys(BUILTIN), ...Object.keys(s.custom ?? {})];
   const catalog = Object.fromEntries(ids.map(id => [id, providerInfo(id, s)])) as Record<string, ProviderInfo>;
-  return { ...s, providers, catalog, ready: Object.fromEntries((Object.keys(TASKS) as Task[]).map(t => [t, ready(t)])) as Record<Task, boolean> };
+  const problems = Object.fromEntries((Object.keys(TASKS) as Task[]).map(t => [t, taskProblem(s, t)])) as Record<Task, string | null>;   // raison en clair (infobulle)
+  return { ...s, providers, catalog, problems, ready: Object.fromEntries((Object.keys(TASKS) as Task[]).map(t => [t, problems[t] === null])) as Record<Task, boolean> };
 }
 function taskProblem(s: AiSettings, task: Task): string | null {
   if (!s.enabled) return 'L’IA est désactivée (Contenu › IA).';

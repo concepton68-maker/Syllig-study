@@ -19,8 +19,10 @@ export function BulkCheck({ formId, value, label, name = 'ids' }: { formId: stri
   return <input type="checkbox" name={name} value={value} form={formId} data-bulk={formId} aria-label={`Sélectionner ${label}`} className="w-5 h-5 shrink-0 accent-[var(--color-brand)] cursor-pointer" />;
 }
 
-export function BulkBar({ formId, actions, hidden, children, noun = 'élément', feminine }: {
+export function BulkBar({ formId, actions, hidden, children, noun = 'élément', feminine, compact, allLabel = 'Tout sélectionner' }: {
   formId: string; actions: BulkAction[]; hidden?: Record<string, string>; children?: React.ReactNode; noun?: string; feminine?: boolean;
+  compact?: boolean;   // barre d'une ligne, boutons réduits et visibles seulement quand une ligne est cochée (Minimalisme)
+  allLabel?: string;
 }) {
   const [n, setN] = useState(0);
   const [total, setTotal] = useState(0);
@@ -38,20 +40,20 @@ export function BulkBar({ formId, actions, hidden, children, noun = 'élément',
   const plural = (k: number) => `${k} ${noun}${k > 1 && !noun.endsWith('s') ? 's' : ''}`;
 
   return (
-    <form id={formId} className={`flex flex-wrap items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors ${n ? 'bg-brand-soft' : 'bg-surface-2'}`}>
+    <form id={formId} className={`flex flex-wrap items-center ${compact ? 'gap-x-2 gap-y-1 rounded-lg px-2.5 py-1 text-[13px]' : 'gap-3 rounded-xl px-3 py-2 text-sm'} transition-colors ${n ? 'bg-brand-soft' : 'bg-surface-2'}`}>
       {hidden && Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
       <label className="flex items-center gap-2 font-semibold cursor-pointer">
-        <input type="checkbox" checked={all} onChange={toggleAll} disabled={!total} className="w-5 h-5 accent-[var(--color-brand)]" />
-        Tout sélectionner
+        <input type="checkbox" checked={all} onChange={toggleAll} disabled={!total} className={`${compact ? 'w-[18px] h-[18px]' : 'w-5 h-5'} accent-[var(--color-brand)]`} />
+        {allLabel}
       </label>
-      <span className="muted">{n ? `${plural(n)} sélectionné${feminine ? 'e' : ''}${n > 1 ? 's' : ''}` : 'Cochez des lignes pour agir sur plusieurs à la fois'}</span>
+      {(!compact || n > 0) && <span className="muted">{n ? `${plural(n)} sélectionné${feminine ? 'e' : ''}${n > 1 ? 's' : ''}` : 'Cochez des lignes pour agir sur plusieurs à la fois'}</span>}
       {children}
-      <span className="flex flex-wrap gap-2 ml-auto">
+      <span className={`flex flex-wrap ${compact ? 'gap-1.5' : 'gap-2'} ml-auto ${compact && !n ? 'hidden' : ''}`}>
         {actions.map(a => (
           <button key={a.label} type="submit" disabled={!n}
             {...(typeof a.action === 'string' ? { formAction: a.action, formMethod: 'get' } : { formAction: a.action })}
             onClick={a.confirm ? e => confirmSubmit(e, { ...splitQuestion(a.confirm!.replace('{n}', plural(n))), confirmLabel: `${a.label} (${n})`, tone: a.tone === 'danger' ? 'danger' : 'primary' }) : undefined}
-            className={`btn ${a.tone === 'primary' ? 'btn-primary' : a.tone === 'danger' ? 'btn-danger' : ''} disabled:opacity-50`}>
+            className={`btn ${compact ? 'btn-sm' : ''} ${a.tone === 'primary' ? 'btn-primary' : a.tone === 'danger' ? 'btn-danger' : ''} disabled:opacity-50`}>
             {a.label}{n ? ` (${n})` : ''}
           </button>
         ))}

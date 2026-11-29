@@ -93,7 +93,7 @@ const mock = http.createServer((req, res) => {
       out = JSON.stringify({ commentaire_general: 'Correction automatique.', questions: copy.questions.map(q => ({ id: q.id, points: q.points_max / 2, commentaire: 'Bien.' })) }); }
     json(200, { choices: [{ message: { role: 'assistant', content: out }, finish_reason: 'stop' }] });
   });
-}).listen(3999);
+}).listen(Number(process.env.FAKE_AI_PORT ?? 3999));
 
 const [st] = await sql`select id from students limit 1`;
 await sql`update students set level_code = 'troisieme-generale', settings = settings || '{"eval_requires_approval": false}'::jsonb`;
@@ -110,12 +110,14 @@ const page = async (l, pw, mobile) => { const p = await (await b.newContext(mobi
 
 console.log('Réglages');
 const ad = await page('admin@test.local', 'admin-test-1234');
-// Contenu › IA › Mes clés : clé déjà enregistrée → « Changer la clé » ; sinon « + Ajouter une clé », fournisseur dans la liste, clé
+// Contenu › IA › Clés : clé déjà enregistrée → « ⋯ › Changer la clé » ; sinon « + Ajouter une clé », fournisseur dans la liste, clé
 const setKey = async (provider, key, extra = {}) => {
-  await ad.goto(BASE + '/contenu/ia');
+  await ad.goto(BASE + '/contenu/ia?onglet=cles');
   let f = ad.locator(`form[data-provider="${provider}"]`);
-  if (await f.count()) await ad.locator(`details:has(form[data-provider="${provider}"]) > summary`).click();   // « Remplacer la clé »
-  else {
+  if (await ad.locator(`[data-key-row="${provider}"]`).count()) {   // clé déjà là : « ⋯ › Changer la clé »
+    await ad.locator(`[data-key-row="${provider}"] [aria-label="Autres actions"]`).click();
+    await ad.locator(`[data-key-row="${provider}"] [data-menu-open^="Changer la clé"]`).click();
+  } else {
     if (!(await ad.locator('form[data-slot]').count())) await ad.click('button:has-text("Ajouter une clé")');
     f = ad.locator('form[data-slot]').last();
     await f.locator('select[name=preset]').selectOption(provider);
@@ -130,7 +132,7 @@ const setKey = async (provider, key, extra = {}) => {
 };
 // Réglages généraux (dérogation hors UE) et fonctions d'un fournisseur (« Utilisé pour » sur sa carte)
 const setGeneral = async ({ allowNonEu }) => {
-  await ad.goto(BASE + '/contenu/ia');
+  await ad.goto(BASE + '/contenu/ia?onglet=reglages');
   await ad.setChecked('input[name=allow_non_eu]', allowNonEu);
   await ad.click('button:has-text("Enregistrer les réglages")'); await ad.waitForSelector('text=Réglages enregistrés');
 };
@@ -177,14 +179,14 @@ await pa.click('button:has-text("Valider les notes proposées")'); await pa.clic
 await pa.waitForSelector('text=1 note validée');
 
 console.log('Bilan automatique et test proposé seul');
-await ad.goto(BASE + '/contenu/ia'); await ad.click('button:has-text("Vérifier les automatismes maintenant")');
+await ad.goto(BASE + '/contenu/ia?onglet=taches'); await ad.click('button:has-text("Vérifier les automatismes maintenant")');
 await ad.waitForSelector('text=1 bilan');
 const rep = await until(async () => (await sql`select id from student_reports where student_id = ${st.id}`)[0]);
 ok(rep && calls.bilan === 1, 'le bilan hebdomadaire est rédigé automatiquement');
 const test = await until(async () => (await sql`select total from placement_tests where student_id = ${st.id}`)[0]);
 ok(test?.total === 6, 'le test de positionnement est proposé automatiquement à l’élève');
 await el.goto(BASE + '/eleve'); ok(await el.locator('a:has-text("Faire le test")').count() === 1, 'l’élève voit le test dans « Aujourd’hui »');
-await ad.goto(BASE + '/contenu/ia'); await ad.click('button:has-text("Vérifier les automatismes maintenant")');
+await ad.goto(BASE + '/contenu/ia?onglet=taches'); await ad.click('button:has-text("Vérifier les automatismes maintenant")');
 await ad.waitForSelector('text=0 bilan');
 ok(true, 'pas de second bilan tant que la semaine n’est pas écoulée');
 
@@ -229,8 +231,8 @@ await ad.waitForSelector('text=/Rédaction IA/');
 ok(true, 'catalogue : « Rédaction IA… » affiché pendant le travail');
 await ad.locator(`[data-cat-row][data-title="${empty.title}"] >> text=À relire · v1`).waitFor({ timeout: 60_000 });
 ok(!!(await sql`select 1 from course_versions where course_id = ${empty.id} and status = 'draft'`)[0], 'bouton du catalogue : le cours est rédigé, et la page affiche « À relire » toute seule (sans F5)');
-await ad.goto(BASE + '/contenu/ia');
-ok((await ad.locator('section[aria-labelledby="file"]').innerText()).includes('Terminé'), 'la file d’attente montre les tâches terminées');
+await ad.goto(BASE + '/contenu/ia?onglet=taches');
+ok((await ad.locator('[data-jobs]').innerText()).includes('terminé'), 'la file d’attente (onglet Tâches) montre les tâches terminées');
 
 console.log('Relecture d’un cours existant par l’IA, puis correction');
 await ad.goto(`${BASE}/contenu/cours/${rn1.id}`);
@@ -248,22 +250,24 @@ await ad.fill('input[type=search]', rn1.title.slice(0, 20));
 ok((await ad.locator('main').innerText()).includes('Relu : 2 problèmes'), 'catalogue : la colonne Statut indique le résultat de la relecture');
 
 console.log('Fournisseur ajouté (GLM) pour la rédaction des cours');
-const glmBad = await setKey('glm', 'mauvaise', { base_url: 'http://127.0.0.1:3999/api/paas/v4', models: 'glm-4.6' });
+const glmBad = await setKey('glm', 'mauvaise', { base_url: `http://127.0.0.1:${process.env.FAKE_AI_PORT ?? 3999}/api/paas/v4`, models: 'glm-4.6' });
 ok(glmBad.includes('GLM (Z.ai)') && glmBad.includes('refusée'), 'clé refusée par le fournisseur ajouté : rien n’est enregistré');
 await ad.locator('form[data-slot] input[name=key]').last().fill('cle-glm');
 await ad.locator('form[data-slot] button:has-text("Vérifier et enregistrer")').last().click();
 await ad.waitForSelector('text=GLM (Z.ai) ajouté');
 const [{ value: s1 }] = await sql`select value from app_settings where key = 'ia'`;
-ok(s1.custom['x-glm-z-ai']?.base_url === 'http://127.0.0.1:3999/api/paas/v4' && s1.providers['x-glm-z-ai']?.models.some(m => m.id === 'glm-4.6') && !JSON.stringify(s1).includes('cle-glm'),
+ok(s1.custom['x-glm-z-ai']?.base_url === `http://127.0.0.1:${process.env.FAKE_AI_PORT ?? 3999}/api/paas/v4` && s1.providers['x-glm-z-ai']?.models.some(m => m.id === 'glm-4.6') && !JSON.stringify(s1).includes('cle-glm'),
   'GLM ajouté : adresse sans « /v1 », modèle indiqué à la main et vérifié par un essai, clé chiffrée');
 ok(s1.tasks.correction.provider === 'mistral', 'un fournisseur ajouté n’est jamais choisi d’office pour des données d’élèves');
-await ad.goto(BASE + '/contenu/ia');
-await ad.locator('form[data-test="x-glm-z-ai"] button:has-text("Tester")').click();
+await ad.goto(BASE + '/contenu/ia?onglet=cles');
+await ad.locator('[data-key-row="x-glm-z-ai"] [aria-label="Autres actions"]').click();
+await ad.locator('[data-key-row="x-glm-z-ai"] [data-menu-open="Tester"]').click();   // « ⋯ › Tester » : le test part aussitôt
 await ad.locator('form[data-test="x-glm-z-ai"] [role=status]').waitFor({ timeout: 20_000 });
 ok((await ad.locator('form[data-test="x-glm-z-ai"] [role=status]').innerText()).includes('réception au fil de l’eau ✓'),
   '« Tester » : GLM répond (réponse structurée malgré le refus du mode JSON, réception au fil de l’eau), diagnostic affiché en clair');
+await ad.goto(BASE + '/contenu/ia?onglet=cles');
+ok((await ad.locator('section[aria-labelledby="cles"]').innerText()).includes('Chine / Singapour'), '« Clés » indique où GLM traite les données');
 await ad.goto(BASE + '/contenu/ia');
-ok((await ad.locator('section[aria-labelledby="cles"]').innerText()).includes('Chine / Singapour'), '« Mes clés » indique où GLM traite les données');
 ok(await ad.locator('form[data-assign] select[name=task_correction] option[value="x-glm-z-ai"]').isDisabled(), 'règle Europe : GLM verrouillé pour la correction (données d’élèves) sans dérogation');
 ok((await setFunction('x-glm-z-ai', 'cours', 'glm-4.6')).includes('Enregistré'), '« Qui fait quoi » : GLM choisi pour la rédaction des cours');
 ok((await sql`select value->'tasks'->'cours'->>'provider' as p from app_settings where key = 'ia'`)[0].p === 'x-glm-z-ai', 'GLM choisi pour la rédaction des cours, sans dérogation (aucune donnée d’élève)');

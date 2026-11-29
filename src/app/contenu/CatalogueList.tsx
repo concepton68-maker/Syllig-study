@@ -1,10 +1,11 @@
 'use client';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { BulkBar, BulkCheck } from '@/components/Bulk';
 import { Pipeline } from './Relecture';
 import { publishCoursesDraftsAction, draftWithAiAction, draftWithAiBulkAction, reviewAction, reviewBulkAction } from './cours/[id]/actions';
-import { Bot, MoreHorizontal } from 'lucide-react';
+import { Bot } from 'lucide-react';
+import { RowMenu } from '@/components/RowMenu';
 
 export type CatRow = { id: number; code: string | null; title: string; level: string; level_name: string; subject: string; chapter: string; priority: string; published: number | null; draft: number | null; draft_id: string | null; ai_job: string | null; ai_error: string | null; ai_progress: string | null; ai_kind: string | null; review_verdict: string | null; review_count: number | null; size: number | null; live: boolean; pipe_blocked?: string | null };
 
@@ -119,31 +120,5 @@ function Row({ c, showLevel, aiReady, reviewReady, claude }: { c: CatRow; showLe
         </RowMenu>
       </span>
     </div>
-  );
-}
-
-// Menu « ⋯ » d'une ligne : positionné à l'écran (jamais coupé par la zone qui défile), fermé par Échap ou un clic ailleurs
-function RowMenu({ children }: { children: React.ReactNode }) {
-  const items = (Array.isArray(children) ? children : [children]).filter(Boolean);
-  const [pos, setPos] = useState<React.CSSProperties | null>(null);
-  const btn = useRef<HTMLButtonElement>(null), box = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!pos) return;
-    const close = (e: Event) => { if (e.type === 'keydown' && (e as KeyboardEvent).key !== 'Escape') return; if (e.type === 'mousedown' && (box.current?.contains(e.target as Node) || btn.current?.contains(e.target as Node))) return; setPos(null); };
-    document.addEventListener('mousedown', close); document.addEventListener('keydown', close); window.addEventListener('scroll', close, true); window.addEventListener('resize', close);
-    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', close); window.removeEventListener('scroll', close, true); window.removeEventListener('resize', close); };
-  }, [pos]);
-  if (!items.length) return <span className="w-9" />;
-  const toggle = () => {
-    if (pos) return setPos(null);
-    const r = btn.current!.getBoundingClientRect();
-    const up = r.bottom + 200 > window.innerHeight;
-    setPos({ position: 'fixed', right: Math.max(8, window.innerWidth - r.right), ...(up ? { bottom: window.innerHeight - r.top + 4 } : { top: r.bottom + 4 }) });
-  };
-  return (
-    <>
-      <button ref={btn} type="button" className="btn btn-sm btn-icon" aria-haspopup="menu" aria-expanded={!!pos} aria-label="Autres actions" data-tip="Autres actions" onClick={toggle}><MoreHorizontal size={16} aria-hidden="true" /></button>
-      {pos && <div ref={box} role="menu" className="menu-pop" style={pos} onClick={() => setTimeout(() => setPos(null), 0)}>{items}</div>}
-    </>
   );
 }

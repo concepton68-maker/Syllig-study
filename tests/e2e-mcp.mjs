@@ -93,11 +93,12 @@ console.log('4. Circuit automatique : rédaction → relecture → correction �
 await ad.goto(`${BASE}/contenu/ia`);
 const f = ad.locator('form[data-assign]');
 await f.locator('select[name=task_cours]').selectOption('connecteur');
-ok(await f.locator('[data-connector-note]').count() === 1, 'Contenu › IA : « Claude (connecteur, ton abonnement) » proposé pour la rédaction (sans clé)');
+ok(await f.locator('[data-connector-note]').count() === 1 && (await f.locator('[data-task="cours"]').innerText()).includes('Cours (rédaction, relecture, correction)') && await f.locator('select[name=task_relecture]').count() === 0,
+  'Contenu › IA : une seule ligne « Cours (rédaction, relecture, correction) », « Claude (connecteur, ton abonnement) » proposé (sans clé)');
 ok(await f.locator('select[name=task_correction] option[value="connecteur"]').count() === 0, 'pas proposé pour la correction des copies (données d’élèves)');
 await f.locator('button:has-text("Enregistrer")').click(); await f.locator('[role=status]').waitFor();
 const [{ value: ia }] = await sql`select value from app_settings where key = 'ia'`;
-ok(ia.tasks.cours?.provider === 'connecteur', 'enregistré : rédaction confiée à Claude (la relecture suit)');
+ok(ia.tasks.cours?.provider === 'connecteur' && ia.tasks.relecture?.provider === 'connecteur', 'enregistré : rédaction et relecture confiées ensemble à Claude');
 const free = (await call('liste_cours', { niveau: 'troisieme-generale', matiere: 'Mathématiques', statut: 'sans_contenu', limite: 5 })).content[0].text.split('\n').map(l => Number(l.match(/^#(\d+)/)?.[1])).filter(Boolean);
 const [c1, c2, c3] = free;
 const [{ t1title }] = await sql`select title as t1title from courses where id = ${c1}`;

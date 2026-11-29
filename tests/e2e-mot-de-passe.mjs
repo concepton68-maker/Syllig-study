@@ -48,9 +48,11 @@ await pb.waitForSelector('text=Demande envoyée');
 const ad = watch(await ctx(false));
 ok(await login(ad, 'admin@test.local', 'admin-test-1234'), 'l’administrateur se connecte');
 await ad.goto(BASE + '/contenu/comptes');
-await ad.waitForSelector('h2:text("Mots de passe oubliés")');
-const reqs = ad.locator('section:has(h2:text("Mots de passe oubliés"))');
-await reqs.locator('button:has-text("Créer un lien de nouveau mot de passe")').click();
+ok((await ad.locator('[data-tab="mdp"]').innerText()).includes('(1)'), 'onglet « Mots de passe (1) »');
+await ad.click('[data-tab="mdp"]'); await ad.waitForURL(/onglet=mdp/);
+const reqs = ad.locator('[data-request="parent@test.local"]');
+await reqs.locator('[aria-label="Autres actions"]').click();
+await reqs.locator('[data-menu-open="Créer un lien de nouveau mot de passe"]').click();   // le lien est créé aussitôt
 const link = (await reqs.locator('code:has-text("/connexion/nouveau")').innerText({ timeout: 5000 })).trim();
 ok(link.includes('/connexion/nouveau?jeton='), 'l’administrateur crée un lien à usage unique');
 await pb.goto(link.replace(/^https?:\/\/[^/]+/, BASE));
@@ -96,23 +98,33 @@ await sc.fill('input[name=login]', 'x'); ok(await sc.locator('.field-hint').coun
 
 console.log('Vue administrateur : familles et comptes');
 await ad.goto(BASE + '/contenu/comptes');
+const famRow = ad.locator('[data-family="Famille de Léa"]');
+ok(/1 adulte\s*1 élève\s*(aujourd’hui|hier|jamais|il y a)/.test(await famRow.locator('summary').innerText()), 'une ligne par famille : adultes, élèves, dernière connexion');
+await famRow.locator('summary').click();
 const fam = await ad.locator('section[aria-labelledby="familles"]').innerText();
-ok(fam.includes('Identifiant : parent@test.local') && fam.includes('Identifiant : lea') && /Léa\s*·\s*\S/.test(fam), 'l’administrateur voit les parents et les élèves avec leurs identifiants et le niveau');
-const leaRow = ad.locator('section[aria-labelledby="familles"] div.border-soft:has(code:text-is("lea"))');
-await leaRow.locator('button:has-text("Lien nouveau mot de passe")').click();
+ok(fam.includes('parent@test.local') && fam.includes('lea') && /Léa\s*·\s*\S/.test(fam), 'famille dépliée : les parents et les élèves avec leurs identifiants et le niveau');
+await ad.goto(BASE + '/contenu/comptes?q=parent%40test');
+ok(await ad.locator('[data-family]').count() === 1 && await ad.locator('[data-account="lea"]').isVisible(), 'recherche par identifiant : la famille trouvée est dépliée');
+await ad.goto(BASE + '/contenu/comptes?q=personne-de-ce-nom');
+ok(await ad.locator('[data-family]').count() === 0, 'recherche sans résultat : aucune famille');
+await ad.goto(BASE + '/contenu/comptes?q=lea');
+const leaRow = ad.locator('[data-account="lea"]');
+await leaRow.locator('[aria-label="Autres actions"]').click();
+await leaRow.locator('[data-menu-open="Lien de nouveau mot de passe"]').click();
 const leaLink = (await leaRow.locator('code:has-text("/connexion/nouveau")').innerText({ timeout: 5000 })).trim();
 const sl = watch(await ctx(true)); await sl.goto(leaLink.replace(/^https?:\/\/[^/]+/, BASE));
 await sl.fill('input[name=password]', 'lea-lien-2468'); await sl.fill('input[name=confirm]', 'lea-lien-2468'); await sl.click('button:has-text("Enregistrer")');
 await sl.waitForURL(u => u.pathname.startsWith('/eleve'));
-ok(true, 'lien de nouveau mot de passe créé par l’administrateur pour un compte élève : l’élève arrive connectée');
+ok(true, 'lien de nouveau mot de passe créé par l’administrateur (« ⋯ » du compte) pour un compte élève : l’élève arrive connectée');
 await ad.goto(BASE + '/contenu/comptes');
+await ad.locator('[data-family="Famille de Léa"] summary').click();
 await ad.locator('section[aria-labelledby="familles"] input[aria-label="Sélectionner Léa"]').check();
-await ad.click('button:has-text("Déconnecter de tous les appareils")');
+await ad.click('form#bulk-familles button:has-text("Déconnecter partout")');
 ok(await ad.locator('[role=alertdialog]').isVisible() && (await ad.locator('[role=alertdialog]').innerText()).includes('Déconnecter 1 compte'), 'confirmation dans une fenêtre de l’application (titre et bouton explicites)');
 await ad.click('[data-dialog-cancel]'); ok(await ad.locator('[role=alertdialog]').count() === 0, '« Annuler » ferme la fenêtre sans rien faire');
-await ad.click('button:has-text("Déconnecter de tous les appareils")'); await ad.keyboard.press('Escape');
+await ad.click('form#bulk-familles button:has-text("Déconnecter partout")'); await ad.keyboard.press('Escape');
 ok(await ad.locator('[role=alertdialog]').count() === 0 && (await sql`select count(*)::int as n from auth_sessions s join users u on u.id = s.user_id where u.login = 'lea'`)[0].n > 0, 'Échap ferme aussi la fenêtre : rien n’a été fait');
-await ad.click('button:has-text("Déconnecter de tous les appareils")');
+await ad.click('form#bulk-familles button:has-text("Déconnecter partout")');
 await ad.click('[data-dialog-ok]');   // fenêtre de confirmation de l’application
 // l'action serveur est asynchrone : on attend qu'elle ait réellement fermé les sessions (au plus 10 s) avant de vérifier
 for (let i = 0; i < 40 && (await sql`select count(*)::int as n from auth_sessions s join users u on u.id = s.user_id where u.login = 'lea'`)[0].n > 0; i++) await ad.waitForTimeout(250);

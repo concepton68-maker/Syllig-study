@@ -36,7 +36,7 @@ const mock = http.createServer((req, res) => {
     if (sys.includes('inspecteur pédagogique')) { calls.push({ sys, user: b.messages[1].content }); return json(200, { choices: [{ message: { content: JSON.stringify(prog) }, finish_reason: 'stop' }] }); }
     json(500, { error: { message: 'inattendu' } });
   });
-}).listen(3999);
+}).listen(Number(process.env.FAKE_AI_PORT ?? 3999));
 
 for (const [code, name] of [['premiere-generale', 'Première générale'], ['terminale-generale', 'Terminale générale']])
   await sql`insert into levels (code, name, cycle, position) values (${code}, ${name}, 'Lycée', 9) on conflict (code) do update set removed_at = null`;
@@ -103,9 +103,12 @@ await ad.selectOption('select[aria-label="Niveau"]', 'premiere-generale');
 ok((await ad.locator('main').innerText()).includes('Les formes poétiques'), 'les cours sont dans le catalogue, à rédiger');
 
 console.log('3. Proposition par l’IA');
-await ad.goto(BASE + '/contenu/ia');
+await ad.goto(BASE + '/contenu/ia?onglet=cles');
 let f = ad.locator('form[data-provider="mistral"]');
-if (await f.count()) await ad.locator('details:has(form[data-provider="mistral"]) > summary').click();   // clé déjà là : « Remplacer la clé »
+if (await ad.locator('[data-key-row="mistral"]').count()) {   // clé déjà là : « ⋯ › Changer la clé »
+  await ad.locator('[data-key-row="mistral"] [aria-label="Autres actions"]').click();
+  await ad.locator('[data-key-row="mistral"] [data-menu-open^="Changer la clé"]').click();
+}
 else {
   if (!(await ad.locator('form[data-slot]').count())) await ad.click('button:has-text("Ajouter une clé")');
   f = ad.locator('form[data-slot]').last(); await f.locator('select[name=preset]').selectOption('mistral');

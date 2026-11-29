@@ -34,6 +34,9 @@ const done = async () => (await ad.locator('[data-done]').innerText()).replace(/
 // attend le message de l'action qui vient d'être lancée (pas celui de la précédente)
 const prevDone = async () => (await ad.locator('[data-done]').count()) ? await ad.locator('[data-done]').innerText() : null;
 const waitDone = async prev => ad.waitForFunction(p => { const e = document.querySelector('[data-done]'); return e && e.textContent !== p && !location.search.includes('__'); }, prev);
+// « + Ajouter » (en-tête) : niveaux, matières, fichier programme ; détails dépliés sans dépendre de l'état précédent
+const addMenu = async item => { await ad.click('[data-add-menu] button[aria-haspopup]'); await ad.click(`[data-menu-open^="${item}"]`); };
+const openD = async sel => ad.locator(sel).first().evaluate(d => { d.open = true; });
 const bulk = async (formId, values, label) => {
   const prev = await prevDone();
   await ad.goto(ad.url().replace(/[?&](fait|erreur)=[^&]*/g, ''));
@@ -47,7 +50,7 @@ const bulk = async (formId, values, label) => {
 console.log('1. Ajouter une matière, un chapitre, un cours');
 await ad.goto(P);
 ok(await ad.locator('[data-level]').count() >= 3, 'les niveaux sont listés');
-await ad.click('[data-pick-open="add-subjects"]');
+await addMenu('Des matières');
 const subjOpts = await ad.locator('form#add-subjects input[data-pick]').evaluateAll(xs => xs.map(x => x.value));
 ok(subjOpts.includes('Latin') && subjOpts.includes('Italien (LV2)') && !subjOpts.includes('Français'), 'liste des matières du niveau à cocher, sans celles déjà présentes');
 await ad.check('form#add-subjects input[data-pick="Latin"]'); await ad.check('form#add-subjects input[data-pick="Italien (LV2)"]');
@@ -57,9 +60,12 @@ ok(await ad.locator('[data-subject="Italien (LV2)"]').count() === 1, 'deux mati�
 const [latin] = await sql`select id from subjects where level_code = 'troisieme-generale' and name = 'Latin'`;
 ok(!!latin && await ad.locator('[data-subject="Latin"]').count() === 1, 'matière « Latin » ajoutée');
 await ad.locator('[data-subject="Latin"] [data-subject-details] > summary').click();
+await ad.locator('[data-subject="Latin"] [data-add-chapter] > summary').click();
 await ad.fill(`input[aria-label="Nouveau chapitre en Latin"]`, 'Déclinaisons'); await ad.locator(`input[aria-label="Nouveau chapitre en Latin"] + button`).click();
 await ad.waitForSelector('[data-chapter="Déclinaisons"]', { state: 'attached' });
-await ad.locator('[data-subject="Latin"] [data-subject-details] > summary').click();
+await openD('[data-subject="Latin"] [data-subject-details]');
+await ad.locator('[data-chapter="Déclinaisons"] [data-chapter-details] > summary').click();
+await ad.locator('[data-chapter="Déclinaisons"] [data-add-course] > summary').click();
 await ad.fill(`input[aria-label="Nouveau cours dans Déclinaisons"]`, 'La première déclinaison'); await ad.locator(`input[aria-label="Nouveau cours dans Déclinaisons"] + button`).click();
 await ad.waitForSelector('[data-done]:has-text("La première déclinaison")');
 ok((await sql`select 1 from courses where title = 'La première déclinaison'`).length === 1, 'chapitre et cours ajoutés');
@@ -69,8 +75,9 @@ ok(await ad.locator('[data-cat-row][data-title="La première déclinaison"]').co
 console.log('2. Renommer : rien ne revient au rechargement des programmes');
 const [hg] = await sql`select id, name from subjects where level_code = 'troisieme-generale' and name like 'Histoire%' limit 1`;
 await ad.goto(P);
-const row = ad.locator(`[data-subject="${hg.name}"] > div`).first();
-await row.locator('summary:text-is("Renommer")').click();
+const row = ad.locator(`[data-subject="${hg.name}"] > span`);   // « ⋯ » de la ligne de la matière
+await row.locator('[aria-label="Autres actions"]').click();
+await row.locator('[data-menu-open="Renommer"]').click();
 await row.locator('select[aria-label="Nouveau nom"]').selectOption('Grec');
 await row.locator('form button:has-text("OK")').click();
 await ad.waitForSelector('[data-subject="Grec"]');
@@ -109,7 +116,7 @@ ok((await sql`select count(*)::int as n from subjects where level_code = 'troisi
 await bulk('bulk-subjects', [ma.id], 'Activer');
 
 console.log('5. Niveaux : ajouter, désactiver, supprimer');
-await ad.locator('[data-add-levels-box] > summary').click();
+await addMenu('Des niveaux');
 const opts = await ad.locator('form#add-levels input[data-pick]').evaluateAll(xs => xs.map(x => x.value));
 ok(opts.includes('premiere-generale') && opts.includes('cm2') && !opts.includes('troisieme-generale'), 'liste des niveaux scolaires à cocher, sans ceux déjà présents');
 await ad.check('form#add-levels input[data-pick="premiere-generale"]'); await ad.check('form#add-levels input[data-pick="cm2"]');
@@ -124,7 +131,13 @@ const pa = await login('parent@test.local', 'parent-test-1234');
 await pa.goto(BASE + '/parent/enfants');
 ok((await pa.locator('select[name=level] option').allInnerTexts()).includes('Première générale'), 'le nouveau niveau est proposé aux parents');
 await ad.goto(BASE + '/contenu/programmes?niveau=premiere-generale');
-await bulk('bulk-levels', ['premiere-generale'], 'Désactiver');
+{ // « ⋯ » de la ligne : Désactiver, avec la confirmation de l'application
+  const prev = await prevDone();
+  await ad.locator('[data-level="premiere-generale"] [aria-label="Autres actions"]').click();
+  await ad.locator('[data-level="premiere-generale"] [role=menu] button:has-text("Désactiver")').click();
+  await ad.click('[data-dialog-ok]'); await waitDone(prev);
+  ok((await done()).includes('1 niveau désactivé') && (await ad.locator('[data-level="premiere-generale"]').innerText()).includes('off'), '« ⋯ › Désactiver » sur un niveau : confirmé, grisé avec la pastille « off »');
+}
 await pa.goto(BASE + '/parent/enfants');
 ok(!(await pa.locator('select[name=level] option').allInnerTexts()).includes('Première générale'), 'désactivé : plus proposé aux parents');
 await bulk('bulk-levels', ['premiere-generale'], 'Supprimer');
@@ -140,22 +153,22 @@ fs.writeFileSync(path.join(dir, 'programme.json'), JSON.stringify({ level: { cod
   { name: 'Mathématiques', chapters: [{ name: 'Nombres entiers', courses: [{ title: 'Écrire les grands nombres', priority: 'prioritaire' }, { title: 'Comparer des nombres' }] }] },
   { name: 'Philosophie', chapters: [{ name: 'La conscience', courses: [{ title: 'Conscience et inconscient' }] }] }] }));
 await ad.goto(P);
-await ad.locator('summary:has-text("Importer un programme")').click();
+await addMenu('Un programme (fichier)');
 await ad.setInputFiles('[data-import-programme] input[type=file]', path.join(dir, 'programme.json'));
 await ad.click('[data-import-programme] button');
 await ad.waitForSelector('[data-done]:has-text("importé")');
 ok((await done()).includes('2 matière(s), 2 chapitre(s) et 3 cours ajoutés') && await ad.locator('[data-level="terminale-generale"]').count() === 1, `programme importé (« ${await done()} »)`);
-await ad.goto(P.replace('troisieme-generale', 'terminale-generale')); await ad.locator('summary:has-text("Importer un programme")').click();
+await ad.goto(P.replace('troisieme-generale', 'terminale-generale')); await addMenu('Un programme (fichier)');
 await ad.setInputFiles('[data-import-programme] input[type=file]', path.join(dir, 'programme.json'));
 await ad.click('[data-import-programme] button'); await ad.waitForSelector('[data-done]:has-text("0 matière")');
 ok((await done()).includes('0 matière(s), 0 chapitre(s) et 0 cours ajoutés'), 'réimporter le même fichier ne crée aucun doublon');
 fs.writeFileSync(path.join(dir, 'inconnu.json'), JSON.stringify({ level: { code: 'niveau-invente', name: 'Inventé' }, subjects: [] }));
-await ad.locator('summary:has-text("Importer un programme")').click();
+await addMenu('Un programme (fichier)');
 await ad.setInputFiles('[data-import-programme] input[type=file]', path.join(dir, 'inconnu.json'));
 await ad.click('[data-import-programme] button'); await ad.waitForSelector('[role=alert]:has-text("pas dans la liste")');
 ok((await sql`select 1 from levels where code = 'niveau-invente'`).length === 0, 'un niveau hors de la liste est refusé, rien n’est créé');
 fs.writeFileSync(path.join(dir, 'matiere.json'), JSON.stringify({ level: { code: 'terminale-generale', name: 'Terminale générale' }, subjects: [{ name: 'Cuisine', chapters: [] }] }));
-await ad.goto(P.replace('troisieme-generale', 'terminale-generale')); await ad.locator('summary:has-text("Importer un programme")').click();
+await ad.goto(P.replace('troisieme-generale', 'terminale-generale')); await addMenu('Un programme (fichier)');
 await ad.setInputFiles('[data-import-programme] input[type=file]', path.join(dir, 'matiere.json'));
 await ad.click('[data-import-programme] button'); await ad.waitForSelector('[role=alert]:has-text("hors de la liste")');
 ok((await sql`select 1 from subjects where name = 'Cuisine'`).length === 0, 'une matière hors de la liste est refusée, rien n’est créé');
