@@ -198,9 +198,9 @@ export async function weekReport(student: Student, ref?: string): Promise<Week> 
   // à venir : révisions (en retard ou prévues dans les 7 jours) et prochain cours du parcours
   const upcoming: Upcoming[] = [];
   const reviews = await sql<{ title: string; at: Date; late_days: number }[]>`
-    select c.title, p.next_review_at as at, greatest(0, ((now() at time zone ${PARIS})::date - (p.next_review_at at time zone ${PARIS})::date))::int as late_days
-    from course_progress p join courses c on c.id = p.course_id
-    where p.student_id = ${sid} and p.next_review_at is not null and p.next_review_at < now() + interval '7 days' order by p.next_review_at`;
+    select c.title, r.due_at as at, greatest(0, ((now() at time zone ${PARIS})::date - (r.due_at at time zone ${PARIS})::date))::int as late_days
+    from review_schedule r join courses c on c.id = r.course_id
+    where r.student_id = ${sid} and r.due_at < now() + interval '7 days' order by r.due_at`;
   if (monday === current) for (const r of reviews) upcoming.push(r.late_days > 0
     ? { kind: 'retard', title: r.title, when: `en retard de ${r.late_days} jour${r.late_days > 1 ? 's' : ''}` }
     : { kind: 'revision', title: r.title, when: r.at.toLocaleDateString('fr-FR', { timeZone: PARIS, weekday: 'short', day: 'numeric', month: 'short' }) });

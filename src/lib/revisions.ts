@@ -13,7 +13,7 @@ export { questionPool };
 // Cepeda et al. 2006), les deux seules techniques notées « utilité élevée » par Dunlosky et al. 2013. Les intervalles qui
 // s'allongent (boîtes de Leitner) et le retour à 1 jour après un échec sont des conventions : les études ne montrent pas
 // qu'ils valent mieux que des intervalles égaux (Karpicke & Roediger 2007), et l'intervalle idéal n'est pas connu (Cepeda et al. 2008).
-//  - leçon finie → première révision le lendemain ;
+//  - leçon finie et exercices remis → première révision le lendemain de la remise ;
 //  - réussite (au moins 80 % de questions justes, soit 4 sur 5) → intervalle suivant : 1, 3, 7, 14, 30, 60 jours (en jours civils) ;
 //  - sinon → retour à 1 jour ;
 //  - jusqu'à 5 questions par cours, corrigées par la plateforme, prises dans les exercices et les points de contrôle (jamais

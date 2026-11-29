@@ -1,7 +1,7 @@
 import 'server-only';
 import { sql } from './db';
 import type { CourseDocument } from './course-format';
-import { MASTERY, reviewDelayDays } from './settings';
+import { MASTERY } from './settings';
 import { addPoints, logEvent } from './activity';
 import { noteEvaluation } from './review-targets';
 
@@ -62,9 +62,6 @@ export async function recomputeMastery(studentId: string, courseId: number, exac
   return mastery;
 }
 
-export function nextReviewDate(score: number) {
-  return new Date(Date.now() + reviewDelayDays(score) * 864e5);
-}
 
 // ───────── Parcours ─────────
 export type ParcoursItem = {
@@ -147,7 +144,7 @@ export async function gradeAttemptFinal(attemptId: string, scores: Record<string
       final_score = ${total}, graded_by = ${gradedBy}, graded_at = now()
     where e.id = ${attemptId} and e.status = 'submitted'
     returning e.student_id, e.course_id, e.attempt_no,
-      (select max(final_score) from eval_attempts o where o.student_id = e.student_id and o.course_id = e.course_id and o.status = 'graded' and o.id <> e.id) as best`;
+      (select max(final_score) from eval_attempts o where o.student_id = e.student_id and o.course_id = e.course_id and o.status = 'graded' and o.redo_at is null and o.id <> e.id) as best`;
   if (!a) return null;
   const prev = { best: a.best };
   // les révisions sont désormais espacées à partir de la fin de la leçon (src/lib/revisions.ts) : plus de date posée ici

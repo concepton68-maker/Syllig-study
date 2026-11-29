@@ -70,9 +70,3 @@ export const MASTERY = {
   evalMastered: 16,       // éval ≥ 16 au moins N jours après la leçon → maîtrisé
   masteredDelayDays: 3,
 };
-export function reviewDelayDays(score: number) {
-  if (score < 10) return 3;
-  if (score < 14) return 7;
-  if (score < 17) return 14;
-  return 30;
-}

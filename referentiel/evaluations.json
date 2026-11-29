@@ -10,10 +10,22 @@
       "source": "Décision du propriétaire (cadrage initial du socle).",
       "decidee": "22/11/2026, cadrage initial (socle v1)",
       "reglage": null,
-      "code": ["src/lib/evaluation.ts", "src/app/eleve/cours/[id]/evaluation/actions.ts"],
-      "ecrans": ["Élève › Cours › Évaluation"],
-      "test": { "fichier": "tests/e2e-parcours.mjs", "verifie": "évaluation passée après la leçon et les exercices" },
-      "liees": ["RM-PAR-001", "RM-PAR-008", "RM-EVA-002"],
+      "code": [
+        "src/lib/evaluation.ts",
+        "src/app/eleve/cours/[id]/evaluation/actions.ts"
+      ],
+      "ecrans": [
+        "Élève › Cours › Évaluation"
+      ],
+      "test": {
+        "fichier": "tests/e2e-parcours.mjs",
+        "verifie": "évaluation passée après la leçon et les exercices"
+      },
+      "liees": [
+        "RM-PAR-001",
+        "RM-PAR-008",
+        "RM-EVA-002"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -25,10 +37,21 @@
       "source": "Décision du propriétaire (cadrage initial du socle).",
       "decidee": "22/11/2026, cadrage initial (socle v1)",
       "reglage": null,
-      "code": ["src/app/eleve/cours/[id]/evaluation/actions.ts", "src/lib/course-format.ts"],
-      "ecrans": ["Élève › Cours › Évaluation"],
-      "test": { "fichier": "tests/e2e-eleve-scenarios.mjs", "verifie": "deuxième tentative : l'autre sujet" },
-      "liees": ["RM-PAR-007", "RM-CRS-002"],
+      "code": [
+        "src/app/eleve/cours/[id]/evaluation/actions.ts",
+        "src/lib/course-format.ts"
+      ],
+      "ecrans": [
+        "Élève › Cours › Évaluation"
+      ],
+      "test": {
+        "fichier": "tests/e2e-eleve-scenarios.mjs",
+        "verifie": "deuxième tentative : l'autre sujet"
+      },
+      "liees": [
+        "RM-PAR-007",
+        "RM-CRS-002"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -40,10 +63,23 @@
       "source": "Décision du propriétaire (cadrage initial du socle).",
       "decidee": "22/11/2026, cadrage initial (socle v1)",
       "reglage": "réglage de l'enfant : Réglages › Évaluations (accord avant chaque évaluation)",
-      "code": ["src/app/eleve/cours/[id]/evaluation/actions.ts", "src/app/parent/actions.ts", "src/lib/settings.ts"],
-      "ecrans": ["Élève › Cours › Évaluation", "Parent › À faire"],
-      "test": { "fichier": "tests/e2e-eleve-scenarios.mjs", "verifie": "demande envoyée au parent, puis évaluation autorisée" },
-      "liees": ["RM-EVA-001", "RM-AFF-006"],
+      "code": [
+        "src/app/eleve/cours/[id]/evaluation/actions.ts",
+        "src/app/parent/actions.ts",
+        "src/lib/settings.ts"
+      ],
+      "ecrans": [
+        "Élève › Cours › Évaluation",
+        "Parent › À faire"
+      ],
+      "test": {
+        "fichier": "tests/e2e-eleve-scenarios.mjs",
+        "verifie": "demande envoyée au parent, puis évaluation autorisée"
+      },
+      "liees": [
+        "RM-EVA-001",
+        "RM-AFF-006"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -55,10 +91,21 @@
       "source": "Décision du propriétaire (cadrage initial du socle).",
       "decidee": "22/11/2026, cadrage initial (socle v1)",
       "reglage": "durée : champ evaluation.duration_min du cours",
-      "code": ["src/app/eleve/cours/[id]/evaluation/actions.ts", "src/app/api/eval/[attempt]/route.ts"],
-      "ecrans": ["Élève › Cours › Évaluation"],
-      "test": { "fichier": "tests/e2e-eleve-scenarios.mjs", "verifie": "fin du temps : remise automatique" },
-      "liees": ["RM-EVA-005", "RM-EVA-006"],
+      "code": [
+        "src/app/eleve/cours/[id]/evaluation/actions.ts",
+        "src/app/api/eval/[attempt]/route.ts"
+      ],
+      "ecrans": [
+        "Élève › Cours › Évaluation"
+      ],
+      "test": {
+        "fichier": "tests/e2e-eleve-scenarios.mjs",
+        "verifie": "fin du temps : remise automatique"
+      },
+      "liees": [
+        "RM-EVA-005",
+        "RM-EVA-006"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -70,10 +117,22 @@
       "source": "Modèle du tiers-temps des aménagements d'examen ; base légale précise à confirmer (Code de l'éducation, article à confirmer). Valeur : choix du propriétaire.",
       "decidee": "26/11/2026, profil de l'enfant",
       "reglage": "réglage de l'enfant : Réglages › Profil scolaire (tiers-temps)",
-      "code": ["src/lib/settings.ts", "src/app/eleve/cours/[id]/evaluation/actions.ts"],
-      "ecrans": ["Parent › Enfant › Réglages › Profil scolaire", "Élève › Cours › Évaluation"],
-      "test": { "fichier": "tests/e2e-enfants.mjs", "verifie": "tiers-temps enregistré, durée de l'évaluation majorée d'un tiers" },
-      "liees": ["RM-EVA-004", "RM-DON-010"],
+      "code": [
+        "src/lib/settings.ts",
+        "src/app/eleve/cours/[id]/evaluation/actions.ts"
+      ],
+      "ecrans": [
+        "Parent › Enfant › Réglages › Profil scolaire",
+        "Élève › Cours › Évaluation"
+      ],
+      "test": {
+        "fichier": "tests/e2e-enfants.mjs",
+        "verifie": "tiers-temps enregistré, durée de l'évaluation majorée d'un tiers"
+      },
+      "liees": [
+        "RM-EVA-004",
+        "RM-DON-010"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -85,10 +144,22 @@
       "source": "Décision du propriétaire (cadrage initial du socle).",
       "decidee": "22/11/2026, cadrage initial (socle v1)",
       "reglage": "non réglable (constante GRACE_SECONDS = 30)",
-      "code": ["src/lib/evaluation.ts", "src/app/api/eval/[attempt]/route.ts"],
-      "ecrans": ["Élève › Cours › Évaluation", "Parent › Activité › Détail minute par minute"],
-      "test": { "fichier": "tests/e2e-eleve-scenarios.mjs", "verifie": "temps écoulé : la copie est remise automatiquement" },
-      "liees": ["RM-EVA-004", "RM-EVA-009"],
+      "code": [
+        "src/lib/evaluation.ts",
+        "src/app/api/eval/[attempt]/route.ts"
+      ],
+      "ecrans": [
+        "Élève › Cours › Évaluation",
+        "Parent › Activité › Détail minute par minute"
+      ],
+      "test": {
+        "fichier": "tests/e2e-eleve-scenarios.mjs",
+        "verifie": "temps écoulé : la copie est remise automatiquement"
+      },
+      "liees": [
+        "RM-EVA-004",
+        "RM-EVA-009"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -100,9 +171,19 @@
       "source": "Décision du propriétaire (recette de l'espace élève).",
       "decidee": "24/11/2026, recette de l'espace élève (v0.19)",
       "reglage": null,
-      "code": ["src/app/api/eval/[attempt]/route.ts", "src/app/eleve/cours/[id]/evaluation/actions.ts", "src/app/eleve/cours/[id]/exercices/actions.ts"],
-      "ecrans": ["Élève › Cours › Évaluation", "Élève › Cours › Exercices"],
-      "test": { "fichier": "tests/e2e-sauvegarde.mjs", "verifie": "rechargement, départ immédiat, « Refaire les exercices » : aucune réponse perdue" },
+      "code": [
+        "src/app/api/eval/[attempt]/route.ts",
+        "src/app/eleve/cours/[id]/evaluation/actions.ts",
+        "src/app/eleve/cours/[id]/exercices/actions.ts"
+      ],
+      "ecrans": [
+        "Élève › Cours › Évaluation",
+        "Élève › Cours › Exercices"
+      ],
+      "test": {
+        "fichier": "tests/e2e-sauvegarde.mjs",
+        "verifie": "rechargement, départ immédiat, « Refaire les exercices » : aucune réponse perdue"
+      },
       "liees": [],
       "couverture": "oui",
       "ecart": null
@@ -115,10 +196,24 @@
       "source": "Décision du propriétaire (cadrage initial ; IA branchée du 24/11/2026).",
       "decidee": "22/11/2026, cadrage initial ; 24/11/2026, IA branchée",
       "reglage": null,
-      "code": ["src/lib/evaluation.ts", "src/lib/progress.ts", "src/app/parent/copies/actions.ts"],
-      "ecrans": ["Parent › À faire", "Parent › Copies › une copie"],
-      "test": { "fichier": "tests/e2e-parcours.mjs", "verifie": "copie remise, corrigée et validée par le parent" },
-      "liees": ["RM-IA-012", "RM-EVA-010", "RM-EVA-011"],
+      "code": [
+        "src/lib/evaluation.ts",
+        "src/lib/progress.ts",
+        "src/app/parent/copies/actions.ts"
+      ],
+      "ecrans": [
+        "Parent › À faire",
+        "Parent › Copies › une copie"
+      ],
+      "test": {
+        "fichier": "tests/e2e-parcours.mjs",
+        "verifie": "copie remise, corrigée et validée par le parent"
+      },
+      "liees": [
+        "RM-IA-012",
+        "RM-EVA-010",
+        "RM-EVA-011"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -130,10 +225,24 @@
       "source": "Décision du propriétaire (« Mesurer ce qui est sûr », 25/11/2026).",
       "decidee": "22/11/2026, cadrage initial ; 25/11/2026, « Mesurer ce qui est sûr »",
       "reglage": null,
-      "code": ["src/app/api/eval/[attempt]/route.ts", "src/app/eleve/cours/[id]/evaluation/Runner.tsx", "src/lib/report.ts"],
-      "ecrans": ["Élève › Cours › Évaluation", "Parent › Copies › une copie", "Parent › Activité"],
-      "test": { "fichier": "tests/e2e-activite.mjs", "verifie": "copie avec 2 sorties de fenêtre affichée telle quelle" },
-      "liees": ["RM-IA-001", "RM-IA-003"],
+      "code": [
+        "src/app/api/eval/[attempt]/route.ts",
+        "src/app/eleve/cours/[id]/evaluation/Runner.tsx",
+        "src/lib/report.ts"
+      ],
+      "ecrans": [
+        "Élève › Cours › Évaluation",
+        "Parent › Copies › une copie",
+        "Parent › Activité"
+      ],
+      "test": {
+        "fichier": "tests/e2e-activite.mjs",
+        "verifie": "copie avec 2 sorties de fenêtre affichée telle quelle"
+      },
+      "liees": [
+        "RM-IA-001",
+        "RM-IA-003"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -145,10 +254,18 @@
       "source": "Décision du propriétaire.",
       "decidee": "22/11/2026, cadrage initial (socle v1)",
       "reglage": null,
-      "code": ["src/app/parent/copies/actions.ts"],
-      "ecrans": ["Parent › Copies › une copie", "Parent › Revoir ensemble"],
+      "code": [
+        "src/app/parent/copies/actions.ts"
+      ],
+      "ecrans": [
+        "Parent › Copies › une copie",
+        "Parent › Revoir ensemble"
+      ],
       "test": null,
-      "liees": ["RM-EVA-008", "RM-DON-012"],
+      "liees": [
+        "RM-EVA-008",
+        "RM-DON-012"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -160,12 +277,24 @@
       "source": "Décision du propriétaire (« Mesurer ce qui est sûr »).",
       "decidee": "29/11/2026, pause demandée par l'élève (déduction des pauses)",
       "reglage": null,
-      "code": ["src/lib/evaluation.ts", "src/lib/profile.ts"],
-      "ecrans": ["Parent › Copies › une copie", "Parent › Revoir ensemble"],
-      "test": { "fichier": "tests/e2e-pause-eleve.mjs", "verifie": "pauses sur la copie, échéance recalculée" },
-      "liees": ["RM-EVA-012", "RM-IA-002"],
-      "couverture": "partiel",
-      "ecart": "Le profil envoyé au bilan de l'IA (studentProfile, src/lib/profile.ts) calcule « temps accordé » et « temps utilisé » sans déduire les pauses (paused_seconds), contrairement à evalTimes : une copie avec une pause y paraît plus longue."
+      "code": [
+        "src/lib/evaluation.ts",
+        "src/lib/profile.ts"
+      ],
+      "ecrans": [
+        "Parent › Copies › une copie",
+        "Parent › Revoir ensemble"
+      ],
+      "test": {
+        "fichier": "tests/e2e-pause-eleve.mjs",
+        "verifie": "pauses sur la copie, échéance recalculée"
+      },
+      "liees": [
+        "RM-EVA-012",
+        "RM-IA-002"
+      ],
+      "couverture": "oui",
+      "ecart": null
     },
     {
       "id": "RM-EVA-012",
@@ -175,10 +304,23 @@
       "source": "Décision du propriétaire.",
       "decidee": "29/11/2026, maquette validée (migration 027)",
       "reglage": "réglage de l'enfant : Réglages › Évaluations (pause permise pendant une évaluation)",
-      "code": ["src/app/api/activity/route.ts", "src/components/ActivityTracker.tsx", "src/lib/settings.ts"],
-      "ecrans": ["Élève › Cours › Évaluation", "Parent › Copies › une copie"],
-      "test": { "fichier": "tests/e2e-pause-eleve.mjs", "verifie": "en évaluation, questions cachées et échéance recalculée ; refus si le parent l'interdit" },
-      "liees": ["RM-TPS-007", "RM-EVA-011"],
+      "code": [
+        "src/app/api/activity/route.ts",
+        "src/components/ActivityTracker.tsx",
+        "src/lib/settings.ts"
+      ],
+      "ecrans": [
+        "Élève › Cours › Évaluation",
+        "Parent › Copies › une copie"
+      ],
+      "test": {
+        "fichier": "tests/e2e-pause-eleve.mjs",
+        "verifie": "en évaluation, questions cachées et échéance recalculée ; refus si le parent l'interdit"
+      },
+      "liees": [
+        "RM-TPS-007",
+        "RM-EVA-011"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -190,10 +332,20 @@
       "source": "Convention scolaire française (note sur 20), choix du propriétaire.",
       "decidee": "22/11/2026, format syllig-course/1",
       "reglage": "non réglable (total_points = 20 dans le format)",
-      "code": ["src/lib/course-format.ts"],
-      "ecrans": ["Contenu › Importer", "Élève › Cours › Évaluation"],
-      "test": { "fichier": "tests/e2e-cours-complet.mjs", "verifie": "parcours complet : 20/20 attendu" },
-      "liees": ["RM-CRS-002"],
+      "code": [
+        "src/lib/course-format.ts"
+      ],
+      "ecrans": [
+        "Contenu › Importer",
+        "Élève › Cours › Évaluation"
+      ],
+      "test": {
+        "fichier": "tests/e2e-cours-complet.mjs",
+        "verifie": "parcours complet : 20/20 attendu"
+      },
+      "liees": [
+        "RM-CRS-002"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -205,10 +357,22 @@
       "source": "Décision du propriétaire (cas vérifiés à la main).",
       "decidee": "22/11/2026, cadrage initial ; précisée le 25/11/2026 (recette)",
       "reglage": "tolérance : champ tolerance de la question",
-      "code": ["src/lib/course-format.ts"],
-      "ecrans": ["Élève › Cours › Exercices", "Élève › Cours › Évaluation", "Élève › Révision"],
-      "test": { "fichier": "tests/unit-correction.ts", "verifie": "signes, exposants, mots composés, nombres, réponses sans chiffre" },
-      "liees": ["RM-EVA-008", "RM-CRS-008"],
+      "code": [
+        "src/lib/course-format.ts"
+      ],
+      "ecrans": [
+        "Élève › Cours › Exercices",
+        "Élève › Cours › Évaluation",
+        "Élève › Révision"
+      ],
+      "test": {
+        "fichier": "tests/unit-correction.ts",
+        "verifie": "signes, exposants, mots composés, nombres, réponses sans chiffre"
+      },
+      "liees": [
+        "RM-EVA-008",
+        "RM-CRS-008"
+      ],
       "couverture": "oui",
       "ecart": null
     }

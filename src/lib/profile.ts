@@ -2,6 +2,7 @@ import 'server-only';
 import { sql } from './db';
 import { evalQuestions, type CourseDocument, type Question } from './course-format';
 import { versionById } from './progress';
+import { evalTimes } from './evaluation';
 
 // Profil d'apprentissage d'un élève : uniquement des faits mesurés par la plateforme (temps de travail, points de contrôle,
 // exercices, évaluations). Ils sont montrés tels quels au parent et servent de base au bilan de l'IA.
@@ -53,8 +54,8 @@ export async function studentProfile(studentId: string): Promise<Profile> {
     from checkpoint_answers where student_id = ${studentId} group by course_id, part_index`;
   const attempts = await sql<{ id: string; course_id: number; version_id: string; variant: number; attempt_no: number; status: string; final_score: string | null;
     started_at: Date | null; submitted_at: Date | null; deadline_at: Date | null; answers: Record<string, string>; scores: Record<string, number> | null;
-    auto_scores: Record<string, number> | null; focus_losses: number; late: boolean }[]>`
-    select id, course_id, version_id, variant, attempt_no, status, final_score, started_at, submitted_at, deadline_at, answers, scores, auto_scores, focus_losses, late
+    auto_scores: Record<string, number> | null; focus_losses: number; late: boolean; paused_seconds: number | null }[]>`
+    select id, course_id, version_id, variant, attempt_no, status, final_score, started_at, submitted_at, deadline_at, answers, scores, auto_scores, focus_losses, late, paused_seconds
     from eval_attempts where student_id = ${studentId} and status in ('submitted', 'graded') order by submitted_at`;
   const [g] = await sql<{ sessions: number; days: number; active: number }[]>`
     select count(*)::int as sessions, count(distinct (started_at at time zone 'Europe/Paris')::date)::int as days, coalesce(sum(active_seconds), 0)::int as active
@@ -72,8 +73,9 @@ export async function studentProfile(studentId: string): Promise<Profile> {
       const pts = a.scores ?? a.auto_scores ?? {};
       const blank = qs.filter(q => !(a.answers?.[q.id] ?? '').trim()).length;
       // durée réellement accordée (tiers-temps compris) : échéance du serveur − début ; à défaut, durée prévue
-      const allowed = a.deadline_at && a.started_at ? Math.round((a.deadline_at.getTime() - a.started_at.getTime()) / 60000) : doc.evaluation.duration_min;
-      const used = a.started_at && a.submitted_at ? Math.max(1, Math.round((a.submitted_at.getTime() - a.started_at.getTime()) / 60000)) : null;
+      // pauses demandées retirées (même calcul que la copie : evalTimes)
+      const t = evalTimes({ ...a, paused_seconds: a.paused_seconds ?? 0 }, doc.evaluation.duration_min);
+      const allowed = t.allowed, used = t.used;
       evals.push({
         attempt_no: a.attempt_no, status: a.status, score: a.final_score === null ? null : Number(a.final_score),
         allowed_min: allowed, used_min: used, blank_ratio: qs.length ? Math.round((blank / qs.length) * 100) / 100 : 0,

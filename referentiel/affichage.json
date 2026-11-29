@@ -10,10 +10,16 @@
       "source": "Décision du propriétaire.",
       "decidee": "22/11/2026, cadrage initial (socle v1)",
       "reglage": null,
-      "code": ["src/components/Layout.tsx"],
-      "ecrans": ["Toutes les pages"],
+      "code": [
+        "src/components/Layout.tsx"
+      ],
+      "ecrans": [
+        "Toutes les pages"
+      ],
       "test": null,
-      "liees": ["RM-AFF-002"],
+      "liees": [
+        "RM-AFF-002"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -25,10 +31,23 @@
       "source": "Décision du propriétaire.",
       "decidee": "28/11/2026, décision du propriétaire",
       "reglage": null,
-      "code": ["src/components/Tabs.tsx", "src/app/parent/bilan/TabFromHash.tsx"],
-      "ecrans": ["Parent › Bilan", "Contenu › Connecteur Claude", "Contenu › Comptes", "Contenu › Règles"],
-      "test": { "fichier": "tests/e2e-regles.mjs", "verifie": "un onglet par domaine dans le référentiel" },
-      "liees": ["RM-AFF-003"],
+      "code": [
+        "src/components/Tabs.tsx",
+        "src/app/parent/bilan/TabFromHash.tsx"
+      ],
+      "ecrans": [
+        "Parent › Bilan",
+        "Contenu › Connecteur Claude",
+        "Contenu › Comptes",
+        "Contenu › Règles"
+      ],
+      "test": {
+        "fichier": "tests/e2e-regles.mjs",
+        "verifie": "un onglet par domaine dans le référentiel"
+      },
+      "liees": [
+        "RM-AFF-003"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -40,27 +59,46 @@
       "source": "Décision du propriétaire.",
       "decidee": "29/11/2026, décision du propriétaire",
       "reglage": null,
-      "code": ["src/components/RowMenu.tsx", "src/components/Tabs.tsx", "src/components/Bulk.tsx"],
-      "ecrans": ["Contenu › Programmes", "Contenu › Comptes", "Contenu › IA", "Contenu › Règles"],
+      "code": [
+        "src/components/RowMenu.tsx",
+        "src/components/Tabs.tsx",
+        "src/components/Bulk.tsx"
+      ],
+      "ecrans": [
+        "Contenu › Programmes",
+        "Contenu › Comptes",
+        "Contenu › IA",
+        "Contenu › Règles"
+      ],
       "test": null,
-      "liees": ["RM-AFF-002", "RM-AFF-006"],
+      "liees": [
+        "RM-AFF-002",
+        "RM-AFF-006"
+      ],
       "couverture": "partiel",
       "ecart": "Appliqué aux écrans simplifiés le 29/11/2026 (Programmes, Comptes, IA) ; les autres écrans n'ont pas tous été repris (ex. le journal du connecteur Claude affiche date, outil et détail sur une ligne qui se replie)."
     },
     {
       "id": "RM-AFF-004",
       "titre": "Jamais de fenêtre native du navigateur",
-      "enonce": "Ni window.confirm, ni alert, ni bulle title du navigateur : les confirmations passent par la fenêtre de l'application (askConfirm, confirmSubmit, ConfirmButton), les infobulles par data-tip, les bulles des champs par FieldHints.",
+      "enonce": "Ni window.confirm, ni alert, ni bulle title du navigateur : les confirmations passent par la fenêtre de l'application (askConfirm, confirmSubmit, ConfirmButton), les infobulles par data-tip, les bulles des champs par FieldHints. Avant l'hydratation, la demande attend la fenêtre de l'application (2 s au plus), sinon elle est refusée.",
       "fondement": "choix",
       "source": "Décision du propriétaire (Firefox peut bloquer les fenêtres natives).",
       "decidee": "24/11/2026 (v0.25)",
       "reglage": null,
-      "code": ["src/components/Dialog.tsx", "src/components/ConfirmButton.tsx"],
-      "ecrans": ["Toutes les pages"],
+      "code": [
+        "src/components/Dialog.tsx",
+        "src/components/ConfirmButton.tsx"
+      ],
+      "ecrans": [
+        "Toutes les pages"
+      ],
       "test": null,
-      "liees": ["RM-AFF-003"],
-      "couverture": "partiel",
-      "ecart": "Dialog.tsx garde window.confirm en secours si la fenêtre de l'application n'est pas montée."
+      "liees": [
+        "RM-AFF-003"
+      ],
+      "couverture": "oui",
+      "ecart": null
     },
     {
       "id": "RM-AFF-005",
@@ -70,9 +108,19 @@
       "source": "Décision du propriétaire.",
       "decidee": "22/11/2026 (migration 004) ; thème par défaut selon fille / garçon le 26/11/2026",
       "reglage": "réglage de l'enfant : Réglages › Thème (l'élève peut aussi le changer)",
-      "code": ["src/lib/settings.ts", "src/app/parent/enfants/actions.ts"],
-      "ecrans": ["Élève › tout l'espace", "Parent › Enfant › Réglages › Thème", "Élève › Thème"],
-      "test": { "fichier": "tests/e2e-enfants.mjs", "verifie": "thème garçon par défaut" },
+      "code": [
+        "src/lib/settings.ts",
+        "src/app/parent/enfants/actions.ts"
+      ],
+      "ecrans": [
+        "Élève › tout l'espace",
+        "Parent › Enfant › Réglages › Thème",
+        "Élève › Thème"
+      ],
+      "test": {
+        "fichier": "tests/e2e-enfants.mjs",
+        "verifie": "thème garçon par défaut"
+      },
       "liees": [],
       "couverture": "oui",
       "ecart": null
@@ -85,10 +133,22 @@
       "source": "Décision du propriétaire.",
       "decidee": "22/11/2026, cadrage initial (règle du propriétaire)",
       "reglage": null,
-      "code": ["src/components/Bulk.tsx"],
-      "ecrans": ["Parent › À faire", "Contenu › Catalogue", "Contenu › Comptes", "Contenu › Connecteur Claude"],
-      "test": { "fichier": "tests/e2e-actions-groupees.mjs", "verifie": "publier plusieurs brouillons, réordonner plusieurs cours, réinitialiser plusieurs cours" },
-      "liees": ["RM-AFF-003"],
+      "code": [
+        "src/components/Bulk.tsx"
+      ],
+      "ecrans": [
+        "Parent › À faire",
+        "Contenu › Catalogue",
+        "Contenu › Comptes",
+        "Contenu › Connecteur Claude"
+      ],
+      "test": {
+        "fichier": "tests/e2e-actions-groupees.mjs",
+        "verifie": "publier plusieurs brouillons, réordonner plusieurs cours, réinitialiser plusieurs cours"
+      },
+      "liees": [
+        "RM-AFF-003"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -100,10 +160,20 @@
       "source": "Décision du propriétaire.",
       "decidee": "26/11/2026, décision du propriétaire",
       "reglage": null,
-      "code": ["src/components/Shell.tsx", "src/app/contenu/layout.tsx", "src/app/parent/layout.tsx", "src/app/api/version/route.ts"],
-      "ecrans": ["Contenu › tout l'espace", "Parent (compte administrateur)"],
+      "code": [
+        "src/components/Shell.tsx",
+        "src/app/contenu/layout.tsx",
+        "src/app/parent/layout.tsx",
+        "src/app/api/version/route.ts"
+      ],
+      "ecrans": [
+        "Contenu › tout l'espace",
+        "Parent (compte administrateur)"
+      ],
       "test": null,
-      "liees": ["RM-AFF-008"],
+      "liees": [
+        "RM-AFF-008"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -115,10 +185,16 @@
       "source": "Décision du propriétaire.",
       "decidee": "22/11/2026, règle du propriétaire",
       "reglage": null,
-      "code": ["VERSION", "CHANGELOG.md"],
+      "code": [
+        "VERSION",
+        "CHANGELOG.md"
+      ],
       "ecrans": [],
       "test": null,
-      "liees": ["RM-AFF-007", "RM-AFF-009"],
+      "liees": [
+        "RM-AFF-007",
+        "RM-AFF-009"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -130,10 +206,15 @@
       "source": "Décision du propriétaire.",
       "decidee": "28/11/2026, mise en ligne automatique",
       "reglage": null,
-      "code": ["deploy/auto-update.sh", "deploy/install.sh"],
+      "code": [
+        "deploy/auto-update.sh",
+        "deploy/install.sh"
+      ],
       "ecrans": [],
       "test": null,
-      "liees": ["RM-AFF-008"],
+      "liees": [
+        "RM-AFF-008"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -145,10 +226,17 @@
       "source": "Décision du propriétaire.",
       "decidee": "24/11/2026 (v0.20)",
       "reglage": null,
-      "code": ["src/components/DeployGuard.tsx", "src/lib/stale-build.ts"],
-      "ecrans": ["Toutes les pages"],
+      "code": [
+        "src/components/DeployGuard.tsx",
+        "src/lib/stale-build.ts"
+      ],
+      "ecrans": [
+        "Toutes les pages"
+      ],
       "test": null,
-      "liees": ["RM-AFF-009"],
+      "liees": [
+        "RM-AFF-009"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -160,10 +248,21 @@
       "source": "Décision du propriétaire.",
       "decidee": "29/11/2026, demande du propriétaire (référentiel des règles métier)",
       "reglage": null,
-      "code": ["src/lib/rules.ts", "src/app/contenu/regles/page.tsx", "src/app/contenu/regles/[id]/page.tsx"],
-      "ecrans": ["Contenu › Règles"],
-      "test": { "fichier": "tests/unit-regles.ts", "verifie": "format, numéros uniques, chemins du code et des tests, règles liées" },
-      "liees": ["RM-AFF-006"],
+      "code": [
+        "src/lib/rules.ts",
+        "src/app/contenu/regles/page.tsx",
+        "src/app/contenu/regles/[id]/page.tsx"
+      ],
+      "ecrans": [
+        "Contenu › Règles"
+      ],
+      "test": {
+        "fichier": "tests/unit-regles.ts",
+        "verifie": "format, numéros uniques, chemins du code et des tests, règles liées"
+      },
+      "liees": [
+        "RM-AFF-006"
+      ],
       "couverture": "oui",
       "ecart": null
     }

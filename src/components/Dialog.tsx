@@ -17,8 +17,10 @@ let show: ((p: Pending) => void) | null = null;
 
 export function askConfirm(opts: ConfirmOptions): Promise<boolean> {
   return new Promise(resolve => {
-    if (show) show({ ...opts, resolve });
-    else resolve(window.confirm([opts.title, typeof opts.message === 'string' ? opts.message : ''].filter(Boolean).join('\n\n')));   // secours
+    // l'hôte est dans la mise en page racine ; juste avant l'hydratation il peut manquer : on l'attend (2 s au plus), jamais window.confirm
+    let n = 0;
+    const tryShow = () => { if (show) show({ ...opts, resolve }); else if (++n > 40) resolve(false); else setTimeout(tryShow, 50); };
+    tryShow();
   });
 }
 

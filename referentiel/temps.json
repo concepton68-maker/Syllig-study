@@ -10,10 +10,24 @@
       "source": "Décision du propriétaire.",
       "decidee": "26/11/2026, décision du propriétaire (migration 019)",
       "reglage": "réglage de l'enfant : Réglages › Temps de travail (pause après 5, 10 ou 15 min sans geste)",
-      "code": ["src/components/ActivityTracker.tsx", "src/app/api/activity/route.ts"],
-      "ecrans": ["Élève › toutes les pages de travail", "Parent › En direct", "Parent › Activité"],
-      "test": { "fichier": "tests/e2e-pause.mjs", "verifie": "brouillon et réflexion comptent ; le temps s'arrête après 10 min sans rien toucher" },
-      "liees": ["RM-TPS-002", "RM-TPS-003", "RM-TPS-004"],
+      "code": [
+        "src/components/ActivityTracker.tsx",
+        "src/app/api/activity/route.ts"
+      ],
+      "ecrans": [
+        "Élève › toutes les pages de travail",
+        "Parent › En direct",
+        "Parent › Activité"
+      ],
+      "test": {
+        "fichier": "tests/e2e-pause.mjs",
+        "verifie": "brouillon et réflexion comptent ; le temps s'arrête après 10 min sans rien toucher"
+      },
+      "liees": [
+        "RM-TPS-002",
+        "RM-TPS-003",
+        "RM-TPS-004"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -25,10 +39,20 @@
       "source": "Décision du propriétaire.",
       "decidee": "26/11/2026, décision du propriétaire (migration 019)",
       "reglage": "réglage de l'enfant : Réglages › Temps de travail",
-      "code": ["src/lib/settings.ts", "src/app/parent/enfants/[id]/RulesForm.tsx"],
-      "ecrans": ["Parent › Enfant › Réglages › Temps de travail"],
-      "test": { "fichier": "tests/e2e-pause.mjs", "verifie": "réglable : 5, 10 ou 15 min" },
-      "liees": ["RM-TPS-001"],
+      "code": [
+        "src/lib/settings.ts",
+        "src/app/parent/enfants/[id]/RulesForm.tsx"
+      ],
+      "ecrans": [
+        "Parent › Enfant › Réglages › Temps de travail"
+      ],
+      "test": {
+        "fichier": "tests/e2e-pause.mjs",
+        "verifie": "réglable : 5, 10 ou 15 min"
+      },
+      "liees": [
+        "RM-TPS-001"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -40,10 +64,22 @@
       "source": "Décision du propriétaire.",
       "decidee": "25/11/2026, signaux d'activité (migration 015)",
       "reglage": "non réglable (constante MAX_GAP = 30 s)",
-      "code": ["src/app/api/activity/route.ts", "src/components/ActivityTracker.tsx"],
-      "ecrans": ["Élève › barre du jour", "Parent › En direct"],
-      "test": { "fichier": "tests/e2e-suivi.mjs", "verifie": "l'élève travaille, fait une pause, s'en va ; le parent le voit" },
-      "liees": ["RM-TPS-001", "RM-TPS-010"],
+      "code": [
+        "src/app/api/activity/route.ts",
+        "src/components/ActivityTracker.tsx"
+      ],
+      "ecrans": [
+        "Élève › barre du jour",
+        "Parent › En direct"
+      ],
+      "test": {
+        "fichier": "tests/e2e-suivi.mjs",
+        "verifie": "l'élève travaille, fait une pause, s'en va ; le parent le voit"
+      },
+      "liees": [
+        "RM-TPS-001",
+        "RM-TPS-010"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -55,10 +91,21 @@
       "source": "Décision du propriétaire.",
       "decidee": "26/11/2026, décision du propriétaire",
       "reglage": "délai : réglage de l'enfant ; compte à rebours non réglable (constante COUNTDOWN = 60 s)",
-      "code": ["src/components/ActivityTracker.tsx", "src/app/api/activity/route.ts"],
-      "ecrans": ["Élève › toutes les pages de travail sauf l'évaluation", "Parent › Activité › Détail minute par minute"],
-      "test": { "fichier": "tests/e2e-pause.mjs", "verifie": "« Tu es là ? », compte à rebours, séance fermée, temps arrêté au dernier geste" },
-      "liees": ["RM-TPS-001"],
+      "code": [
+        "src/components/ActivityTracker.tsx",
+        "src/app/api/activity/route.ts"
+      ],
+      "ecrans": [
+        "Élève › toutes les pages de travail sauf l'évaluation",
+        "Parent › Activité › Détail minute par minute"
+      ],
+      "test": {
+        "fichier": "tests/e2e-pause.mjs",
+        "verifie": "« Tu es là ? », compte à rebours, séance fermée, temps arrêté au dernier geste"
+      },
+      "liees": [
+        "RM-TPS-001"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -70,10 +117,20 @@
       "source": "Décision du propriétaire (« Mesurer ce qui est sûr »).",
       "decidee": "26/11/2026, décision du propriétaire (migration 021)",
       "reglage": null,
-      "code": ["src/app/api/activity/route.ts", "src/app/parent/journal/detail/page.tsx"],
-      "ecrans": ["Parent › Activité › Détail minute par minute"],
-      "test": { "fichier": "tests/e2e-pause.mjs", "verifie": "temps et rythme d'une séance" },
-      "liees": ["RM-IA-003"],
+      "code": [
+        "src/app/api/activity/route.ts",
+        "src/app/parent/journal/detail/page.tsx"
+      ],
+      "ecrans": [
+        "Parent › Activité › Détail minute par minute"
+      ],
+      "test": {
+        "fichier": "tests/e2e-pause.mjs",
+        "verifie": "temps et rythme d'une séance"
+      },
+      "liees": [
+        "RM-IA-003"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -85,10 +142,25 @@
       "source": "Décision du propriétaire.",
       "decidee": "25/11/2026, « Travail et résultats »",
       "reglage": "non réglable (constante WORK_DAY_S = 600)",
-      "code": ["src/lib/stats.ts", "src/lib/engagement.ts", "src/lib/goal.ts", "src/lib/trajectory.ts"],
-      "ecrans": ["Élève › Aujourd'hui", "Parent › Bilan › Chiffres", "Parent › Activité"],
-      "test": { "fichier": "tests/e2e-serieux.mjs", "verifie": "jours travaillés comptés par jour (et non par séance)" },
-      "liees": ["RM-TPS-008", "RM-IA-002"],
+      "code": [
+        "src/lib/stats.ts",
+        "src/lib/engagement.ts",
+        "src/lib/goal.ts",
+        "src/lib/trajectory.ts"
+      ],
+      "ecrans": [
+        "Élève › Aujourd'hui",
+        "Parent › Bilan › Chiffres",
+        "Parent › Activité"
+      ],
+      "test": {
+        "fichier": "tests/e2e-serieux.mjs",
+        "verifie": "jours travaillés comptés par jour (et non par séance)"
+      },
+      "liees": [
+        "RM-TPS-008",
+        "RM-IA-002"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -100,10 +172,24 @@
       "source": "Décision du propriétaire.",
       "decidee": "29/11/2026, maquette validée (migration 027)",
       "reglage": null,
-      "code": ["src/app/api/activity/route.ts", "src/components/ActivityTracker.tsx", "src/lib/pauses.ts"],
-      "ecrans": ["Élève › toutes les pages de travail", "Parent › Activité", "Parent › En direct"],
-      "test": { "fichier": "tests/e2e-pause-eleve.mjs", "verifie": "bouton « Pause » avec une raison, page masquée, temps non compté, « Reprendre »" },
-      "liees": ["RM-EVA-012", "RM-TPS-011"],
+      "code": [
+        "src/app/api/activity/route.ts",
+        "src/components/ActivityTracker.tsx",
+        "src/lib/pauses.ts"
+      ],
+      "ecrans": [
+        "Élève › toutes les pages de travail",
+        "Parent › Activité",
+        "Parent › En direct"
+      ],
+      "test": {
+        "fichier": "tests/e2e-pause-eleve.mjs",
+        "verifie": "bouton « Pause » avec une raison, page masquée, temps non compté, « Reprendre »"
+      },
+      "liees": [
+        "RM-EVA-012",
+        "RM-TPS-011"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -115,10 +201,24 @@
       "source": "Décision du propriétaire.",
       "decidee": "27/11/2026, maquette validée",
       "reglage": "réglage de l'enfant : Réglages › Temps de travail (objectif)",
-      "code": ["src/lib/goal.ts", "src/components/GoalCard.tsx", "src/app/parent/enfants/[id]/actions.ts"],
-      "ecrans": ["Élève › Aujourd'hui", "Parent › Enfant › Réglages › Temps de travail", "Parent › Activité"],
-      "test": { "fichier": "tests/e2e-objectif.mjs", "verifie": "objectif par jour ou par semaine, anneau du jour, barre pendant le travail" },
-      "liees": ["RM-TPS-006", "RM-TPS-009"],
+      "code": [
+        "src/lib/goal.ts",
+        "src/components/GoalCard.tsx",
+        "src/app/parent/enfants/[id]/actions.ts"
+      ],
+      "ecrans": [
+        "Élève › Aujourd'hui",
+        "Parent › Enfant › Réglages › Temps de travail",
+        "Parent › Activité"
+      ],
+      "test": {
+        "fichier": "tests/e2e-objectif.mjs",
+        "verifie": "objectif par jour ou par semaine, anneau du jour, barre pendant le travail"
+      },
+      "liees": [
+        "RM-TPS-006",
+        "RM-TPS-009"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -130,10 +230,22 @@
       "source": "Décision du propriétaire.",
       "decidee": "27/11/2026, maquette validée",
       "reglage": null,
-      "code": ["src/components/ActivityTracker.tsx", "src/lib/goal.ts"],
-      "ecrans": ["Élève › Cours › Leçon", "Élève › Cours › Exercices", "Élève › Révision du jour"],
-      "test": { "fichier": "tests/e2e-objectif.mjs", "verifie": "barre pendant le travail" },
-      "liees": ["RM-TPS-008"],
+      "code": [
+        "src/components/ActivityTracker.tsx",
+        "src/lib/goal.ts"
+      ],
+      "ecrans": [
+        "Élève › Cours › Leçon",
+        "Élève › Cours › Exercices",
+        "Élève › Révision du jour"
+      ],
+      "test": {
+        "fichier": "tests/e2e-objectif.mjs",
+        "verifie": "barre pendant le travail"
+      },
+      "liees": [
+        "RM-TPS-008"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -145,10 +257,20 @@
       "source": "Décision du propriétaire (maquette du 26/11/2026).",
       "decidee": "26/11/2026, maquette validée",
       "reglage": "non réglable (constante ONLINE_S = 45 ; intervalle de 10 s)",
-      "code": ["src/lib/live.ts", "src/app/parent/suivi/LiveBoard.tsx"],
-      "ecrans": ["Parent › En direct"],
-      "test": { "fichier": "tests/e2e-suivi.mjs", "verifie": "le parent voit le travail, la pause et le départ sans recharger la page" },
-      "liees": ["RM-TPS-003"],
+      "code": [
+        "src/lib/live.ts",
+        "src/app/parent/suivi/LiveBoard.tsx"
+      ],
+      "ecrans": [
+        "Parent › En direct"
+      ],
+      "test": {
+        "fichier": "tests/e2e-suivi.mjs",
+        "verifie": "le parent voit le travail, la pause et le départ sans recharger la page"
+      },
+      "liees": [
+        "RM-TPS-003"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -160,10 +282,21 @@
       "source": "Décision du propriétaire.",
       "decidee": "29/11/2026, maquette validée",
       "reglage": null,
-      "code": ["src/lib/live.ts", "src/components/DayChart.tsx"],
-      "ecrans": ["Parent › Activité", "Parent › En direct"],
-      "test": { "fichier": "tests/e2e-pause-eleve.mjs", "verifie": "temps de la journée pointable (Activité et En direct)" },
-      "liees": ["RM-TPS-007"],
+      "code": [
+        "src/lib/live.ts",
+        "src/components/DayChart.tsx"
+      ],
+      "ecrans": [
+        "Parent › Activité",
+        "Parent › En direct"
+      ],
+      "test": {
+        "fichier": "tests/e2e-pause-eleve.mjs",
+        "verifie": "temps de la journée pointable (Activité et En direct)"
+      },
+      "liees": [
+        "RM-TPS-007"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -175,12 +308,27 @@
       "source": "Décision du propriétaire.",
       "decidee": "27/11/2026, demande du propriétaire",
       "reglage": null,
-      "code": ["src/lib/duration.ts", "src/lib/week.ts", "src/lib/weekly.ts", "src/app/parent/journal/detail/page.tsx"],
-      "ecrans": ["Parent › Activité", "Parent › En direct", "Parent › Bilan", "Parent › Messages"],
-      "test": { "fichier": "tests/e2e-activite.mjs", "verifie": "3 chiffres de la semaine, valeurs calculées à la main" },
-      "liees": ["RM-TPS-006"],
-      "couverture": "partiel",
-      "ecart": "Le détail minute par minute (src/app/parent/journal/detail/page.tsx) importe hm de src/lib/stats.ts, qui écrit « 12 min » ou « 1 h 05 » (arrondi), au lieu de duree (HH:MM) de src/lib/duration.ts."
+      "code": [
+        "src/lib/duration.ts",
+        "src/lib/week.ts",
+        "src/lib/weekly.ts",
+        "src/app/parent/journal/detail/page.tsx"
+      ],
+      "ecrans": [
+        "Parent › Activité",
+        "Parent › En direct",
+        "Parent › Bilan",
+        "Parent › Messages"
+      ],
+      "test": {
+        "fichier": "tests/e2e-activite.mjs",
+        "verifie": "3 chiffres de la semaine, valeurs calculées à la main"
+      },
+      "liees": [
+        "RM-TPS-006"
+      ],
+      "couverture": "oui",
+      "ecart": null
     },
     {
       "id": "RM-TPS-013",
@@ -190,10 +338,21 @@
       "source": "Décision du propriétaire (« Mesurer ce qui est sûr »).",
       "decidee": "26/11/2026, décision du propriétaire",
       "reglage": null,
-      "code": ["src/lib/time-rule.ts", "src/lib/trajectory.ts"],
-      "ecrans": ["Parent › Bilan › Temps et révisions"],
-      "test": { "fichier": "tests/e2e-trajectoire.mjs", "verifie": "comparaison 4 semaines / 4 semaines sur des valeurs exactes" },
-      "liees": ["RM-TPS-001", "RM-IA-005"],
+      "code": [
+        "src/lib/time-rule.ts",
+        "src/lib/trajectory.ts"
+      ],
+      "ecrans": [
+        "Parent › Bilan › Temps et révisions"
+      ],
+      "test": {
+        "fichier": "tests/e2e-trajectoire.mjs",
+        "verifie": "comparaison 4 semaines / 4 semaines sur des valeurs exactes"
+      },
+      "liees": [
+        "RM-TPS-001",
+        "RM-IA-005"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -205,10 +364,24 @@
       "source": "Décision du propriétaire.",
       "decidee": "26/11/2026, Activité de la semaine (maquette validée)",
       "reglage": null,
-      "code": ["src/lib/week.ts", "src/lib/goal.ts", "src/lib/trajectory.ts", "src/lib/weekly.ts"],
-      "ecrans": ["Parent › Activité", "Parent › Bilan", "Élève › Aujourd'hui"],
-      "test": { "fichier": "tests/e2e-trajectoire.mjs", "verifie": "aucune heure perdue aux changements d'heure" },
-      "liees": ["RM-TPS-006"],
+      "code": [
+        "src/lib/week.ts",
+        "src/lib/goal.ts",
+        "src/lib/trajectory.ts",
+        "src/lib/weekly.ts"
+      ],
+      "ecrans": [
+        "Parent › Activité",
+        "Parent › Bilan",
+        "Élève › Aujourd'hui"
+      ],
+      "test": {
+        "fichier": "tests/e2e-trajectoire.mjs",
+        "verifie": "aucune heure perdue aux changements d'heure"
+      },
+      "liees": [
+        "RM-TPS-006"
+      ],
       "couverture": "oui",
       "ecart": null
     }

@@ -755,3 +755,10 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 ## 0.87 — 29/11/2026
 - Circuit : marche aussi avec un Claude qui a l’ancienne liste d’outils du connecteur (lire_cours donne la mission de relecture ou de correction ; le relecteur peut déposer la version corrigée, relue ensuite par un autre agent ; terminer_tache = rien à corriger).
 - Formules : un bloc écrit sur plusieurs lignes s’affiche ligne par ligne.
+
+## 0.88 — 29/11/2026
+- Référentiel des règles métier (Contenu › Règles, maquette validée le 29/11/2026) : 160 règles en 10 domaines, chacune avec son fondement (loi, science, choix du propriétaire), l’endroit du code qui l’applique, son test et l’écart éventuel ; vérifié à chaque mise en ligne.
+- Révisions ciblées : une question ratée (ou liée à une erreur d’évaluation par sa compétence) revient à 1, 3 puis 7 jours jusqu’à deux réussites de suite, en tête de la révision du jour.
+- Petit entraînement : une compétence ratée 2 fois en 14 jours → 5 questions tout de suite, sans note.
+- Bilan › Compétences (parent) : par compétence, bonnes réponses au premier essai sur 60 jours, « réussie » à partir de 80 % sur au moins 5 réponses.
+- Écarts corrigés : copie « à refaire » exclue de la note précédente et des points de progrès ; pauses retirées des temps envoyés au bilan ; ancien rappel de révision retiré (et « à venir » de l’Activité lit les vraies échéances) ; durées en HH:MM dans le détail minute par minute ; purge des données toutes les 30 minutes ; plus aucun recours à la fenêtre du navigateur pour confirmer.

@@ -10,10 +10,21 @@
       "source": "RGPD, chapitre V (transferts hors de l'Union européenne, articles 44 et suivants) ; le choix de n'admettre que l'UE par défaut est une décision du propriétaire du 24/11/2026.",
       "decidee": "24/11/2026, IA branchée (migration 011)",
       "reglage": "Contenu › IA (dérogation « hors Union européenne », allow_non_eu)",
-      "code": ["src/lib/ai.ts"],
-      "ecrans": ["Contenu › IA", "/confidentialite"],
-      "test": { "fichier": "tests/e2e-ia-correction.mjs", "verifie": "règle « données d'élèves en Europe »" },
-      "liees": ["RM-IA-013", "RM-DON-008"],
+      "code": [
+        "src/lib/ai.ts"
+      ],
+      "ecrans": [
+        "Contenu › IA",
+        "/confidentialite"
+      ],
+      "test": {
+        "fichier": "tests/e2e-ia-correction.mjs",
+        "verifie": "règle « données d'élèves en Europe »"
+      },
+      "liees": [
+        "RM-IA-013",
+        "RM-DON-008"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -25,10 +36,25 @@
       "source": "RGPD art. 6 (licéité) et art. 8 (consentement du titulaire de l'autorité parentale pour un mineur ; seuil de 15 ans en France fixé par la loi Informatique et Libertés, article à confirmer) ; Code civil art. 371-1 (autorité parentale).",
       "decidee": "24/11/2026, IA branchée (migration 011)",
       "reglage": "réglage de l'enfant : Parent › Bilan › Confidentialité et IA",
-      "code": ["src/lib/settings.ts", "src/lib/ai.ts", "src/lib/report.ts", "src/lib/automation.ts", "src/app/parent/bilan/actions.ts"],
-      "ecrans": ["Parent › Bilan › Confidentialité"],
-      "test": { "fichier": "tests/e2e-ia-correction.mjs", "verifie": "consentement du parent : sans accord, rien n'est envoyé" },
-      "liees": ["RM-IA-004", "RM-IA-010", "RM-IA-012"],
+      "code": [
+        "src/lib/settings.ts",
+        "src/lib/ai.ts",
+        "src/lib/report.ts",
+        "src/lib/automation.ts",
+        "src/app/parent/bilan/actions.ts"
+      ],
+      "ecrans": [
+        "Parent › Bilan › Confidentialité"
+      ],
+      "test": {
+        "fichier": "tests/e2e-ia-correction.mjs",
+        "verifie": "consentement du parent : sans accord, rien n'est envoyé"
+      },
+      "liees": [
+        "RM-IA-004",
+        "RM-IA-010",
+        "RM-IA-012"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -40,10 +66,23 @@
       "source": "RGPD art. 5, paragraphe 1, c) (minimisation des données).",
       "decidee": "24/11/2026, IA branchée",
       "reglage": null,
-      "code": ["src/lib/redact.ts", "src/lib/corrections.ts", "src/lib/report.ts"],
-      "ecrans": ["/confidentialite", "Parent › Bilan › Confidentialité"],
-      "test": { "fichier": "tests/e2e-ia-correction.mjs", "verifie": "nettoyage des réponses (ni nom ni coordonnées)" },
-      "liees": ["RM-DON-010", "RM-DON-009"],
+      "code": [
+        "src/lib/redact.ts",
+        "src/lib/corrections.ts",
+        "src/lib/report.ts"
+      ],
+      "ecrans": [
+        "/confidentialite",
+        "Parent › Bilan › Confidentialité"
+      ],
+      "test": {
+        "fichier": "tests/e2e-ia-correction.mjs",
+        "verifie": "nettoyage des réponses (ni nom ni coordonnées)"
+      },
+      "liees": [
+        "RM-DON-010",
+        "RM-DON-009"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -55,27 +94,46 @@
       "source": "RGPD art. 5, paragraphe 2 (responsabilité, capacité à démontrer) et art. 15 (droit d'accès) ; forme du journal : décision du propriétaire.",
       "decidee": "24/11/2026, IA branchée (migration 011)",
       "reglage": null,
-      "code": ["src/lib/ai.ts", "src/app/parent/bilan/page.tsx"],
-      "ecrans": ["Parent › Bilan › Confidentialité"],
-      "test": { "fichier": "tests/e2e-ia-correction.mjs", "verifie": "journal des envois" },
-      "liees": ["RM-DON-005"],
+      "code": [
+        "src/lib/ai.ts",
+        "src/app/parent/bilan/page.tsx"
+      ],
+      "ecrans": [
+        "Parent › Bilan › Confidentialité"
+      ],
+      "test": {
+        "fichier": "tests/e2e-ia-correction.mjs",
+        "verifie": "journal des envois"
+      },
+      "liees": [
+        "RM-DON-005"
+      ],
       "couverture": "oui",
       "ecart": null
     },
     {
       "id": "RM-DON-005",
       "titre": "Purge après la durée de conservation",
-      "enonce": "Le journal des envois à l'IA, les bilans et les tests de positionnement terminés sont effacés après la durée de conservation réglée par l'administrateur : 6 mois, 1 an ou 2 ans (180, 365 ou 730 jours ; 365 par défaut ; le calcul borne toute valeur entre 30 et 3 650 jours). La page /confidentialite annonce la durée choisie. La purge tourne après chaque appel à l'IA.",
+      "enonce": "Le journal des envois à l'IA, les bilans et les tests de positionnement terminés sont effacés après la durée de conservation réglée par l'administrateur : 6 mois, 1 an ou 2 ans (180, 365 ou 730 jours ; 365 par défaut ; le calcul borne toute valeur entre 30 et 3 650 jours). La page /confidentialite annonce la durée choisie. La purge tourne après chaque appel à l'IA. La purge passe aussi toutes les 30 minutes avec les automatismes.",
       "fondement": "loi",
       "source": "RGPD art. 5, paragraphe 1, e) (limitation de la conservation) ; durées : décision du propriétaire.",
       "decidee": "24/11/2026, IA branchée",
       "reglage": "Contenu › IA (durée de conservation, retention_days)",
-      "code": ["src/lib/ai.ts"],
-      "ecrans": ["Contenu › IA", "/confidentialite"],
+      "code": [
+        "src/lib/ai.ts",
+        "src/lib/automation.ts"
+      ],
+      "ecrans": [
+        "Contenu › IA",
+        "/confidentialite"
+      ],
       "test": null,
-      "liees": ["RM-DON-004", "RM-DON-006"],
-      "couverture": "partiel",
-      "ecart": "La purge n'est lancée qu'après un appel à l'IA (correction, bilan) : sans aucun nouvel envoi, les données expirées restent en base. Aucun test ne la vérifie."
+      "liees": [
+        "RM-DON-004",
+        "RM-DON-006"
+      ],
+      "couverture": "oui",
+      "ecart": null
     },
     {
       "id": "RM-DON-006",
@@ -85,10 +143,20 @@
       "source": "RGPD art. 5, paragraphe 1, c) et e) (minimisation, limitation de la conservation) ; 90 jours : décision du propriétaire.",
       "decidee": "25/11/2026, signaux d'activité (migration 015)",
       "reglage": "non réglable (90 jours écrits dans le code)",
-      "code": ["src/lib/automation.ts", "src/lib/ai.ts", "src/app/api/activity/route.ts"],
-      "ecrans": ["Parent › En direct", "/confidentialite"],
+      "code": [
+        "src/lib/automation.ts",
+        "src/lib/ai.ts",
+        "src/app/api/activity/route.ts"
+      ],
+      "ecrans": [
+        "Parent › En direct",
+        "/confidentialite"
+      ],
       "test": null,
-      "liees": ["RM-DON-005", "RM-TPS-003"],
+      "liees": [
+        "RM-DON-005",
+        "RM-TPS-003"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -100,10 +168,18 @@
       "source": "RGPD art. 12 à 14 (information des personnes).",
       "decidee": "24/11/2026, IA branchée",
       "reglage": null,
-      "code": ["src/app/confidentialite/page.tsx", "src/lib/ai.ts"],
-      "ecrans": ["/confidentialite"],
+      "code": [
+        "src/app/confidentialite/page.tsx",
+        "src/lib/ai.ts"
+      ],
+      "ecrans": [
+        "/confidentialite"
+      ],
       "test": null,
-      "liees": ["RM-DON-001", "RM-IA-013"],
+      "liees": [
+        "RM-DON-001",
+        "RM-IA-013"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -115,10 +191,24 @@
       "source": "RGPD art. 5, paragraphe 1, c) (minimisation) et chapitre V (Anthropic est hors UE) ; décision du propriétaire du 29/11/2026.",
       "decidee": "29/11/2026, décision du propriétaire",
       "reglage": "Contenu › IA (fournisseur « Claude (connecteur) »)",
-      "code": ["src/lib/ai.ts", "src/lib/mcp-tools.ts", "src/app/api/mcp/route.ts"],
-      "ecrans": ["Contenu › IA", "Contenu › Connecteur Claude"],
-      "test": { "fichier": "tests/e2e-mcp.mjs", "verifie": "outils limités au catalogue, à la consigne et au dépôt de cours" },
-      "liees": ["RM-DON-001", "RM-CRS-012", "RM-CPT-008"],
+      "code": [
+        "src/lib/ai.ts",
+        "src/lib/mcp-tools.ts",
+        "src/app/api/mcp/route.ts"
+      ],
+      "ecrans": [
+        "Contenu › IA",
+        "Contenu › Connecteur Claude"
+      ],
+      "test": {
+        "fichier": "tests/e2e-mcp.mjs",
+        "verifie": "outils limités au catalogue, à la consigne et au dépôt de cours"
+      },
+      "liees": [
+        "RM-DON-001",
+        "RM-CRS-012",
+        "RM-CPT-008"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -130,10 +220,25 @@
       "source": "RGPD art. 5, paragraphe 1, c) (minimisation) ; décision du propriétaire du 29/11/2026.",
       "decidee": "29/11/2026, maquette validée (migration 028)",
       "reglage": null,
-      "code": ["src/lib/scratch.ts", "src/components/Scratchpad.tsx", "src/lib/corrections.ts", "src/lib/report.ts"],
-      "ecrans": ["Élève › Cours › Évaluation", "Parent › Copies › une copie", "Parent › Revoir ensemble"],
-      "test": { "fichier": "tests/e2e-maths.mjs", "verifie": "brouillon enregistré, visible du parent sur la copie et dans « Revoir ensemble »" },
-      "liees": ["RM-DON-003", "RM-IA-014"],
+      "code": [
+        "src/lib/scratch.ts",
+        "src/components/Scratchpad.tsx",
+        "src/lib/corrections.ts",
+        "src/lib/report.ts"
+      ],
+      "ecrans": [
+        "Élève › Cours › Évaluation",
+        "Parent › Copies › une copie",
+        "Parent › Revoir ensemble"
+      ],
+      "test": {
+        "fichier": "tests/e2e-maths.mjs",
+        "verifie": "brouillon enregistré, visible du parent sur la copie et dans « Revoir ensemble »"
+      },
+      "liees": [
+        "RM-DON-003",
+        "RM-IA-014"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -145,10 +250,22 @@
       "source": "RGPD art. 5, paragraphe 1, c) (minimisation).",
       "decidee": "26/11/2026, profil de l'enfant",
       "reglage": "fiche de l'enfant : Réglages › Profil scolaire",
-      "code": ["src/lib/settings.ts", "src/lib/child-profile.ts", "src/lib/report.ts"],
-      "ecrans": ["Parent › Enfant › Réglages › Profil scolaire"],
-      "test": { "fichier": "tests/e2e-enfants.mjs", "verifie": "profil enregistré et modifiable dans la fiche" },
-      "liees": ["RM-PAR-016", "RM-EVA-005"],
+      "code": [
+        "src/lib/settings.ts",
+        "src/lib/child-profile.ts",
+        "src/lib/report.ts"
+      ],
+      "ecrans": [
+        "Parent › Enfant › Réglages › Profil scolaire"
+      ],
+      "test": {
+        "fichier": "tests/e2e-enfants.mjs",
+        "verifie": "profil enregistré et modifiable dans la fiche"
+      },
+      "liees": [
+        "RM-PAR-016",
+        "RM-EVA-005"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -160,10 +277,22 @@
       "source": "RGPD chapitre V (transferts) et art. 32 (sécurité) ; désabonnement en un clic : choix du propriétaire.",
       "decidee": "27/11/2026, maquette validée (migration 022)",
       "reglage": "Contenu › E-mails",
-      "code": ["src/lib/mailer.ts", "src/lib/weekly.ts", "src/app/contenu/emails/page.tsx"],
-      "ecrans": ["Contenu › E-mails", "/desabonnement"],
-      "test": { "fichier": "tests/e2e-message.mjs", "verifie": "envoi par SMTP local, lien de désabonnement" },
-      "liees": ["RM-IA-016"],
+      "code": [
+        "src/lib/mailer.ts",
+        "src/lib/weekly.ts",
+        "src/app/contenu/emails/page.tsx"
+      ],
+      "ecrans": [
+        "Contenu › E-mails",
+        "/desabonnement"
+      ],
+      "test": {
+        "fichier": "tests/e2e-message.mjs",
+        "verifie": "envoi par SMTP local, lien de désabonnement"
+      },
+      "liees": [
+        "RM-IA-016"
+      ],
       "couverture": "partiel",
       "ecart": "Le caractère européen du service d'envoi n'est que conseillé à l'écran (Brevo, Scaleway) : le code accepte n'importe quel serveur SMTP, sans vérifier sa localisation."
     },
@@ -175,10 +304,22 @@
       "source": "Décision du propriétaire (cadrage initial) ; le droit à l'effacement relève de l'art. 17 du RGPD.",
       "decidee": "22/11/2026, cadrage initial (socle v1)",
       "reglage": null,
-      "code": ["src/lib/activity.ts", "db/migrations/001_init.sql", "src/lib/reset.ts"],
-      "ecrans": ["Parent › Activité › Détail minute par minute"],
-      "test": { "fichier": "tests/e2e-activite.mjs", "verifie": "détail minute par minute, une ligne par événement" },
-      "liees": ["RM-PAR-015", "RM-EVA-010"],
+      "code": [
+        "src/lib/activity.ts",
+        "db/migrations/001_init.sql",
+        "src/lib/reset.ts"
+      ],
+      "ecrans": [
+        "Parent › Activité › Détail minute par minute"
+      ],
+      "test": {
+        "fichier": "tests/e2e-activite.mjs",
+        "verifie": "détail minute par minute, une ligne par événement"
+      },
+      "liees": [
+        "RM-PAR-015",
+        "RM-EVA-010"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -190,10 +331,21 @@
       "source": "RGPD art. 32 (sécurité du traitement).",
       "decidee": "24/11/2026, IA branchée ; 22/11/2026 pour les comptes",
       "reglage": null,
-      "code": ["src/lib/ai.ts", "src/lib/mailer.ts", "src/lib/auth.ts", "src/lib/password.ts", "src/lib/oauth.ts"],
-      "ecrans": ["Contenu › IA", "Contenu › E-mails"],
+      "code": [
+        "src/lib/ai.ts",
+        "src/lib/mailer.ts",
+        "src/lib/auth.ts",
+        "src/lib/password.ts",
+        "src/lib/oauth.ts"
+      ],
+      "ecrans": [
+        "Contenu › IA",
+        "Contenu › E-mails"
+      ],
       "test": null,
-      "liees": ["RM-CPT-002"],
+      "liees": [
+        "RM-CPT-002"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -205,10 +357,16 @@
       "source": "RGPD art. 5, paragraphe 1, f) (confidentialité) et art. 32.",
       "decidee": "22/11/2026, cadrage initial (socle v1)",
       "reglage": null,
-      "code": ["src/lib/access.ts"],
-      "ecrans": ["Parent › tout l'espace"],
+      "code": [
+        "src/lib/access.ts"
+      ],
+      "ecrans": [
+        "Parent › tout l'espace"
+      ],
       "test": null,
-      "liees": ["RM-CPT-001"],
+      "liees": [
+        "RM-CPT-001"
+      ],
       "couverture": "oui",
       "ecart": null
     }

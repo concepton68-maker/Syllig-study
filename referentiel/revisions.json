@@ -10,10 +10,21 @@
       "source": "Effet de test (Roediger & Karpicke 2006 ; méta-analyse Adesope et al. 2017) et espacement (méta-analyse Cepeda et al. 2006), les deux seules techniques notées « utilité élevée » par Dunlosky et al. 2013.",
       "decidee": "26/11/2026, maquette validée (migration 020)",
       "reglage": null,
-      "code": ["src/lib/revisions.ts"],
-      "ecrans": ["Élève › Révision du jour", "Parent › Bilan › Temps et révisions"],
-      "test": { "fichier": "tests/e2e-revisions.mjs", "verifie": "exercices remis → révision le lendemain" },
-      "liees": ["RM-REV-002", "RM-REV-003"],
+      "code": [
+        "src/lib/revisions.ts"
+      ],
+      "ecrans": [
+        "Élève › Révision du jour",
+        "Parent › Bilan › Temps et révisions"
+      ],
+      "test": {
+        "fichier": "tests/e2e-revisions.mjs",
+        "verifie": "exercices remis → révision le lendemain"
+      },
+      "liees": [
+        "RM-REV-002",
+        "RM-REV-003"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -25,12 +36,23 @@
       "source": "Convention des boîtes de Leitner : les intervalles qui s'allongent ne sont pas prouvés meilleurs que des intervalles égaux (Karpicke & Roediger 2007) et l'intervalle idéal n'est pas connu (Cepeda et al. 2008).",
       "decidee": "26/11/2026, maquette validée",
       "reglage": "non réglable (constante INTERVALS)",
-      "code": ["src/lib/revisions.ts"],
-      "ecrans": ["Élève › Révision du jour", "Parent › Bilan › Temps et révisions"],
-      "test": { "fichier": "tests/e2e-revisions.mjs", "verifie": "réussite → intervalle suivant (1, 3, 7, 14, 30, 60 j)" },
-      "liees": ["RM-REV-001", "RM-REV-003"],
-      "couverture": "partiel",
-      "ecart": "Le commentaire d'en-tête de src/lib/revisions.ts dit « leçon finie → première révision le lendemain », mais le code (ensureSchedule) attend que la leçon ET les exercices soient faits, et part du plus tardif des deux. Le test et la maquette suivent le code."
+      "code": [
+        "src/lib/revisions.ts"
+      ],
+      "ecrans": [
+        "Élève › Révision du jour",
+        "Parent › Bilan › Temps et révisions"
+      ],
+      "test": {
+        "fichier": "tests/e2e-revisions.mjs",
+        "verifie": "réussite → intervalle suivant (1, 3, 7, 14, 30, 60 j)"
+      },
+      "liees": [
+        "RM-REV-001",
+        "RM-REV-003"
+      ],
+      "couverture": "oui",
+      "ecart": null
     },
     {
       "id": "RM-REV-003",
@@ -40,10 +62,20 @@
       "source": "Convention des boîtes de Leitner ; le retour à 1 jour après un échec et le seuil idéal ne sont pas établis (Karpicke & Roediger 2007 ; Cepeda et al. 2008).",
       "decidee": "26/11/2026, maquette validée",
       "reglage": "non réglable (fonction passes, 80 %)",
-      "code": ["src/lib/revisions.ts"],
-      "ecrans": ["Élève › Révision du jour", "Parent › Bilan › Temps et révisions"],
-      "test": { "fichier": "tests/e2e-revisions.mjs", "verifie": "réussite (≥ 4/5) → intervalle suivant ; échec → 1 jour" },
-      "liees": ["RM-REV-002"],
+      "code": [
+        "src/lib/revisions.ts"
+      ],
+      "ecrans": [
+        "Élève › Révision du jour",
+        "Parent › Bilan › Temps et révisions"
+      ],
+      "test": {
+        "fichier": "tests/e2e-revisions.mjs",
+        "verifie": "réussite (≥ 4/5) → intervalle suivant ; échec → 1 jour"
+      },
+      "liees": [
+        "RM-REV-002"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -55,10 +87,20 @@
       "source": "Décision du propriétaire (maquette du 26/11/2026).",
       "decidee": "26/11/2026, maquette validée",
       "reglage": "non réglable (constante PER_COURSE = 5)",
-      "code": ["src/lib/revisions.ts"],
-      "ecrans": ["Élève › Révision du jour"],
-      "test": { "fichier": "tests/e2e-revisions.mjs", "verifie": "jusqu'à 5 questions par cours (exercices et points de contrôle), corrigées par la plateforme" },
-      "liees": ["RM-REV-005", "RM-EVA-014"],
+      "code": [
+        "src/lib/revisions.ts"
+      ],
+      "ecrans": [
+        "Élève › Révision du jour"
+      ],
+      "test": {
+        "fichier": "tests/e2e-revisions.mjs",
+        "verifie": "jusqu'à 5 questions par cours (exercices et points de contrôle), corrigées par la plateforme"
+      },
+      "liees": [
+        "RM-REV-005",
+        "RM-EVA-014"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -70,10 +112,20 @@
       "source": "Décision du propriétaire (maquette du 26/11/2026).",
       "decidee": "26/11/2026, maquette validée",
       "reglage": null,
-      "code": ["src/lib/revisions.ts"],
-      "ecrans": ["Élève › Révision du jour", "Élève › Cours › M'entraîner"],
-      "test": { "fichier": "tests/e2e-entrainement.mjs", "verifie": "nouvelles questions au tour suivant" },
-      "liees": ["RM-REV-004"],
+      "code": [
+        "src/lib/revisions.ts"
+      ],
+      "ecrans": [
+        "Élève › Révision du jour",
+        "Élève › Cours › M'entraîner"
+      ],
+      "test": {
+        "fichier": "tests/e2e-entrainement.mjs",
+        "verifie": "nouvelles questions au tour suivant"
+      },
+      "liees": [
+        "RM-REV-004"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -85,10 +137,19 @@
       "source": "Décision du propriétaire (maquette du 26/11/2026).",
       "decidee": "26/11/2026, maquette validée",
       "reglage": "non réglable (constante MAX_COURSES = 2)",
-      "code": ["src/lib/revisions.ts"],
-      "ecrans": ["Élève › Révision du jour"],
-      "test": { "fichier": "tests/e2e-revisions.mjs", "verifie": "au plus 2 cours" },
-      "liees": ["RM-REV-002"],
+      "code": [
+        "src/lib/revisions.ts"
+      ],
+      "ecrans": [
+        "Élève › Révision du jour"
+      ],
+      "test": {
+        "fichier": "tests/e2e-revisions.mjs",
+        "verifie": "au plus 2 cours"
+      },
+      "liees": [
+        "RM-REV-002"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -100,10 +161,16 @@
       "source": "Décision du propriétaire.",
       "decidee": "26/11/2026, maquette validée",
       "reglage": null,
-      "code": ["src/lib/revisions.ts"],
-      "ecrans": ["Élève › Révision du jour"],
+      "code": [
+        "src/lib/revisions.ts"
+      ],
+      "ecrans": [
+        "Élève › Révision du jour"
+      ],
       "test": null,
-      "liees": ["RM-REV-004"],
+      "liees": [
+        "RM-REV-004"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -115,10 +182,22 @@
       "source": "Décision du propriétaire (maquette du 27/11/2026).",
       "decidee": "27/11/2026, maquette validée (migration 023)",
       "reglage": null,
-      "code": ["src/lib/revisions.ts", "src/app/eleve/cours/[id]/page.tsx"],
-      "ecrans": ["Élève › Cours › M'entraîner", "Parent › Activité"],
-      "test": { "fichier": "tests/e2e-entrainement.mjs", "verifie": "note et calendrier des révisions inchangés, ligne « entraînement (sans note) »" },
-      "liees": ["RM-REV-005", "RM-REV-001"],
+      "code": [
+        "src/lib/revisions.ts",
+        "src/app/eleve/cours/[id]/page.tsx"
+      ],
+      "ecrans": [
+        "Élève › Cours › M'entraîner",
+        "Parent › Activité"
+      ],
+      "test": {
+        "fichier": "tests/e2e-entrainement.mjs",
+        "verifie": "note et calendrier des révisions inchangés, ligne « entraînement (sans note) »"
+      },
+      "liees": [
+        "RM-REV-005",
+        "RM-REV-001"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -130,27 +209,42 @@
       "source": "Décision du propriétaire (« Mesurer ce qui est sûr » ; maquette du 26/11/2026).",
       "decidee": "26/11/2026, maquette validée",
       "reglage": null,
-      "code": ["src/lib/revisions.ts", "src/components/RevisionsCard.tsx"],
-      "ecrans": ["Parent › Bilan › Temps et révisions"],
-      "test": { "fichier": "tests/e2e-revisions.mjs", "verifie": "valeurs attendues calculées à la main" },
-      "liees": ["RM-IA-001"],
+      "code": [
+        "src/lib/revisions.ts",
+        "src/components/RevisionsCard.tsx"
+      ],
+      "ecrans": [
+        "Parent › Bilan › Temps et révisions"
+      ],
+      "test": {
+        "fichier": "tests/e2e-revisions.mjs",
+        "verifie": "valeurs attendues calculées à la main"
+      },
+      "liees": [
+        "RM-IA-001"
+      ],
       "couverture": "oui",
       "ecart": null
     },
     {
       "id": "RM-REV-010",
       "titre": "Ancien rappel de révision selon la note (retiré)",
-      "enonce": "Règle d'origine : une révision était proposée 3, 7, 14 ou 30 jours après une évaluation, selon la note (moins de 10, moins de 14, moins de 17, au-delà). Remplacée le 26/11/2026 par les révisions espacées (RM-REV-002).",
+      "enonce": "Règle d'origine : une révision était proposée 3, 7, 14 ou 30 jours après une évaluation, selon la note (moins de 10, moins de 14, moins de 17, au-delà). Remplacée le 26/11/2026 par les révisions espacées (RM-REV-002). Code retiré le 29/11/2026 (dates périmées effacées par la migration 032).",
       "fondement": "choix",
       "source": "Décision du propriétaire (cadrage initial), remplacée le 26/11/2026.",
       "decidee": "22/11/2026, cadrage initial ; retirée le 26/11/2026",
       "reglage": null,
-      "code": ["src/lib/settings.ts", "src/lib/progress.ts"],
+      "code": [
+        "src/lib/settings.ts",
+        "src/lib/progress.ts"
+      ],
       "ecrans": [],
       "test": null,
-      "liees": ["RM-REV-002"],
+      "liees": [
+        "RM-REV-002"
+      ],
       "couverture": "non",
-      "ecart": "Règle retirée, mais du code reste : reviewDelayDays (src/lib/settings.ts) et nextReviewDate (src/lib/progress.ts) ne sont plus appelés ; validateExercises remet encore course_progress.next_review_at à vide et écrit « revision_faite » au journal si une ancienne date était due."
+      "ecart": "Règle retirée le 26/11/2026 (remplacée par RM-REV-001 à 006) ; plus aucun code ne l'applique."
     }
   ]
 }

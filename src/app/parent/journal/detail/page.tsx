@@ -1,6 +1,5 @@
 import { sql } from '@/lib/db';
 import { requireParent } from '@/lib/access';
-import { hm } from '@/lib/stats';
 import { PageTitle } from '@/components/Shell';
 import { ChildPicker } from '@/components/ChildPicker';
 import { Screen } from '@/components/Layout';
@@ -103,7 +102,7 @@ export default async function Journal({ searchParams }: { searchParams: Promise<
           <details key={d} open={i === 0} className="card" data-day={d}>
             <summary className="cursor-pointer flex flex-wrap justify-between gap-x-4 gap-y-1 items-baseline">
               <strong className="text-[15px]">{dayTitle(d)}</strong>
-              <span className="text-sm muted">{min ? `${hm(min * 60)} de travail` : 'pas de travail'}{rythm !== null ? ` · rythme ${rythm} %` : ''} · {ev.length} événement{ev.length > 1 ? 's' : ''}</span>
+              <span className="text-sm muted">{min ? `${duree(min)} de travail` : 'pas de travail'}{rythm !== null ? ` · rythme ${rythm} %` : ''} · {ev.length} événement{ev.length > 1 ? 's' : ''}</span>
             </summary>
             <ol className="list-none m-0 mt-3 p-0 flex flex-col text-sm">
               {ev.map(e => (

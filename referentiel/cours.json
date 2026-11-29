@@ -10,10 +10,22 @@
       "source": "Décision du propriétaire (cadrage initial).",
       "decidee": "22/11/2026, cadrage initial (socle v1)",
       "reglage": null,
-      "code": ["src/lib/course-format.ts", "src/lib/prompt-builder.ts"],
-      "ecrans": ["Contenu › Format", "Contenu › Importer"],
-      "test": { "fichier": "tests/e2e-parcours.mjs", "verifie": "import d'un cours au format, puis publication" },
-      "liees": ["RM-CRS-002", "RM-COMP-001"],
+      "code": [
+        "src/lib/course-format.ts",
+        "src/lib/prompt-builder.ts"
+      ],
+      "ecrans": [
+        "Contenu › Format",
+        "Contenu › Importer"
+      ],
+      "test": {
+        "fichier": "tests/e2e-parcours.mjs",
+        "verifie": "import d'un cours au format, puis publication"
+      },
+      "liees": [
+        "RM-CRS-002",
+        "RM-COMP-001"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -25,10 +37,22 @@
       "source": "Décision du propriétaire.",
       "decidee": "22/11/2026, cadrage initial (socle v1)",
       "reglage": null,
-      "code": ["src/lib/course-format.ts"],
-      "ecrans": ["Contenu › Importer", "Contenu › Connecteur Claude"],
-      "test": { "fichier": "tests/e2e-mcp.mjs", "verifie": "refus du validateur sur un dépôt invalide" },
-      "liees": ["RM-CRS-001", "RM-EVA-013", "RM-CRS-003"],
+      "code": [
+        "src/lib/course-format.ts"
+      ],
+      "ecrans": [
+        "Contenu › Importer",
+        "Contenu › Connecteur Claude"
+      ],
+      "test": {
+        "fichier": "tests/e2e-mcp.mjs",
+        "verifie": "refus du validateur sur un dépôt invalide"
+      },
+      "liees": [
+        "RM-CRS-001",
+        "RM-EVA-013",
+        "RM-CRS-003"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -40,10 +64,20 @@
       "source": "Décision du propriétaire.",
       "decidee": "22/11/2026, cadrage initial (socle v1)",
       "reglage": null,
-      "code": ["src/lib/course-format.ts", "src/app/eleve/cours/[id]/lecon/state.ts"],
-      "ecrans": ["Élève › Cours › Leçon"],
-      "test": { "fichier": "tests/e2e-eleve-scenarios.mjs", "verifie": "reprise d'une leçon, variante du point de contrôle" },
-      "liees": ["RM-PAR-004"],
+      "code": [
+        "src/lib/course-format.ts",
+        "src/app/eleve/cours/[id]/lecon/state.ts"
+      ],
+      "ecrans": [
+        "Élève › Cours › Leçon"
+      ],
+      "test": {
+        "fichier": "tests/e2e-eleve-scenarios.mjs",
+        "verifie": "reprise d'une leçon, variante du point de contrôle"
+      },
+      "liees": [
+        "RM-PAR-004"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -55,10 +89,21 @@
       "source": "Décision du propriétaire.",
       "decidee": "22/11/2026, cadrage initial (socle v1)",
       "reglage": null,
-      "code": ["src/lib/import-course.ts"],
-      "ecrans": ["Contenu › Importer", "Contenu › À relire"],
-      "test": { "fichier": "tests/e2e-cours-manuel.mjs", "verifie": "Importer → À relire → Publier" },
-      "liees": ["RM-CRS-005", "RM-CRS-009"],
+      "code": [
+        "src/lib/import-course.ts"
+      ],
+      "ecrans": [
+        "Contenu › Importer",
+        "Contenu › À relire"
+      ],
+      "test": {
+        "fichier": "tests/e2e-cours-manuel.mjs",
+        "verifie": "Importer → À relire → Publier"
+      },
+      "liees": [
+        "RM-CRS-005",
+        "RM-CRS-009"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -70,10 +115,22 @@
       "source": "Décision du propriétaire.",
       "decidee": "22/11/2026, cadrage initial (socle v1) ; retour arrière le 29/11/2026",
       "reglage": null,
-      "code": ["src/lib/import-course.ts", "src/lib/pipeline.ts"],
-      "ecrans": ["Contenu › À relire", "Contenu › Catalogue › un cours"],
-      "test": { "fichier": "tests/e2e-cours-lot.mjs", "verifie": "publication aussitôt sur demande, l'ancienne version archivée" },
-      "liees": ["RM-CRS-004", "RM-CRS-014"],
+      "code": [
+        "src/lib/import-course.ts",
+        "src/lib/pipeline.ts"
+      ],
+      "ecrans": [
+        "Contenu › À relire",
+        "Contenu › Catalogue › un cours"
+      ],
+      "test": {
+        "fichier": "tests/e2e-cours-lot.mjs",
+        "verifie": "publication aussitôt sur demande, l'ancienne version archivée"
+      },
+      "liees": [
+        "RM-CRS-004",
+        "RM-CRS-014"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -85,10 +142,19 @@
       "source": "Décision du propriétaire.",
       "decidee": "22/11/2026, cadrage initial (socle v1)",
       "reglage": "contenu : content/<niveau>/cours/",
-      "code": ["scripts/seed.mjs"],
-      "ecrans": ["Contenu › Catalogue"],
-      "test": { "fichier": "tests/e2e-cours-complet.mjs", "verifie": "cours de la bibliothèque publiés, parcours complet 20/20" },
-      "liees": ["RM-CRS-015"],
+      "code": [
+        "scripts/seed.mjs"
+      ],
+      "ecrans": [
+        "Contenu › Catalogue"
+      ],
+      "test": {
+        "fichier": "tests/e2e-cours-complet.mjs",
+        "verifie": "cours de la bibliothèque publiés, parcours complet 20/20"
+      },
+      "liees": [
+        "RM-CRS-015"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -100,10 +166,22 @@
       "source": "Décision du propriétaire.",
       "decidee": "28/11/2026, demande du propriétaire",
       "reglage": "non réglable (constante SVG_MAX = 60 000)",
-      "code": ["src/lib/course-format.ts", "src/components/Figure.tsx", "src/lib/prompt-builder.ts"],
-      "ecrans": ["Élève › Cours › Leçon", "Contenu › Catalogue › un cours"],
-      "test": { "fichier": "tests/e2e-schemas.mjs", "verifie": "figure affichée en image ; SVG piégé refusé à l'import" },
-      "liees": ["RM-CRS-002"],
+      "code": [
+        "src/lib/course-format.ts",
+        "src/components/Figure.tsx",
+        "src/lib/prompt-builder.ts"
+      ],
+      "ecrans": [
+        "Élève › Cours › Leçon",
+        "Contenu › Catalogue › un cours"
+      ],
+      "test": {
+        "fichier": "tests/e2e-schemas.mjs",
+        "verifie": "figure affichée en image ; SVG piégé refusé à l'import"
+      },
+      "liees": [
+        "RM-CRS-002"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -115,27 +193,54 @@
       "source": "Décision du propriétaire.",
       "decidee": "29/11/2026, maquette validée",
       "reglage": null,
-      "code": ["src/lib/math-text.ts", "src/components/MathText.tsx", "src/components/MathAnswer.tsx", "src/lib/prompt-builder.ts"],
-      "ecrans": ["Élève › Cours", "Parent › Copies › une copie"],
-      "test": { "fichier": "tests/unit-math.ts", "verifie": "écriture au clavier → LaTeX, dates et unités exclues" },
-      "liees": ["RM-EVA-014"],
+      "code": [
+        "src/lib/math-text.ts",
+        "src/components/MathText.tsx",
+        "src/components/MathAnswer.tsx",
+        "src/lib/prompt-builder.ts"
+      ],
+      "ecrans": [
+        "Élève › Cours",
+        "Parent › Copies › une copie"
+      ],
+      "test": {
+        "fichier": "tests/unit-math.ts",
+        "verifie": "écriture au clavier → LaTeX, dates et unités exclues"
+      },
+      "liees": [
+        "RM-EVA-014"
+      ],
       "couverture": "oui",
       "ecart": null
     },
     {
       "id": "RM-CRS-009",
-      "titre": "Cours rédigés ou corrigés par l'IA : toujours en brouillon « À relire »",
-      "enonce": "Un cours rédigé par l'IA (tâche « cours », aucune donnée d'élève) ou corrigé après une relecture (tâche « relecture ») arrive en brouillon « À relire », jamais publié seul. La rédaction fait deux essais ; le second reçoit les refus du validateur.",
+      "titre": "Cours rédigés par l'IA : brouillon « À relire », sauf circuit automatique Claude",
+      "enonce": "Un cours rédigé par une IA du serveur (tâche « cours ») ou corrigé après une relecture arrive en brouillon « À relire », jamais publié seul ; la rédaction fait deux essais, le second reçoit les refus du validateur. Exception décidée par le propriétaire le 29/11/2026 : dans le circuit automatique Claude, le cours est publié dès qu'un relecteur indépendant ne relève aucun problème bloquant ni important (réglage « à la fin : publier seul / prêt à publier »).",
       "fondement": "choix",
       "source": "Décision du propriétaire (IA branchée, 24/11/2026).",
-      "decidee": "24/11/2026, IA branchée",
+      "decidee": "24/11/2026 ; exception du circuit automatique le 29/11/2026",
       "reglage": "fournisseur : Contenu › IA (fonctions « Rédaction » et « Relecture »)",
-      "code": ["src/lib/automation.ts", "src/lib/course-review.ts", "src/lib/import-course.ts"],
-      "ecrans": ["Contenu › Catalogue", "Contenu › À relire"],
-      "test": { "fichier": "tests/e2e-automatismes.mjs", "verifie": "essai refusé par le validateur puis corrigé, brouillon" },
-      "liees": ["RM-CRS-012", "RM-CRS-010"],
-      "couverture": "partiel",
-      "ecart": "La règle « toujours en brouillon avant publication » (CLAUDE.md, IA branchée) entre en conflit avec le circuit automatique (CLAUDE.md, 29/11/2026) : quand la rédaction est confiée au connecteur Claude, la publication automatique est activée par défaut (auto_publish) et publie sans geste humain dès qu'un relecteur Claude juge le cours publiable. Le lot de relecture peut aussi publier aussitôt sur demande."
+      "code": [
+        "src/lib/automation.ts",
+        "src/lib/course-review.ts",
+        "src/lib/import-course.ts",
+        "src/lib/pipeline.ts"
+      ],
+      "ecrans": [
+        "Contenu › Catalogue",
+        "Contenu › À relire"
+      ],
+      "test": {
+        "fichier": "tests/e2e-automatismes.mjs",
+        "verifie": "essai refusé par le validateur puis corrigé, brouillon"
+      },
+      "liees": [
+        "RM-CRS-010",
+        "RM-CRS-012"
+      ],
+      "couverture": "oui",
+      "ecart": null
     },
     {
       "id": "RM-CRS-010",
@@ -145,10 +250,24 @@
       "source": "Décision du propriétaire.",
       "decidee": "27/11/2026, maquette validée",
       "reglage": null,
-      "code": ["src/lib/course-batch.ts", "src/lib/export-size.ts", "src/app/contenu/Relecture.tsx", "src/lib/course-diff.ts"],
-      "ecrans": ["Contenu › Catalogue", "Contenu › Catalogue › un cours › Comparer"],
-      "test": { "fichier": "tests/e2e-cours-lot.mjs", "verifie": "tout ou rien, cours identiques ignorés, brouillon par défaut" },
-      "liees": ["RM-CRS-005", "RM-CRS-009"],
+      "code": [
+        "src/lib/course-batch.ts",
+        "src/lib/export-size.ts",
+        "src/app/contenu/Relecture.tsx",
+        "src/lib/course-diff.ts"
+      ],
+      "ecrans": [
+        "Contenu › Catalogue",
+        "Contenu › Catalogue › un cours › Comparer"
+      ],
+      "test": {
+        "fichier": "tests/e2e-cours-lot.mjs",
+        "verifie": "tout ou rien, cours identiques ignorés, brouillon par défaut"
+      },
+      "liees": [
+        "RM-CRS-005",
+        "RM-CRS-009"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -160,10 +279,22 @@
       "source": "Décision du propriétaire.",
       "decidee": "29/11/2026, maquette validée (migration 030)",
       "reglage": "Contenu › Connecteur Claude › Circuit",
-      "code": ["src/lib/pipeline.ts", "src/lib/mcp-tools.ts"],
-      "ecrans": ["Contenu › Connecteur Claude › Circuit", "Contenu › Connecteur Claude › un circuit"],
-      "test": { "fichier": "tests/e2e-mcp.mjs", "verifie": "circuit : tâches en attente, mission, dépôt" },
-      "liees": ["RM-CRS-012", "RM-CRS-013"],
+      "code": [
+        "src/lib/pipeline.ts",
+        "src/lib/mcp-tools.ts"
+      ],
+      "ecrans": [
+        "Contenu › Connecteur Claude › Circuit",
+        "Contenu › Connecteur Claude › un circuit"
+      ],
+      "test": {
+        "fichier": "tests/e2e-mcp.mjs",
+        "verifie": "circuit : tâches en attente, mission, dépôt"
+      },
+      "liees": [
+        "RM-CRS-012",
+        "RM-CRS-013"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -175,10 +306,20 @@
       "source": "Décision du propriétaire.",
       "decidee": "29/11/2026, maquette validée",
       "reglage": null,
-      "code": ["src/lib/pipeline.ts"],
-      "ecrans": ["Contenu › Connecteur Claude › un circuit"],
-      "test": { "fichier": "tests/e2e-mcp.mjs", "verifie": "relecture déposée, circuit qui avance seul" },
-      "liees": ["RM-CRS-011", "RM-CRS-013"],
+      "code": [
+        "src/lib/pipeline.ts"
+      ],
+      "ecrans": [
+        "Contenu › Connecteur Claude › un circuit"
+      ],
+      "test": {
+        "fichier": "tests/e2e-mcp.mjs",
+        "verifie": "relecture déposée, circuit qui avance seul"
+      },
+      "liees": [
+        "RM-CRS-011",
+        "RM-CRS-013"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -190,10 +331,21 @@
       "source": "Décision du propriétaire.",
       "decidee": "29/11/2026, maquette validée",
       "reglage": "Contenu › Connecteur Claude › Circuit (max_rounds, auto_publish)",
-      "code": ["src/lib/pipeline.ts", "src/app/contenu/claude/page.tsx"],
-      "ecrans": ["Contenu › Connecteur Claude › Circuit"],
-      "test": { "fichier": "tests/e2e-mcp.mjs", "verifie": "publication ou blocage selon le rapport" },
-      "liees": ["RM-CRS-012", "RM-CRS-009"],
+      "code": [
+        "src/lib/pipeline.ts",
+        "src/app/contenu/claude/page.tsx"
+      ],
+      "ecrans": [
+        "Contenu › Connecteur Claude › Circuit"
+      ],
+      "test": {
+        "fichier": "tests/e2e-mcp.mjs",
+        "verifie": "publication ou blocage selon le rapport"
+      },
+      "liees": [
+        "RM-CRS-012",
+        "RM-CRS-009"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -205,10 +357,20 @@
       "source": "Décision du propriétaire.",
       "decidee": "29/11/2026, maquette validée",
       "reglage": null,
-      "code": ["src/lib/pipeline.ts", "src/lib/automation.ts"],
-      "ecrans": ["Contenu › Connecteur Claude › Circuit"],
-      "test": { "fichier": "tests/e2e-mcp.mjs", "verifie": "brouillons et commandes repris dans le circuit" },
-      "liees": ["RM-CRS-011"],
+      "code": [
+        "src/lib/pipeline.ts",
+        "src/lib/automation.ts"
+      ],
+      "ecrans": [
+        "Contenu › Connecteur Claude › Circuit"
+      ],
+      "test": {
+        "fichier": "tests/e2e-mcp.mjs",
+        "verifie": "brouillons et commandes repris dans le circuit"
+      },
+      "liees": [
+        "RM-CRS-011"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -220,10 +382,21 @@
       "source": "Décision du propriétaire.",
       "decidee": "28/11/2026, maquette validée (migration 024)",
       "reglage": null,
-      "code": ["src/lib/programmes.ts", "scripts/seed.mjs"],
-      "ecrans": ["Contenu › Programmes"],
-      "test": { "fichier": "tests/e2e-programmes.mjs", "verifie": "désactiver, supprimer (ce qui a servi est désactivé), rien ne revient au rechargement" },
-      "liees": ["RM-CRS-016", "RM-PAR-002"],
+      "code": [
+        "src/lib/programmes.ts",
+        "scripts/seed.mjs"
+      ],
+      "ecrans": [
+        "Contenu › Programmes"
+      ],
+      "test": {
+        "fichier": "tests/e2e-programmes.mjs",
+        "verifie": "désactiver, supprimer (ce qui a servi est désactivé), rien ne revient au rechargement"
+      },
+      "liees": [
+        "RM-CRS-016",
+        "RM-PAR-002"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -235,10 +408,23 @@
       "source": "Décision du propriétaire.",
       "decidee": "28/11/2026, maquette validée (migration 024)",
       "reglage": null,
-      "code": ["db/migrations/024_programmes_gerables.sql", "src/lib/progress.ts", "src/lib/revisions.ts", "src/app/eleve/cours/[id]/data.ts"],
-      "ecrans": ["Élève › Parcours", "Élève › Révision du jour"],
-      "test": { "fichier": "tests/e2e-programmes.mjs", "verifie": "élément désactivé invisible pour les élèves" },
-      "liees": ["RM-CRS-015"],
+      "code": [
+        "db/migrations/024_programmes_gerables.sql",
+        "src/lib/progress.ts",
+        "src/lib/revisions.ts",
+        "src/app/eleve/cours/[id]/data.ts"
+      ],
+      "ecrans": [
+        "Élève › Parcours",
+        "Élève › Révision du jour"
+      ],
+      "test": {
+        "fichier": "tests/e2e-programmes.mjs",
+        "verifie": "élément désactivé invisible pour les élèves"
+      },
+      "liees": [
+        "RM-CRS-015"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -250,10 +436,21 @@
       "source": "Décision du propriétaire ; noms repris des programmes officiels (content/<niveau>/programme.json).",
       "decidee": "28/11/2026, demande du propriétaire",
       "reglage": "liste : src/lib/levels-catalog.ts (LEVEL_CATALOG, SUBJECT_CATALOG)",
-      "code": ["src/lib/levels-catalog.ts", "src/lib/programmes.ts", "scripts/seed.mjs"],
-      "ecrans": ["Contenu › Programmes"],
-      "test": { "fichier": "tests/e2e-programmes.mjs", "verifie": "ajouter, renommer, importer un programme" },
-      "liees": ["RM-CRS-018"],
+      "code": [
+        "src/lib/levels-catalog.ts",
+        "src/lib/programmes.ts",
+        "scripts/seed.mjs"
+      ],
+      "ecrans": [
+        "Contenu › Programmes"
+      ],
+      "test": {
+        "fichier": "tests/e2e-programmes.mjs",
+        "verifie": "ajouter, renommer, importer un programme"
+      },
+      "liees": [
+        "RM-CRS-018"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -265,10 +462,21 @@
       "source": "Décision du propriétaire.",
       "decidee": "28/11/2026, maquette validée (migration 025)",
       "reglage": "fournisseur : Contenu › IA (fonction « Programme d'un niveau »)",
-      "code": ["src/lib/programme-proposal.ts", "src/lib/programmes.ts"],
-      "ecrans": ["Contenu › Programmes", "Contenu › Programmes › Proposition"],
-      "test": { "fichier": "tests/e2e-programme-ia.mjs", "verifie": "consigne, réponse importée (matière hors liste écartée), vérification à cocher, ajout" },
-      "liees": ["RM-CRS-017"],
+      "code": [
+        "src/lib/programme-proposal.ts",
+        "src/lib/programmes.ts"
+      ],
+      "ecrans": [
+        "Contenu › Programmes",
+        "Contenu › Programmes › Proposition"
+      ],
+      "test": {
+        "fichier": "tests/e2e-programme-ia.mjs",
+        "verifie": "consigne, réponse importée (matière hors liste écartée), vérification à cocher, ajout"
+      },
+      "liees": [
+        "RM-CRS-017"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -280,10 +488,18 @@
       "source": "Décision du propriétaire.",
       "decidee": "22/11/2026, cadrage initial (socle v1)",
       "reglage": null,
-      "code": ["src/lib/course-format.ts", "src/lib/revisions.ts"],
-      "ecrans": ["Élève › Cours › Exercices", "Élève › Cours › Évaluation"],
+      "code": [
+        "src/lib/course-format.ts",
+        "src/lib/revisions.ts"
+      ],
+      "ecrans": [
+        "Élève › Cours › Exercices",
+        "Élève › Cours › Évaluation"
+      ],
       "test": null,
-      "liees": ["RM-REV-008"],
+      "liees": [
+        "RM-REV-008"
+      ],
       "couverture": "oui",
       "ecart": null
     }

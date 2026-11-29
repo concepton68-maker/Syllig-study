@@ -16,7 +16,7 @@ export async function bilanData(a: Attempt, doc: CourseDocument) {
   });
   const [prev] = await sql<{ best: string | null; first: string | null }[]>`
     select max(final_score) as best, (array_agg(final_score order by attempt_no))[1] as first from eval_attempts
-    where student_id = ${a.student_id} and course_id = ${a.course_id} and status = 'graded' and attempt_no < ${a.attempt_no}`;
+    where student_id = ${a.student_id} and course_id = ${a.course_id} and status = 'graded' and redo_at is null and attempt_no < ${a.attempt_no}`;
   const skills = new Map(doc.skills.map(s => [s.id, s.label]));
   const bySkill = new Map<string, { got: number; max: number }>();
   for (const r of results) if (r.points !== null) for (const s of r.q.skills ?? []) {
