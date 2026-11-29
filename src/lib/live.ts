@@ -1,5 +1,6 @@
 import 'server-only';
 import { sql } from './db';
+import { pausesOf, PAUSE_REASONS } from './pauses';
 
 // Suivi de l'activité pour le parent : état en direct, frise de la journée, semaine, répartition, indicateurs.
 // Tout vient du serveur (signaux toutes les 15 s envoyés par la page de travail de l'élève), jamais de l'horloge de l'élève.
@@ -9,7 +10,9 @@ export type Live = {
   state: LiveState; since: string | null; lastSeen: string | null;
   kind: string | null; course: string | null; sessionMin: number; sessionActiveMin: number;
 };
-export type Segment = { start: string; end: string; state: 'travail' | 'pause'; kind: string; course: string | null };
+export type Segment = { start: string; end: string; state: 'travail' | 'pause' | 'demandee'; kind: string; course: string | null };
+export type DayPause = { start: string; end: string; reason: string; note: string | null; kind: string; course: string | null };
+export type DayTimeline = { day: string; segments: Segment[]; active: number; pause: number; requested: number; pauses: DayPause[] };
 export type DaySeries = { day: string; label: string; active: number; pause: number };
 
 const ONLINE_S = 45;   // au-delà, plus de signal : l'élève n'est plus sur une page de travail
@@ -30,25 +33,27 @@ export async function liveStatus(studentId: string): Promise<Live> {
   };
 }
 
-// Frise d'une journée (heure de Paris) : blocs de travail et de pause, fusionnés quand ils se suivent
-export async function dayTimeline(studentId: string, day?: string): Promise<{ day: string; segments: Segment[]; active: number; pause: number }> {
+// Frise d'une journée (heure de Paris) : blocs de travail, de pause automatique et de pause demandée par l'élève, fusionnés quand ils se suivent
+export async function dayTimeline(studentId: string, day?: string): Promise<DayTimeline> {
   const d = day ?? new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
-  const beats = await sql<{ at: Date; seconds: number; active: boolean; kind: string; course: string | null; session_id: string }[]>`
-    select b.at, b.seconds, b.active, w.kind, c.title as course, b.session_id from activity_beats b
+  const beats = await sql<{ at: Date; seconds: number; active: boolean; paused: boolean; kind: string; course: string | null; session_id: string }[]>`
+    select b.at, b.seconds, b.active, b.paused, w.kind, c.title as course, b.session_id from activity_beats b
     join work_sessions w on w.id = b.session_id left join courses c on c.id = w.course_id
     where b.student_id = ${studentId} and (b.at at time zone 'Europe/Paris')::date = ${d}::date order by b.at`;
   const segs: Segment[] = [];
-  let active = 0, pause = 0;
+  let active = 0, pause = 0, requested = 0;
   for (const b of beats) {
     if (!b.seconds) continue;
-    const state = b.active ? 'travail' : 'pause';
-    if (b.active) active += b.seconds; else pause += b.seconds;
+    const state = b.active ? 'travail' : b.paused ? 'demandee' : 'pause';
+    if (b.active) active += b.seconds; else if (b.paused) requested += b.seconds; else pause += b.seconds;
     const start = new Date(b.at.getTime() - b.seconds * 1000);
     const last = segs.at(-1);
     if (last && last.state === state && last.kind === b.kind && last.course === b.course && start.getTime() - new Date(last.end).getTime() <= 20_000) last.end = b.at.toISOString();
     else segs.push({ start: start.toISOString(), end: b.at.toISOString(), state, kind: b.kind, course: b.course });
   }
-  return { day: d, segments: segs, active, pause };
+  const pauses = (await pausesOf(studentId, { day: d })).map(p => ({ start: p.started_at.toISOString(), end: (p.ended_at ?? p.started_at).toISOString(),
+    reason: PAUSE_REASONS[p.reason] ?? p.reason, note: p.note, kind: p.kind, course: p.course }));
+  return { day: d, segments: segs, active, pause, requested, pauses };
 }
 
 // 7 derniers jours : travail et pauses par jour (totaux des séances, donc aussi l'historique d'avant les signaux)

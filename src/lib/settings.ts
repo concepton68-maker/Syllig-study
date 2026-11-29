@@ -6,6 +6,7 @@ export type StudentSettings = {
   goal_days: number[];           // jours concernés, 1 = lundi … 7 = dimanche
   retry_delay_days: number;      // délai avant une nouvelle tentative d'évaluation
   eval_requires_approval: boolean;
+  eval_pause: boolean;           // pause demandée possible pendant une évaluation (chrono arrêté)
   idle_seconds: number;          // sans aucun geste, page au premier plan : pause du temps compté (10 min par défaut : brouillon, réflexion…)
   theme: ThemeId;                // thème d'affichage de l'espace élève
   ai_correction: boolean;        // consentement du parent (RGPD) : copies corrigées par l'IA
@@ -40,6 +41,7 @@ export const DEFAULT_SETTINGS: StudentSettings = {
   goal_days: [1, 2, 3, 4, 5],
   retry_delay_days: 3,
   eval_requires_approval: false,
+  eval_pause: true,
   idle_seconds: 600,
   theme: 'classique',
   ai_correction: false,

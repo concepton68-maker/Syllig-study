@@ -12,6 +12,7 @@ import { RichText } from '@/components/RichText';
 import { SupportTextView } from '@/components/CourseBlocks';
 import { validateGrade, requestRedoAction, cancelRedoAction } from '../actions';
 import { redoState } from '@/lib/redo';
+import { pausesOf, PAUSE_REASONS } from '@/lib/pauses';
 import { Screen } from '@/components/Layout';
 import { duree } from '@/lib/duration';
 import { FigureView } from '@/components/Figure';
@@ -34,8 +35,10 @@ export default async function CopyReview({ params, searchParams }: { params: Pro
   const val = (id: string) => graded ? a.scores?.[id] : a.proposal?.[id]?.points;
   const com = (id: string) => graded ? a.feedback?.[id] : a.proposal?.[id]?.comment;
   const redo = graded ? await redoState(a.id) : null;
+  const pauses = await pausesOf(a.student_id, { attemptId: a.id });
+  const t = (d: Date) => d.toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' });
   const day = (d: Date) => d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' });
-  const mins = a.started_at && a.submitted_at ? Math.max(1, Math.round((a.submitted_at.getTime() - a.started_at.getTime()) / 60000)) : null;
+  const mins = a.started_at && a.submitted_at ? Math.max(1, Math.round((a.submitted_at.getTime() - a.started_at.getTime() - (a.paused_seconds ?? 0) * 1000) / 60000)) : null;
 
   return (
     <Screen top={
@@ -44,6 +47,7 @@ export default async function CopyReview({ params, searchParams }: { params: Pro
           <span className="lbl">{student.first_name} · tentative {a.attempt_no}</span>
           <h1 className="text-[28px] font-bold">{c.title}</h1>
           <span className="muted text-sm">{mins !== null ? `Remise en ${duree(mins)} sur ${duree(doc.evaluation.duration_min)}` : ''}{a.focus_losses ? ` · ${a.focus_losses} sortie(s) de fenêtre (${a.focus_lost_seconds} s)` : ' · aucune sortie de fenêtre'}{a.paste_blocked ? ` · ${a.paste_blocked} collage(s) bloqué(s)` : ''}</span>
+          {pauses.length > 0 && <span className="text-sm" data-copy-pauses>{pauses.length} pause{pauses.length > 1 ? 's' : ''} demandée{pauses.length > 1 ? 's' : ''}, chrono arrêté : {pauses.map(p => `${t(p.started_at)}–${t(p.ended_at ?? p.started_at)} (${duree(Math.max(0, Math.floor(((p.ended_at ?? p.started_at).getTime() - p.started_at.getTime()) / 60000)))}) ${PAUSE_REASONS[p.reason]}${p.note ? ` « ${p.note} »` : ''}`).join(' · ')}</span>}
         </div>
         <Link className="btn" href="/parent/a-faire">‹ À faire</Link>
       </div>

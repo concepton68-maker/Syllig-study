@@ -54,6 +54,10 @@ export function RulesForm({ studentId, s, levels, level, part }: { studentId: st
         <input type="checkbox" name="approval" defaultChecked={s.eval_requires_approval} className="mt-1 w-5 h-5" />
         <span><strong>Évaluation avec mon accord</strong><span className="block muted text-sm">L’élève vous envoie une demande avant chaque évaluation (elle apparaît dans « À faire »). Sinon, l’évaluation s’ouvre dès que les exercices sont faits.</span></span>
       </label>
+        <label className="flex items-start gap-3 text-[15px]">
+          <input type="checkbox" name="eval_pause" defaultChecked={s.eval_pause} className="mt-1 w-5 h-5" />
+          <span><strong>Pause possible pendant une évaluation</strong><span className="block muted text-sm">L’élève peut cliquer « Pause » en disant pourquoi : les questions sont cachées et le chrono s’arrête. Chaque pause apparaît sur la copie.</span></span>
+        </label>
         <label className="flex flex-col gap-1.5 text-sm font-semibold">Délai avant une nouvelle tentative
           <span className="flex items-center gap-2 font-normal"><input className="field w-20 text-right tabular-nums" type="number" inputMode="numeric" min={1} max={30} name="retry" defaultValue={Math.max(1, s.retry_delay_days)} aria-label="Délai en jours" />jour(s)</span>
           <span className="text-xs muted font-normal">Laisser passer quelques jours permet de vérifier que c’est bien retenu. « Faire refaire » une copie se fait depuis la copie.</span></label>

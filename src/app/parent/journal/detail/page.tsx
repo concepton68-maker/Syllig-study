@@ -19,13 +19,14 @@ const EVENT: Record<string, string> = {
   evaluation_sortie_fenetre: 'Sortie de la fenêtre', evaluation_retour_fenetre: 'Retour dans la fenêtre', evaluation_coller_bloque: 'Collage bloqué',
   revision_faite: 'Révision faite (exercices refaits)', revision_espacee: 'Révision espacée', entrainement: 'Entraînement (sans note)', questionnaire_rempli: 'Questionnaire « Comment je travaille » rempli', evaluation_notee: 'Évaluation notée', evaluation_demandee: 'Évaluation demandée', evaluation_autorisee: 'Évaluation autorisée',
   evaluation_reportee: 'Évaluation reportée', niveau_atteint: 'Niveau atteint', copies_exportees: 'Copies exportées pour correction',
-  corrections_importees: 'Corrections importées', note_modifiee: 'Note modifiée', evaluation_a_refaire: 'Évaluation à refaire (demandée par le parent)', evaluation_a_refaire_annulee: 'Demande de refaire annulée',
+  corrections_importees: 'Corrections importées', note_modifiee: 'Note modifiée', evaluation_a_refaire: 'Évaluation à refaire (demandée par le parent)', pause_eleve: 'Pause demandée par l’élève', evaluation_a_refaire_annulee: 'Demande de refaire annulée',
   cours_reinitialise: 'Cours réinitialisé', parcours_reinitialise: 'Parcours réinitialisé',
   niveau_corrige: 'Niveau corrigé', annee_scolaire_commencee: 'Nouvelle année scolaire',
 };
 let LEVEL_NAMES: Record<string, string> = {};
 const fmt = (d: Date) => d.toLocaleString('fr-FR', { timeZone: 'Europe/Paris', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
+const dureeS = (s: number) => `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}`;
 function describe(e: string, d: Record<string, unknown>) {
   const p: string[] = [];
   if (d.partie) p.push(`partie ${d.partie}`);
@@ -41,6 +42,8 @@ function describe(e: string, d: Record<string, unknown>) {
   if (e === 'niveau_corrige') p.push(`${LEVEL_NAMES[String(d.avant)] ?? d.avant} → ${LEVEL_NAMES[String(d.apres)] ?? d.apres}`);
   if (e === 'annee_scolaire_commencee') p.push(`${d.annee ?? ''} · ${LEVEL_NAMES[String(d.niveau)] ?? d.niveau}`);
   if (d.motif) p.push(`motif : ${d.motif}`);
+  if (e === 'pause_eleve') { const R: Record<string, string> = { repas: 'Repas', besoin: 'Besoin d’une pause', appel: 'On m’appelle', toilettes: 'Toilettes', autre: 'Autre' };
+    p.push(`${R[String(d.raison)] ?? d.raison}${d.precision ? ` « ${d.precision} »` : ''}`, dureeS(Number(d.duree_s ?? 0))); }
   if (e === 'evaluation_remise' || e === 'evaluation_remise_automatiquement') { if (Number(d.sorties_fenetre) > 0) p.push(`${d.sorties_fenetre} sortie(s) de fenêtre`); }
   return p.join(' · ');
 }

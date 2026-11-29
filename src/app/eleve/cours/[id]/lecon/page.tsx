@@ -43,7 +43,7 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
           <div><div className="lbl">{course.subject} · {course.chapter}{course.code ? ` · ${course.code}` : ''}</div>
             <h1 className="font-[family-name:var(--font-display)] !text-lg font-bold m-0 leading-snug">{course.title} · ① Leçon</h1></div>
         </div>
-        <div className="flex items-center gap-2.5"><ActivityTracker kind="lesson" courseId={course.id} idleSeconds={student.settings.idle_seconds} {...(await todayInfo(student.id, student.settings))} />
+        <div className="flex items-center gap-2.5"><ActivityTracker kind="lesson" courseId={course.id} where={`${course.title} · ① Leçon`} idleSeconds={student.settings.idle_seconds} {...(await todayInfo(student.id, student.settings))} />
           <span className="pill bg-soft text-ink-2">{done ? 'Leçon terminée' : `Partie ${st.current + 1} sur ${parts.length}`}</span>
           {!done && <form action={skipCourse.bind(null, course.id)}><button className="btn" type="submit" data-skip>Passer cette leçon</button></form>}</div>
       </div>

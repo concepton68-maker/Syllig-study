@@ -7,7 +7,10 @@ import { logEvent } from '@/lib/activity';
 // Mesure d'activité : le navigateur envoie un signal toutes les 15 s ; le serveur seul compte le temps.
 const Body = z.discriminatedUnion('action', [
   z.object({ action: z.literal('start'), kind: z.enum(['lesson', 'exercises', 'evaluation', 'review', 'other']), courseId: z.number().int().nullable() }),
-  z.object({ action: z.literal('beat'), session: z.string().uuid(), active: z.boolean(), gesture: z.boolean().optional() }),
+  z.object({ action: z.literal('beat'), session: z.string().uuid(), active: z.boolean(), gesture: z.boolean().optional(), paused: z.boolean().optional() }),
+  // pause demandée par l'élève (validé le 29/11/2026) : raison obligatoire, précision libre
+  z.object({ action: z.literal('pause_start'), session: z.string().uuid(), reason: z.enum(['repas', 'besoin', 'appel', 'toilettes', 'autre']), note: z.string().max(300).optional() }),
+  z.object({ action: z.literal('pause_end'), pause: z.string().uuid() }),
   // abandoned : secondes depuis le dernier geste quand la séance se ferme faute de réponse à « Tu es là ? »
   z.object({ action: z.literal('end'), session: z.string().uuid(), active: z.boolean().optional(), gesture: z.boolean().optional(), abandoned: z.number().int().min(0).max(3600).optional() }),
 ]);
@@ -29,32 +32,71 @@ export async function POST(req: Request) {
   let body;
   try { body = Body.parse(JSON.parse(await req.text())); } catch { return NextResponse.json({ error: 'requête invalide' }, { status: 400 }); }
 
+  if (body.action === 'pause_start') {
+    const [w] = await sql<{ id: string; kind: string; course_id: number | null }[]>`select id, kind, course_id from work_sessions where id = ${body.session} and student_id = ${st.id} and ended_at is null`;
+    if (!w) return NextResponse.json({ error: 'séance terminée' }, { status: 409 });
+    const [open] = await sql<{ id: string }[]>`select id from student_pauses where student_id = ${st.id} and ended_at is null`;
+    if (open) return NextResponse.json({ pause: open.id });
+    let attemptId: string | null = null, remaining: number | null = null;
+    if (w.kind === 'evaluation') {
+      const [stg] = await sql<{ allowed: boolean }[]>`select coalesce((settings->>'eval_pause')::boolean, true) as allowed from students where id = ${st.id}`;
+      if (!stg.allowed) return NextResponse.json({ error: 'Pas de pause pendant une évaluation (réglage de ton parent).' }, { status: 403 });
+      // le chrono s'arrête : l'échéance est repoussée, puis recalculée à la reprise avec le temps qui restait
+      const [a] = await sql<{ id: string; remaining: number }[]>`update eval_attempts set deadline_at = now() + interval '12 hours'
+        where student_id = ${st.id} and course_id = ${w.course_id} and status = 'in_progress' and deadline_at > now()
+        returning id, (select greatest(0, extract(epoch from e.deadline_at - now()))::int from eval_attempts e where e.id = eval_attempts.id) as remaining`;
+      if (!a) return NextResponse.json({ error: 'évaluation introuvable' }, { status: 409 });
+      attemptId = a.id; remaining = a.remaining;
+    }
+    const note = body.note?.trim().replace(/\s+/g, ' ').slice(0, 300) || null;
+    const [p] = await sql<{ id: string }[]>`insert into student_pauses (student_id, session_id, attempt_id, kind, course_id, reason, note, eval_remaining)
+      values (${st.id}, ${w.id}, ${attemptId}, ${w.kind}, ${w.course_id}, ${body.reason}, ${note}, ${remaining}) returning id`;
+    return NextResponse.json({ pause: p.id });
+  }
+  if (body.action === 'pause_end') {
+    const [p] = await sql<{ id: string; attempt_id: string | null; eval_remaining: number | null; course_id: number | null; kind: string; reason: string; note: string | null; seconds: number }[]>`
+      update student_pauses set ended_at = now() where id = ${body.pause} and student_id = ${st.id} and ended_at is null
+      returning id, attempt_id, eval_remaining, course_id, kind, reason, note, extract(epoch from now() - started_at)::int as seconds`;
+    if (!p) return NextResponse.json({ ok: true });
+    if (p.attempt_id) await sql`update eval_attempts set deadline_at = now() + make_interval(secs => ${p.eval_remaining ?? 0}), paused_seconds = paused_seconds + ${p.seconds} where id = ${p.attempt_id} and status = 'in_progress'`;
+    await logEvent(st.id, 'pause_eleve', { courseId: p.course_id, data: { type: p.kind, raison: p.reason, precision: p.note, duree_s: p.seconds } });
+    return NextResponse.json({ ok: true });
+  }
+
   if (body.action === 'start') {
     // une seule séance ouverte à la fois : on clôt les précédentes
     const open = await sql<{ id: string }[]>`select id from work_sessions where student_id = ${st.id} and ended_at is null`;
     for (const o of open) await closeSession(o.id, st.id);
     const [s] = await sql<{ id: string }[]>`insert into work_sessions (student_id, course_id, kind) values (${st.id}, ${body.courseId}, ${body.kind}) returning id`;
+    // pause demandée encore ouverte : sur la même page (rechargement), elle continue ; ailleurs, elle s'arrête au dernier signal reçu
+    const [op] = await sql<{ id: string; reason: string; note: string | null; started_at: Date; same: boolean }[]>`
+      select id, reason, note, started_at, (kind = ${body.kind} and course_id is not distinct from ${body.courseId}) as same from student_pauses where student_id = ${st.id} and ended_at is null`;
+    let pause = null;
+    if (op?.same) { await sql`update student_pauses set session_id = ${s.id}, last_seen = now() where id = ${op.id}`; pause = { id: op.id, reason: op.reason, note: op.note, since: op.started_at.toISOString() }; }
+    else if (op) await sql`update student_pauses set ended_at = last_seen where id = ${op.id}`;
     // l'élève revient sur un cours qu'il avait passé : il reprend sa place normale dans le parcours
     if (body.courseId) await sql`update course_progress set skipped_at = null where student_id = ${st.id} and course_id = ${body.courseId} and skipped_at is not null`;
-    return NextResponse.json({ session: s.id });
+    return NextResponse.json({ session: s.id, pause });
   }
 
   const delta = sql`least(greatest(extract(epoch from now() - last_beat_at), 0), ${MAX_GAP})::int`;
-  const active = body.active ?? false;
+  const paused = body.action === 'beat' && !!body.paused;
+  const active = !paused && (body.active ?? false);
   const gesture = active && (body.gesture ?? false);   // un geste dans la dernière minute (rythme, sans effet sur le temps)
   // signal conservé (frise de la journée et suivi en direct du parent), avant la mise à jour des totaux
-  await sql`insert into activity_beats (session_id, student_id, active, seconds, gesture)
-    select id, student_id, ${active}, ${delta}, ${gesture} from work_sessions where id = ${body.session} and student_id = ${st.id} and ended_at is null`;
+  await sql`insert into activity_beats (session_id, student_id, active, seconds, gesture, paused)
+    select id, student_id, ${active}, ${delta}, ${gesture}, ${paused} from work_sessions where id = ${body.session} and student_id = ${st.id} and ended_at is null`;
   const [s] = await sql<{ id: string }[]>`
     update work_sessions set
       open_seconds = open_seconds + ${delta},
       active_seconds = active_seconds + case when ${active} then ${delta} else 0 end,
       gesture_seconds = coalesce(gesture_seconds, 0) + case when ${gesture} then ${delta} else 0 end,
-      idle_pauses = idle_pauses + case when was_active and not ${active} then 1 else 0 end,
+      idle_pauses = idle_pauses + case when was_active and not ${active} and not ${paused} then 1 else 0 end,
       was_active = ${active},
       last_beat_at = now()
     where id = ${body.session} and student_id = ${st.id} and ended_at is null returning id`;
   if (!s) return NextResponse.json({ error: 'séance terminée' }, { status: 409 });
+  if (paused) await sql`update student_pauses set last_seen = now() where session_id = ${body.session} and student_id = ${st.id} and ended_at is null`;
   const [kindRow] = body.action === 'end' && body.abandoned ? await sql<{ kind: string }[]>`select kind from work_sessions where id = ${body.session} and student_id = ${st.id}` : [];
   if (body.action === 'end' && body.abandoned && kindRow && kindRow.kind !== 'evaluation') {
     // personne n'a répondu à « Tu es là ? » : le temps s'arrête au dernier geste (la période sans geste n'est pas comptée)

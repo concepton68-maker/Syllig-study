@@ -35,8 +35,8 @@ export async function weekTimeline(studentId: string, monday: string): Promise<T
     join courses c on c.id = e.course_id join chapters ch on ch.id = c.chapter_id join subjects sj on sj.id = ch.subject_id
     where e.student_id = ${studentId} and e.submitted_at >= ${start} and e.submitted_at < ${end} order by e.submitted_at`;
   const atts = await sql<{ id: string; course_id: number; version_id: string; variant: number; status: string; answers: Record<string, string>; final_score: string | null;
-    started_at: Date | null; submitted_at: Date; deadline_at: Date | null; redo_at: Date | null; title: string; subject: string }[]>`
-    select a.id, a.course_id, a.version_id, a.variant, a.status, a.answers, a.final_score, a.started_at, a.submitted_at, a.deadline_at, a.redo_at, c.title, sj.name as subject
+    started_at: Date | null; submitted_at: Date; deadline_at: Date | null; redo_at: Date | null; paused_seconds: number; title: string; subject: string }[]>`
+    select a.id, a.course_id, a.version_id, a.variant, a.status, a.answers, a.final_score, a.started_at, a.submitted_at, a.deadline_at, a.redo_at, a.paused_seconds, c.title, sj.name as subject
     from eval_attempts a join courses c on c.id = a.course_id join chapters ch on ch.id = c.chapter_id join subjects sj on sj.id = ch.subject_id
     where a.student_id = ${studentId} and a.status in ('submitted', 'graded') and a.submitted_at >= ${start} and a.submitted_at < ${end} order by a.submitted_at`;
   // contrôles de leçon : premier essai de chaque partie, compté le jour où il a été fait
@@ -83,8 +83,8 @@ export async function weekTimeline(studentId: string, monday: string): Promise<T
     const doc = (await versionById(a.version_id))?.document;
     const qs = doc ? evalQuestions(doc, a.variant) : [];
     const blank = qs.filter(q => !(a.answers?.[q.id] ?? '').trim()).length;
-    const allowed = a.deadline_at && a.started_at ? Math.round((a.deadline_at.getTime() - a.started_at.getTime()) / 60000) : doc?.evaluation.duration_min ?? 0;
-    const used = a.started_at ? Math.max(1, Math.round((a.submitted_at.getTime() - a.started_at.getTime()) / 60000)) : allowed;
+    const allowed = a.deadline_at && a.started_at ? Math.round((a.deadline_at.getTime() - a.started_at.getTime() - (a.paused_seconds ?? 0) * 1000) / 60000) : doc?.evaluation.duration_min ?? 0;
+    const used = a.started_at ? Math.max(1, Math.round((a.submitted_at.getTime() - a.started_at.getTime() - (a.paused_seconds ?? 0) * 1000) / 60000)) : allowed;
     const start0 = a.started_at ?? a.submitted_at;
     const m = last ? take(day, a.course_id, 'evaluation') : null;
     items.push({ key: `ev-${a.id}`, courseId: a.course_id, redo: !!a.redo_at, attemptId: a.id, at: start0.getTime(), time: hhmm(start0), kind: 'evaluation', title: a.title, subject: a.subject,
@@ -176,8 +176,8 @@ export async function copyReview(id: string): Promise<Review | null> {
       comment: (graded ? a.feedback?.[q.id] : null) || null };
   });
   const n = (s: Status) => questions.filter(q => q.status === s).length;
-  const allowed = a.deadline_at && a.started_at ? Math.round((a.deadline_at.getTime() - a.started_at.getTime()) / 60000) : doc.evaluation.duration_min;
-  const used = a.started_at ? Math.max(1, Math.round((a.submitted_at.getTime() - a.started_at.getTime()) / 60000)) : allowed;
+  const allowed = a.deadline_at && a.started_at ? Math.round((a.deadline_at.getTime() - a.started_at.getTime() - (a.paused_seconds ?? 0) * 1000) / 60000) : doc.evaluation.duration_min;
+  const used = a.started_at ? Math.max(1, Math.round((a.submitted_at.getTime() - a.started_at.getTime() - (a.paused_seconds ?? 0) * 1000) / 60000)) : allowed;
   const chips: Review['chips'] = [
     ...(n('ok') ? [{ label: plural(n('ok'), 'juste'), status: 'ok' as const }] : []),
     ...(n('part') ? [{ label: `${n('part')} en partie`, status: 'part' as const }] : []),

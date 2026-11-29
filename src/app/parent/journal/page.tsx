@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { requireParent } from '@/lib/access';
 import { weekReport, hm } from '@/lib/week';
 import { weekTimeline, type Kind, type TimelineItem } from '@/lib/review';
+import { dayTimeline } from '@/lib/live';
+import { DayChart } from '@/components/DayChart';
 import { pauseRuleSince, ruleNote } from '@/lib/time-rule';
 import { PageTitle } from '@/components/Shell';
 import { ChildPicker } from '@/components/ChildPicker';
@@ -78,6 +80,8 @@ export default async function Activite({ searchParams }: { searchParams: Promise
   if (!student) return null;
   const w = await weekReport(student, semaine);
   const timeline = await weekTimeline(student.id, w.start);
+  // le temps de chaque journée travaillée (graphe pointable, validé le 29/11/2026)
+  const charts = new Map((await Promise.all(timeline.filter(d => d.items.length || d.minutes).map(d => dayTimeline(student.id, d.day)))).map(c => [c.day, c]));
   const ruleAt = await pauseRuleSince();
   const weekNote = ruleAt && ruleAt.getTime() > new Date(`${w.start}T00:00:00+01:00`).getTime() ? ruleNote(ruleAt) : null;
   const filter = FILTERS.find(f => f.id === (type ?? '')) ?? FILTERS[0];
@@ -166,6 +170,8 @@ export default async function Activite({ searchParams }: { searchParams: Promise
                 <span className="muted text-[13px] hidden sm:block">{summary}</span>
                 <strong className="text-right tabular-nums">{d.minutes ? hm(d.minutes) : ''}</strong>
               </summary>
+              {!filter.kind && charts.get(d.day) && (() => { const c = charts.get(d.day)!; return (
+                <div className="pb-3 sm:pl-6"><DayChart day={c.day} segments={c.segments} pauses={c.pauses} totals={{ active: c.active, pause: c.pause, requested: c.requested }} /></div>); })()}
               {items.length === 0 ? <span className="block pb-3 pl-6 text-sm muted">Rien ce jour-là</span> : <div className="pb-2 sm:pl-6">
                 <div className={`hidden sm:grid ${cols} gap-x-2.5 px-2 py-1 text-[11.5px] font-semibold uppercase tracking-wide muted`}>
                   <span /><span>Cours</span><span>Leçon</span><span>Exercices</span><span>Évaluation</span>{withReview && <span>Révision</span>}<span className="text-right">Temps</span>

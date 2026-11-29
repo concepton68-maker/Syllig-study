@@ -55,7 +55,7 @@ export async function saveRulesAction(_: ResetState, form: FormData): Promise<Re
   else if (part === 'evaluations') {
     const r = z.coerce.number().int().min(1).max(30).safeParse(form.get('retry'));
     if (!r.success) return { error: 'Délai : entre 1 et 30 jours.' };
-    patch = { retry_delay_days: r.data, eval_requires_approval: form.get('approval') === 'on' };
+    patch = { retry_delay_days: r.data, eval_requires_approval: form.get('approval') === 'on', eval_pause: form.get('eval_pause') === 'on' };
   } else if (part === 'temps') {
     // objectif par jour (minutes × jours choisis) ou par semaine ; l'objectif de la semaine est toujours enregistré (pages et message du lundi)
     const mode = form.get('goal_mode') === 'jour' ? 'jour' : 'semaine';

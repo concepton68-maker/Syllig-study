@@ -12,6 +12,7 @@ export type Attempt = {
   focus_losses: number; focus_lost_seconds: number; paste_blocked: number; late: boolean;
   auto_scores: Record<string, number> | null; proposal: Record<string, { points: number; comment?: string }> | null;
   scores: Record<string, number> | null; feedback: Record<string, string> | null; final_score: string | null; graded_at: Date | null;
+  paused_seconds: number;   // pauses demandées pendant l'évaluation (chrono arrêté)
 };
 
 export async function getAttempt(id: string) {

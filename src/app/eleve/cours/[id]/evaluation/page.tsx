@@ -31,11 +31,14 @@ export default async function EvaluationPage({ params }: { params: Promise<{ id:
         {attempt?.status !== 'in_progress' && <Link className="btn" href={`/eleve/cours/${course.id}`}>‹ Quitter</Link>}
         <div><div className="lbl">{course.subject} · {course.chapter}</div><h1 className="font-[family-name:var(--font-display)] !text-lg font-bold m-0 leading-snug">{course.title} · ③ Évaluation{attempt ? ` · tentative ${attempt.attempt_no}` : ''}</h1></div>
       </div>
-      {attempt?.status === 'in_progress' && <ActivityTracker kind="evaluation" courseId={course.id} idleSeconds={student.settings.idle_seconds} />}
+      {attempt?.status === 'in_progress' && <ActivityTracker kind="evaluation" courseId={course.id} idleSeconds={student.settings.idle_seconds} canPause={student.settings.eval_pause} where={`${course.title} · ③ Évaluation`} />}
     </div>
   );
 
   if (attempt?.status === 'in_progress') {
+    // pause demandée en cours : la copie reste cachée et le chrono arrêté jusqu'à « Reprendre »
+    const [paused] = await sql`select 1 from student_pauses where attempt_id = ${attempt.id} and ended_at is null`;
+    if (paused) return <PaneScreen top={header}><div className="card muted" data-eval-paused>Évaluation en pause.</div></PaneScreen>;
     const v = (await versionById(attempt.version_id))!.document.evaluation;
     const variant = v.variants[attempt.variant % v.variants.length];
     return (

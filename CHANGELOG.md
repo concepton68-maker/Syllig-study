@@ -699,3 +699,8 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 - **Réglages de l’enfant rangés** (maquette validée le 28/11/2026) : l’onglet « Règles et thème » devient « Réglages », en quatre parties (Profil scolaire · Temps de travail · Évaluations · Thème), chacune avec son propre bouton « Enregistrer » qui n’enregistre qu’elle.
 - Délai avant une nouvelle tentative : saisie libre (1 à 30 jours).
 - Lien « Modifier » à côté de l’objectif de temps (Accueil et Activité), qui mène directement à « Réglages › Temps de travail ».
+
+## 0.76 — 29/11/2026
+- **Pause demandée par l’élève** (maquette validée le 29/11/2026) : bouton « Pause » en leçon, exercices, révision, entraînement et évaluation ; l’élève choisit une raison (Repas, Besoin d’une pause, On m’appelle, Toilettes, Autre) et peut préciser ; la page est masquée, le temps ne compte pas ; « Reprendre » quand il veut, là où il en était (même après un rechargement).
+- **En évaluation**, la pause cache les questions et arrête le chrono (le temps restant est rendu à la reprise) ; réglable par le parent (Réglages › Évaluations, autorisée par défaut). Les pauses apparaissent sur la copie et sont déduites du temps « rendue en … ».
+- **Le temps de la journée, pointable** : pour chaque jour de l’Activité et pour aujourd’hui (En direct). Travail, pause demandée, pause automatique et « rien » ; au survol, l’état, les heures exactes, la durée de la zone (zones vides comprises) et l’heure sous le curseur ; zoom automatique sur les heures d’activité ou « Toute la journée » ; liste des pauses demandées avec leur raison.
