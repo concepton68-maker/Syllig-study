@@ -19,3 +19,21 @@ export async function cancelOrdersAction(form: FormData) {
     where id in ${sql(ids)} and status in ('en_attente', 'en_cours') and kind in ('cours', 'relecture', 'cours_corrige')`;
   revalidatePath('/contenu/claude'); revalidatePath('/contenu', 'layout');
 }
+
+// Commander de nouveau ce qui est fait ou arrêté : même travail, remis dans la file de Claude (doublon en attente ignoré)
+export async function reorderAction(form: FormData) {
+  await requireUser('admin');
+  const ids = form.getAll('ids').map(Number).filter(Number.isInteger);
+  if (ids.length) await sql`insert into jobs (kind, payload, dedupe)
+    select kind, payload, dedupe from jobs where id in ${sql(ids)} and status in ('fait', 'echec') and kind in ('cours', 'relecture', 'cours_corrige')
+    on conflict (dedupe) where dedupe is not null and status in ('en_attente', 'en_cours') do nothing`;
+  revalidatePath('/contenu/claude'); revalidatePath('/contenu', 'layout');
+}
+
+// Retirer de la liste les commandes terminées (faites ou arrêtées) ; les cours et leurs brouillons ne changent pas
+export async function removeOrdersAction(form: FormData) {
+  await requireUser('admin');
+  const ids = form.getAll('ids').map(Number).filter(Number.isInteger);
+  if (ids.length) await sql`delete from jobs where id in ${sql(ids)} and status in ('fait', 'echec') and kind in ('cours', 'relecture', 'cours_corrige')`;
+  revalidatePath('/contenu/claude');
+}

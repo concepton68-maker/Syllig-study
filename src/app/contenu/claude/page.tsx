@@ -6,7 +6,7 @@ import { PageTitle } from '@/components/Shell';
 import { Screen } from '@/components/Layout';
 import { BulkBar, BulkCheck } from '@/components/Bulk';
 import { CopyUrl } from './CopyUrl';
-import { revokeAction, cancelOrdersAction } from './actions';
+import { revokeAction, cancelOrdersAction, reorderAction, removeOrdersAction } from './actions';
 
 export const metadata = { title: 'Connecteur Claude' };
 export const dynamic = 'force-dynamic';
@@ -54,14 +54,18 @@ export default async function ClaudeConnector({ searchParams }: { searchParams: 
         {jobs.length === 0 ? <span className="text-sm muted">Aucune commande.</span> : <>
           {jobs.map(j => (
             <div key={j.id} className="grid grid-cols-[22px_minmax(0,1fr)] sm:grid-cols-[22px_110px_minmax(0,1fr)_auto] gap-x-3 gap-y-1 items-center py-2 border-t border-soft text-sm" data-order={j.status}>
-              {j.status === 'en_attente' || j.status === 'en_cours' ? <BulkCheck formId="bulk-orders" value={j.id} label={j.title ?? j.id} /> : <span />}
+              <BulkCheck formId="bulk-orders" value={j.id} label={j.title ?? j.id} />
               <span className={`pill !py-0.5 text-xs justify-self-start ${STATE[j.status]?.cls ?? ''}`}>{STATE[j.status]?.label ?? j.status}</span>
               <span className="min-w-0 col-start-2 sm:col-start-auto"><strong>{j.kind === 'cours' ? 'Rédiger' : 'Relire'}</strong> · {j.course_id ? <Link href={`/contenu/cours/${j.course_id}`}>{j.title}</Link> : j.title}
                 <span className="block text-xs muted">commandée le {when(j.created_at)}{j.started_at ? ` · ouverte par Claude le ${when(j.started_at)}` : ''}{j.finished_at ? ` · ${j.status === 'fait' ? 'faite' : 'arrêtée'} le ${when(j.finished_at)}` : ''}
                   {j.status === 'en_cours' && j.progress ? ` · ${j.progress}` : ''}{j.status === 'fait' && j.result?.version ? ` · brouillon v${j.result.version}` : ''}{j.status === 'fait' && j.result?.resultat ? ` · ${String(j.result.resultat)}` : ''}{j.error && j.status !== 'fait' ? ` · ${j.error.slice(0, 160)}` : ''}</span></span>
               {j.status === 'fait' && j.course_id ? <Link className="btn btn-sm" href={`/contenu/cours/${j.course_id}`}>Relire</Link> : <span />}
             </div>))}
-          <BulkBar formId="bulk-orders" noun="commande" feminine actions={[{ label: 'Annuler', action: cancelOrdersAction, tone: 'danger', confirm: 'Annuler {n} ? Claude ne les verra plus dans le travail en attente.' }]} />
+          <BulkBar formId="bulk-orders" noun="commande" feminine actions={[
+            { label: 'Commander de nouveau', action: reorderAction, tone: 'primary', confirm: 'Commander de nouveau {n} ? Les commandes faites ou arrêtées repartent dans le travail en attente de Claude.' },
+            { label: 'Annuler', action: cancelOrdersAction, confirm: 'Annuler {n} ? Seules les commandes pas encore faites sont annulées ; Claude ne les verra plus.' },
+            { label: 'Retirer de la liste', action: removeOrdersAction, tone: 'danger', confirm: 'Retirer {n} de la liste ? Seules les commandes faites ou arrêtées sont retirées ; les cours ne changent pas.' },
+          ]} />
         </>}
       </section>}
       {tab === 'relier' && <section className="card max-w-[860px] flex flex-col gap-3" data-mcp-setup>

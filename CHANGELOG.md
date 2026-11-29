@@ -733,3 +733,7 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 
 ## 0.83 — 29/11/2026
 - Connecteur Claude : les commandes en attente s’affichent aussi en tête des listes de niveaux et de cours, pour que Claude les trouve même s’il garde l’ancienne liste d’outils (avant de reconnecter le connecteur dans claude.ai).
+
+## 0.84 — 29/11/2026
+- Connecteur Claude › Commandes : une case à cocher sur chaque commande (faite et arrêtée comprises), actions groupées « Commander de nouveau » (remet le travail dans la file de Claude), « Annuler » (commandes pas encore faites) et « Retirer de la liste » (commandes terminées ; les cours ne changent pas).
+- Catalogue : bouton de ligne plus discret (« Commander » ou « Rédiger », même taille que « Ouvrir »).

@@ -107,7 +107,7 @@ function Row({ c, showLevel, aiReady, reviewReady, claude }: { c: CatRow; showLe
       </span>
       <span className="cat-actions flex items-center justify-end gap-1.5">
         {hasContent ? <Link href={`/contenu/cours/${c.id}`} className="btn btn-sm">Ouvrir</Link>
-          : aiReady && !running ? <form action={draftWithAiAction.bind(null, c.id)}><button className="btn btn-sm btn-primary inline-flex items-center gap-1.5" type="submit"><Bot size={14} aria-hidden="true" />{claude.includes('cours') ? 'Commander à Claude' : 'Rédiger avec l’IA'}</button></form>
+          : aiReady && !running ? <form action={draftWithAiAction.bind(null, c.id)}><button className="btn btn-sm whitespace-nowrap inline-flex items-center gap-1.5" type="submit" data-tip={claude.includes('cours') ? 'Commander ce cours à Claude (connecteur)' : 'Faire rédiger ce cours par l’IA'}><Bot size={14} aria-hidden="true" />{claude.includes('cours') ? 'Commander' : 'Rédiger'}</button></form>
           : running ? null
           : <Link href={`/contenu/generer/${c.id}`} className="btn btn-sm">Préparer la consigne</Link>}
         <RowMenu>
