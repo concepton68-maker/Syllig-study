@@ -4,7 +4,7 @@ import { promptContext, pickExample } from './prompt-context';
 import { buildPrompt, suggestOptions, FIGURE_RULE, MATH_RULE } from './prompt-builder';
 import { importCourse } from './import-course';
 import { appUrl } from './mailer';
-import { adoptAll, pendingTasks, mission, depositReview, onDeposit, onRefused, openPipelineFor, ROLE } from './pipeline';
+import { adoptAll, pendingTasks, mission, depositReview, onDeposit, onRefused, onReviewerCorrection, openPipelineFor, ROLE } from './pipeline';
 
 // Outils du connecteur Claude (MCP) : lire le catalogue et la consigne, lire un cours, déposer un cours (en entier ou en
 // trois parties) → validé comme un import, puis brouillon « À relire ». Aucune donnée d'élève. Tout est consigné (mcp_log).
@@ -65,7 +65,7 @@ async function pendingNote(): Promise<string> {
   await adoptAll();
   const rows = await pendingTasks();
   if (!rows.length) return '';
-  return `TRAVAIL EN ATTENTE DANS LE CIRCUIT (${rows.length}) : appelle travail_en_attente pour la méthode (un agent séparé par tâche).\n\n`;
+  return `TRAVAIL EN ATTENTE DANS LE CIRCUIT (${rows.length}) : appelle travail_en_attente pour la méthode (un agent séparé par tâche). Pour un cours en relecture ou en correction, lire_cours donne la mission complète.\n\n`;
 }
 
 async function log(userId: string, tool: string, courseId: number | null, ok: boolean, detail: string) {
@@ -80,16 +80,16 @@ async function store(userId: string, tool: string, id: number, doc: Json): Promi
   const c = await courseRow(id);
   if (!c) return text(`Cours ${id} introuvable.`, true);
   const open = await openPipelineFor(id);
-  if (open?.status === 'relecture') return text(`Ce cours attend une relecture (tâche ${open.id}) : le relecteur dépose un rapport avec deposer_relecture, pas un cours.`, true);
   const ctx = await promptContext(id);
   const fixed = { ...doc, code: ctx?.code ?? c.code, level: c.level, subject: c.subject, chapter: c.chapter, title: c.title };
   const r = await importCourse(JSON.stringify(fixed), 'Rédigé par Claude (connecteur)', userId);
   if (!r.ok) { await log(userId, tool, id, false, r.errors.join(' · ')); await markRefused(id, r.errors.join(' · ')); await onRefused(id, r.errors.join(' · ')); return text(`Le validateur refuse le cours :\n- ${r.errors.join('\n- ')}\nCorrige puis redépose.`, true); }
   await sql`delete from mcp_parts where course_id = ${id}`;
   await markDone(id, { par: 'claude-connecteur', version: r.version, versionId: r.versionId });
-  const next = await onDeposit(id, r.versionId, r.version);
+  const next = open?.status === 'relecture' ? null : await onDeposit(id, r.versionId, r.version);
+  const rc = open?.status === 'relecture' ? await onReviewerCorrection(id, r.versionId, r.version) : null;
   await log(userId, tool, id, true, `brouillon v${r.version}${r.warnings.length ? ` · ${r.warnings.length} remarque(s)` : ''}`);
-  return text(`Cours « ${c.title} » enregistré en brouillon v${r.version}${next ? ` : il passe à la relecture par un autre agent (tâche ${next}). Ta mission est terminée.` : `, à relire : ${appUrl()}/contenu/cours/${r.courseId}`}${r.warnings.length ? `\nRemarques du validateur (non bloquantes) :\n- ${r.warnings.join('\n- ')}` : ''}`);
+  return text(`Cours « ${c.title} » enregistré en brouillon v${r.version}${next ? ` : il passe à la relecture par un autre agent (tâche ${next}). Ta mission est terminée.` : rc ? (rc.blocked ? ' : dernier tour atteint, le cours est bloqué pour l’administrateur. Ta mission est terminée.' : ` : un autre agent relira cette version corrigée (tâche ${rc.id}). Ta mission est terminée.`) : `, à relire : ${appUrl()}/contenu/cours/${r.courseId}`}${r.warnings.length ? `\nRemarques du validateur (non bloquantes) :\n- ${r.warnings.join('\n- ')}` : ''}`);
 }
 
 export async function callTool(userId: string, name: string, a: Json): Promise<ToolResult> {
@@ -108,7 +108,8 @@ Méthode (obligatoire) :
 2. Ne fais pas les tâches toi-même : un rédacteur ne relit jamais son propre cours.
 3. Quand un agent a fini, rappelle travail_en_attente : l'étape suivante du même cours apparaît (relecture, correction…) et doit être confiée à un NOUVEL agent.
 4. Arrête-toi quand travail_en_attente dit que le circuit est vide.
-Si tu ne peux pas lancer d'agents, traite les tâches une par une avec mission, en ne te fiant qu'au texte de chaque mission.`);
+Si tu ne peux pas lancer d'agents, traite les tâches une par une avec mission, en ne te fiant qu'au texte de chaque mission.
+Si l'outil mission n'existe pas chez toi (liste d'outils ancienne : reconnecter le connecteur la met à jour) : rédaction = consigne_cours(cours_id) puis dépôt ; relecture ou correction = lire_cours(cours_id), qui donne la mission complète.`);
     }
     case 'mission': {
       const m = await mission(Number(a.tache_id));
@@ -124,6 +125,13 @@ Si tu ne peux pas lancer d'agents, traite les tâches une par une avec mission, 
       return text(String(r.done));
     }
     case 'terminer_tache': {
+      const pipe = await sql<{ id: string }[]>`select id::text from course_pipelines where id = ${Number(a.tache_id)} and status = 'relecture'`;
+      if (pipe.length) {
+        const r = await depositReview(Number(a.tache_id), { verdict: 'publiable', synthese: String(a.resultat ?? 'Rien à corriger.').slice(0, 1000), problemes: [], points_forts: [] });
+        if ('error' in r) return text(String(r.error), true);
+        await log(userId, name, null, true, `tâche ${a.tache_id} · rien à corriger`);
+        return text(String(r.done));
+      }
       const [j] = await sql<{ course_id: number | null }[]>`update jobs j set status = 'fait', finished_at = now(), progress = null, result = ${sql.json({ par: 'claude-connecteur', resultat: String(a.resultat ?? '').slice(0, 500) } as never)}
         where j.id = ${Number(a.tache_id)} and j.kind in ${sql(KINDS)} and j.status in ('en_attente', 'en_cours') returning ${jobCourse} as course_id`;
       if (!j) return text('Tâche introuvable ou déjà terminée.', true);
@@ -158,12 +166,18 @@ Si tu ne peux pas lancer d'agents, traite les tâches une par une avec mission, 
       const ex = pickExample(ctx.level.code, ctx.subject);
       await log(userId, name, id, true, ctx.title);
       await markStarted(id, 'Claude rédige');
+      await sql`update course_pipelines set claimed_at = now() where course_id = ${id} and status = 'redaction'`;
       return { content: [
         { type: 'text', text: `${buildPrompt(ctx, suggestOptions(ctx).options)}\n\nRappels : ${FIGURE_RULE}\n${MATH_RULE}\n\nDépôt : deposer_cours (cours_id ${id}) ou, pour un cours long, deposer_partie ×3 puis finaliser_cours.` },
         { type: 'text', text: `Cours d’exemple (${ex.code}), à imiter pour la structure seulement :\n${ex.text}` },
       ] };
     }
     case 'lire_cours': {
+      const op = Number.isInteger(id) ? await openPipelineFor(id) : null;
+      if (op && op.status !== 'redaction') {
+        const m = await mission(Number(op.id));
+        if (!('error' in m)) { await log(userId, name, id, true, `mission ${op.status}`); return { content: m.text.map(t => ({ type: 'text' as const, text: t })) }; }
+      }
       const [v] = await sql<{ version: number; status: string; document: Json }[]>`select version, status, document from course_versions where course_id = ${id} and status in ('draft', 'published') order by version desc limit 1`;
       if (!v) return text('Ce cours n’a pas encore de contenu : utilise consigne_cours.', true);
       await log(userId, name, id, true, `v${v.version}`);

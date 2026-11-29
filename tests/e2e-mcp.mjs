@@ -122,7 +122,7 @@ const bad2 = await call('deposer_cours', { cours_id: c1, document: { ...lecon } 
 ok(bad2.isError && (await sql`select error from course_pipelines where id = ${T1}`)[0].error.includes('refusé'), 'dépôt refusé : noté dans le circuit, l’agent corrige');
 const d1 = await call('deposer_cours', { cours_id: c1, document: sample });
 ok(d1.content[0].text.includes('relecture par un autre agent'), 'dépôt accepté : le cours passe à la relecture');
-ok((await call('deposer_cours', { cours_id: c1, document: sample })).isError, 'pendant la relecture, aucun dépôt de cours n’est accepté');
+ok((await call('lire_cours', { cours_id: c1 })).content[0].text.startsWith('Tu es l\'agent RELECTEUR'), 'lire_cours pendant la relecture donne la mission du relecteur (client à l’ancienne liste d’outils)');
 const m2 = await call('mission', { tache_id: T1 });
 ok(m2.content[0].text.startsWith('Tu es l\'agent RELECTEUR') && m2.content[0].text.includes('relecture 1/3') && m2.content[0].text.includes('"lesson"'), 'mission du relecteur : le cours seul, d’un œil neuf');
 const prob = { gravite: 'bloquant', ou: 'exercice ex1', constat: 'Corrigé faux de test', correction: 'Mettre la bonne réponse' };
@@ -169,6 +169,15 @@ await ad.locator('[data-pipe="bloque"] input[data-bulk="bulk-circuit"]').check()
 await ad.click('button:has-text("Relancer (1)")'); await ad.click('[data-dialog-ok]');
 for (let i = 0; i < 40 && (await sql`select count(*)::int as n from course_pipelines where course_id = ${c3} and status = 'relecture'`)[0].n === 0; i++) await ad.waitForTimeout(100);
 ok((await call('travail_en_attente', {})).content[0].text.includes(`#${c3} `), 'relancé : une nouvelle relecture repart');
+console.log('   Sans deposer_relecture (ancienne liste d’outils)');
+const T3b = Number((await sql`select id from course_pipelines where course_id = ${c3} and status = 'relecture'`)[0].id);
+const [{ r0 }] = await sql`select round as r0 from course_pipelines where id = ${T3b}`;
+const fx = JSON.parse(JSON.stringify(fixed)); fx.exercises.instructions += ' Vérifie.';
+const dc = await call('deposer_cours', { cours_id: c3, document: fx });
+const [pb] = await sql`select status, round from course_pipelines where id = ${T3b}`;
+ok(!dc.isError && pb.status === 'relecture' && pb.round === r0 + 1 && dc.content[0].text.includes('un autre agent relira'), 'le relecteur dépose une version corrigée : un nouvel agent devra la relire');
+const tt = await call('terminer_tache', { tache_id: T3b, resultat: 'Rien à corriger.' });
+ok(!tt.isError && (await sql`select status from course_pipelines where id = ${T3b}`)[0].status === 'publie', 'terminer_tache sur une relecture sans problème : publié');
 
 console.log('5. Renouvellement et coupure');
 const t2 = await (await tok({ grant_type: 'refresh_token', refresh_token: t1.refresh_token, client_id: reg.client_id })).json();

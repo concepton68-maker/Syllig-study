@@ -119,7 +119,7 @@ export async function mission(taskId: number): Promise<{ text: string[] } | { er
   const [v] = await sql<{ version: number; document: unknown }[]>`select version, document from course_versions where id = ${p.version_id}`;
   if (!v) return { error: 'Version à examiner introuvable.' };
   if (p.status === 'relecture') {
-    return { text: [`Tu es l'agent RELECTEUR de Syllig Study (tâche ${p.id}, relecture ${p.round}/${p.max_rounds}). Tu n'as pas écrit ce cours : relis-le d'un œil neuf et exigeant.\n\n${SYSTEM_REVIEW}\n\nDépose ton rapport avec deposer_relecture (tache_id ${p.id}) : verdict, synthese, problemes [{ gravite, ou, constat, correction }], points_forts. Ne modifie pas le cours toi-même et ne dépose pas de cours.\n\nCours « ${ctx.title} », version ${v.version} (JSON) :\n${JSON.stringify(v.document)}`] };
+    return { text: [`Tu es l'agent RELECTEUR de Syllig Study (tâche ${p.id}, relecture ${p.round}/${p.max_rounds}). Tu n'as pas écrit ce cours : relis-le d'un œil neuf et exigeant.\n\n${SYSTEM_REVIEW}\n\nDépose ton rapport avec deposer_relecture (tache_id ${p.id}) : verdict, synthese, problemes [{ gravite, ou, constat, correction }], points_forts. Ne modifie pas le cours toi-même. Seulement si l'outil deposer_relecture n'existe pas chez toi : s'il y a un problème bloquant ou important, dépose la version corrigée complète avec deposer_cours (cours_id ${p.course_id}) — un autre agent la relira ; sinon appelle terminer_tache (tache_id ${p.id}, resultat = ta synthèse).\n\nCours « ${ctx.title} », version ${v.version} (JSON) :\n${JSON.stringify(v.document)}`] };
   }
   const [r] = await sql<{ data: Review }[]>`select data from course_reviews where id = ${p.review_id}`;
   const todo = (r?.data.problemes ?? []).filter(x => x.gravite !== 'mineur' || (r?.data.problemes.length ?? 0) <= 12);
@@ -135,6 +135,20 @@ export async function onDeposit(courseId: number, versionId: string, version: nu
   await step(p.id, p.round === 1 ? 'redaction' : 'correction', p.round, `v${version}`, { version: versionId });
   return p.id;
 }
+/** Le relecteur a déposé directement une version corrigée (client sans deposer_relecture) : un NOUVEL agent devra la relire. */
+export async function onReviewerCorrection(courseId: number, versionId: string, version: number) {
+  const [p] = await sql<{ id: string; round: number; max_rounds: number }[]>`select id::text, round, max_rounds from course_pipelines where course_id = ${courseId} and status = 'relecture'`;
+  if (!p) return null;
+  await step(p.id, 'correction', p.round, `v${version} (corrigée par le relecteur)`, { version: versionId });
+  if (p.round >= p.max_rounds) {
+    await sql`update course_pipelines set status = 'bloque', version_id = ${versionId}, claimed_at = null, finished_at = now(), updated_at = now() where id = ${p.id}`;
+    await step(p.id, 'bloque', p.round, `après ${p.max_rounds} tours : correction non relue`, { version: versionId });
+    return { id: p.id, blocked: true };
+  }
+  await sql`update course_pipelines set version_id = ${versionId}, round = round + 1, claimed_at = null, error = null, updated_at = now() where id = ${p.id}`;
+  return { id: p.id, blocked: false };
+}
+
 /** Dépôt refusé par le validateur : noté dans le circuit (l'agent corrige et redépose). */
 export async function onRefused(courseId: number, errors: string) {
   await sql`update course_pipelines set error = ${('refusé par le validateur : ' + errors).slice(0, 1000)}, updated_at = now()

@@ -751,3 +751,7 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 - Programmes : niveaux, matières, chapitres et cours sur une ligne avec un compteur ; « + Ajouter » en haut ; Renommer / Activer / Désactiver / Supprimer dans « ⋯ ».
 - Comptes : recherche, onglets Familles / Accès Contenu / Mots de passe, une ligne par famille (dépliable), 50 familles par page.
 - IA : onglets Fonctions / Clés / Tâches / Réglages ; rédaction et relecture des cours réunies en une ligne « Cours ».
+
+## 0.87 — 29/11/2026
+- Circuit : marche aussi avec un Claude qui a l’ancienne liste d’outils du connecteur (lire_cours donne la mission de relecture ou de correction ; le relecteur peut déposer la version corrigée, relue ensuite par un autre agent ; terminer_tache = rien à corriger).
+- Formules : un bloc écrit sur plusieurs lignes s’affiche ligne par ligne.
