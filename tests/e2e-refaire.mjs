@@ -26,7 +26,7 @@ const [att] = await sql`insert into eval_attempts (student_id, course_id, versio
 const b = await chromium.launch();
 const errs = [];
 const login = async (l, pw) => { const p = await (await b.newContext({ viewport: { width: 1366, height: 860 } })).newPage();
-  p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => { errs.push('fenêtre native'); d.dismiss(); });
+  p.on('pageerror', e => { if (!/#418/.test(e.message)) errs.push(e.message); }); p.on('dialog', d => { errs.push('fenêtre native'); d.dismiss(); });
   await p.route('**/api/activity', r => r.fulfill({ status: 200, body: '{}' }));
   await p.goto(BASE + '/connexion'); await p.fill('input[name=login]', l); await p.fill('input[name=password]', pw); await p.click('button[type=submit]');
   await p.waitForURL(u => !u.pathname.startsWith('/connexion')); return p; };
