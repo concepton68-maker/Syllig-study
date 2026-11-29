@@ -103,3 +103,6 @@ export function mathQuestionIds(subject: string | null | undefined, qs: { id: st
   return qs.filter(q => q.type === 'numeric' || (q.type === 'short' && Array.isArray(q.answer) && q.answer.length > 0 &&
     q.answer.every(a => typeof a === 'string' && /[\d√π²³^/]/.test(a) && !/[a-zA-Zéèàùç]{3,}/.test(a)))).map(q => q.id);
 }
+
+/** Des choix courts (nombres, fractions, mots brefs) s'affichent côte à côte plutôt qu'en colonne. */
+export const shortOptions = (opts: string[] | undefined) => !!opts && opts.length > 1 && opts.every(o => o.replace(/\*\*/g, '').length <= 14);

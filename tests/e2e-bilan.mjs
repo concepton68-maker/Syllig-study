@@ -15,6 +15,7 @@ const ok = (c, m) => { if (!c) { console.error('ÉCHEC :', m); process.exit(1); 
 
 // ── faux fournisseurs
 const inputs = [];
+let truncated = 0, retrySystem = '';
 const report = n => ({
   synthese: `Synthèse numéro ${n} : les bases de calcul sur les relatifs manquent.`,
   confiance: n === 1 ? 'faible' : 'moyenne', confiance_raison: n === 1 ? 'Une seule évaluation.' : 'Le test de positionnement confirme.',
@@ -45,6 +46,9 @@ const mock = http.createServer((req, res) => {
     if (u.pathname === '/v1/chat/completions') {
       const m = body ? JSON.parse(body) : {};
       if (!m.response_format) return json(200, { choices: [{ message: { content: 'OK' }, finish_reason: 'stop' }] });
+      // premier bilan : réponse coupée faute de place (finish_reason « length ») ; la plateforme doit réessayer en plus court
+      if (!truncated) { truncated = 1; return json(200, { choices: [{ message: { role: 'assistant', content: '{"synthese": "Une synthèse qui ne finit' }, finish_reason: 'length' }] }); }
+      if (truncated === 1) { truncated = 2; retrySystem = m.messages[0].content; }
       inputs.push({ provider: 'mistral', model: m.model, system: m.messages[0].content, user: m.messages[1].content });
       return json(200, { choices: [{ message: { role: 'assistant', content: JSON.stringify(report(inputs.length)) }, finish_reason: 'stop' }] });
     }
@@ -145,6 +149,7 @@ await pa.click('button:has-text("Demander un bilan")');
 await pa.waitForSelector('text=Synthèse numéro 1');
 const in1 = JSON.parse(inputs[0].user.slice(inputs[0].user.indexOf('{')));
 ok(inputs[0].provider === 'mistral' && inputs[0].model === 'mistral-large-latest', 'bilan rédigé par Mistral Large (Europe)');
+ok(retrySystem.includes('trop longue et a été coupée'), 'réponse coupée : second essai automatique, en demandant un bilan plus court');
 ok(!inputs[0].user.includes('Léa') && in1.cours.length >= 1 && in1.cours[0].evaluations[0].wrong.length > 0, 'l’IA reçoit les faits et les questions ratées, sans le prénom');
 ok(in1.programme_syllig.length > 10, 'l’IA reçoit le programme Syllig (pour ne pas proposer des leçons déjà existantes)');
 ok(inputs[0].system.includes('sans jamais supposer de cause') && inputs[0].system.includes('JSON Schema'), 'consignes (faits seulement, aucune cause supposée) et schéma de réponse envoyés');

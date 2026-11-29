@@ -716,3 +716,7 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 ## 0.79 — 29/11/2026
 - **Saisie mathématique** (maquette validée le 29/11/2026) : en maths, physique-chimie et enseignement scientifique, les réponses courtes et numériques se tapent dans un champ maths : « / » fait une fraction empilée, « ^ » une puissance, et des touches donnent fraction, puissance, √, ×, ÷, −, parenthèses, π, ≤, ≥, ° (clavier maths automatique sur téléphone). La réponse reste enregistrée au clavier (31/9) : la correction automatique la lit comme avant.
 - **Brouillon** pour chaque question des évaluations et des exercices : écrire (avec les mêmes touches et un aperçu qui affiche les calculs comme en maths) ou dessiner (souris, doigt, stylet) ; enregistré au fil de l’eau, non noté, jamais envoyé à l’IA ; le parent le voit à côté de la réponse sur la copie et dans « Revoir ensemble ».
+
+## 0.80 — 29/11/2026
+- Écriture mathématique : les formules ne se chevauchent plus d’une ligne à l’autre (chaque fraction réserve sa hauteur, un peu d’air autour) ; les choix courts d’un QCM (fractions, nombres) s’affichent côte à côte ; dans les schémas, « 1/4 » seul devient une fraction empilée et une fraction dans une phrase s’écrit en fraction typographique ; les légendes des schémas s’affichent en maths.
+- Bilan par l’IA : si la réponse est coupée faute de place, un second essai demande automatiquement un bilan plus court ; la consigne limite désormais la longueur de chaque partie.

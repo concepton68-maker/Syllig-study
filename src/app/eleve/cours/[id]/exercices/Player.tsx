@@ -1,5 +1,6 @@
 'use client';
 import { MathAnswer } from '@/components/MathAnswer';
+import { shortOptions } from '@/lib/math-text';
 import { Scratchpad, type ScratchData } from '@/components/Scratchpad';
 import { useEffect, useRef, useState, useTransition } from 'react';
 import type { PublicQuestion, SupportText } from '@/lib/course-format';
@@ -17,7 +18,7 @@ export function AnswerInput({ q, value, onChange, disabled, noPaste, onPasteBloc
   const block = noPaste ? (e: React.ClipboardEvent) => { e.preventDefault(); onPasteBlocked?.(); } : undefined;
   if (q.type === 'qcm' && q.options) {
     return (
-      <fieldset className="flex flex-col gap-2 border-0 p-0 m-0" disabled={disabled}>
+      <fieldset className={`${shortOptions(q.options) ? 'flex flex-wrap' : 'flex flex-col'} gap-2 border-0 p-0 m-0`} disabled={disabled}>
         <legend className="sr-only">Choisis une réponse</legend>
         {q.options.map((o, i) => (
           <label key={i} className={`flex items-center gap-3 min-h-11 px-3.5 rounded-xl border-[1.5px] cursor-pointer ${value === String(i) ? 'border-brand bg-brand-soft' : 'border-line-strong bg-white'}`}>

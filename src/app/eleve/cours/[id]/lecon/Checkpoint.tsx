@@ -1,4 +1,5 @@
 'use client';
+import { shortOptions } from '@/lib/math-text';
 import { RichText } from '@/components/RichText';
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
@@ -27,7 +28,7 @@ export function Checkpoint({ courseId, partIndex, total, initial, onPassed }: { 
       </div>
       {q.quote && <p className="prose-lesson italic m-0">« <RichText text={q.quote} /> »</p>}
       <strong className="text-base"><RichText text={q.prompt} /></strong>
-      <div className="flex flex-col gap-2">
+      <div className={shortOptions(q.options) ? 'flex flex-wrap gap-2' : 'flex flex-col gap-2'}>
         {q.options.map((o, i) => {
           const chosen = picked === i;
           const cls = chosen && res ? (res.correct ? 'border-brand bg-brand-soft' : 'border-warm bg-warm-soft') : 'border-line-strong bg-white hover:border-brand';

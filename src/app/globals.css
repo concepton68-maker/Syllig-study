@@ -615,3 +615,6 @@ section.card > h2, section.card > div > h2, section.card h2.text-xl { font-size:
 
 /* écriture mathématique (KaTeX) : un peu plus grande que le texte, fractions lisibles */
 .math .katex { font-size: 1.12em; }
+/* chaque formule réserve sa hauteur (fractions empilées) : les lignes ne se chevauchent jamais, et un peu d'air autour */
+.math { display: inline-block; vertical-align: middle; margin: .3em .12em; line-height: 1; }
+.math .katex-html { white-space: nowrap; }
