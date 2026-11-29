@@ -21,6 +21,7 @@ COPY --chown=app:app --from=build /app/.next/standalone ./
 COPY --chown=app:app --from=build /app/.next/static ./.next/static
 COPY --chown=app:app --from=build /app/public ./public
 COPY --chown=app:app --from=build /app/content ./content
+COPY --chown=app:app --from=build /app/referentiel ./referentiel
 COPY --chown=app:app --from=build /app/db ./db
 COPY --chown=app:app --from=build /app/scripts ./scripts
 COPY --chown=app:app --from=tools /tools/node_modules/postgres ./node_modules/postgres

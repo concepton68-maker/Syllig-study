@@ -18,6 +18,7 @@ export default async function ContentLayout({ children }: { children: React.Reac
       { href: '/contenu/ia', label: 'IA', short: 'IA', icon: 'ai' },
       { href: '/contenu/claude', label: 'Connecteur Claude', short: 'Claude', icon: 'connector' },
       { href: '/contenu/emails', label: 'E-mails', short: 'E-mails', icon: 'mail' },
+      { href: '/contenu/regles', label: 'Règles', short: 'Règles', icon: 'rules' },
     ]} user={{ name: u.display_name, sub: 'Contenu pédagogique' }}>
       {children}
     </Shell>

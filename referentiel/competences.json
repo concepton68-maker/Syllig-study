@@ -1,0 +1,66 @@
+{
+  "domaine": "COMP",
+  "nom": "Compétences",
+  "regles": [
+    {
+      "id": "RM-COMP-001",
+      "titre": "Chaque cours déclare ses compétences ; une question ne cite que celles-là",
+      "enonce": "La fiche d'un cours liste ses compétences (« skills » : identifiant et libellé). Une question d'exercice ou d'évaluation peut citer une ou plusieurs de ces compétences ; une compétence non déclarée est refusée par le validateur ; une question sans compétence donne un avertissement (cartographie moins fine), pas un refus.",
+      "fondement": "choix",
+      "source": "Décision du propriétaire (format syllig-course/1).",
+      "decidee": "22/11/2026, format syllig-course/1",
+      "reglage": null,
+      "code": ["src/lib/course-format.ts", "src/lib/prompt-builder.ts"],
+      "ecrans": ["Contenu › Importer", "Contenu › Catalogue › un cours"],
+      "test": null,
+      "liees": ["RM-CRS-002"],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-COMP-002",
+      "titre": "Compétence réussie dans une copie : au moins 75 % des points",
+      "enonce": "Dans le bilan d'une copie montré à l'élève, chaque compétence est la somme des points obtenus sur ses questions, rapportée au maximum. À 75 % ou plus elle est « réussie » ; la plus faible sous 75 % est proposée comme prochaine étape.",
+      "fondement": "choix",
+      "source": "Décision du propriétaire ; le seuil de 75 % ne vient d'aucune étude citée.",
+      "decidee": "22/11/2026, cadrage initial (socle v1)",
+      "reglage": "non réglable (seuil 0,75 écrit dans le code)",
+      "code": ["src/lib/bilan.ts"],
+      "ecrans": ["Élève › Cours › Bilan d'une copie"],
+      "test": null,
+      "liees": ["RM-COMP-001"],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-COMP-003",
+      "titre": "Compétences des questions ratées transmises au bilan de l'IA",
+      "enonce": "Pour chaque question ratée envoyée au bilan pédagogique, les compétences de la question sont jointes, pour que l'IA appuie une notion « à revoir » sur des erreurs précises.",
+      "fondement": "choix",
+      "source": "Décision du propriétaire (bilan pédagogique, « Mesurer ce qui est sûr »).",
+      "decidee": "24/11/2026, IA branchée",
+      "reglage": null,
+      "code": ["src/lib/profile.ts", "src/lib/report.ts"],
+      "ecrans": ["Parent › Bilan › IA"],
+      "test": { "fichier": "tests/e2e-bilan.mjs", "verifie": "indicateurs mesurés transmis, bilan rédigé" },
+      "liees": ["RM-IA-004"],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-COMP-004",
+      "titre": "Partie de la leçon à revoir pour chaque question",
+      "enonce": "Chaque question peut indiquer la partie de la leçon qui l'explique (« lesson_part », qui doit exister). Après une erreur en révision ou en entraînement, la partie à relire est indiquée à l'élève.",
+      "fondement": "choix",
+      "source": "Décision du propriétaire.",
+      "decidee": "27/11/2026, « M'entraîner »",
+      "reglage": null,
+      "code": ["src/lib/course-format.ts", "src/lib/revisions.ts"],
+      "ecrans": ["Élève › Révision du jour", "Élève › Cours › M'entraîner"],
+      "test": { "fichier": "tests/e2e-entrainement.mjs", "verifie": "fin avec le résultat et la partie à relire" },
+      "liees": ["RM-REV-008"],
+      "couverture": "oui",
+      "ecart": null
+    }
+  ]
+}
