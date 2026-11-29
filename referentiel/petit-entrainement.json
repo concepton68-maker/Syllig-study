@@ -1,0 +1,226 @@
+{
+  "domaine": "PAR",
+  "nom": "Parcours",
+  "regles": [
+    {
+      "id": "RM-PAR-101",
+      "titre": "Petit entraînement : se tester tout de suite, avec la correction",
+      "enonce": "Quand une compétence vient d’être ratée, l’élève se voit proposer quelques questions de cette compétence, corrigées aussitôt, sans note.",
+      "fondement": "science",
+      "source": "Principe seulement (se tester avec correction immédiate) : Roediger & Karpicke (2006), Psychological Science 17(3) : se tester améliore la rétention à long terme plus que relire. Butler & Roediger (2008), Memory & Cognition 36(3) : un retour donné après la réponse augmente les bénéfices du test et corrige les erreurs. Le moment, le nombre de questions et le déclenchement sont des choix (RM-PAR-102 à 108).",
+      "decidee": "29/11/2026, maquette validée",
+      "reglage": "non réglable",
+      "code": [
+        "src/lib/practice.ts",
+        "src/app/eleve/cours/[id]/rattrapage/page.tsx"
+      ],
+      "ecrans": [
+        "Élève › Aujourd’hui",
+        "Élève › Petit entraînement"
+      ],
+      "test": {
+        "fichier": "tests/e2e-apprentissage.mjs",
+        "verifie": "séance de 4 questions, 3 justes sur 4, retour à l’accueil"
+      },
+      "liees": [
+        "RM-PAR-102"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-PAR-102",
+      "titre": "Déclenchement : 2 erreurs sur la même compétence",
+      "enonce": "Proposé quand une même compétence d’un même cours a reçu 2 premiers essais faux (mêmes réponses que l’onglet Compétences).",
+      "fondement": "choix",
+      "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+      "decidee": "29/11/2026, maquette validée",
+      "reglage": "non réglable (constante PRACTICE_WRONG)",
+      "code": [
+        "src/lib/practice.ts",
+        "src/lib/skills-data.ts"
+      ],
+      "ecrans": [
+        "Élève › Aujourd’hui"
+      ],
+      "test": {
+        "fichier": "tests/e2e-apprentissage.mjs",
+        "verifie": "ex1 et ex2 faux → carte ; q1 et q2 faux en évaluation → carte de nouveau"
+      },
+      "liees": [
+        "RM-PAR-103",
+        "RM-COMP-102"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-PAR-103",
+      "titre": "Fenêtre de 14 jours",
+      "enonce": "Les 2 erreurs doivent dater des 14 derniers jours.",
+      "fondement": "choix",
+      "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+      "decidee": "29/11/2026, maquette validée",
+      "reglage": "non réglable (constante PRACTICE_DAYS)",
+      "code": [
+        "src/lib/practice.ts"
+      ],
+      "ecrans": [
+        "Élève › Aujourd’hui"
+      ],
+      "test": {
+        "fichier": "tests/e2e-apprentissage.mjs",
+        "verifie": "erreurs du jour comptées"
+      },
+      "liees": [
+        "RM-PAR-102"
+      ],
+      "couverture": "partiel",
+      "ecart": "La limite des 14 jours n’est pas testée explicitement."
+    },
+    {
+      "id": "RM-PAR-104",
+      "titre": "Après un petit entraînement, seules les erreurs suivantes comptent",
+      "enonce": "Les erreurs antérieures à la fin du dernier petit entraînement terminé sur cette compétence ne comptent plus.",
+      "fondement": "choix",
+      "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+      "decidee": "29/11/2026, maquette validée",
+      "reglage": "non réglable",
+      "code": [
+        "src/lib/practice.ts"
+      ],
+      "ecrans": [
+        "Élève › Aujourd’hui"
+      ],
+      "test": {
+        "fichier": "tests/e2e-apprentissage.mjs",
+        "verifie": "carte disparue après le petit entraînement, revenue après deux nouvelles erreurs"
+      },
+      "liees": [
+        "RM-PAR-102"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-PAR-105",
+      "titre": "Questions : la compétence, pas réussies récemment d’abord, 5 au plus",
+      "enonce": "Questions de la banque du cours qui ont cette compétence (jamais l’évaluation), d’abord jamais réussies, puis réussies il y a le plus longtemps ; au plus 5.",
+      "fondement": "choix",
+      "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+      "decidee": "29/11/2026, maquette validée",
+      "reglage": "non réglable (constante PRACTICE_SIZE)",
+      "code": [
+        "src/lib/practice.ts"
+      ],
+      "ecrans": [
+        "Élève › Petit entraînement"
+      ],
+      "test": {
+        "fichier": "tests/e2e-apprentissage.mjs",
+        "verifie": "ex5, ex8 (réussies aux exercices) avant ex1, ex2 (réussies en révision)"
+      },
+      "liees": [
+        "RM-PAR-106"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-PAR-106",
+      "titre": "Pas proposé avec moins de 3 questions",
+      "enonce": "Si la banque du cours a moins de 3 questions de cette compétence, rien n’est proposé.",
+      "fondement": "choix",
+      "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+      "decidee": "29/11/2026, maquette validée",
+      "reglage": "non réglable (constante PRACTICE_MIN)",
+      "code": [
+        "src/lib/practice.ts"
+      ],
+      "ecrans": [
+        "Élève › Aujourd’hui"
+      ],
+      "test": {
+        "fichier": "tests/e2e-apprentissage.mjs",
+        "verifie": "4 questions dans la banque : proposé"
+      },
+      "liees": [
+        "RM-PAR-105"
+      ],
+      "couverture": "partiel",
+      "ecart": "Le cas « moins de 3 » n’est pas testé."
+    },
+    {
+      "id": "RM-PAR-107",
+      "titre": "Exercices du cours remis",
+      "enonce": "Proposé seulement si les exercices du cours sont remis (leurs corrigés sont montrés).",
+      "fondement": "choix",
+      "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+      "decidee": "29/11/2026, maquette validée",
+      "reglage": "non réglable",
+      "code": [
+        "src/lib/practice.ts"
+      ],
+      "ecrans": [
+        "Élève › Aujourd’hui"
+      ],
+      "test": {
+        "fichier": "tests/e2e-apprentissage.mjs",
+        "verifie": "proposé après la remise des exercices"
+      },
+      "liees": [
+        "RM-REV-111"
+      ],
+      "couverture": "partiel",
+      "ecart": "La condition n’est pas isolée dans un test."
+    },
+    {
+      "id": "RM-PAR-108",
+      "titre": "« Plus tard » : jusqu’au lendemain",
+      "enonce": "« Plus tard » cache la carte de cette compétence jusqu’au lendemain minuit (heure de Paris).",
+      "fondement": "choix",
+      "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+      "decidee": "29/11/2026, maquette validée",
+      "reglage": "non réglable",
+      "code": [
+        "src/lib/practice.ts",
+        "src/app/eleve/practice-actions.ts"
+      ],
+      "ecrans": [
+        "Élève › Aujourd’hui"
+      ],
+      "test": {
+        "fichier": "tests/e2e-apprentissage.mjs",
+        "verifie": "cachée jusqu’à demain, revient le lendemain"
+      },
+      "liees": [],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-PAR-109",
+      "titre": "Sans note, calendrier inchangé, nourrit « à revoir »",
+      "enonce": "Le petit entraînement ne change ni la note ni le calendrier des révisions espacées ; ses réponses font avancer ou rentrer les questions « à revoir » ; le parent le voit dans l’Activité (« petit entraînement (sans note) »). Aucune IA.",
+      "fondement": "choix",
+      "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+      "decidee": "29/11/2026, maquette validée",
+      "reglage": "non réglable",
+      "code": [
+        "src/lib/revisions.ts",
+        "src/lib/review.ts"
+      ],
+      "ecrans": [
+        "Parent › Activité"
+      ],
+      "test": {
+        "fichier": "tests/e2e-apprentissage.mjs",
+        "verifie": "ex5 faux → à revoir ; Activité « petit entraînement (sans note) », 3 justes sur 4"
+      },
+      "liees": [
+        "RM-REV-101"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    }
+  ]
+}

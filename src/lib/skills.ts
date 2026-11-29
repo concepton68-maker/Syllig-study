@@ -1,7 +1,7 @@
 // Compétences mesurées (maquette validée par le propriétaire le 29/11/2026) : onglet « Compétences » du Bilan du parent.
 // Calcul pur, sans accès à la base (lecture des réponses : src/lib/skills-data.ts ; test : tests/unit-competences.ts).
 //
-// DÉFINITION EXACTE (règles RM-COMP-101 à RM-COMP-110, referentiel/apprentissage-cible.json)
+// DÉFINITION EXACTE (règles RM-COMP-101 à RM-COMP-110, referentiel/revisions-ciblees.json, competences-mesurees.json, petit-entrainement.json)
 //  - Période : les 60 derniers jours glissants (réponses datées d'après maintenant − 60 × 24 h).
 //  - Une « réponse » est le PREMIER ESSAI de l'élève à une question, à chaque fois que cette question lui est posée :
 //      · série d'exercices remise : chaque question corrigée par la plateforme (QCM, numérique, réponse courte), juste ou fausse

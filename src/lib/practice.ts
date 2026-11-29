@@ -6,7 +6,7 @@ import { skillAnswers } from './skills-data';
 import type { Session } from './revisions';
 
 // Petit entraînement immédiat (maquette validée par le propriétaire le 29/11/2026). Règles RM-PAR-101 à RM-PAR-108
-// (referentiel/apprentissage-cible.json). Sans IA, sans note, sans toucher au calendrier des révisions espacées.
+// (referentiel/revisions-ciblees.json, competences-mesurees.json, petit-entrainement.json). Sans IA, sans note, sans toucher au calendrier des révisions espacées.
 //  - proposé quand une même compétence d'un même cours (identifiant déclaré) a reçu 2 premiers essais faux en 14 jours (réponses
 //    mesurées comme dans l'onglet « Compétences » : exercices, révisions, entraînements, évaluations à tous les points,
 //    src/lib/skills.ts) ; après un petit entraînement terminé sur cette compétence, seules les erreurs suivantes comptent ;

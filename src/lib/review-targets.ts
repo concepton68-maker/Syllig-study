@@ -4,7 +4,7 @@ import { evalQuestions, type CourseDocument } from './course-format';
 import { questionPool, poolSkills } from './question-pool';
 
 // Questions « à revoir » (maquette validée par le propriétaire le 29/11/2026). Règles RM-REV-101 à RM-REV-110
-// (referentiel/apprentissage-cible.json). Fondements : retour sur les erreurs et nouvel essai (effet de test, Roediger & Karpicke
+// (referentiel/revisions-ciblees.json, competences-mesurees.json, petit-entrainement.json). Fondements : retour sur les erreurs et nouvel essai (effet de test, Roediger & Karpicke
 // 2006 ; retour correctif, Butler & Roediger 2008), espacement (Cepeda et al. 2006). Les intervalles 1, 3, 7 jours et les
 // « deux bonnes réponses de suite » sont des choix : aucune étude ne fixe ces valeurs.
 //  - devient « à revoir » une question de la banque (exercices et points de contrôle corrigés par la plateforme, src/lib/question-pool.ts)

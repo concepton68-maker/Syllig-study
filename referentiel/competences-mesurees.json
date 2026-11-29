@@ -1,0 +1,250 @@
+{
+  "domaine": "COMP",
+  "nom": "Compétences",
+  "regles": [
+    {
+      "id": "RM-COMP-101",
+      "titre": "Période : 60 jours glissants",
+      "enonce": "L’onglet « Compétences » compte les réponses des 60 derniers jours (maintenant − 60 × 24 h).",
+      "fondement": "choix",
+      "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+      "decidee": "29/11/2026, maquette validée",
+      "reglage": "non réglable (constante SKILL_WINDOW_DAYS)",
+      "code": [
+        "src/lib/skills.ts",
+        "src/lib/skills-data.ts"
+      ],
+      "ecrans": [
+        "Parent › Bilan › Compétences"
+      ],
+      "test": {
+        "fichier": "tests/e2e-apprentissage.mjs",
+        "verifie": "une séance d’il y a 70 jours (réponses fausses) n’est pas comptée ; test unitaire 59,9 j compté, 60,1 j écarté"
+      },
+      "liees": [
+        "RM-COMP-102"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-COMP-102",
+      "titre": "Premier essai à chaque passage",
+      "enonce": "Une réponse = le premier essai à une question à chaque fois qu’elle est posée : chaque question d’une série d’exercices remise, chaque question d’une séance de révision, d’entraînement ou de petit entraînement, chaque question d’une copie notée.",
+      "fondement": "choix",
+      "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+      "decidee": "29/11/2026, maquette validée",
+      "reglage": "non réglable",
+      "code": [
+        "src/lib/skills.ts",
+        "src/lib/skills-data.ts"
+      ],
+      "ecrans": [
+        "Parent › Bilan › Compétences"
+      ],
+      "test": {
+        "fichier": "tests/e2e-apprentissage.mjs",
+        "verifie": "valeurs calculées à la main (ex. relatifs 12 / 17)"
+      },
+      "liees": [
+        "RM-COMP-103"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-COMP-103",
+      "titre": "Sources comptées et points de contrôle",
+      "enonce": "Sont comptés : exercices, révisions, entraînements, petits entraînements, évaluations. Les points de contrôle de la leçon n’ont pas de compétence dans le format des cours : ils ne comptent pas. L’infobulle de chaque ligne donne le nombre de réponses par source.",
+      "fondement": "choix",
+      "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+      "decidee": "29/11/2026, maquette validée",
+      "reglage": "non réglable",
+      "code": [
+        "src/lib/skills.ts",
+        "src/lib/skills-data.ts",
+        "src/components/SkillsCard.tsx"
+      ],
+      "ecrans": [
+        "Parent › Bilan › Compétences"
+      ],
+      "test": {
+        "fichier": "tests/e2e-apprentissage.mjs",
+        "verifie": "infobulle « exercices 4 · révisions 4 · petits entraînements 4 · évaluations 5 »"
+      },
+      "liees": [
+        "RM-COMP-102"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-COMP-104",
+      "titre": "Évaluation : juste seulement avec tous les points",
+      "enonce": "Une question d’évaluation corrigée par la plateforme compte juste seulement si sa note validée atteint tous ses points ; seules les copies notées et non renvoyées par « Faire refaire » comptent.",
+      "fondement": "choix",
+      "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+      "decidee": "29/11/2026, maquette validée",
+      "reglage": "non réglable",
+      "code": [
+        "src/lib/skills.ts",
+        "src/lib/skills-data.ts"
+      ],
+      "ecrans": [
+        "Parent › Bilan › Compétences"
+      ],
+      "test": {
+        "fichier": "tests/e2e-apprentissage.mjs",
+        "verifie": "1,5/2 = faux (unitaire) ; après « Faire refaire », relatifs passe de 12 / 17 à 9 / 12"
+      },
+      "liees": [
+        "RM-REV-104"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-COMP-105",
+      "titre": "Questions rédigées et champs vides non comptés",
+      "enonce": "Les questions ouvertes (rédigées) ne comptent jamais ; une question laissée sans réponse n’est pas un essai et ne compte pas.",
+      "fondement": "choix",
+      "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+      "decidee": "29/11/2026, maquette validée",
+      "reglage": "non réglable",
+      "code": [
+        "src/lib/skills.ts"
+      ],
+      "ecrans": [
+        "Parent › Bilan › Compétences"
+      ],
+      "test": {
+        "fichier": "tests/unit-competences.ts",
+        "verifie": "question open ignorée ; champ vide ignoré (exercices et évaluation)"
+      },
+      "liees": [
+        "RM-REV-102"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-COMP-106",
+      "titre": "Moins de 5 réponses : gris",
+      "enonce": "Une compétence avec moins de 5 réponses sur la période est affichée en gris (« moins de 5 réponses »), sans état.",
+      "fondement": "choix",
+      "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+      "decidee": "29/11/2026, maquette validée",
+      "reglage": "non réglable (constante SKILL_MIN_ANSWERS)",
+      "code": [
+        "src/lib/skills.ts",
+        "src/components/SkillsCard.tsx"
+      ],
+      "ecrans": [
+        "Parent › Bilan › Compétences"
+      ],
+      "test": {
+        "fichier": "tests/e2e-apprentissage.mjs",
+        "verifie": "3 / 4, 4 / 4 → état « peu » ; unitaire 4/4 → gris"
+      },
+      "liees": [
+        "RM-COMP-107"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-COMP-107",
+      "titre": "Seuil de 80 %",
+      "enonce": "Avec au moins 5 réponses : vert « réussie » si au moins 80 % de bonnes réponses, orange « à revoir » sinon.",
+      "fondement": "choix",
+      "source": "Même seuil que la réussite d’une révision (4 sur 5) ; valeur choisie, sans fondement d’étude.",
+      "decidee": "29/11/2026, maquette validée",
+      "reglage": "non réglable (constante SKILL_OK_RATE)",
+      "code": [
+        "src/lib/skills.ts"
+      ],
+      "ecrans": [
+        "Parent › Bilan › Compétences"
+      ],
+      "test": {
+        "fichier": "tests/e2e-apprentissage.mjs",
+        "verifie": "12 / 17 = 70,6 % → à revoir ; 9 / 9 → réussie ; unitaire 4/5 → réussie, 7/9 → à revoir"
+      },
+      "liees": [
+        "RM-COMP-106"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-COMP-108",
+      "titre": "Aucun score global",
+      "enonce": "Une ligne par compétence ; ni moyenne entre compétences, ni score global, ni tendance, ni cause supposée.",
+      "fondement": "choix",
+      "source": "Décision du propriétaire « Mesurer ce qui est sûr » (25/11/2026).",
+      "decidee": "29/11/2026, maquette validée",
+      "reglage": "non réglable",
+      "code": [
+        "src/components/SkillsCard.tsx"
+      ],
+      "ecrans": [
+        "Parent › Bilan › Compétences"
+      ],
+      "test": {
+        "fichier": "tests/e2e-apprentissage.mjs",
+        "verifie": "aucun « moyenne » ni « score global » dans l’onglet"
+      },
+      "liees": [
+        "RM-COMP-109"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-COMP-109",
+      "titre": "Une ligne par compétence et matière",
+      "enonce": "Les réponses sont regroupées par identifiant de compétence dans une matière (une même compétence de deux cours de la matière fait une seule ligne) ; une réponse compte pour chaque compétence de sa question ; libellé de la version la plus récente.",
+      "fondement": "choix",
+      "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+      "decidee": "29/11/2026, maquette validée",
+      "reglage": "non réglable",
+      "code": [
+        "src/lib/skills.ts"
+      ],
+      "ecrans": [
+        "Parent › Bilan › Compétences"
+      ],
+      "test": {
+        "fichier": "tests/unit-competences.ts",
+        "verifie": "même compétence, deux cours : une ligne ; deux matières : deux lignes"
+      },
+      "liees": [
+        "RM-COMP-108"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-COMP-110",
+      "titre": "Dernière fois en jours civils",
+      "enonce": "« Dernière fois » : aujourd’hui, hier, il y a n jours, en jours civils (heure de Paris), date de la dernière réponse comptée.",
+      "fondement": "choix",
+      "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+      "decidee": "29/11/2026, maquette validée",
+      "reglage": "non réglable",
+      "code": [
+        "src/lib/skills.ts"
+      ],
+      "ecrans": [
+        "Parent › Bilan › Compétences"
+      ],
+      "test": {
+        "fichier": "tests/e2e-apprentissage.mjs",
+        "verifie": "« aujourd’hui » ; unitaire hier / il y a 3 jours"
+      },
+      "liees": [],
+      "couverture": "oui",
+      "ecart": null
+    }
+  ]
+}
