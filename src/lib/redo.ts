@@ -2,6 +2,7 @@ import 'server-only';
 import { sql } from './db';
 import { logEvent } from './activity';
 import { recomputeMastery } from './progress';
+import { noteEvaluation } from './review-targets';
 
 // « Faire refaire » une évaluation (validé par le propriétaire le 28/11/2026). La copie reste dans l'historique avec la mention
 // « à refaire », mais ne compte plus ni dans la meilleure note ni pour « acquis ». L'élève refait une série d'exercices, puis
@@ -42,6 +43,7 @@ export async function requestRedo(attemptId: string, actorId: string, when: 'dem
     on conflict (student_id, course_id) do update set redo_at = now(), redo_after = excluded.redo_after, redo_note = excluded.redo_note, forced = 'now', updated_at = now()`;
   await logEvent(a.student_id, 'evaluation_a_refaire', { courseId: a.course_id, actorId, data: { tentative: a.attempt_no, ...(a.final_score !== null ? { note: Number(a.final_score) } : { non_notee: true }), quand: when } });
   await recomputeMastery(a.student_id, a.course_id, true);
+  await noteEvaluation(attemptId);   // copie à refaire : ses questions « à revoir » sont retirées (elle ne compte plus)
   return a;
 }
 
@@ -54,6 +56,7 @@ export async function cancelRedo(attemptId: string, actorId: string) {
     where id = ${attemptId} returning student_id, course_id, attempt_no`;
   await sql`update course_progress set redo_at = null, redo_after = null, redo_note = null, forced = null, updated_at = now()
     where student_id = ${a.student_id} and course_id = ${a.course_id}`;
+  await noteEvaluation(attemptId);   // la copie compte de nouveau
   await logEvent(a.student_id, 'evaluation_a_refaire_annulee', { courseId: a.course_id, actorId, data: { tentative: a.attempt_no } });
   await recomputeMastery(a.student_id, a.course_id, true);
 }

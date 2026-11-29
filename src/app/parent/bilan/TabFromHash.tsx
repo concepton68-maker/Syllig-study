@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 
 // Anciennes ancres (#confidentialite, #test…) : ouvrent l'onglet correspondant du Bilan
-const MAP: Record<string, string> = { confidentialite: 'confidentialite', test: 'tests', questionnaire: 'tests', positionnement: 'tests', 'bilan-ia-plus': 'ia', 'bilan-ia': 'ia', chiffres: 'chiffres', matieres: 'matieres', revisions: 'temps' };
+const MAP: Record<string, string> = { confidentialite: 'confidentialite', test: 'tests', questionnaire: 'tests', positionnement: 'tests', 'bilan-ia-plus': 'ia', 'bilan-ia': 'ia', chiffres: 'chiffres', matieres: 'matieres', competences: 'competences', revisions: 'temps' };
 export function TabFromHash() {
   const router = useRouter();
   useEffect(() => {

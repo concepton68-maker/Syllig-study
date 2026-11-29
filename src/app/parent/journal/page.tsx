@@ -59,7 +59,7 @@ function courseRows(items: TimelineItem[]): Row[] {
     const ev = last('evaluation');
     r.evaluation = ev ? (ev.href ? { value: ev.result ?? 'remise', href: ev.href, warn: ev.warn, redo: ev.redo } : { value: 'commencée' }) : null;
     const rv = last('review');
-    r.review = rv ? { value: rv.result ?? '—', sub: rv.what.startsWith('entraînement') ? 'entraînement' : undefined, warn: rv.warn } : null;
+    r.review = rv ? { value: rv.result ?? '—', sub: rv.what.startsWith('entraînement') ? 'entraînement' : rv.what.startsWith('petit entraînement') ? 'petit entraînement' : undefined, warn: rv.warn } : null;
   }
   return [...by.values()];
 }
