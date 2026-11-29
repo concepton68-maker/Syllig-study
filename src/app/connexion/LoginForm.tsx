@@ -2,10 +2,11 @@
 import { useActionState } from 'react';
 import { loginAction } from './actions';
 
-export function LoginForm() {
+export function LoginForm({ next = '' }: { next?: string }) {
   const [state, action, pending] = useActionState(loginAction, undefined);
   return (
     <form action={action} className="flex flex-col gap-4">
+      {next && <input type="hidden" name="suite" value={next} />}
       <label className="flex flex-col gap-1.5 text-sm font-semibold">Identifiant ou e-mail
         <input className="field" name="login" autoComplete="username" required autoFocus />
       </label>

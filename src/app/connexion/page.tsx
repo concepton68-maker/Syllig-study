@@ -13,8 +13,11 @@ const POINTS = [
   { icon: ShieldCheck, title: 'Un temps de travail mesuré', text: 'Le temps de travail est mesuré par le serveur, page de travail visible à l’écran.' },
 ];
 
-export default async function LoginPage() {
-  if (await currentUser()) redirect('/');
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ suite?: string }> }) {
+  // retour après connexion : seulement l'autorisation du connecteur Claude
+  const { suite } = await searchParams;
+  const next = suite && suite.startsWith('/oauth/authorize?') ? suite : '';
+  if (await currentUser()) redirect(next || '/');
   return (
     <main className="h-full overflow-y-auto pane flex bg-[#F6F7FB]">
       <section className="login-hero hidden lg:flex flex-col justify-between w-[46%] max-w-[680px] p-12 text-white">
@@ -40,7 +43,7 @@ export default async function LoginPage() {
             <h2 className="text-[30px] font-bold tracking-tight">Bon retour 👋</h2>
             <p className="muted text-[15px] mt-1.5 mb-0">Connecte-toi pour retrouver ton parcours.</p>
           </div>
-          <div className="card !p-7"><LoginForm /></div>
+          <div className="card !p-7"><LoginForm next={next} /></div>
           <div className="flex flex-wrap gap-x-5 gap-y-1"><a href="/connexion/oubli" className="font-semibold text-sm">Mot de passe oublié ?</a><a href="/confidentialite" className="text-sm muted">Confidentialité</a></div>
         </div>
       </section>

@@ -720,3 +720,8 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 ## 0.80 — 29/11/2026
 - Écriture mathématique : les formules ne se chevauchent plus d’une ligne à l’autre (chaque fraction réserve sa hauteur, un peu d’air autour) ; les choix courts d’un QCM (fractions, nombres) s’affichent côte à côte ; dans les schémas, « 1/4 » seul devient une fraction empilée et une fraction dans une phrase s’écrit en fraction typographique ; les légendes des schémas s’affichent en maths.
 - Bilan par l’IA : si la réponse est coupée faute de place, un second essai demande automatiquement un bilan plus court ; la consigne limite désormais la longueur de chaque partie.
+
+## 0.81 — 29/11/2026
+- **Connecteur Claude** (Contenu › Connecteur Claude) : Claude rédige et relit les cours directement dans Syllig, avec l’abonnement Claude du propriétaire (sans clé API, sans limite de contexte de Mistral). Dans claude.ai : Réglages › Connecteurs › ajouter l’adresse indiquée, puis autoriser avec un compte administrateur.
+- Outils proposés à Claude : liste des niveaux et des cours (sans contenu, à relire, publiés), consigne complète d’un cours avec un exemple, lecture d’un cours, dépôt d’un cours entier ou en trois parties (leçon, exercices, évaluation) ; chaque cours est vérifié par le validateur et arrive en brouillon « À relire », jamais publié sans validation.
+- Sécurité : connexion OAuth (PKCE), adresses de retour de Claude seulement, compte administrateur obligatoire, jetons stockés hachés, accès coupable à tout moment ; aucune donnée d’élève accessible ; chaque action de Claude est consignée.

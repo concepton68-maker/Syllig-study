@@ -21,5 +21,6 @@ export async function loginAction(_: { error?: string } | undefined, form: FormD
   if (!user) return { error: 'Identifiant ou mot de passe incorrect.' };
   await sql`delete from login_attempts where login = ${login} or at < now() - interval '1 day'`;
   await createSession(user.id);
-  redirect('/');
+  const next = String(form.get('suite') ?? '');
+  redirect(next.startsWith('/oauth/authorize?') ? next : '/');
 }
