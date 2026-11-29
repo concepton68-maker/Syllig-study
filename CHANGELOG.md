@@ -745,3 +745,9 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 - Les brouillons déjà écrits et pas encore publiés, et les anciennes commandes, entrent seuls dans le circuit à l’étape où ils sont.
 - Connecteur Claude › Circuit : une ligne par cours, une pastille courte (le détail au survol), actions groupées Relancer / Arrêter ; page d’un cours avec ses étapes (relecture dépliable), « Ce qui a changé » et « Revenir à la version d’avant ».
 - Outils du connecteur : mission (le travail d’un agent) et deposer_relecture (rapport du relecteur).
+
+## 0.86 — 29/11/2026
+- Écrans simplifiés (maquette validée le 29/11/2026) : une ligne par élément, le détail au survol, les actions dans un menu « ⋯ ».
+- Programmes : niveaux, matières, chapitres et cours sur une ligne avec un compteur ; « + Ajouter » en haut ; Renommer / Activer / Désactiver / Supprimer dans « ⋯ ».
+- Comptes : recherche, onglets Familles / Accès Contenu / Mots de passe, une ligne par famille (dépliable), 50 familles par page.
+- IA : onglets Fonctions / Clés / Tâches / Réglages ; rédaction et relecture des cours réunies en une ligne « Cours ».
