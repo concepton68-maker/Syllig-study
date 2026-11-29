@@ -26,12 +26,22 @@ export async function enqueue(kind: JobKind, payload: Record<string, unknown>, d
 // Lance le traitement sans attendre la prochaine minute
 export function kick() { setTimeout(() => { void tick(); }, 50); }
 
+// tâches laissées à Claude (connecteur) : le serveur ne les prend pas, Claude les traite depuis claude.ai
+const JOB_TASK: Partial<Record<JobKind, string>> = { cours: 'cours', relecture: 'relecture', cours_corrige: 'relecture' };
+async function kindsFor(lane: Lane): Promise<string[]> {
+  if (lane !== 'cours') return [...LANES[lane]];
+  const { connectorTasks } = await import('./ai');
+  const mine = await connectorTasks();
+  return LANES.cours.filter(k => !mine.includes(JOB_TASK[k] as never));
+}
+
 async function claim(lane: Lane): Promise<Job | null> {
   // une tâche restée « en cours » trop longtemps (serveur redémarré pendant le travail) repart dans la file
+  const kinds = await kindsFor(lane);
   await sql`update jobs set status = 'en_attente', progress = null where status = 'en_cours' and kind in ${sql([...LANES[lane]])}
     and started_at < now() - ${lane === 'cours' ? sql`interval '70 minutes'` : sql`interval '20 minutes'`}`;
   const [j] = await sql<Job[]>`update jobs set status = 'en_cours', started_at = now(), attempts = attempts + 1, progress = null
-    where id = (select id from jobs where status = 'en_attente' and run_after <= now() and kind in ${sql([...LANES[lane]])} order by id for update skip locked limit 1)
+    where id = (select id from jobs where status = 'en_attente' and run_after <= now() and kind in ${sql(kinds.length ? kinds : ['-'])} order by id for update skip locked limit 1)
     returning id::text, kind, payload, attempts`;
   return j ?? null;
 }

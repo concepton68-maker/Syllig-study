@@ -4,7 +4,7 @@ import { PRESETS } from '@/lib/ai-presets';
 import { requireUser } from '@/lib/auth';
 import { sql } from '@/lib/db';
 import { checkKey, saveProviderKey, removeProviderKey, saveTaskSettings, saveCustomProvider, loadAiSettings, storedKey, pingModel, geminiCandidates, defaultModel,
-  providerInfo, BUILTIN, TASKS, type AiSettings, type Provider, type Task, type Model } from '@/lib/ai';
+  providerInfo, BUILTIN, TASKS, CONNECTOR, type AiSettings, type Provider, type Task, type Model } from '@/lib/ai';
 
 export type KeyState = { ok?: string; error?: string; provider?: string } | undefined;
 export type TaskState = { ok?: string; error?: string; notes?: string[]; tasks?: Record<string, { provider: string; model: string } | undefined> } | undefined;
@@ -175,6 +175,10 @@ export async function saveAssignments(_: TaskState, form: FormData): Promise<Tas
   for (const t of Object.keys(TASKS) as Task[]) {
     const p = String(form.get(`task_${t}`) ?? '');
     if (!p) continue;
+    if (p === CONNECTOR) {
+      if (TASKS[t].studentData) return { error: `${TASKS[t].label} : le connecteur Claude ne traite pas les données d’élèves.` };
+      tasks[t] = { provider: CONNECTOR as never, model: 'claude.ai' }; continue;
+    }
     if (!isProvider(p, s) || !s.providers[p]) return { error: `${TASKS[t].label} : pas de clé enregistrée pour ce fournisseur.` };
     const cur = s.tasks[t];
     const wanted = String(form.get(`model_${t}`) ?? '');

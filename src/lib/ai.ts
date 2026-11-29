@@ -42,6 +42,14 @@ export const TASKS: Record<Task, { label: string; desc: string; studentData: boo
   relecture: { label: 'Relecture et correction des cours', desc: 'Le cours seulement : aucune donnée d’élève (toute IA possible).', studentData: false, fallback: 'cours' },
   programme: { label: 'Programme d’un niveau', desc: 'Le nom du niveau et sa liste officielle de matières : aucune donnée d’élève (toute IA possible).', studentData: false, fallback: 'cours' },
 };
+// « Claude (connecteur) » : la fonction n'appelle aucune API ; le travail attend dans la file que Claude le prenne (connecteur MCP)
+export const CONNECTOR = 'connecteur';
+/** Fonctions confiées à Claude par le connecteur (choix direct ou par la fonction de repli). */
+export async function connectorTasks(): Promise<Task[]> {
+  const s = await loadAiSettings();
+  if (!s.enabled) return [];
+  return (Object.keys(TASKS) as Task[]).filter(t => !TASKS[t].studentData && taskConf(s, t)?.provider === CONNECTOR);
+}
 // IA effectivement utilisée pour une fonction (sans choix : celle de la fonction de repli, ex. relecture → rédaction)
 const taskConf = (s: AiSettings, t: Task) => s.tasks[t] ?? (TASKS[t].fallback ? s.tasks[TASKS[t].fallback!] : undefined);
 export const CLAUDE_MODELS: Model[] = [
@@ -130,6 +138,8 @@ function taskProblem(s: AiSettings, task: Task): string | null {
   if (!s.enabled) return 'L’IA est désactivée (Contenu › IA).';
   const t = taskConf(s, task);
   if (!t) return `Aucune IA choisie pour « ${TASKS[task].label} » (Contenu › IA).`;
+  // Claude par le connecteur : pas de clé, jamais de données d'élèves (abonnement claude.ai, hors Union européenne)
+  if (t.provider === CONNECTOR) return TASKS[task].studentData ? `Le connecteur Claude ne traite pas les données d’élèves : choisissez une autre IA pour « ${TASKS[task].label} ».` : null;
   const info = providerInfo(t.provider, s);
   if (!s.providers[t.provider]?.key_sealed) return `Pas de clé ${info.name} enregistrée (Contenu › IA).`;
   if (TASKS[task].studentData && !info.eu && !s.allow_non_eu) return `${info.name} traite les données hors de l’Union européenne : choisissez une IA européenne pour « ${TASKS[task].label} », ou accordez la dérogation (Contenu › IA).`;
@@ -140,6 +150,7 @@ export async function aiConfigFor(task: Task): Promise<{ cfg: AiConfig } | { err
   const s = await loadAiSettings();
   const problem = taskProblem(s, task);
   if (problem) return { error: problem };
+  if (taskConf(s, task)?.provider === CONNECTOR) return { error: `« ${TASKS[task].label} » est confiée à Claude par le connecteur : dans claude.ai, demande « fais le travail en attente de Syllig Study ».` };
   const t = taskConf(s, task)!;
   const info = providerInfo(t.provider, s);
   try { return { cfg: { provider: t.provider, model: t.model, key: open(s.providers[t.provider]!.key_sealed), kind: info.kind, base: oaBase(info), eu: info.eu, name: info.name } }; }

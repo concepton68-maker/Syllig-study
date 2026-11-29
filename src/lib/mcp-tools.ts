@@ -12,11 +12,16 @@ export type ToolResult = { content: { type: 'text'; text: string }[]; isError?: 
 const text = (t: string, isError = false): ToolResult => ({ content: [{ type: 'text', text: t }], ...(isError ? { isError } : {}) });
 
 export const MCP_INSTRUCTIONS = `Syllig Study est une plateforme française de suivi scolaire (collège, lycée). Ce connecteur sert à rédiger et relire les cours.
+Si l'administrateur dit « fais le travail en attente » : appelle travail_en_attente et traite chaque tâche, une par une (rédaction : consigne_cours puis dépôt ; relecture : lire_cours, corrige, dépose la version corrigée, ou terminer_tache si rien n'est à changer).
 Méthode : 1) liste_cours (statut « sans_contenu ») ; 2) consigne_cours pour un cours : suis-la exactement (format JSON, barème, schémas, écriture mathématique) ; 3) dépose le cours : en entier avec deposer_cours si c'est court, sinon en trois parties avec deposer_partie (« lecon » = tout le document sauf « exercises » et « evaluation », puis « exercices » = la valeur de « exercises », puis « evaluation »), puis finaliser_cours. Si le validateur refuse, corrige la partie concernée et redépose. Les cours arrivent en brouillon « À relire » : l'administrateur les relit et les publie.
 Pour relire un cours publié : lire_cours, puis dépose une version corrigée complète (même méthode).`;
 
 const LIMIT = { type: 'integer', minimum: 1, maximum: 200 };
 export const TOOLS = [
+  { name: 'travail_en_attente', description: 'Ce que l’administrateur a commandé dans Syllig (cours à rédiger, cours à relire), avec l’état de chaque tâche. À traiter une par une.',
+    inputSchema: { type: 'object', properties: {} } },
+  { name: 'terminer_tache', description: 'Clôt une tâche de relecture sans nouvelle version (cours déjà correct), avec une phrase d’explication.',
+    inputSchema: { type: 'object', properties: { tache_id: { type: 'integer' }, resultat: { type: 'string' } }, required: ['tache_id', 'resultat'] } },
   { name: 'liste_niveaux', description: 'Niveaux scolaires, leurs matières et le nombre de cours (avec ou sans contenu).', inputSchema: { type: 'object', properties: {} } },
   { name: 'liste_cours', description: 'Cours du catalogue, filtrés par niveau (code), matière et statut (sans_contenu, a_relire, publie, tous).',
     inputSchema: { type: 'object', properties: { niveau: { type: 'string', description: 'code du niveau, ex. quatrieme' }, matiere: { type: 'string' },
@@ -33,6 +38,22 @@ export const TOOLS = [
     inputSchema: { type: 'object', properties: { cours_id: { type: 'integer' } }, required: ['cours_id'] } },
 ];
 
+// File des commandes (table jobs, tâches confiées au connecteur) : en attente → en cours (Claude a ouvert le cours) → fait / à corriger
+const KINDS = ['cours', 'relecture', 'cours_corrige'];
+const jobCourse = sql`coalesce((j.payload->>'courseId')::int, (select r.course_id from course_reviews r where r.id::text = j.payload->>'reviewId'))`;
+async function markStarted(courseId: number, what: string) {
+  await sql`update jobs j set status = 'en_cours', started_at = coalesce(started_at, now()), progress = ${what} where j.kind in ${sql(KINDS)}
+    and j.status in ('en_attente', 'en_cours') and ${jobCourse} = ${courseId}`;
+}
+async function markDone(courseId: number, result: Json) {
+  await sql`update jobs j set status = 'fait', finished_at = now(), progress = null, error = null, result = ${sql.json(result as never)} where j.kind in ${sql(KINDS)}
+    and j.status in ('en_attente', 'en_cours') and ${jobCourse} = ${courseId}`;
+}
+async function markRefused(courseId: number, errors: string) {
+  await sql`update jobs j set status = 'en_cours', started_at = coalesce(started_at, now()), progress = 'refusé par le validateur : Claude corrige', error = ${errors.slice(0, 1000)}
+    where j.kind in ${sql(KINDS)} and j.status in ('en_attente', 'en_cours') and ${jobCourse} = ${courseId}`;
+}
+
 async function log(userId: string, tool: string, courseId: number | null, ok: boolean, detail: string) {
   await sql`insert into mcp_log (user_id, tool, course_id, ok, detail) values (${userId}, ${tool}, ${courseId}, ${ok}, ${detail.slice(0, 500)})`;
 }
@@ -47,8 +68,9 @@ async function store(userId: string, tool: string, id: number, doc: Json): Promi
   const ctx = await promptContext(id);
   const fixed = { ...doc, code: ctx?.code ?? c.code, level: c.level, subject: c.subject, chapter: c.chapter, title: c.title };
   const r = await importCourse(JSON.stringify(fixed), 'Rédigé par Claude (connecteur)', userId);
-  if (!r.ok) { await log(userId, tool, id, false, r.errors.join(' · ')); return text(`Le validateur refuse le cours :\n- ${r.errors.join('\n- ')}\nCorrige puis redépose.`, true); }
+  if (!r.ok) { await log(userId, tool, id, false, r.errors.join(' · ')); await markRefused(id, r.errors.join(' · ')); return text(`Le validateur refuse le cours :\n- ${r.errors.join('\n- ')}\nCorrige puis redépose.`, true); }
   await sql`delete from mcp_parts where course_id = ${id}`;
+  await markDone(id, { par: 'claude-connecteur', version: r.version, versionId: r.versionId });
   await log(userId, tool, id, true, `brouillon v${r.version}${r.warnings.length ? ` · ${r.warnings.length} remarque(s)` : ''}`);
   return text(`Cours « ${c.title} » enregistré en brouillon v${r.version}, à relire : ${appUrl()}/contenu/cours/${r.courseId}${r.warnings.length ? `\nRemarques du validateur (non bloquantes) :\n- ${r.warnings.join('\n- ')}` : ''}`);
 }
@@ -56,6 +78,20 @@ async function store(userId: string, tool: string, id: number, doc: Json): Promi
 export async function callTool(userId: string, name: string, a: Json): Promise<ToolResult> {
   const id = Number(a.cours_id);
   switch (name) {
+    case 'travail_en_attente': {
+      const rows = await sql<{ id: string; kind: string; status: string; progress: string | null; course_id: number | null; title: string | null; created_at: Date }[]>`
+        select j.id::text, j.kind, j.status, j.progress, ${jobCourse} as course_id, c.title, j.created_at from jobs j left join courses c on c.id = ${jobCourse}
+        where j.kind in ${sql(KINDS)} and j.status in ('en_attente', 'en_cours') order by j.id`;
+      if (!rows.length) return text('Rien en attente : l’administrateur n’a rien commandé (dans Syllig : cocher des cours puis « Rédiger avec l’IA » ou « Relire avec l’IA »).');
+      return text(`${rows.length} tâche(s) à traiter, une par une :\n${rows.map(r => `tâche ${r.id} · ${r.kind === 'cours' ? 'RÉDIGER' : 'RELIRE et corriger'} le cours #${r.course_id} « ${r.title ?? '?'} » · ${r.status === 'en_cours' ? `en cours (${r.progress ?? ''})` : 'commandée'}`).join('\n')}\n\nRédiger : consigne_cours puis deposer_cours (ou deposer_partie ×3 + finaliser_cours). Relire : lire_cours, puis dépose la version corrigée complète, ou terminer_tache si rien n’est à changer.`);
+    }
+    case 'terminer_tache': {
+      const [j] = await sql<{ course_id: number | null }[]>`update jobs j set status = 'fait', finished_at = now(), progress = null, result = ${sql.json({ par: 'claude-connecteur', resultat: String(a.resultat ?? '').slice(0, 500) } as never)}
+        where j.id = ${Number(a.tache_id)} and j.kind in ${sql(KINDS)} and j.status in ('en_attente', 'en_cours') returning ${jobCourse} as course_id`;
+      if (!j) return text('Tâche introuvable ou déjà terminée.', true);
+      await log(userId, name, j.course_id, true, String(a.resultat ?? '').slice(0, 300));
+      return text('Tâche close.');
+    }
     case 'liste_niveaux': {
       const rows = await sql<{ code: string; name: string; subject: string; total: number; filled: number }[]>`
         select l.code, l.name, s.name as subject, count(c.id)::int as total,
@@ -83,6 +119,7 @@ export async function callTool(userId: string, name: string, a: Json): Promise<T
       if (!ctx) return text(`Cours ${a.cours_id} introuvable.`, true);
       const ex = pickExample(ctx.level.code, ctx.subject);
       await log(userId, name, id, true, ctx.title);
+      await markStarted(id, 'Claude rédige');
       return { content: [
         { type: 'text', text: `${buildPrompt(ctx, suggestOptions(ctx).options)}\n\nRappels : ${FIGURE_RULE}\n${MATH_RULE}\n\nDépôt : deposer_cours (cours_id ${id}) ou, pour un cours long, deposer_partie ×3 puis finaliser_cours.` },
         { type: 'text', text: `Cours d’exemple (${ex.code}), à imiter pour la structure seulement :\n${ex.text}` },
@@ -92,6 +129,7 @@ export async function callTool(userId: string, name: string, a: Json): Promise<T
       const [v] = await sql<{ version: number; status: string; document: Json }[]>`select version, status, document from course_versions where course_id = ${id} and status in ('draft', 'published') order by version desc limit 1`;
       if (!v) return text('Ce cours n’a pas encore de contenu : utilise consigne_cours.', true);
       await log(userId, name, id, true, `v${v.version}`);
+      await markStarted(id, 'Claude relit');
       return text(`Version ${v.version} (${v.status === 'published' ? 'publiée' : 'brouillon à relire'}) :\n${JSON.stringify(v.document)}`);
     }
     case 'deposer_cours': {

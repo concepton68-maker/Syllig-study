@@ -9,7 +9,7 @@ import { Bot, MoreHorizontal } from 'lucide-react';
 export type CatRow = { id: number; code: string | null; title: string; level: string; level_name: string; subject: string; chapter: string; priority: string; published: number | null; draft: number | null; draft_id: string | null; ai_job: string | null; ai_error: string | null; ai_progress: string | null; ai_kind: string | null; review_verdict: string | null; review_count: number | null; size: number | null; live: boolean };
 
 // Catalogue filtrable : recherche, matière, statut
-export function CatalogueList({ rows, levels, aiReady, reviewReady }: { rows: CatRow[]; levels: { code: string; name: string; subjects: number }[]; aiReady: boolean; reviewReady: boolean }) {
+export function CatalogueList({ rows, levels, aiReady, reviewReady, claude = [] }: { rows: CatRow[]; levels: { code: string; name: string; subjects: number }[]; aiReady: boolean; reviewReady: boolean; claude?: string[] }) {
   const levelList = useMemo(() => levels.map(l => [l.code, l.name] as [string, string]), [levels]);
   // niveau ouvert par défaut : celui où il y a le plus de cours publiés (là où l'on travaille)
   const [level, setLevel] = useState(() => {
@@ -60,25 +60,32 @@ export function CatalogueList({ rows, levels, aiReady, reviewReady }: { rows: Ca
                   <Link className="btn btn-sm" href={`/contenu/programmes?niveau=${level}`}>Importer un programme (fichier)</Link></span>
               </div>
             : <span className="muted text-sm p-4">Aucun cours ne correspond.</span>)}
-          {shown.map(c => <Row key={c.id} c={c} showLevel={!level || !!q} aiReady={aiReady} reviewReady={reviewReady} />)}
+          {shown.map(c => <Row key={c.id} c={c} showLevel={!level || !!q} aiReady={aiReady} reviewReady={reviewReady} claude={claude} />)}
         </div>
       </section>
       <div className="shrink-0">
         <BulkBar formId="bulk-catalogue" noun="cours" children={<span className="contents" data-launch-slot="bulk-catalogue" />}
           actions={[
-            ...(aiReady ? [{ label: 'Rédiger avec l’IA', action: draftWithAiBulkAction, confirm: 'Faire rédiger {n} par l’IA ? Chaque cours arrivera en brouillon dans « À relire » (quelques minutes par cours).' }] : []),
-            ...(reviewReady ? [{ label: 'Relire avec l’IA', action: reviewBulkAction, confirm: 'Faire relire {n} par l’IA ? Les problèmes relevés s’afficheront sur chaque cours.' }] : []),
+            ...(aiReady ? [claude.includes('cours')
+              ? { label: 'Commander à Claude', action: draftWithAiBulkAction, confirm: 'Commander {n} à Claude ? Dans claude.ai, dis ensuite « fais le travail en attente de Syllig Study » : chaque cours arrivera en brouillon dans « À relire ». Suivi : Contenu › Connecteur Claude.' }
+              : { label: 'Rédiger avec l’IA', action: draftWithAiBulkAction, confirm: 'Faire rédiger {n} par l’IA ? Chaque cours arrivera en brouillon dans « À relire » (quelques minutes par cours).' }] : []),
+            ...(reviewReady ? [claude.includes('relecture')
+              ? { label: 'Faire relire par Claude', action: reviewBulkAction, confirm: 'Commander la relecture de {n} à Claude ? Dans claude.ai : « fais le travail en attente de Syllig Study ». Les versions corrigées arriveront dans « À relire ».' }
+              : { label: 'Relire avec l’IA', action: reviewBulkAction, confirm: 'Faire relire {n} par l’IA ? Les problèmes relevés s’afficheront sur chaque cours.' }] : []),
             { label: 'Publier les brouillons', action: publishCoursesDraftsAction, confirm: 'Publier les brouillons de {n} ? Les élèves les verront aussitôt. (Les cours sans brouillon sont ignorés.)' }]} />
       </div>
     </div>
   );
 }
 
-function Row({ c, showLevel, aiReady, reviewReady }: { c: CatRow; showLevel: boolean; aiReady: boolean; reviewReady: boolean }) {
+function Row({ c, showLevel, aiReady, reviewReady, claude }: { c: CatRow; showLevel: boolean; aiReady: boolean; reviewReady: boolean; claude: string[] }) {
   const hasDraft = !!c.draft && (!c.published || c.draft > c.published);
   const hasContent = !!(c.published || c.draft);
   const running = c.ai_job === 'en_attente' || c.ai_job === 'en_cours';
   const kind = c.ai_kind === 'relecture' ? 'Relecture' : c.ai_kind === 'cours_corrige' ? 'Correction' : 'Rédaction';
+  // tâche confiée à Claude (connecteur) : « commandée » tant que Claude ne l'a pas ouverte
+  const byClaude = claude.includes(c.ai_kind === 'cours' || !c.ai_kind ? 'cours' : 'relecture');
+  const who = byClaude ? 'Claude' : 'IA';
   const status = hasDraft ? { label: `À relire · v${c.draft}`, cls: 'bg-warm-soft text-warm-dark' }
     : c.published ? { label: `Publié · v${c.published}`, cls: 'bg-brand-soft text-brand-dark' } : { label: 'Sans contenu', cls: 'bg-soft text-muted' };
   return (
@@ -89,22 +96,22 @@ function Row({ c, showLevel, aiReady, reviewReady }: { c: CatRow; showLevel: boo
       <span className="min-w-0 muted text-[13px] lg:truncate">{showLevel ? `${c.level_name} · ` : ''}{c.subject} · {c.chapter}</span>
       <span className="cat-status flex items-center gap-2 min-w-0">
         {running
-          ? <span className="pill !py-0.5 text-xs bg-brand-soft text-brand-dark inline-flex items-center gap-1 min-w-0 max-w-full" data-tip={`${kind} par l’IA : ${c.ai_job === 'en_attente' ? 'en attente' : c.ai_progress ?? 'en cours…'}`} data-ai-running>
-              <Bot size={13} aria-hidden="true" className="shrink-0" /><span className="truncate">{kind} IA · {c.ai_job === 'en_attente' ? 'en attente' : c.ai_progress ?? 'en cours…'}</span></span>
+          ? <span className="pill !py-0.5 text-xs bg-brand-soft text-brand-dark inline-flex items-center gap-1 min-w-0 max-w-full" data-tip={`${kind} par ${byClaude ? 'Claude' : 'l’IA'} : ${c.ai_job === 'en_attente' ? (byClaude ? 'commandée, en attente de Claude (claude.ai)' : 'en attente') : c.ai_progress ?? 'en cours…'}`} data-ai-running>
+              <Bot size={13} aria-hidden="true" className="shrink-0" /><span className="truncate">{kind} {who} · {c.ai_job === 'en_attente' ? (byClaude ? 'commandée' : 'en attente') : c.ai_progress ?? 'en cours…'}</span></span>
           : <span className={`pill !py-0.5 text-xs shrink-0 ${status.cls}`}>{status.label}</span>}
         {!c.live && <span className="text-xs font-semibold muted shrink-0" data-tip="Niveau, matière ou chapitre désactivé dans Programmes : invisible pour les élèves">Désactivé</span>}
         {running ? null
-          : c.ai_job === 'echec' ? <span className="text-xs text-warm-dark font-semibold truncate" data-tip={c.ai_error ?? undefined}>{kind} IA : échec</span>
+          : c.ai_job === 'echec' ? <span className="text-xs text-warm-dark font-semibold truncate" data-tip={c.ai_error ?? undefined}>{kind} {who} : échec</span>
           : c.review_verdict ? <Link href={`/contenu/cours/${c.id}`} className={`text-xs font-semibold no-underline truncate ${c.review_verdict === 'publiable' ? 'text-brand-dark' : 'text-warm-dark'}`}>
               {c.review_verdict === 'publiable' ? 'Relu : publiable' : `Relu : ${c.review_count} problème${(c.review_count ?? 0) > 1 ? 's' : ''}`}</Link> : null}
       </span>
       <span className="cat-actions flex items-center justify-end gap-1.5">
         {hasContent ? <Link href={`/contenu/cours/${c.id}`} className="btn btn-sm">Ouvrir</Link>
-          : aiReady && !running ? <form action={draftWithAiAction.bind(null, c.id)}><button className="btn btn-sm btn-primary inline-flex items-center gap-1.5" type="submit"><Bot size={14} aria-hidden="true" />Rédiger avec l’IA</button></form>
+          : aiReady && !running ? <form action={draftWithAiAction.bind(null, c.id)}><button className="btn btn-sm btn-primary inline-flex items-center gap-1.5" type="submit"><Bot size={14} aria-hidden="true" />{claude.includes('cours') ? 'Commander à Claude' : 'Rédiger avec l’IA'}</button></form>
           : running ? null
           : <Link href={`/contenu/generer/${c.id}`} className="btn btn-sm">Préparer la consigne</Link>}
         <RowMenu>
-          {hasContent && reviewReady && !running && <form action={reviewAction.bind(null, c.id)}><button role="menuitem" className="menu-item" type="submit">Relire avec l’IA</button></form>}
+          {hasContent && reviewReady && !running && <form action={reviewAction.bind(null, c.id)}><button role="menuitem" className="menu-item" type="submit">{claude.includes('relecture') ? 'Faire relire par Claude' : 'Relire avec l’IA'}</button></form>}
           {hasContent && aiReady && !running && <form action={draftWithAiAction.bind(null, c.id)}><button role="menuitem" className="menu-item" type="submit">Nouvelle version par l’IA</button></form>}
           {(hasContent || aiReady) && <Link role="menuitem" className="menu-item" href={`/contenu/generer/${c.id}`}>{hasContent ? 'Nouvelle consigne pour Claude' : 'Préparer la consigne pour Claude'}</Link>}
           {hasContent && <Link role="menuitem" className="menu-item" href={`/contenu/cours/${c.id}`}>Voir le cours et ses versions</Link>}

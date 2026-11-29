@@ -1,6 +1,6 @@
 import { sql } from '@/lib/db';
 import { CatalogueList, type CatRow } from './CatalogueList';
-import { aiOverview } from '@/lib/ai';
+import { connectorTasks, aiOverview } from '@/lib/ai';
 import { AutoRefresh } from '@/components/AutoRefresh';
 
 export const metadata = { title: 'Catalogue' };
@@ -28,10 +28,11 @@ export default async function Catalogue() {
     from levels l where l.removed_at is null order by l.position, l.name`;
   const ov = await aiOverview();
   const aiReady = ov.ready.cours, reviewReady = ov.ready.relecture;
+  const claude = await connectorTasks();
   return (
     <div className="flex flex-col lg:flex-1 lg:min-h-0">
       <AutoRefresh active={rows.some(r => r.ai_job === 'en_attente' || r.ai_job === 'en_cours')} />
-      <CatalogueList levels={levels} rows={rows.map(r => ({ ...r }))} aiReady={aiReady} reviewReady={reviewReady} />
+      <CatalogueList levels={levels} rows={rows.map(r => ({ ...r }))} aiReady={aiReady} reviewReady={reviewReady} claude={claude} />
     </div>
   );
 }

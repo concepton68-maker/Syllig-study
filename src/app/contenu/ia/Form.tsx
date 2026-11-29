@@ -130,6 +130,9 @@ export function AssignTable({ tasks, providers, current, allowNonEu }: {
               <optgroup label="Clé enregistrée">
                 {providers.map(p => <option key={p.id} value={p.id} disabled={lock(p.eu)}>{p.name}{lock(p.eu) ? ' — 🔒 hors UE' : p.eu ? ' · Europe' : ''}</option>)}
               </optgroup>
+              {!t.studentData && <optgroup label="Sans clé">
+                <option value="connecteur">Claude (connecteur, ton abonnement)</option>
+              </optgroup>}
               <optgroup label="Clé à ajouter">
                 {others.map(x => <option key={x.id} value={`new:${x.id}`} disabled={lock(x.eu)}>{x.name}{lock(x.eu) ? ' — 🔒 hors UE' : x.eu ? ' · Europe' : ''}</option>)}
               </optgroup>
@@ -138,6 +141,8 @@ export function AssignTable({ tasks, providers, current, allowNonEu }: {
               <select className="field" name={`model_${t.id}`} value={cur.m} onChange={e => setSel({ ...sel, [t.id]: { ...cur, m: e.target.value } })} aria-label={`Modèle pour ${t.label}`}>
                 {models.map(m => <option key={m.id} value={m.id}>{m.label}</option>)}
               </select>
+            ) : cur.p === 'connecteur' ? (
+              <span className="text-xs text-ink-2" data-connector-note>Tu coches les cours dans Syllig, puis dans claude.ai : « fais le travail en attente de Syllig Study ». Suivi dans Contenu › Connecteur Claude.</span>
             ) : preset ? (
               <InlineKey preset={preset.id} onSaved={id => { setSel(s0 => ({ ...s0, [t.id]: { p: id, m: '' } })); router.refresh(); }} />
             ) : <span className="muted text-sm">—</span>}
