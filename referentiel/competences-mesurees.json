@@ -203,7 +203,7 @@
     {
       "id": "RM-COMP-109",
       "titre": "Une ligne par compétence et matière",
-      "enonce": "Les réponses sont regroupées par identifiant de compétence dans une matière (une même compétence de deux cours de la matière fait une seule ligne) ; une réponse compte pour chaque compétence de sa question ; libellé de la version la plus récente.",
+      "enonce": "Les réponses sont regroupées par identifiant de compétence dans une matière (une même compétence de deux cours de la matière fait une seule ligne) ; une réponse compte pour chaque compétence de sa question ; libellé de la version la plus récente. Matière = nom de la matière, tous niveaux confondus ; les réponses à des cours retirés depuis restent comptées (elles ont bien eu lieu).",
       "fondement": "choix",
       "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
       "decidee": "29/11/2026, maquette validée",

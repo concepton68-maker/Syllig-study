@@ -9,7 +9,7 @@ import { evaluationAnswers, exerciseAnswers, reviewAnswer, skillTable, SKILL_WIN
 
 /** Premiers essais aux questions corrigées par la plateforme, avec leurs compétences, sur les `days` derniers jours. */
 export async function skillAnswers(studentId: string, days: number): Promise<SkillAnswer[]> {
-  const since = sql`now() - make_interval(days => ${days})`;
+  const since = sql`now() - ${days} * interval '24 hours'`;
   const docs = new Map<string, CourseDocument | null>();
   const doc = async (id: string) => { if (!docs.has(id)) docs.set(id, (await versionById(id))?.document ?? null); return docs.get(id)!; };
   const subj = new Map((await sql<{ id: number; subject: string }[]>`select c.id, sj.name as subject from courses c join chapters ch on ch.id = c.chapter_id

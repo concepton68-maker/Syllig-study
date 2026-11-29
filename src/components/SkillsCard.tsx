@@ -2,14 +2,14 @@ import { relativeDay, sourcesText, SKILL_MIN_ANSWERS, SKILL_OK_RATE, SKILL_WINDO
 
 // Compétences mesurées (maquette validée le 29/11/2026) : une ligne par compétence, groupées par matière ; définition exacte
 // dans src/lib/skills.ts. Aucun score global.
-const LEGEND = `Sur les ${SKILL_WINDOW_DAYS} derniers jours · premier essai à chaque question corrigée par la plateforme (exercices, révisions, entraînements, évaluations), pour chaque compétence associée à la question par le cours. En évaluation, une question compte juste seulement avec tous ses points. Les points de contrôle de la leçon et les questions rédigées ne comptent pas. Vert « réussie » : au moins ${Math.round(SKILL_OK_RATE * 100)} % de bonnes réponses sur au moins ${SKILL_MIN_ANSWERS} réponses ; orange « à revoir » : moins de ${Math.round(SKILL_OK_RATE * 100)} % sur au moins ${SKILL_MIN_ANSWERS} réponses ; gris : moins de ${SKILL_MIN_ANSWERS} réponses.`;
-const TONE = { reussie: { bar: 'var(--color-green, #1B7F4B)', word: 'réussie' }, a_revoir: { bar: 'var(--color-warm)', word: 'à revoir' }, peu: { bar: 'var(--color-line-strong)', word: `moins de ${SKILL_MIN_ANSWERS} réponses` } } as const;
+const LEGEND = `Sur les ${SKILL_WINDOW_DAYS} derniers jours · premier essai, à chaque fois qu’une question corrigée par la plateforme est posée (exercices, révisions, entraînements, petits entraînements, évaluations) : une même question posée plusieurs fois compte à chaque fois ; une réponse compte pour chaque compétence de la question ; une question laissée vide ne compte pas. En évaluation, une question compte juste seulement avec tous ses points. Les points de contrôle de la leçon et les questions rédigées ne comptent pas. Vert « réussie » : au moins ${Math.round(SKILL_OK_RATE * 100)} % de bonnes réponses sur au moins ${SKILL_MIN_ANSWERS} réponses ; orange « à revoir » : moins de ${Math.round(SKILL_OK_RATE * 100)} % sur au moins ${SKILL_MIN_ANSWERS} réponses ; gris : moins de ${SKILL_MIN_ANSWERS} réponses.`;
+const TONE = { reussie: { bar: 'var(--color-green, #1B7F4B)', word: `${Math.round(SKILL_OK_RATE * 100)} % ou plus (réussie)` }, a_revoir: { bar: 'var(--color-warm)', word: `moins de ${Math.round(SKILL_OK_RATE * 100)} % (à revoir)` }, peu: { bar: 'var(--color-line-strong)', word: `moins de ${SKILL_MIN_ANSWERS} réponses` } } as const;
 
 export function SkillsCard({ s, now = new Date() }: { s: SkillSubject[]; now?: Date }) {
   return (
     <section className="card flex flex-col gap-3" aria-labelledby="competences" data-skills>
       <h2 id="competences" className="text-lg font-semibold m-0 flex flex-wrap items-baseline gap-x-2">Compétences
-        <span className="muted font-normal text-sm">· {SKILL_WINDOW_DAYS} derniers jours · premier essai à chaque question</span>
+        <span className="muted font-normal text-sm">· {SKILL_WINDOW_DAYS} derniers jours · premier essai, à chaque fois qu’une question est posée</span>
         <span className="muted text-sm font-normal" tabIndex={0} data-tip={LEGEND} aria-label={`Définitions : ${LEGEND}`} data-skills-legend>ⓘ</span></h2>
       {s.length === 0 ? <p className="m-0 text-sm muted" data-skills-empty>Pas encore de réponse liée à une compétence sur cette période.</p> : s.map(m => (
         <div key={m.subject} className="flex flex-col" data-skill-subject={m.subject}>

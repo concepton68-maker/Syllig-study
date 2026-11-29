@@ -112,7 +112,7 @@
       "titre": "Une question ratée revient le lendemain",
       "enonce": "Après une erreur, la question « à revoir » est due le lendemain à minuit (heure de Paris), série de bonnes réponses remise à zéro.",
       "fondement": "choix",
-      "source": "Espacer les révisions améliore la rétention (Cepeda et al. 2006, Psychological Bulletin 132(3), méta-analyse) ; l’intervalle idéal n’est pas connu (Cepeda et al. 2008). La valeur de 1 jour est un choix.",
+      "source": "Espacer les révisions améliore la rétention (Cepeda et al. 2006, Psychological Bulletin 132(3), méta-analyse) ; l’intervalle optimal dépend du délai avant le test et n’a pas de valeur unique (Cepeda et al. 2008, Psychological Science 19(11)). La valeur de 1 jour est un choix.",
       "decidee": "29/11/2026, maquette validée",
       "reglage": "non réglable (constante TARGET_INTERVALS[0])",
       "code": [
@@ -136,7 +136,7 @@
       "titre": "Après une bonne réponse : 3 puis 7 jours",
       "enonce": "Après une bonne réponse, la question revient 3 jours plus tard, puis 7 jours après une deuxième bonne réponse cumulée (step 0 → 1 → 2) ; une erreur la ramène à 1 jour sans effacer les bonnes réponses cumulées.",
       "fondement": "choix",
-      "source": "Intervalles qui s’allongent : convention (comme les boîtes de Leitner). Karpicke & Roediger (2007), Journal of Experimental Psychology: Learning, Memory, and Cognition 33(4) : des intervalles égaux font au moins aussi bien à long terme que des intervalles croissants. Les valeurs 3 et 7 jours sont choisies.",
+      "source": "Intervalles qui s’allongent : convention (comme les boîtes de Leitner). Karpicke & Roediger (2007), Journal of Experimental Psychology: Learning, Memory, and Cognition 33(4) : des intervalles égaux font au moins aussi bien à long terme que des intervalles croissants. Les valeurs 3 et 7 jours sont choisies. Dans cette étude, les intervalles étaient mesurés en essais au sein d'une séance, pas en jours ; la règle garde des intervalles croissants par convention, malgré ce résultat.",
       "decidee": "29/11/2026, maquette validée",
       "reglage": "non réglable (constante TARGET_INTERVALS)",
       "code": [
