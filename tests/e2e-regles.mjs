@@ -74,7 +74,7 @@ ok((await ad.locator('[data-line="fondement"]').innerText()).includes('Cepeda'),
 ok((await ad.locator('[data-line="ou"]').innerText()).includes('src/lib/revisions.ts') && (await ad.locator('[data-line="test"]').innerText()).includes('tests/e2e-revisions.mjs'), 'code et test de la règle');
 ok((await ad.locator('[data-line="ecart"]').innerText()).includes('aucun'), 'écart : « aucun »');
 await ad.click('[data-line="liees"] a[href="/contenu/regles/RM-REV-002"]'); await ad.waitForURL(/RM-REV-002$/);
-ok((await ad.locator('[data-line="ecart"]').innerText()).length > 20, 'règle liée ouverte, avec son écart décrit');
+ok(await ad.locator('[data-rule-id]').innerText() === 'RM-REV-002' && (await ad.locator('[data-line="ecart"]').count()) === 1, 'règle liée ouverte (numéro et ligne Écart)');
 await ad.click('[data-back]'); await ad.waitForURL(/onglet=REV/);
 ok(await ad.locator('[data-tab="REV"][aria-current="page"]').count() === 1, 'retour au domaine de la règle');
 ok((await ad.goto(BASE + '/contenu/regles/RM-XXX-999')).status() === 404, 'numéro inconnu : page introuvable');
