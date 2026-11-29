@@ -12,6 +12,8 @@ import { Screen, PaneScreen } from '@/components/Layout';
 import { EvalRunner } from './Runner';
 import { startEvaluation } from './actions';
 import { evalAvailability } from '@/lib/evaluation';
+import { isMathSubject } from '@/lib/math-text';
+import { scratchOf } from '@/lib/scratch';
 
 export const dynamic = 'force-dynamic';
 
@@ -43,7 +45,7 @@ export default async function EvaluationPage({ params }: { params: Promise<{ id:
     const variant = v.variants[attempt.variant % v.variants.length];
     return (
       <PaneScreen top={header}>
-          <EvalRunner courseId={id} attemptId={attempt.id} remaining={Math.max(0, Math.round((attempt.deadline_at!.getTime() - Date.now()) / 1000))}
+          <EvalRunner math={isMathSubject(course.subject)} scratch={await scratchOf('eval', attempt.id)} courseId={id} attemptId={attempt.id} remaining={Math.max(0, Math.round((attempt.deadline_at!.getTime() - Date.now()) / 1000))}
             sections={variant.sections.map(s => ({ label: s.label, questions: s.questions.map(publicQuestion) }))} texts={variant.texts}
             initial={attempt.answers} total={v.total_points} />
       </PaneScreen>

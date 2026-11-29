@@ -6,6 +6,7 @@ import type { Review, Status } from '@/lib/review';
 import type { SupportText } from '@/lib/course-format';
 import { FigureView } from './Figure';
 import { MathText } from './MathText';
+import { ScratchView } from './Scratchpad';
 
 // « Revoir ensemble » : chaque question, sa réponse à côté du corrigé (maquette validée le 26/11/2026).
 const TONE: Record<Status | 'info', string> = {
@@ -57,6 +58,8 @@ export function ReviewView({ r, name, back, all, base }: { r: Review; name: stri
                 <span className="lbl">Réponse de {name}</span>
                 <span className="text-[15px] whitespace-pre-wrap">{q.answerIsOption ? <RichText text={q.answer} /> : <MathText text={q.answer} />}</span>
               </div>
+              {q.scratch && <div className="sm:col-span-2 rounded-xl px-3.5 py-3 flex flex-col gap-1 bg-[#FFFBEB] border border-dashed border-[#F5C26B]" data-review-scratch>
+                <span className="lbl text-[#7A5B12]">Son brouillon</span><ScratchView s={q.scratch} /></div>}
               <div className="rounded-xl px-3.5 py-3 flex flex-col gap-1 bg-brand-soft">
                 <span className="lbl text-brand-dark">Corrigé</span>
                 <span className="text-[15px]"><RichText text={q.expected} /></span>

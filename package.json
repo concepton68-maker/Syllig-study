@@ -21,6 +21,7 @@
     "bcryptjs": "3.0.3",
     "katex": "^0.16.22",
     "lucide-react": "0.468.0",
+    "mathlive": "^0.107.0",
     "next": "15.5.29",
     "nodemailer": "10.6.1",
     "postgres": "3.4.7",

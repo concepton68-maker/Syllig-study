@@ -5,6 +5,7 @@ import { evalTimes } from './evaluation';
 import { versionById } from './progress';
 import { getAttempt } from './evaluation';
 import { duree } from './duration';
+import { scratchOf, type Scratch } from './scratch';
 
 // « Retracer » et « Revoir ensemble » (maquette validée par le propriétaire le 26/11/2026).
 // Uniquement ce qui est enregistré : séances, contrôles, exercices remis, copies remises. Aucune interprétation.
@@ -135,7 +136,7 @@ export async function weekTimeline(studentId: string, monday: string): Promise<T
 
 // ——— Revoir ensemble ———
 export type Status = 'ok' | 'part' | 'ko' | 'vide' | 'attente' | 'self_ok' | 'self_ko' | 'nc';
-export type ReviewQuestion = { id: string; n: number; prompt: string; figure?: Question['figure']; status: Status; points: string | null; answer: string; answerIsOption: boolean; expected: string; solution: string | null; comment: string | null };
+export type ReviewQuestion = { id: string; n: number; prompt: string; figure?: Question['figure']; status: Status; points: string | null; answer: string; answerIsOption: boolean; expected: string; solution: string | null; comment: string | null; scratch?: Scratch };
 export type Review = {
   kind: 'copie' | 'exercices'; studentId: string; courseTitle: string; subject: string; when: string; day: string;
   score: { big: string; small: string }; chips: { label: string; status: Status | 'info' }[];
@@ -164,6 +165,7 @@ export async function copyReview(id: string): Promise<Review | null> {
   const [c] = await sql<{ title: string; subject: string }[]>`select c.title, sj.name as subject from courses c join chapters ch on ch.id = c.chapter_id join subjects sj on sj.id = ch.subject_id where c.id = ${a.course_id}`;
   const graded = a.status === 'graded';
   const qs = evalQuestions(doc, a.variant);
+  const scr = await scratchOf('eval', a.id);
   const questions: ReviewQuestion[] = qs.map((q, i) => {
     const ans = answerText(q, a.answers?.[q.id]);
     const max = q.points ?? 0;
@@ -171,7 +173,7 @@ export async function copyReview(id: string): Promise<Review | null> {
     const pts = ans.text === '—' ? 0 : graded ? (a.scores?.[q.id] ?? a.auto_scores?.[q.id]) : a.auto_scores?.[q.id];
     const status: Status = ans.text === '—' ? 'vide' : pts === undefined || pts === null ? 'attente' : pts >= max ? 'ok' : pts <= 0 ? 'ko' : 'part';
     const sol = q.type === 'open' ? null : q.solution?.trim() || null;
-    return { id: q.id, n: i + 1, prompt: q.prompt, figure: q.figure, status, points: pts === undefined || pts === null ? `? / ${fr(max)}` : `${fr(pts)} / ${fr(max)}`,
+    return { scratch: scr[q.id], id: q.id, n: i + 1, prompt: q.prompt, figure: q.figure, status, points: pts === undefined || pts === null ? `? / ${fr(max)}` : `${fr(pts)} / ${fr(max)}`,
       answer: ans.text, answerIsOption: ans.option, expected: expectedText(q), solution: sol && sol !== expectedText(q) ? sol : null,
       comment: (graded ? a.feedback?.[q.id] : null) || null };
   });
@@ -204,11 +206,12 @@ export async function exerciseReview(id: string): Promise<Review | null> {
   const doc = (await versionById(e.version_id))?.document;
   if (!doc) return null;
   const auto = e.auto_results ?? {}, self = e.self_check ?? {};
+  const scr = await scratchOf('exercises', id);
   const questions: ReviewQuestion[] = doc.exercises.items.map((q, i) => {
     const ans = answerText(q, e.answers?.[q.id]);
     const status: Status = ans.text === '—' ? 'vide' : q.id in auto ? (auto[q.id] ? 'ok' : 'ko') : q.id in self ? (self[q.id] ? 'self_ok' : 'self_ko') : 'nc';
     const sol = q.type === 'open' ? null : q.solution?.trim() || null;
-    return { id: q.id, n: i + 1, prompt: q.prompt, figure: q.figure, status, points: null, answer: ans.text, answerIsOption: ans.option,
+    return { scratch: scr[q.id], id: q.id, n: i + 1, prompt: q.prompt, figure: q.figure, status, points: null, answer: ans.text, answerIsOption: ans.option,
       expected: expectedText(q), solution: sol && sol !== expectedText(q) ? sol : null, comment: null };
   });
   const autoIds = Object.keys(auto), okN = autoIds.filter(k => auto[k]).length;

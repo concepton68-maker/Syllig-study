@@ -17,6 +17,8 @@ import { Screen } from '@/components/Layout';
 import { duree } from '@/lib/duration';
 import { FigureView } from '@/components/Figure';
 import { MathText } from '@/components/MathText';
+import { scratchOf } from '@/lib/scratch';
+import { ScratchView } from '@/components/Scratchpad';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,6 +38,7 @@ export default async function CopyReview({ params, searchParams }: { params: Pro
   const val = (id: string) => graded ? a.scores?.[id] : a.proposal?.[id]?.points;
   const com = (id: string) => graded ? a.feedback?.[id] : a.proposal?.[id]?.comment;
   const sentBack = a.status === 'cancelled';
+  const scr = await scratchOf('eval', a.id);
   const redo = graded || a.status === 'submitted' || sentBack ? await redoState(a.id) : null;
   const pauses = await pausesOf(a.student_id, { attemptId: a.id });
   const t = (d: Date) => d.toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' });
@@ -95,6 +98,7 @@ export default async function CopyReview({ params, searchParams }: { params: Pro
               <div className="flex flex-wrap justify-between gap-2"><strong>{q.id.toUpperCase()} · <RichText text={q.prompt} /></strong><span className="pill bg-soft text-ink-2">/ {q.points}</span></div>
               {q.figure && <FigureView f={q.figure} />}
               <div className="rounded-lg border border-line px-3 py-2"><span className="lbl">Réponse de l’élève</span><p className="m-0 mt-1 whitespace-pre-wrap">{q.type === 'qcm' && q.options ? <RichText text={q.options[Number(a.answers[q.id])] ?? '—'} /> : <MathText text={a.answers[q.id] || '—'} />}</p></div>
+              {scr[q.id] && <div className="rounded-lg border border-dashed border-[#F5C26B] bg-[#FFFBEB] px-3 py-2" data-copy-scratch><span className="lbl text-[#7A5B12]">Son brouillon (non noté)</span><ScratchView s={scr[q.id]} className="mt-1" /></div>}
               <div className="flex flex-wrap gap-3 text-sm">
                 <div className="flex-[1_1_300px] rounded-lg bg-brand-soft px-3 py-2 text-brand-ink"><strong>Corrigé : </strong><RichText text={q.solution} /></div>
                 {q.rubric && <div className="flex-[1_1_300px] rounded-lg bg-soft px-3 py-2"><strong>Barème : </strong><RichText text={q.rubric} /></div>}

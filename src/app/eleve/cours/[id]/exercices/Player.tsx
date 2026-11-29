@@ -1,4 +1,6 @@
 'use client';
+import { MathAnswer } from '@/components/MathAnswer';
+import { Scratchpad, type ScratchData } from '@/components/Scratchpad';
 import { useEffect, useRef, useState, useTransition } from 'react';
 import type { PublicQuestion, SupportText } from '@/lib/course-format';
 import { RichText } from '@/components/RichText';
@@ -9,8 +11,8 @@ import { FigureView } from '@/components/Figure';
 
 export type Solved = { solution: string; auto: boolean | null; expected?: string };
 
-export function AnswerInput({ q, value, onChange, disabled, noPaste, onPasteBlocked }: {
-  q: PublicQuestion; value: string; onChange: (v: string) => void; disabled?: boolean; noPaste?: boolean; onPasteBlocked?: () => void;
+export function AnswerInput({ q, value, onChange, disabled, noPaste, onPasteBlocked, math }: {
+  q: PublicQuestion; value: string; onChange: (v: string) => void; disabled?: boolean; noPaste?: boolean; onPasteBlocked?: () => void; math?: boolean;
 }) {
   const block = noPaste ? (e: React.ClipboardEvent) => { e.preventDefault(); onPasteBlocked?.(); } : undefined;
   if (q.type === 'qcm' && q.options) {
@@ -25,6 +27,7 @@ export function AnswerInput({ q, value, onChange, disabled, noPaste, onPasteBloc
       </fieldset>
     );
   }
+  if ((q.type === 'numeric' || q.type === 'short') && math) return <MathAnswer id={q.id} value={value} onChange={onChange} disabled={disabled} label={`Ta réponse à ${q.id}`} />;
   if (q.type === 'numeric' || q.type === 'short') {
     return <input className="field" inputMode={q.type === 'numeric' ? 'decimal' : 'text'} value={value} disabled={disabled}
       onChange={e => onChange(e.target.value)} onPaste={block} aria-label={`Ta réponse à ${q.id}`} />;
@@ -44,9 +47,10 @@ export function TextsAside({ texts }: { texts: SupportText[] }) {
   );
 }
 
-export function ExercisesPlayer({ courseId, items, texts, initial, submitted, solved, checked, initialSelf, threshold, after, instructions, pointsJustEarned = false }: {
+export function ExercisesPlayer({ courseId, items, texts, initial, submitted, solved, checked, initialSelf, threshold, after, instructions, pointsJustEarned = false, math, submissionId, scratch = {} }: {
   courseId: string; items: PublicQuestion[]; texts: SupportText[]; initial: Record<string, string>; submitted: boolean;
   solved: Record<string, Solved> | null; checked: boolean; initialSelf: Record<string, boolean>; threshold: number; after?: React.ReactNode; instructions?: React.ReactNode; pointsJustEarned?: boolean;
+  math?: boolean; submissionId?: string; scratch?: Record<string, ScratchData>;
 }) {
   const [answers, setAnswers] = useState(initial);
   const [self, setSelf] = useState<Record<string, boolean>>(initialSelf);
@@ -155,7 +159,8 @@ export function ExercisesPlayer({ courseId, items, texts, initial, submitted, so
                 <div className="flex gap-2 items-center text-sm"><strong>Ex. {q.id.replace(/^ex/, '')}</strong><Stars n={q.stars} /></div>
                 <p className="m-0 text-[16px] font-medium"><RichText text={q.prompt} /></p>
                 {q.figure && <FigureView f={q.figure} />}
-                <AnswerInput q={q} value={answers[q.id] ?? ''} onChange={v => set(q.id, v)} disabled={submitted} />
+                <AnswerInput q={q} value={answers[q.id] ?? ''} onChange={v => set(q.id, v)} disabled={submitted} math={math} />
+                {!submitted && submissionId && <Scratchpad kind="exercises" owner={submissionId} q={q.id} initial={scratch[q.id]} />}
                 {sol && (
                   <div className="flex flex-col gap-2">
                     <div className="rounded-xl bg-brand-soft px-4 py-3 text-sm text-brand-ink"><strong>Corrigé : </strong><RichText text={sol.solution} /></div>

@@ -712,3 +712,7 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 ## 0.78 — 29/11/2026
 - **Affichage mathématique** (maquette validée le 29/11/2026) : fractions empilées, puissances et formules s’affichent comme en maths partout (leçons, exercices, évaluations, corrigés, copies, « Revoir ensemble », réponses des élèves), avec KaTeX (bibliothèque libre, sans service extérieur). Les contenus ne changent pas : l’écriture au clavier (36/9, (3 × 4)/(5 × 4), 10^-3) est reconnue avec prudence (jamais une date, une unité ni un génotype) ; le LaTeX entre $…$ est accepté. 1 395 formules des cours vérifiées, aucune erreur.
 - Règle d’écriture mathématique donnée à l’IA pour les nouveaux cours et les relectures.
+
+## 0.79 — 29/11/2026
+- **Saisie mathématique** (maquette validée le 29/11/2026) : en maths, physique-chimie et enseignement scientifique, les réponses courtes et numériques se tapent dans un champ maths : « / » fait une fraction empilée, « ^ » une puissance, et des touches donnent fraction, puissance, √, ×, ÷, −, parenthèses, π, ≤, ≥, ° (clavier maths automatique sur téléphone). La réponse reste enregistrée au clavier (31/9) : la correction automatique la lit comme avant.
+- **Brouillon** pour chaque question des évaluations et des exercices : écrire (avec les mêmes touches et un aperçu qui affiche les calculs comme en maths) ou dessiner (souris, doigt, stylet) ; enregistré au fil de l’eau, non noté, jamais envoyé à l’IA ; le parent le voit à côté de la réponse sur la copie et dans « Revoir ensemble ».

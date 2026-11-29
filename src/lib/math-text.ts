@@ -92,3 +92,6 @@ export function mathSegments(text: string): MathSeg[] {
 }
 
 export const hasMath = (text: string) => /[/^$]/.test(text);
+
+/** Matières où la réponse se saisit en écriture mathématique (champ maths et touches). */
+export const isMathSubject = (subject: string | null | undefined) => /math|physique|scientifique/i.test(subject ?? '');
