@@ -3,6 +3,7 @@ import { sql } from './db';
 import type { CourseDocument } from './course-format';
 import { MASTERY, reviewDelayDays } from './settings';
 import { addPoints, logEvent } from './activity';
+import { noteEvaluation } from './review-targets';
 
 export type Version = { id: string; course_id: number; version: number; status: string; document: CourseDocument };
 
@@ -158,5 +159,6 @@ export async function gradeAttemptFinal(attemptId: string, scores: Record<string
   await sql`update course_progress set redo_at = null, redo_after = null, redo_note = null
     where student_id = ${a.student_id} and course_id = ${a.course_id} and redo_at is not null`;
   await recomputeMastery(a.student_id, a.course_id);
+  await noteEvaluation(attemptId);   // questions ratées → questions liées « à revoir » (même compétence)
   return total;
 }

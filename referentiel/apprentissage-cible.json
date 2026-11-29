@@ -1,0 +1,786 @@
+[
+  {
+    "domaine": "REV",
+    "nom": "Révisions",
+    "regles": [
+      {
+        "id": "RM-REV-101",
+        "titre": "Une erreur au premier essai rend la question « à revoir »",
+        "enonce": "Une question de la banque du cours (exercices et points de contrôle corrigés par la plateforme) devient « à revoir » quand le premier essai de l’élève est faux : premier essai d’un point de contrôle de la leçon (par version), chaque question d’une série d’exercices remise, chaque question d’une révision, d’un entraînement ou d’un petit entraînement.",
+        "fondement": "science",
+        "source": "Roediger & Karpicke (2006), Psychological Science 17(3) : se tester améliore la rétention à long terme plus que relire. Butler & Roediger (2008), Memory & Cognition 36(3) : un retour donné après la réponse augmente les bénéfices du test et corrige les erreurs. Le principe (reposer ce qui a été raté, avec la correction) s’appuie sur ces travaux ; la règle précise est un choix.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable",
+        "code": [
+          "src/lib/review-targets.ts",
+          "src/app/eleve/cours/[id]/lecon/actions.ts",
+          "src/app/eleve/cours/[id]/exercices/actions.ts",
+          "src/lib/revisions.ts"
+        ],
+        "ecrans": [
+          "Élève › Révision du jour"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "exercice faux → ex1 et ex2 « à revoir » (source exercices) ; réponse fausse d’un petit entraînement → ex5 « à revoir » (source rattrapage)"
+        },
+        "liees": [
+          "RM-REV-102",
+          "RM-REV-105"
+        ],
+        "couverture": "partiel",
+        "ecart": "Le premier essai d’un point de contrôle est branché mais n’est pas vérifié par un test de bout en bout."
+      },
+      {
+        "id": "RM-REV-102",
+        "titre": "Un champ laissé vide n’est pas un essai",
+        "enonce": "Dans une série d’exercices remise, une question laissée vide ne rend pas la question « à revoir » (aucun essai).",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable",
+        "code": [
+          "src/app/eleve/cours/[id]/exercices/actions.ts"
+        ],
+        "ecrans": [
+          "Élève › Révision du jour"
+        ],
+        "test": {
+          "fichier": "tests/unit-competences.ts",
+          "verifie": "le calcul des compétences ignore les champs vides (même convention)"
+        },
+        "liees": [
+          "RM-REV-101",
+          "RM-COMP-105"
+        ],
+        "couverture": "partiel",
+        "ecart": "Vérifié pour les compétences (test unitaire), pas pour « à revoir » en bout en bout."
+      },
+      {
+        "id": "RM-REV-103",
+        "titre": "Les questions d’évaluation ne sont jamais reposées",
+        "enonce": "Une question d’une copie notée qui n’a pas tous ses points rend « à revoir » les AUTRES questions de la banque du même cours qui partagent une de ses compétences (Question.skills). Sans compétence partagée, rien n’est ajouté. La question d’évaluation elle-même n’est jamais reposée : l’évaluation doit rester inconnue.",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable",
+        "code": [
+          "src/lib/review-targets.ts",
+          "src/lib/progress.ts"
+        ],
+        "ecrans": [
+          "Élève › Révision du jour"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "copie avec q1, q2, q6, q7 faux → ex1, ex2, ex5, ex8 (relatifs), ex3 (simplifier), ex4, ex6, ex9 (somme) « à revoir » ; aucune clé d’évaluation"
+        },
+        "liees": [
+          "RM-REV-104"
+        ],
+        "couverture": "partiel",
+        "ecart": "Le cas « aucune compétence partagée » n’est pas testé (tous les cours testés partagent leurs compétences)."
+      },
+      {
+        "id": "RM-REV-104",
+        "titre": "Copie renvoyée ou note modifiée : recalcul",
+        "enonce": "Les questions « à revoir » venues d’une copie sont recalculées à chaque note (modification comprise) et retirées si la copie est renvoyée par « Faire refaire » (redo_at) ; elles reviennent si la demande est annulée.",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable",
+        "code": [
+          "src/lib/review-targets.ts",
+          "src/lib/redo.ts",
+          "src/app/parent/copies/actions.ts"
+        ],
+        "ecrans": [
+          "Parent › Copie"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "« Faire refaire » retire les questions « à revoir » de la copie"
+        },
+        "liees": [
+          "RM-REV-103",
+          "RM-COMP-104"
+        ],
+        "couverture": "partiel",
+        "ecart": "Modification de note et annulation de « Faire refaire » non testées de bout en bout."
+      },
+      {
+        "id": "RM-REV-105",
+        "titre": "Une question ratée revient le lendemain",
+        "enonce": "Après une erreur, la question « à revoir » est due le lendemain à minuit (heure de Paris), série de bonnes réponses remise à zéro.",
+        "fondement": "choix",
+        "source": "Espacer les révisions améliore la rétention (Cepeda et al. 2006, Psychological Bulletin 132(3), méta-analyse) ; l’intervalle idéal n’est pas connu (Cepeda et al. 2008). La valeur de 1 jour est un choix.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable (constante TARGET_INTERVALS[0])",
+        "code": [
+          "src/lib/review-targets.ts"
+        ],
+        "ecrans": [
+          "Élève › Révision du jour"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "questions « à revoir » dues demain à minuit (heure de Paris)"
+        },
+        "liees": [
+          "RM-REV-106"
+        ],
+        "couverture": "oui",
+        "ecart": null
+      },
+      {
+        "id": "RM-REV-106",
+        "titre": "Après une bonne réponse : 3 puis 7 jours",
+        "enonce": "Après une bonne réponse, la question revient 3 jours plus tard, puis 7 jours après une deuxième bonne réponse cumulée (step 0 → 1 → 2) ; une erreur la ramène à 1 jour sans effacer les bonnes réponses cumulées.",
+        "fondement": "choix",
+        "source": "Intervalles qui s’allongent : convention (comme les boîtes de Leitner). Karpicke & Roediger (2007), Journal of Experimental Psychology: Learning, Memory, and Cognition 33(4) : des intervalles égaux font au moins aussi bien à long terme que des intervalles croissants. Les valeurs 3 et 7 jours sont choisies.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable (constante TARGET_INTERVALS)",
+        "code": [
+          "src/lib/review-targets.ts"
+        ],
+        "ecrans": [
+          "Élève › Révision du jour"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "après 1 bonne réponse : encore à revoir, due dans 3 jours"
+        },
+        "liees": [
+          "RM-REV-105",
+          "RM-REV-107"
+        ],
+        "couverture": "oui",
+        "ecart": null
+      },
+      {
+        "id": "RM-REV-107",
+        "titre": "Deux bonnes réponses de suite : plus « à revoir »",
+        "enonce": "Deux bonnes réponses de suite à la question (révision, entraînement, petit entraînement, nouvelle série d’exercices) la sortent de « à revoir » ; le calendrier de révision espacée du cours n’a jamais été modifié par ces questions.",
+        "fondement": "choix",
+        "source": "Inspiré du réapprentissage successif (Rawson & Dunlosky 2011, Journal of Experimental Psychology: General 140(3)), qui étudie des critères de plusieurs rappels corrects ; la valeur 2 est un choix.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable (constante TARGET_STREAK)",
+        "code": [
+          "src/lib/review-targets.ts"
+        ],
+        "ecrans": [
+          "Élève › Révision du jour"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "ex1 et ex2 : deux bonnes réponses de suite → resolved_at renseigné, streak 2"
+        },
+        "liees": [
+          "RM-REV-106"
+        ],
+        "couverture": "oui",
+        "ecart": null
+      },
+      {
+        "id": "RM-REV-108",
+        "titre": "Au plus 3 questions « à revoir » par jour",
+        "enonce": "La révision du jour prend au plus 3 questions « à revoir » par jour civil (séances du jour comprises), les plus en retard d’abord.",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable (constante TARGET_MAX)",
+        "code": [
+          "src/lib/review-targets.ts",
+          "src/lib/revisions.ts"
+        ],
+        "ecrans": [
+          "Élève › Révision du jour"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "8 questions dues : la révision du jour en prend 3"
+        },
+        "liees": [
+          "RM-REV-109"
+        ],
+        "couverture": "oui",
+        "ecart": null
+      },
+      {
+        "id": "RM-REV-109",
+        "titre": "Composition : à revoir d’abord, puis entretien",
+        "enonce": "La révision du jour commence par les questions « à revoir » dues, puis, pour chaque cours dû, les questions d’entretien (les moins récemment vues) jusqu’à 5 par cours en comptant ses questions « à revoir ». Le résultat du cours (≥ 4/5) porte sur ces 5 questions.",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable (constantes PER_COURSE, TARGET_MAX)",
+        "code": [
+          "src/lib/revisions.ts"
+        ],
+        "ecrans": [
+          "Élève › Révision du jour",
+          "Élève › Aujourd’hui"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "séance de 5 : ex1, ex2 (à revoir, pastille) puis ex7, ex10, cp:0:0 (entretien) ; carte « Aujourd’hui » 2 + 3"
+        },
+        "liees": [
+          "RM-REV-108",
+          "RM-REV-110"
+        ],
+        "couverture": "oui",
+        "ecart": null
+      },
+      {
+        "id": "RM-REV-110",
+        "titre": "Sans cours dû, les questions à revoir font une révision",
+        "enonce": "Si aucun cours n’est dû mais que des questions « à revoir » le sont, la révision du jour ne contient qu’elles (au plus 3) ; le calendrier et les résultats de révision espacée de ces cours ne changent pas (sched = false).",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable",
+        "code": [
+          "src/lib/revisions.ts"
+        ],
+        "ecrans": [
+          "Élève › Révision du jour"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "révision de 2 questions à revoir ; review_schedule et review_results inchangés ; résultat « questions à revoir » sans date"
+        },
+        "liees": [
+          "RM-REV-109"
+        ],
+        "couverture": "oui",
+        "ecart": null
+      },
+      {
+        "id": "RM-REV-111",
+        "titre": "Question d’exercice seulement après une série remise",
+        "enonce": "Une question d’exercice « à revoir » n’est proposée que si une série d’exercices du cours a été remise (les corrigés sont alors connus) ; les points de contrôle n’ont pas cette condition. Cours visibles du niveau de l’élève seulement.",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable",
+        "code": [
+          "src/lib/review-targets.ts"
+        ],
+        "ecrans": [
+          "Élève › Révision du jour"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "pas de révision le jour de la remise ; questions proposées après la remise"
+        },
+        "liees": [
+          "RM-REV-101"
+        ],
+        "couverture": "partiel",
+        "ecart": "La condition elle-même n’est pas isolée dans un test."
+      },
+      {
+        "id": "RM-REV-112",
+        "titre": "Banque : questions corrigées par la plateforme",
+        "enonce": "Seules les questions de la banque peuvent être « à revoir » : QCM, numériques et réponses courtes des exercices sans texte support, et points de contrôle ; jamais les questions rédigées ni l’évaluation. Une question disparue de la version publiée n’est plus proposée.",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable",
+        "code": [
+          "src/lib/question-pool.ts",
+          "src/lib/review-targets.ts"
+        ],
+        "ecrans": [
+          "Élève › Révision du jour"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "aucune clé d’évaluation dans les séances"
+        },
+        "liees": [
+          "RM-REV-103"
+        ],
+        "couverture": "oui",
+        "ecart": null
+      }
+    ]
+  },
+  {
+    "domaine": "COMP",
+    "nom": "Compétences",
+    "regles": [
+      {
+        "id": "RM-COMP-101",
+        "titre": "Période : 60 jours glissants",
+        "enonce": "L’onglet « Compétences » compte les réponses des 60 derniers jours (maintenant − 60 × 24 h).",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable (constante SKILL_WINDOW_DAYS)",
+        "code": [
+          "src/lib/skills.ts",
+          "src/lib/skills-data.ts"
+        ],
+        "ecrans": [
+          "Parent › Bilan › Compétences"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "une séance d’il y a 70 jours (réponses fausses) n’est pas comptée ; test unitaire 59,9 j compté, 60,1 j écarté"
+        },
+        "liees": [
+          "RM-COMP-102"
+        ],
+        "couverture": "oui",
+        "ecart": null
+      },
+      {
+        "id": "RM-COMP-102",
+        "titre": "Premier essai à chaque passage",
+        "enonce": "Une réponse = le premier essai à une question à chaque fois qu’elle est posée : chaque question d’une série d’exercices remise, chaque question d’une séance de révision, d’entraînement ou de petit entraînement, chaque question d’une copie notée.",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable",
+        "code": [
+          "src/lib/skills.ts",
+          "src/lib/skills-data.ts"
+        ],
+        "ecrans": [
+          "Parent › Bilan › Compétences"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "valeurs calculées à la main (ex. relatifs 12 / 17)"
+        },
+        "liees": [
+          "RM-COMP-103"
+        ],
+        "couverture": "oui",
+        "ecart": null
+      },
+      {
+        "id": "RM-COMP-103",
+        "titre": "Sources comptées et points de contrôle",
+        "enonce": "Sont comptés : exercices, révisions, entraînements, petits entraînements, évaluations. Les points de contrôle de la leçon n’ont pas de compétence dans le format des cours : ils ne comptent pas. L’infobulle de chaque ligne donne le nombre de réponses par source.",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable",
+        "code": [
+          "src/lib/skills.ts",
+          "src/lib/skills-data.ts",
+          "src/components/SkillsCard.tsx"
+        ],
+        "ecrans": [
+          "Parent › Bilan › Compétences"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "infobulle « exercices 4 · révisions 4 · petits entraînements 4 · évaluations 5 »"
+        },
+        "liees": [
+          "RM-COMP-102"
+        ],
+        "couverture": "oui",
+        "ecart": null
+      },
+      {
+        "id": "RM-COMP-104",
+        "titre": "Évaluation : juste seulement avec tous les points",
+        "enonce": "Une question d’évaluation corrigée par la plateforme compte juste seulement si sa note validée atteint tous ses points ; seules les copies notées et non renvoyées par « Faire refaire » comptent.",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable",
+        "code": [
+          "src/lib/skills.ts",
+          "src/lib/skills-data.ts"
+        ],
+        "ecrans": [
+          "Parent › Bilan › Compétences"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "1,5/2 = faux (unitaire) ; après « Faire refaire », relatifs passe de 12 / 17 à 9 / 12"
+        },
+        "liees": [
+          "RM-REV-104"
+        ],
+        "couverture": "oui",
+        "ecart": null
+      },
+      {
+        "id": "RM-COMP-105",
+        "titre": "Questions rédigées et champs vides non comptés",
+        "enonce": "Les questions ouvertes (rédigées) ne comptent jamais ; une question laissée sans réponse n’est pas un essai et ne compte pas.",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable",
+        "code": [
+          "src/lib/skills.ts"
+        ],
+        "ecrans": [
+          "Parent › Bilan › Compétences"
+        ],
+        "test": {
+          "fichier": "tests/unit-competences.ts",
+          "verifie": "question open ignorée ; champ vide ignoré (exercices et évaluation)"
+        },
+        "liees": [
+          "RM-REV-102"
+        ],
+        "couverture": "oui",
+        "ecart": null
+      },
+      {
+        "id": "RM-COMP-106",
+        "titre": "Moins de 5 réponses : gris",
+        "enonce": "Une compétence avec moins de 5 réponses sur la période est affichée en gris (« moins de 5 réponses »), sans état.",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable (constante SKILL_MIN_ANSWERS)",
+        "code": [
+          "src/lib/skills.ts",
+          "src/components/SkillsCard.tsx"
+        ],
+        "ecrans": [
+          "Parent › Bilan › Compétences"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "3 / 4, 4 / 4 → état « peu » ; unitaire 4/4 → gris"
+        },
+        "liees": [
+          "RM-COMP-107"
+        ],
+        "couverture": "oui",
+        "ecart": null
+      },
+      {
+        "id": "RM-COMP-107",
+        "titre": "Seuil de 80 %",
+        "enonce": "Avec au moins 5 réponses : vert « réussie » si au moins 80 % de bonnes réponses, orange « à revoir » sinon.",
+        "fondement": "choix",
+        "source": "Même seuil que la réussite d’une révision (4 sur 5) ; valeur choisie, sans fondement d’étude.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable (constante SKILL_OK_RATE)",
+        "code": [
+          "src/lib/skills.ts"
+        ],
+        "ecrans": [
+          "Parent › Bilan › Compétences"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "12 / 17 = 70,6 % → à revoir ; 9 / 9 → réussie ; unitaire 4/5 → réussie, 7/9 → à revoir"
+        },
+        "liees": [
+          "RM-COMP-106"
+        ],
+        "couverture": "oui",
+        "ecart": null
+      },
+      {
+        "id": "RM-COMP-108",
+        "titre": "Aucun score global",
+        "enonce": "Une ligne par compétence ; ni moyenne entre compétences, ni score global, ni tendance, ni cause supposée.",
+        "fondement": "choix",
+        "source": "Décision du propriétaire « Mesurer ce qui est sûr » (25/11/2026).",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable",
+        "code": [
+          "src/components/SkillsCard.tsx"
+        ],
+        "ecrans": [
+          "Parent › Bilan › Compétences"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "aucun « moyenne » ni « score global » dans l’onglet"
+        },
+        "liees": [
+          "RM-COMP-109"
+        ],
+        "couverture": "oui",
+        "ecart": null
+      },
+      {
+        "id": "RM-COMP-109",
+        "titre": "Une ligne par compétence et matière",
+        "enonce": "Les réponses sont regroupées par identifiant de compétence dans une matière (une même compétence de deux cours de la matière fait une seule ligne) ; une réponse compte pour chaque compétence de sa question ; libellé de la version la plus récente.",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable",
+        "code": [
+          "src/lib/skills.ts"
+        ],
+        "ecrans": [
+          "Parent › Bilan › Compétences"
+        ],
+        "test": {
+          "fichier": "tests/unit-competences.ts",
+          "verifie": "même compétence, deux cours : une ligne ; deux matières : deux lignes"
+        },
+        "liees": [
+          "RM-COMP-108"
+        ],
+        "couverture": "oui",
+        "ecart": null
+      },
+      {
+        "id": "RM-COMP-110",
+        "titre": "Dernière fois en jours civils",
+        "enonce": "« Dernière fois » : aujourd’hui, hier, il y a n jours, en jours civils (heure de Paris), date de la dernière réponse comptée.",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable",
+        "code": [
+          "src/lib/skills.ts"
+        ],
+        "ecrans": [
+          "Parent › Bilan › Compétences"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "« aujourd’hui » ; unitaire hier / il y a 3 jours"
+        },
+        "liees": [],
+        "couverture": "oui",
+        "ecart": null
+      }
+    ]
+  },
+  {
+    "domaine": "PAR",
+    "nom": "Parcours",
+    "regles": [
+      {
+        "id": "RM-PAR-101",
+        "titre": "Petit entraînement : se tester tout de suite, avec la correction",
+        "enonce": "Quand une compétence vient d’être ratée, l’élève se voit proposer quelques questions de cette compétence, corrigées aussitôt, sans note.",
+        "fondement": "science",
+        "source": "Principe seulement (se tester avec correction immédiate) : Roediger & Karpicke (2006), Psychological Science 17(3) : se tester améliore la rétention à long terme plus que relire. Butler & Roediger (2008), Memory & Cognition 36(3) : un retour donné après la réponse augmente les bénéfices du test et corrige les erreurs. Le moment, le nombre de questions et le déclenchement sont des choix (RM-PAR-102 à 108).",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable",
+        "code": [
+          "src/lib/practice.ts",
+          "src/app/eleve/cours/[id]/rattrapage/page.tsx"
+        ],
+        "ecrans": [
+          "Élève › Aujourd’hui",
+          "Élève › Petit entraînement"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "séance de 4 questions, 3 justes sur 4, retour à l’accueil"
+        },
+        "liees": [
+          "RM-PAR-102"
+        ],
+        "couverture": "oui",
+        "ecart": null
+      },
+      {
+        "id": "RM-PAR-102",
+        "titre": "Déclenchement : 2 erreurs sur la même compétence",
+        "enonce": "Proposé quand une même compétence d’un même cours a reçu 2 premiers essais faux (mêmes réponses que l’onglet Compétences).",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable (constante PRACTICE_WRONG)",
+        "code": [
+          "src/lib/practice.ts",
+          "src/lib/skills-data.ts"
+        ],
+        "ecrans": [
+          "Élève › Aujourd’hui"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "ex1 et ex2 faux → carte ; q1 et q2 faux en évaluation → carte de nouveau"
+        },
+        "liees": [
+          "RM-PAR-103",
+          "RM-COMP-102"
+        ],
+        "couverture": "oui",
+        "ecart": null
+      },
+      {
+        "id": "RM-PAR-103",
+        "titre": "Fenêtre de 14 jours",
+        "enonce": "Les 2 erreurs doivent dater des 14 derniers jours.",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable (constante PRACTICE_DAYS)",
+        "code": [
+          "src/lib/practice.ts"
+        ],
+        "ecrans": [
+          "Élève › Aujourd’hui"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "erreurs du jour comptées"
+        },
+        "liees": [
+          "RM-PAR-102"
+        ],
+        "couverture": "partiel",
+        "ecart": "La limite des 14 jours n’est pas testée explicitement."
+      },
+      {
+        "id": "RM-PAR-104",
+        "titre": "Après un petit entraînement, seules les erreurs suivantes comptent",
+        "enonce": "Les erreurs antérieures à la fin du dernier petit entraînement terminé sur cette compétence ne comptent plus.",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable",
+        "code": [
+          "src/lib/practice.ts"
+        ],
+        "ecrans": [
+          "Élève › Aujourd’hui"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "carte disparue après le petit entraînement, revenue après deux nouvelles erreurs"
+        },
+        "liees": [
+          "RM-PAR-102"
+        ],
+        "couverture": "oui",
+        "ecart": null
+      },
+      {
+        "id": "RM-PAR-105",
+        "titre": "Questions : la compétence, pas réussies récemment d’abord, 5 au plus",
+        "enonce": "Questions de la banque du cours qui ont cette compétence (jamais l’évaluation), d’abord jamais réussies, puis réussies il y a le plus longtemps ; au plus 5.",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable (constante PRACTICE_SIZE)",
+        "code": [
+          "src/lib/practice.ts"
+        ],
+        "ecrans": [
+          "Élève › Petit entraînement"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "ex5, ex8 (réussies aux exercices) avant ex1, ex2 (réussies en révision)"
+        },
+        "liees": [
+          "RM-PAR-106"
+        ],
+        "couverture": "oui",
+        "ecart": null
+      },
+      {
+        "id": "RM-PAR-106",
+        "titre": "Pas proposé avec moins de 3 questions",
+        "enonce": "Si la banque du cours a moins de 3 questions de cette compétence, rien n’est proposé.",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable (constante PRACTICE_MIN)",
+        "code": [
+          "src/lib/practice.ts"
+        ],
+        "ecrans": [
+          "Élève › Aujourd’hui"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "4 questions dans la banque : proposé"
+        },
+        "liees": [
+          "RM-PAR-105"
+        ],
+        "couverture": "partiel",
+        "ecart": "Le cas « moins de 3 » n’est pas testé."
+      },
+      {
+        "id": "RM-PAR-107",
+        "titre": "Exercices du cours remis",
+        "enonce": "Proposé seulement si les exercices du cours sont remis (leurs corrigés sont montrés).",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable",
+        "code": [
+          "src/lib/practice.ts"
+        ],
+        "ecrans": [
+          "Élève › Aujourd’hui"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "proposé après la remise des exercices"
+        },
+        "liees": [
+          "RM-REV-111"
+        ],
+        "couverture": "partiel",
+        "ecart": "La condition n’est pas isolée dans un test."
+      },
+      {
+        "id": "RM-PAR-108",
+        "titre": "« Plus tard » : jusqu’au lendemain",
+        "enonce": "« Plus tard » cache la carte de cette compétence jusqu’au lendemain minuit (heure de Paris).",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable",
+        "code": [
+          "src/lib/practice.ts",
+          "src/app/eleve/practice-actions.ts"
+        ],
+        "ecrans": [
+          "Élève › Aujourd’hui"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "cachée jusqu’à demain, revient le lendemain"
+        },
+        "liees": [],
+        "couverture": "oui",
+        "ecart": null
+      },
+      {
+        "id": "RM-PAR-109",
+        "titre": "Sans note, calendrier inchangé, nourrit « à revoir »",
+        "enonce": "Le petit entraînement ne change ni la note ni le calendrier des révisions espacées ; ses réponses font avancer ou rentrer les questions « à revoir » ; le parent le voit dans l’Activité (« petit entraînement (sans note) »). Aucune IA.",
+        "fondement": "choix",
+        "source": "Choix de conception, validé par le propriétaire ; aucune étude ne fixe cette valeur.",
+        "decidee": "29/11/2026, maquette validée",
+        "reglage": "non réglable",
+        "code": [
+          "src/lib/revisions.ts",
+          "src/lib/review.ts"
+        ],
+        "ecrans": [
+          "Parent › Activité"
+        ],
+        "test": {
+          "fichier": "tests/e2e-apprentissage.mjs",
+          "verifie": "ex5 faux → à revoir ; Activité « petit entraînement (sans note) », 3 justes sur 4"
+        },
+        "liees": [
+          "RM-REV-101"
+        ],
+        "couverture": "oui",
+        "ecart": null
+      }
+    ]
+  }
+]

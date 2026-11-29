@@ -5,7 +5,9 @@ import { parcours, nextStep, pickNext } from '@/lib/progress';
 import { skipCourse } from './skip-actions';
 import { goalView } from '@/lib/goal';
 import { GoalCard } from '@/components/GoalCard';
-import { dueCourses, nextReviews, PER_COURSE } from '@/lib/revisions';
+import { nextReviews, revisionToday } from '@/lib/revisions';
+import { practiceOffer } from '@/lib/practice';
+import { practiceLaterAction } from './practice-actions';
 import { weekStats, streak, hm } from '@/lib/stats';
 import { stepHref } from '@/lib/links';
 import { sql } from '@/lib/db';
@@ -42,11 +44,11 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
   const checkinDue = (ck.due || !!(student.settings as { checkin_requested?: boolean }).checkin_requested) && !placement;
   const acquired = items.filter(c => c.mastery >= 4);
   // révisions espacées : cours à revoir aujourd'hui (ou séance commencée) et les prochaines dates
-  const [openRev] = await sql<{ n: number }[]>`select count(*)::int as n from review_sessions where student_id = ${student.id} and kind = 'revision' and finished_at is null`;
-  const reviewStarted = openRev.n > 0;
-  const dueRev = reviewStarted ? await sql<{ course_id: number; title: string }[]>`select distinct on ((q->>'course_id')::int) (q->>'course_id')::int as course_id, c.title
-    from review_sessions s cross join jsonb_array_elements(s.questions) q join courses c on c.id = (q->>'course_id')::int
-    where s.student_id = ${student.id} and s.kind = 'revision' and s.finished_at is null` : await dueCourses(student.id, student.level_code);
+  // la révision du jour : questions « à revoir » d'abord, puis l'entretien (maquette validée le 29/11/2026)
+  const rev = await revisionToday(student.id, student.level_code);
+  const reviewStarted = rev.started, dueRev = rev.courses;
+  // petit entraînement : une compétence ratée deux fois en 14 jours
+  const practice = await practiceOffer(student.id, student.level_code);
   const nextRev = await nextReviews(student.id, student.level_code);
   const waiting = items.filter(c => c.pending_attempt === 'submitted');
   const [lastGraded] = await sql<{ id: string; course_id: number; title: string; final_score: string }[]>`
@@ -72,6 +74,18 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
     }>
       <Panes>
         <Pane className="flex-[999_1_600px]">
+          {practice && (
+            <section className="card flex flex-col gap-3 border-2 border-accent" data-practice={practice.skill_id}>
+              <span className="lbl">Petit entraînement · {practice.n} min</span>
+              <strong className="text-lg leading-snug">{practice.label}</strong>
+              <span className="text-sm muted" tabIndex={0} data-tip={`Deux réponses fausses sur cette compétence ces 14 derniers jours (${practice.title}).`}>{practice.n} questions pour t’y remettre. Sans note.</span>
+              <div className="flex flex-wrap gap-2">
+                <Link className="btn btn-primary min-h-[48px]" href={`/eleve/cours/${practice.course_id}/rattrapage?competence=${encodeURIComponent(practice.skill_id)}`} data-practice-start>{practice.started ? 'Continuer' : 'Commencer'}</Link>
+                {!practice.started && <form action={practiceLaterAction}><input type="hidden" name="course" value={practice.course_id} /><input type="hidden" name="skill" value={practice.skill_id} />
+                  <button className="btn min-h-[48px]" type="submit" data-practice-later>Plus tard</button></form>}
+              </div>
+            </section>
+          )}
           <GoalCard g={gv} />
           {placement && (
             <section className="card p-6 flex flex-wrap items-center gap-4 border-2 border-accent">
@@ -84,8 +98,11 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
           {dueRev.length > 0 && (
             <section className="card flex flex-col gap-3" data-review-today>
               <div className="flex justify-between items-center gap-3"><h2 className="text-xl font-semibold m-0">Ta révision du jour</h2><span className="pill bg-brand-soft text-brand-dark">{dueRev.length} cours</span></div>
-              <span className="text-[15px] text-ink-2">Jusqu’à {PER_COURSE} questions par cours, pour vérifier ce que tu retiens.</span>
-              <div className="flex flex-col gap-2">{dueRev.map(r => <div key={r.course_id} className="flex justify-between gap-3 rounded-xl bg-surface-2 px-3 py-2.5 text-sm"><span>{r.title}</span><span className="muted whitespace-nowrap">jusqu’à {PER_COURSE} questions</span></div>)}</div>
+              <div className="flex flex-col text-sm" data-review-plan>
+                {rev.targets > 0 && <span data-plan-targets><strong>{rev.targets} question{rev.targets > 1 ? 's' : ''} à revoir</strong> <span className="muted">· ratées récemment</span></span>}
+                {rev.upkeep > 0 && <span data-plan-upkeep><strong>{rev.upkeep} question{rev.upkeep > 1 ? 's' : ''} d’entretien</strong> <span className="muted">· pour ne pas oublier</span></span>}
+              </div>
+              <span className="text-sm muted truncate" data-tip={dueRev.map(r => r.title).join(' · ')} tabIndex={0}>{dueRev.map(r => r.title).join(' · ')}</span>
               <Link className="btn btn-primary min-h-[52px] text-base" href="/eleve/revision">{reviewStarted ? 'Continuer' : 'Commencer'}</Link>
             </section>
           )}

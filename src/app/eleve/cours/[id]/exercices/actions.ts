@@ -6,6 +6,7 @@ import { loadCourse } from '../data';
 import { autoCorrect } from '@/lib/course-format';
 import { awardOnce, recomputeMastery, versionById } from '@/lib/progress';
 import { logEvent } from '@/lib/activity';
+import { noteAnswers } from '@/lib/review-targets';
 
 const Answers = z.record(z.string().max(40), z.string().max(8000));
 
@@ -37,6 +38,8 @@ export async function submitExercises(courseIdParam: string, answers: Record<str
   const auto: Record<string, boolean> = {};
   for (const q of doc.exercises.items) { const r = autoCorrect(q, a[q.id]); if (r !== null) auto[q.id] = r; }
   await sql`update exercise_submissions set answers = ${sql.json(a)}, auto_results = ${sql.json(auto)}, submitted_at = now() where id = ${s.id}`;
+  // premier essai de chaque question répondue de cette série : une erreur rend la question « à revoir » (un champ vide n'est pas un essai)
+  await noteAnswers(student.id, course.id, doc, Object.entries(auto).filter(([id]) => (a[id] ?? '').trim() !== '').map(([id, correct]) => ({ key: `ex:${id}`, correct })), 'exercices', s.id);
   await logEvent(student.id, 'exercices_remis', { courseId: course.id, data: { reponses: Object.values(a).filter(x => x.trim()).length, total: doc.exercises.items.length } });
   revalidatePath(`/eleve/cours/${course.id}/exercices`);
 }

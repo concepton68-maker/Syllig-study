@@ -8,6 +8,7 @@ import { studentsOfParent, assertParentOf } from '@/lib/access';
 import { importResults } from '@/lib/corrections';
 import { evalQuestions } from '@/lib/course-format';
 import { versionById, gradeAttemptFinal, recomputeMastery } from '@/lib/progress';
+import { noteEvaluation } from '@/lib/review-targets';
 import { getAttempt } from '@/lib/evaluation';
 import { logEvent } from '@/lib/activity';
 import { correctWithAi } from '@/lib/ai';
@@ -61,6 +62,7 @@ export async function validateGrade(form: FormData) {
     if (!motif) redirect(`/parent/copies/${a.id}?erreur=motif`);
     const total = Math.round(Object.values(scores).reduce((x, y) => x + y, 0) * 100) / 100;
     await sql`update eval_attempts set scores = ${sql.json(scores)}, feedback = ${sql.json(feedback)}, final_score = ${total}, graded_by = ${u.id}, graded_at = now() where id = ${a.id}`;
+    await noteEvaluation(a.id);   // note modifiée : questions « à revoir » recalculées pour cette copie
     await logEvent(a.student_id, 'note_modifiee', { courseId: a.course_id, actorId: u.id, data: { tentative: a.attempt_no, ancienne: Number(a.final_score), note: total, motif } });
     await sql`update course_progress set best_eval_score = (select max(final_score) from eval_attempts where student_id = ${a.student_id} and course_id = ${a.course_id} and status = 'graded' and redo_at is null), mastery = 0 where student_id = ${a.student_id} and course_id = ${a.course_id}`;
     await recomputeMastery(a.student_id, a.course_id);

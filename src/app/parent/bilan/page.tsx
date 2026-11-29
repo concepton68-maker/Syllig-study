@@ -25,6 +25,8 @@ import { WeeklyBars } from '@/components/TrajectoryChart';
 import { SubjectCards } from '@/components/SubjectCards';
 import { TabFromHash } from './TabFromHash';
 import { duree } from '@/lib/duration';
+import { skillOverview } from '@/lib/skills-data';
+import { SkillsCard } from '@/components/SkillsCard';
 
 export const metadata = { title: 'Bilan' };
 export const dynamic = 'force-dynamic';
@@ -34,7 +36,7 @@ type Test = { id: string; report_id: string | null; created_at: Date; status: st
   started_at: Date | null; submitted_at: Date | null; results: { matiere: string; notion: string; niveau_origine: string; correct: boolean; vide: boolean }[] | null };
 const day = (d: Date) => d.toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long', year: 'numeric' });
 const fr = (n: number) => n.toLocaleString('fr-FR');
-const TABS = [{ id: 'matieres', label: 'Matières' }, { id: 'temps', label: 'Temps et révisions' }, { id: 'chiffres', label: 'Chiffres détaillés' },
+const TABS = [{ id: 'matieres', label: 'Matières' }, { id: 'competences', label: 'Compétences' }, { id: 'temps', label: 'Temps et révisions' }, { id: 'chiffres', label: 'Chiffres détaillés' },
   { id: 'tests', label: 'Tests et questionnaire' }, { id: 'ia', label: 'Bilan par l’IA' }, { id: 'confidentialite', label: 'Confidentialité' }] as const;
 type TabId = typeof TABS[number]['id'];
 
@@ -80,6 +82,7 @@ export default async function Bilan({ searchParams }: { searchParams: Promise<{ 
       {sp.test === 'propose' && <p role="status" className="m-0 rounded-xl bg-brand-soft text-brand-ink px-4 py-3 text-sm"><strong>Test proposé à {name}.</strong> Il apparaît dans son espace, rubrique « Aujourd’hui ». Les résultats s’afficheront ici.</p>}
 
       {tab === 'matieres' && <SubjectCards s={sum} />}
+      {tab === 'competences' && <SkillsCard s={await skillOverview(student.id)} />}
       {tab === 'temps' && <>
       <div className="grid gap-4 xl:grid-cols-2 items-start">
       <RevisionsCard r={revs} />

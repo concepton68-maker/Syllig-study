@@ -5,6 +5,7 @@ import { openSession, sessionView, nextReviews } from '@/lib/revisions';
 import { ActivityTracker } from '@/components/ActivityTracker';
 import { Screen } from '@/components/Layout';
 import { ReviewRunner } from './ReviewRunner';
+import { TARGET_MAX } from '@/lib/review-targets';
 
 export const metadata = { title: 'Révision' };
 export const dynamic = 'force-dynamic';
@@ -25,8 +26,17 @@ export default async function RevisionPage() {
     );
   }
   const view = await sessionView(s);
+  // « Aujourd'hui » (maquette validée le 29/11/2026) : d'où viennent les questions de la séance
+  const nT = s.questions.filter(q => q.bucket === 'cible').length, nU = s.questions.length - nT;
+  const plural = (n: number, w: string) => `${n} ${w}${n > 1 ? 's' : ''}`;
   return (
     <Screen top={<div className="flex items-center justify-between gap-3"><Link className="btn" href="/eleve">‹ Quitter</Link><ActivityTracker kind="review" courseId={null} idleSeconds={student.settings.idle_seconds} {...(await todayInfo(student.id, student.settings))} /></div>}>
+      <section className="card !py-3 flex flex-col gap-0.5 max-w-xl text-sm" data-review-plan>
+        <span className="lbl">Aujourd’hui</span>
+        {nT > 0 && <span data-plan-targets><strong>{plural(nT, 'question')} à revoir</strong> <span className="muted">· ratées récemment</span></span>}
+        {nU > 0 && <span data-plan-upkeep><strong>{plural(nU, 'question')} d’entretien</strong> <span className="muted">· pour ne pas oublier</span></span>}
+        <span className="text-xs muted" tabIndex={0} data-tip={`D’abord les questions ratées récemment (au plus ${TARGET_MAX} par jour), puis celles revues le moins récemment. Une question ratée revient le lendemain, puis à 3 et 7 jours ; deux bonnes réponses de suite et elle n’est plus à revoir.`}>D’abord ce que tu as raté, puis le reste ⓘ</span>
+      </section>
       <ReviewRunner sessionId={s.id} questions={view.questions} answered={view.answered} />
     </Screen>
   );
