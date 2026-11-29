@@ -94,7 +94,7 @@ export default async function CourseOverview({ params }: { params: Promise<{ id:
           {attempts.map(a => (
             <div key={a.id} className="flex flex-wrap items-center gap-3 py-2 border-t border-soft text-sm">
               <span className="w-28 font-semibold">Tentative {a.attempt_no}</span>
-              <span className="flex-1">{a.status === 'graded' ? `${Number(a.final_score).toLocaleString('fr-FR')}/20` : a.status === 'submitted' ? 'En correction' : a.status === 'in_progress' ? 'En cours' : 'En attente d’accord'}</span>
+              <span className="flex-1">{a.status === 'graded' ? `${Number(a.final_score).toLocaleString('fr-FR')}/20` : a.status === 'submitted' ? 'En correction' : a.status === 'cancelled' ? 'À refaire (non notée)' : a.status === 'in_progress' ? 'En cours' : 'En attente d’accord'}</span>
               {(a.status === 'graded' || a.status === 'submitted') && <Link href={`${base}/bilan/${a.id}`} className="font-semibold">Voir le bilan</Link>}
             </div>
           ))}

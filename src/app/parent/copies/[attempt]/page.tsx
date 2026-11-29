@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { sql } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
 import { assertParentOf } from '@/lib/access';
-import { getAttempt } from '@/lib/evaluation';
+import { getAttempt, evalTimes } from '@/lib/evaluation';
 import { versionById } from '@/lib/progress';
 import { evalQuestions } from '@/lib/course-format';
 import { RichText } from '@/components/RichText';
@@ -25,7 +25,7 @@ export default async function CopyReview({ params, searchParams }: { params: Pro
   const u = await requireUser('parent');
   if (!z.string().uuid().safeParse(attempt).success) notFound();
   const a = await getAttempt(attempt);
-  if (!a || !['submitted', 'graded'].includes(a.status)) notFound();
+  if (!a || !(['submitted', 'graded'].includes(a.status) || (a.status === 'cancelled' && a.redo_at))) notFound();
   const student = await assertParentOf(u.id, a.student_id);
   const doc = (await versionById(a.version_id))!.document;
   const [c] = await sql<{ title: string }[]>`select title from courses where id = ${a.course_id}`;
@@ -34,11 +34,12 @@ export default async function CopyReview({ params, searchParams }: { params: Pro
   const graded = a.status === 'graded';
   const val = (id: string) => graded ? a.scores?.[id] : a.proposal?.[id]?.points;
   const com = (id: string) => graded ? a.feedback?.[id] : a.proposal?.[id]?.comment;
-  const redo = graded ? await redoState(a.id) : null;
+  const sentBack = a.status === 'cancelled';
+  const redo = graded || a.status === 'submitted' || sentBack ? await redoState(a.id) : null;
   const pauses = await pausesOf(a.student_id, { attemptId: a.id });
   const t = (d: Date) => d.toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' });
   const day = (d: Date) => d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' });
-  const mins = a.started_at && a.submitted_at ? Math.max(1, Math.round((a.submitted_at.getTime() - a.started_at.getTime() - (a.paused_seconds ?? 0) * 1000) / 60000)) : null;
+  const tm = evalTimes(a, doc.evaluation.duration_min);
 
   return (
     <Screen top={
@@ -46,7 +47,7 @@ export default async function CopyReview({ params, searchParams }: { params: Pro
         <div className="flex flex-col gap-1.5">
           <span className="lbl">{student.first_name} · tentative {a.attempt_no}</span>
           <h1 className="text-[28px] font-bold">{c.title}</h1>
-          <span className="muted text-sm">{mins !== null ? `Remise en ${duree(mins)} sur ${duree(doc.evaluation.duration_min)}` : ''}{a.focus_losses ? ` · ${a.focus_losses} sortie(s) de fenêtre (${a.focus_lost_seconds} s)` : ' · aucune sortie de fenêtre'}{a.paste_blocked ? ` · ${a.paste_blocked} collage(s) bloqué(s)` : ''}</span>
+          <span className="muted text-sm">{tm.used !== null ? (tm.atEnd ? `Rendue à la fin du temps (${duree(tm.allowed)})` : `Remise en ${duree(tm.used)} sur ${duree(tm.allowed)}`) : ''}{a.focus_losses ? ` · page quittée ${a.focus_losses} fois (${a.focus_lost_seconds < 60 ? 'moins d’1 min' : duree(Math.floor(a.focus_lost_seconds / 60))} au total)` : ' · page jamais quittée'}{a.paste_blocked ? ` · ${a.paste_blocked} collage(s) bloqué(s)` : ''}</span>
           {pauses.length > 0 && <span className="text-sm" data-copy-pauses>{pauses.length} pause{pauses.length > 1 ? 's' : ''} demandée{pauses.length > 1 ? 's' : ''}, chrono arrêté : {pauses.map(p => `${t(p.started_at)}–${t(p.ended_at ?? p.started_at)} (${duree(Math.max(0, Math.floor(((p.ended_at ?? p.started_at).getTime() - p.started_at.getTime()) / 60000)))}) ${PAUSE_REASONS[p.reason]}${p.note ? ` « ${p.note} »` : ''}`).join(' · ')}</span>}
         </div>
         <Link className="btn" href="/parent/a-faire">‹ À faire</Link>
@@ -57,14 +58,14 @@ export default async function CopyReview({ params, searchParams }: { params: Pro
         {redo.requested ? <>
           <div className="flex flex-wrap items-center gap-3">
             <strong className="text-lg">À refaire</strong>
-            <span className="text-sm">Demandé le {day(redo.requested.at)}. {student.first_name} refait d’abord une série d’exercices, puis l’évaluation (autre sujet){redo.requested.after ? ` à partir du ${day(redo.requested.after)}` : ''}. Cette copie ne compte plus dans la meilleure note.</span>
+            <span className="text-sm">Demandé le {day(redo.requested.at)}. {student.first_name} refait d’abord une série d’exercices, puis l’évaluation (autre sujet){redo.requested.after ? ` à partir du ${day(redo.requested.after)}` : ''}. {sentBack ? 'Cette copie n’est pas notée.' : 'Cette copie ne compte plus dans la meilleure note.'}</span>
           </div>
           {redo.requested.note && <span className="text-sm muted">Votre mot : « {redo.requested.note} »</span>}
           {redo.requested.canCancel && <form action={cancelRedoAction}><input type="hidden" name="attempt" value={a.id} /><button className="btn btn-sm" type="submit">Annuler la demande</button></form>}
         </> : <details className="group" open={refaire === 'annule' ? false : undefined}>
           <summary className="flex flex-wrap items-center gap-3 cursor-pointer list-none">
             <span className="btn">Faire refaire</span>
-            <span className="text-sm muted">La copie reste dans l’historique mais ne compte plus. {student.first_name} refait une série d’exercices, puis l’évaluation sur l’autre sujet.</span>
+            <span className="text-sm muted">{graded ? 'La copie reste dans l’historique mais ne compte plus.' : 'Sans la noter : elle reste dans l’historique, non notée.'} {student.first_name} refait une série d’exercices, puis l’évaluation sur l’autre sujet.</span>
           </summary>
           <form action={requestRedoAction} className="flex flex-col gap-3 pt-3" data-redo-form>
             <input type="hidden" name="attempt" value={a.id} />
@@ -81,7 +82,7 @@ export default async function CopyReview({ params, searchParams }: { params: Pro
       {!graded && !a.proposal && <p className="m-0 rounded-xl bg-soft px-4 py-3 text-sm">Pas encore de proposition de Claude pour cette copie : vous pouvez l’exporter depuis la page précédente, ou corriger vous-même avec le corrigé et le barème.</p>}
       {erreur && <p role="alert" className="m-0 rounded-xl bg-warm-soft text-warm-dark px-4 py-3 text-sm">{erreur === 'motif' ? 'Indiquez le motif de la modification.' : `Points invalides pour ${erreur.toUpperCase()}.`}</p>}
 
-      <GradeForm action={validateGrade} graded={graded} firstName={student.first_name}
+      {!sentBack && <GradeForm action={validateGrade} graded={graded} firstName={student.first_name}
         maxima={Object.fromEntries(qs.map(q => [q.id, q.points ?? 0]))}
         autoTotal={0}>
         <input type="hidden" name="attempt" value={a.id} />
@@ -123,7 +124,7 @@ export default async function CopyReview({ params, searchParams }: { params: Pro
           </label>
           {graded && <label className="flex flex-col gap-1 text-sm font-semibold">Motif de la modification (obligatoire, reste tracé dans le journal)<input className="field" name="motif" maxLength={300} /></label>}
         </section>
-      </GradeForm>
+      </GradeForm>}
     </Screen>
   );
 }

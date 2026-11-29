@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
 import { loadCourse } from '../../data';
-import { getAttempt, expireIfNeeded } from '@/lib/evaluation';
+import { getAttempt, expireIfNeeded, evalTimes } from '@/lib/evaluation';
 import { versionById } from '@/lib/progress';
 import { bilanData } from '@/lib/bilan';
 import { MASTERY } from '@/lib/settings';
@@ -28,10 +28,10 @@ export default async function Bilan({ params }: { params: Promise<{ id: string; 
   const max = doc.evaluation.total_points;
   const ref = b.previousBest ?? null;
   const gain = b.final && ref !== null ? b.total! - ref : null;
-  const mins = a.started_at && a.submitted_at ? Math.round((a.submitted_at.getTime() - a.started_at.getTime() - (a.paused_seconds ?? 0) * 1000) / 60000) : null;
+  const tm = evalTimes(a, doc.evaluation.duration_min), mins = tm.used;
 
   // durée réellement accordée (tiers-temps compris)
-  const allowed = a.deadline_at && a.started_at ? Math.round((a.deadline_at.getTime() - a.started_at.getTime() - (a.paused_seconds ?? 0) * 1000) / 60000) : doc.evaluation.duration_min;
+  const allowed = tm.allowed;
   // l'effort est souligné autant que la note (on progresse en essayant, pas seulement en réussissant)
   const qids = variant.sections.flatMap(x => x.questions.map(q => q.id));
   const blank = qids.filter(id => !(a.answers?.[id] ?? '').trim()).length / Math.max(1, qids.length);

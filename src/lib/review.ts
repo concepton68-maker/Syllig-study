@@ -1,6 +1,7 @@
 import 'server-only';
 import { sql } from './db';
 import { evalQuestions, type Question } from './course-format';
+import { evalTimes } from './evaluation';
 import { versionById } from './progress';
 import { getAttempt } from './evaluation';
 import { duree } from './duration';
@@ -38,7 +39,7 @@ export async function weekTimeline(studentId: string, monday: string): Promise<T
     started_at: Date | null; submitted_at: Date; deadline_at: Date | null; redo_at: Date | null; paused_seconds: number; title: string; subject: string }[]>`
     select a.id, a.course_id, a.version_id, a.variant, a.status, a.answers, a.final_score, a.started_at, a.submitted_at, a.deadline_at, a.redo_at, a.paused_seconds, c.title, sj.name as subject
     from eval_attempts a join courses c on c.id = a.course_id join chapters ch on ch.id = c.chapter_id join subjects sj on sj.id = ch.subject_id
-    where a.student_id = ${studentId} and a.status in ('submitted', 'graded') and a.submitted_at >= ${start} and a.submitted_at < ${end} order by a.submitted_at`;
+    where a.student_id = ${studentId} and (a.status in ('submitted', 'graded') or (a.status = 'cancelled' and a.redo_at is not null)) and a.submitted_at >= ${start} and a.submitted_at < ${end} order by a.submitted_at`;
   // contrôles de leçon : premier essai de chaque partie, compté le jour où il a été fait
   const cps = await sql<{ course_id: number; at: Date; ok: boolean }[]>`
     select course_id, min(answered_at) as at, (array_agg(correct order by answered_at))[1] as ok from checkpoint_answers
@@ -83,13 +84,12 @@ export async function weekTimeline(studentId: string, monday: string): Promise<T
     const doc = (await versionById(a.version_id))?.document;
     const qs = doc ? evalQuestions(doc, a.variant) : [];
     const blank = qs.filter(q => !(a.answers?.[q.id] ?? '').trim()).length;
-    const allowed = a.deadline_at && a.started_at ? Math.round((a.deadline_at.getTime() - a.started_at.getTime() - (a.paused_seconds ?? 0) * 1000) / 60000) : doc?.evaluation.duration_min ?? 0;
-    const used = a.started_at ? Math.max(1, Math.round((a.submitted_at.getTime() - a.started_at.getTime() - (a.paused_seconds ?? 0) * 1000) / 60000)) : allowed;
+    const tm = evalTimes(a, doc?.evaluation.duration_min ?? 0), allowed = tm.allowed, used = tm.used ?? allowed;
     const start0 = a.started_at ?? a.submitted_at;
     const m = last ? take(day, a.course_id, 'evaluation') : null;
     items.push({ key: `ev-${a.id}`, courseId: a.course_id, redo: !!a.redo_at, attemptId: a.id, at: start0.getTime(), time: hhmm(start0), kind: 'evaluation', title: a.title, subject: a.subject,
-      what: `évaluation rendue en ${duree(used)} sur ${duree(allowed)}${blank ? ` · ${blank} sans réponse` : ''}`, minutes: m === null ? null : m,
-      result: a.status === 'graded' && a.final_score !== null ? `${fr(Number(a.final_score))}/20` : 'en correction', warn: blank > 0, href: `/parent/revoir/copie/${a.id}` });
+      what: `évaluation ${tm.atEnd ? `rendue à la fin du temps (${duree(allowed)})` : `rendue en ${duree(used)} sur ${duree(allowed)}`}${blank ? ` · ${blank} sans réponse` : ''}`, minutes: m === null ? null : m,
+      result: a.status === 'graded' && a.final_score !== null ? `${fr(Number(a.final_score))}/20` : a.status === 'cancelled' ? 'non notée' : 'en correction', warn: blank > 0, href: `/parent/revoir/copie/${a.id}` });
   }
   // le reste : leçons, exercices non remis, évaluations non remises, autres pages
   // révisions espacées : un résultat par cours ; le temps passé reste sur la ligne « Révision du jour » (une séance peut mêler deux cours)
@@ -158,7 +158,7 @@ const plural = (n: number, s: string, p = `${s}s`) => `${n} ${n > 1 ? p : s}`;
 
 export async function copyReview(id: string): Promise<Review | null> {
   const a = await getAttempt(id);
-  if (!a || !['submitted', 'graded'].includes(a.status) || !a.submitted_at) return null;
+  if (!a || !(['submitted', 'graded'].includes(a.status) || (a.status === 'cancelled' && a.redo_at)) || !a.submitted_at) return null;
   const doc = (await versionById(a.version_id))?.document;
   if (!doc) return null;
   const [c] = await sql<{ title: string; subject: string }[]>`select c.title, sj.name as subject from courses c join chapters ch on ch.id = c.chapter_id join subjects sj on sj.id = ch.subject_id where c.id = ${a.course_id}`;
@@ -176,15 +176,14 @@ export async function copyReview(id: string): Promise<Review | null> {
       comment: (graded ? a.feedback?.[q.id] : null) || null };
   });
   const n = (s: Status) => questions.filter(q => q.status === s).length;
-  const allowed = a.deadline_at && a.started_at ? Math.round((a.deadline_at.getTime() - a.started_at.getTime() - (a.paused_seconds ?? 0) * 1000) / 60000) : doc.evaluation.duration_min;
-  const used = a.started_at ? Math.max(1, Math.round((a.submitted_at.getTime() - a.started_at.getTime() - (a.paused_seconds ?? 0) * 1000) / 60000)) : allowed;
+  const tm = evalTimes(a, doc.evaluation.duration_min), allowed = tm.allowed, used = tm.used ?? allowed;
   const chips: Review['chips'] = [
     ...(n('ok') ? [{ label: plural(n('ok'), 'juste'), status: 'ok' as const }] : []),
     ...(n('part') ? [{ label: `${n('part')} en partie`, status: 'part' as const }] : []),
     ...(n('ko') ? [{ label: plural(n('ko'), 'fausse'), status: 'ko' as const }] : []),
     ...(n('vide') ? [{ label: `${n('vide')} sans réponse`, status: 'vide' as const }] : []),
     ...(n('attente') ? [{ label: `${n('attente')} à corriger`, status: 'attente' as const }] : []),
-    { label: `rendue en ${duree(used)} sur ${duree(allowed)}`, status: 'info' },
+    { label: tm.atEnd ? `rendue à la fin du temps (${duree(allowed)})` : `rendue en ${duree(used)} sur ${duree(allowed)}`, status: 'info' },
     ...(a.focus_losses ? [{ label: `page masquée ${a.focus_losses} fois`, status: 'info' as const }] : []),
   ];
   const variant = doc.evaluation.variants[a.variant % doc.evaluation.variants.length];

@@ -13,6 +13,7 @@ export type Attempt = {
   auto_scores: Record<string, number> | null; proposal: Record<string, { points: number; comment?: string }> | null;
   scores: Record<string, number> | null; feedback: Record<string, string> | null; final_score: string | null; graded_at: Date | null;
   paused_seconds: number;   // pauses demandées pendant l'évaluation (chrono arrêté)
+  redo_at: Date | null; redo_note: string | null;   // « Faire refaire » (demande du parent)
 };
 
 export async function getAttempt(id: string) {
@@ -75,4 +76,15 @@ export async function evalAvailability(studentId: string, courseId: number, exer
     if (readyAt.getTime() > Date.now()) return { ok: false as const, readyAt };
   }
   return { ok: true as const };
+}
+
+/** Temps d'une copie, en minutes : accordé et utilisé (pauses déduites). Une copie remise après l'échéance (fermeture automatique,
+ *  enregistrée à la visite suivante) compte pour le temps accordé : « rendue à la fin du temps ». */
+export function evalTimes(a: Pick<Attempt, 'started_at' | 'submitted_at' | 'deadline_at' | 'paused_seconds'>, durationMin: number) {
+  const p = (a.paused_seconds ?? 0) * 1000;
+  if (!a.started_at || !a.submitted_at) return { used: null as number | null, allowed: durationMin, atEnd: false };
+  const allowed = a.deadline_at ? Math.round((a.deadline_at.getTime() - a.started_at.getTime() - p) / 60000) : durationMin;
+  const atEnd = !!a.deadline_at && a.submitted_at.getTime() >= a.deadline_at.getTime() - 5000;
+  const end = a.deadline_at ? Math.min(a.submitted_at.getTime(), a.deadline_at.getTime()) : a.submitted_at.getTime();
+  return { used: Math.max(1, Math.round((end - a.started_at.getTime() - p) / 60000)), allowed, atEnd };
 }

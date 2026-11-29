@@ -197,7 +197,7 @@ export default async function Activite({ searchParams }: { searchParams: Promise
                           <span className="col-start-2 sm:col-auto flex items-center gap-3">{it.result && <strong className={`tabular-nums ${it.warn ? 'text-warm-dark' : ''}`} data-result>{it.result}</strong>}{it.redo && <span className="pill !py-0 text-xs bg-warm-soft text-warm-dark">à refaire</span>}</span>
                           <span className="col-start-2 sm:col-auto flex items-center gap-3">
                             {it.href && <Link className="font-semibold no-underline" href={it.href}>Revoir ›</Link>}
-                            {it.kind === 'evaluation' && it.attemptId && !it.redo && it.result?.endsWith('/20') && <Link className="font-semibold no-underline text-warm-dark" href={`/parent/copies/${it.attemptId}#refaire`} data-redo-link>Faire refaire</Link>}
+                            {it.kind === 'evaluation' && it.attemptId && !it.redo && it.result !== 'non notée' && <Link className="font-semibold no-underline text-warm-dark" href={`/parent/copies/${it.attemptId}#refaire`} data-redo-link>Faire refaire</Link>}
                           </span>
                         </div>
                       ))}

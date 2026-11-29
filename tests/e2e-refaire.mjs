@@ -84,6 +84,25 @@ const [n] = await sql`select variant, status from eval_attempts where student_id
 ok(n && n.status === 'in_progress' && (c.nv < 2 || n.variant !== 0), 'la date venue : nouvelle évaluation, sur l’autre sujet');
 await pa.goto(`${BASE}/parent/copies/${att.id}`);
 ok(await pa.locator('[data-redo="demande"] button:has-text("Annuler")').count() === 0, 'l’élève a commencé : la demande ne peut plus être annulée');
+console.log('4. Copie pas encore notée : renvoyée sans note ; temps plafonné');
+const [c3] = await sql`select c.id, v.id as vid, c.title from courses c join course_versions v on v.course_id = c.id and v.status = 'published' where c.code = 'TG034'`;
+// commencée il y a 2 h, 30 min accordées, enregistrée 68 min après le début (fermeture automatique à la visite suivante)
+const [att3] = await sql`insert into eval_attempts (student_id, course_id, version_id, attempt_no, variant, status, started_at, deadline_at, submitted_at, focus_losses, focus_lost_seconds, answers)
+  values (${st.id}, ${c3.id}, ${c3.vid}, 1, 0, 'submitted', now() - interval '2 hours', now() - interval '90 minutes', now() - interval '52 minutes', 1, 2345, '{}') returning id`;
+await pa.goto(`${BASE}/parent/copies/${att3.id}`);
+const head3 = (await pa.locator('main').innerText()).replace(/\s+/g, ' ');
+ok(head3.includes('Rendue à la fin du temps (00:30)') && head3.includes('page quittée 1 fois (00:39 au total)') && !head3.includes('2345 s'), 'temps plafonné au temps accordé, durée hors de la page en HH:MM');
+ok(await pa.locator('[data-redo="possible"]').count() === 1 && await pa.locator('button:has-text("Valider la note")').count() === 1, 'copie à valider : « Faire refaire » proposé à côté de la note');
+await pa.click('[data-redo="possible"] summary');
+await pa.click('[data-redo-form] button[type=submit]'); await pa.waitForSelector('[data-redo="demande"]');
+const [s3] = await sql`select status, final_score from eval_attempts where id = ${att3.id}`;
+ok(s3.status === 'cancelled' && s3.final_score === null && await pa.locator('button:has-text("Valider la note")').count() === 0, 'renvoyée sans note : plus rien à valider');
+await pa.goto(`${BASE}/parent/a-faire`);
+ok(!(await pa.locator('main').innerText()).includes(c3.title), '« À faire » : la copie n’attend plus de note');
+await pa.goto(`${BASE}/parent/journal`);
+ok((await pa.locator(`[data-course-row="${c3.title}"] [data-cell="Évaluation"]`).first().evaluate(e => e.textContent)).includes('non notée'), 'Activité : « non notée », à refaire');
+await el.goto(`${BASE}/eleve/cours/${c3.id}`);
+ok((await el.locator('[data-redo-banner]').innerText()).includes('Ton parent te demande de refaire ce test'), 'l’élève voit la demande');
 ok(errs.length === 0, 'aucune erreur de page ni fenêtre native' + (errs.length ? ' : ' + errs.join(' | ') : ''));
 await b.close(); await sql.end();
 console.log('OK');

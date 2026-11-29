@@ -704,3 +704,7 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 - **Pause demandée par l’élève** (maquette validée le 29/11/2026) : bouton « Pause » en leçon, exercices, révision, entraînement et évaluation ; l’élève choisit une raison (Repas, Besoin d’une pause, On m’appelle, Toilettes, Autre) et peut préciser ; la page est masquée, le temps ne compte pas ; « Reprendre » quand il veut, là où il en était (même après un rechargement).
 - **En évaluation**, la pause cache les questions et arrête le chrono (le temps restant est rendu à la reprise) ; réglable par le parent (Réglages › Évaluations, autorisée par défaut). Les pauses apparaissent sur la copie et sont déduites du temps « rendue en … ».
 - **Le temps de la journée, pointable** : pour chaque jour de l’Activité et pour aujourd’hui (En direct). Travail, pause demandée, pause automatique et « rien » ; au survol, l’état, les heures exactes, la durée de la zone (zones vides comprises) et l’heure sous le curseur ; zoom automatique sur les heures d’activité ou « Toute la journée » ; liste des pauses demandées avec leur raison.
+
+## 0.77 — 29/11/2026
+- Copie : le temps est plafonné au temps accordé (une copie fermée automatiquement à la fin du temps affiche « Rendue à la fin du temps (00:30) » et non plus le temps écoulé jusqu’à son enregistrement) ; le temps hors de la page s’affiche en HH:MM.
+- « Faire refaire » possible aussi sur une copie pas encore notée : elle est renvoyée sans note (« non notée, à refaire »), sort des copies à valider, et l’élève refait exercices puis évaluation.
