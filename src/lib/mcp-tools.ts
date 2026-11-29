@@ -54,6 +54,15 @@ async function markRefused(courseId: number, errors: string) {
     where j.kind in ${sql(KINDS)} and j.status in ('en_attente', 'en_cours') and ${jobCourse} = ${courseId}`;
 }
 
+/** Commandes en attente, rappelées en tête des listes : visibles même si Claude n'a pas encore l'outil « travail_en_attente ». */
+async function pendingNote(): Promise<string> {
+  const rows = await sql<{ id: string; kind: string; status: string; course_id: number | null; title: string | null }[]>`
+    select j.id::text, j.kind, j.status, ${jobCourse} as course_id, c.title from jobs j left join courses c on c.id = ${jobCourse}
+    where j.kind in ${sql(KINDS)} and j.status in ('en_attente', 'en_cours') order by j.id`;
+  if (!rows.length) return '';
+  return `TRAVAIL COMMANDÉ PAR L’ADMINISTRATEUR (${rows.length}) — à traiter en priorité, un cours à la fois :\n${rows.map(r => `- ${r.kind === 'cours' ? 'RÉDIGER' : 'RELIRE et corriger'} le cours #${r.course_id} « ${r.title ?? '?'} »${r.status === 'en_cours' ? ' (en cours)' : ''}`).join('\n')}\nRédiger : consigne_cours puis deposer_cours (ou deposer_partie ×3 + finaliser_cours). Relire : lire_cours puis déposer la version corrigée.\n\n`;
+}
+
 async function log(userId: string, tool: string, courseId: number | null, ok: boolean, detail: string) {
   await sql`insert into mcp_log (user_id, tool, course_id, ok, detail) values (${userId}, ${tool}, ${courseId}, ${ok}, ${detail.slice(0, 500)})`;
 }
@@ -99,7 +108,7 @@ export async function callTool(userId: string, name: string, a: Json): Promise<T
         from levels l join subjects s on s.level_code = l.code and s.removed_at is null and s.active
         left join chapters ch on ch.subject_id = s.id and ch.removed_at is null left join courses c on c.chapter_id = ch.id and c.removed_at is null
         where l.removed_at is null and l.active group by l.code, l.name, l.position, s.name, s.position order by l.position, s.position`;
-      return text(rows.map(r => `${r.code} (${r.name}) · ${r.subject} : ${r.filled}/${r.total} cours avec contenu`).join('\n') || 'Aucun niveau.');
+      return text((await pendingNote()) + (rows.map(r => `${r.code} (${r.name}) · ${r.subject} : ${r.filled}/${r.total} cours avec contenu`).join('\n') || 'Aucun niveau.'));
     }
     case 'liste_cours': {
       const st = String(a.statut ?? 'sans_contenu'), lim = Math.min(200, Math.max(1, Number(a.limite) || 50));
@@ -112,7 +121,7 @@ export async function callTool(userId: string, name: string, a: Json): Promise<T
           ${a.niveau ? sql`and s.level_code = ${String(a.niveau)}` : sql``} ${a.matiere ? sql`and s.name ilike ${'%' + String(a.matiere) + '%'}` : sql``}
         order by case c.priority when 'prioritaire' then 0 else 1 end, s.position, ch.position, c.position`;
       const f = rows.filter(r => st === 'tous' || (st === 'sans_contenu' ? !r.published && !r.draft : st === 'a_relire' ? r.draft : r.published)).slice(0, lim);
-      return text(f.length ? f.map(r => `#${r.id} · ${r.code ?? '—'} · ${r.title} · ${r.level} › ${r.subject} › ${r.chapter}${r.priority === 'prioritaire' ? ' · prioritaire' : ''} · ${r.published ? 'publié' : r.draft ? 'à relire' : 'sans contenu'}`).join('\n') : 'Aucun cours pour ces critères.');
+      return text((await pendingNote()) + (f.length ? f.map(r => `#${r.id} · ${r.code ?? '—'} · ${r.title} · ${r.level} › ${r.subject} › ${r.chapter}${r.priority === 'prioritaire' ? ' · prioritaire' : ''} · ${r.published ? 'publié' : r.draft ? 'à relire' : 'sans contenu'}`).join('\n') : 'Aucun cours pour ces critères.'));
     }
     case 'consigne_cours': {
       const ctx = Number.isInteger(id) ? await promptContext(id) : null;

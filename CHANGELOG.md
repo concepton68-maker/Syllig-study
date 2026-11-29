@@ -730,3 +730,6 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 - Contenu › IA : « Claude (connecteur, ton abonnement) » se choisit pour la rédaction et la relecture des cours (et le programme d’un niveau), jamais pour les fonctions qui touchent aux données des élèves (correction, bilan).
 - Commander dans Syllig : dans le catalogue, cocher des cours puis « Commander à Claude » (ou « Faire relire par Claude ») ; le serveur ne traite pas ces commandes, elles attendent Claude. Dans claude.ai : « fais le travail en attente de Syllig Study » (nouvel outil « travail en attente », et « terminer une tâche » pour une relecture sans changement).
 - Suivi dans Contenu › Connecteur Claude, onglet Commandes : commandée → en cours (Claude a ouvert le cours) → faite (brouillon déposé, lien pour relire), ou « refusé par le validateur : Claude corrige » ; commandes annulables en groupe. La page est en onglets : Commandes, Relier Claude, Connexions, Journal.
+
+## 0.83 — 29/11/2026
+- Connecteur Claude : les commandes en attente s’affichent aussi en tête des listes de niveaux et de cours, pour que Claude les trouve même s’il garde l’ancienne liste d’outils (avant de reconnecter le connecteur dans claude.ai).

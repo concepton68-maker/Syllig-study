@@ -114,6 +114,8 @@ const [j1] = await sql`select status from jobs where kind = 'cours' and payload-
 ok(j1.status === 'en_attente', 'le serveur ne prend pas la commande : elle attend Claude');
 const wait = (await call('travail_en_attente', {})).content[0].text;
 ok(wait.includes(`#${c1}`) && wait.includes('RÉDIGER') && wait.includes(`#${c2}`), 'Claude voit le travail en attente (2 tâches)');
+const niv = (await call('liste_niveaux', {})).content[0].text;
+ok(niv.startsWith('TRAVAIL COMMANDÉ') && niv.includes(`#${c1}`), 'les commandes apparaissent aussi en tête de liste_niveaux (Claude qui n’a pas encore le nouvel outil les voit)');
 await call('consigne_cours', { cours_id: c1 });
 const [j2] = await sql`select status, progress from jobs where kind = 'cours' and payload->>'courseId' = ${String(c1)}`;
 ok(j2.status === 'en_cours' && j2.progress === 'Claude rédige', 'Claude ouvre la consigne : « En cours · Claude rédige »');
