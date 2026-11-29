@@ -24,7 +24,7 @@ export const Review = z.object({
 export type Review = z.infer<typeof Review>;
 export const VERDICT_LABEL: Record<Review['verdict'], string> = { publiable: 'Publiable', a_corriger: 'À corriger', a_reecrire: 'À réécrire' };
 
-const SYSTEM_REVIEW = `Tu es relecteur et inspecteur pédagogique (collège et lycée, France). Tu relis un cours de la plateforme Syllig Study (format JSON : leçon en parties avec points de contrôle, exercices avec corrigés, évaluation avec sujets, corrigés et barèmes).
+export const SYSTEM_REVIEW = `Tu es relecteur et inspecteur pédagogique (collège et lycée, France). Tu relis un cours de la plateforme Syllig Study (format JSON : leçon en parties avec points de contrôle, exercices avec corrigés, évaluation avec sujets, corrigés et barèmes).
 
 Vérifie, dans cet ordre de priorité :
 1. Les erreurs de fond : règle fausse, définition inexacte, exemple qui contredit la règle, calcul faux, fait historique erroné.
@@ -34,12 +34,14 @@ Vérifie, dans cet ordre de priorité :
 
 Règles : ne signale que des problèmes réels et vérifiés, avec l'endroit précis (« ou » : partie, exercice ex3, sujet 2 · q4…), le constat et la correction exacte à faire. Gravité : « bloquant » = enseigne une erreur ou corrigé faux ; « important » = ambigu, manque notable ; « mineur » = forme. Verdict : « publiable » si aucun problème bloquant ni important. Français, phrases courtes.`;
 
-const SYSTEM_FIX = `Tu es auteur de cours pour Syllig Study. Tu corriges un cours existant. Tu réponds UNIQUEMENT par le document JSON complet du cours corrigé (format syllig-course/1), sans texte avant ou après, sans balises de code. Garde exactement la même structure, le même code, le même niveau, la même matière, le même chapitre et le même titre ; ne modifie que ce qui est nécessaire pour corriger les problèmes listés. Un schéma manquant s'ajoute en bloc « figure ».
+export const SYSTEM_FIX = `Tu es auteur de cours pour Syllig Study. Tu corriges un cours existant. Tu réponds UNIQUEMENT par le document JSON complet du cours corrigé (format syllig-course/1), sans texte avant ou après, sans balises de code. Garde exactement la même structure, le même code, le même niveau, la même matière, le même chapitre et le même titre ; ne modifie que ce qui est nécessaire pour corriger les problèmes listés. Un schéma manquant s'ajoute en bloc « figure ».
 
 ${FIGURE_RULE}
 ${MATH_RULE}`;
 
 export async function requestReview(courseId: number) {
+  // relecture confiée à Claude (connecteur) : circuit automatique (relecture → correction → relecture… → publication)
+  if ((await (await import('./ai')).connectorTasks()).includes('relecture')) return (await import('./pipeline')).startPipeline(courseId, null);
   const [v] = await sql<{ id: string }[]>`select id from course_versions where course_id = ${courseId} and status in ('draft', 'published') order by status = 'draft' desc, version desc limit 1`;
   if (!v) return null;
   return enqueue('relecture', { versionId: v.id, courseId }, `relecture:${v.id}`);

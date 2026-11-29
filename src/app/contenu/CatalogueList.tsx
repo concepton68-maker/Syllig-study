@@ -6,7 +6,7 @@ import { Pipeline } from './Relecture';
 import { publishCoursesDraftsAction, draftWithAiAction, draftWithAiBulkAction, reviewAction, reviewBulkAction } from './cours/[id]/actions';
 import { Bot, MoreHorizontal } from 'lucide-react';
 
-export type CatRow = { id: number; code: string | null; title: string; level: string; level_name: string; subject: string; chapter: string; priority: string; published: number | null; draft: number | null; draft_id: string | null; ai_job: string | null; ai_error: string | null; ai_progress: string | null; ai_kind: string | null; review_verdict: string | null; review_count: number | null; size: number | null; live: boolean };
+export type CatRow = { id: number; code: string | null; title: string; level: string; level_name: string; subject: string; chapter: string; priority: string; published: number | null; draft: number | null; draft_id: string | null; ai_job: string | null; ai_error: string | null; ai_progress: string | null; ai_kind: string | null; review_verdict: string | null; review_count: number | null; size: number | null; live: boolean; pipe_blocked?: string | null };
 
 // Catalogue filtrable : recherche, matière, statut
 export function CatalogueList({ rows, levels, aiReady, reviewReady, claude = [] }: { rows: CatRow[]; levels: { code: string; name: string; subjects: number }[]; aiReady: boolean; reviewReady: boolean; claude?: string[] }) {
@@ -67,10 +67,10 @@ export function CatalogueList({ rows, levels, aiReady, reviewReady, claude = [] 
         <BulkBar formId="bulk-catalogue" noun="cours" children={<span className="contents" data-launch-slot="bulk-catalogue" />}
           actions={[
             ...(aiReady ? [claude.includes('cours')
-              ? { label: 'Commander à Claude', action: draftWithAiBulkAction, confirm: 'Commander {n} à Claude ? Dans claude.ai, dis ensuite « fais le travail en attente de Syllig Study » : chaque cours arrivera en brouillon dans « À relire ». Suivi : Contenu › Connecteur Claude.' }
+              ? { label: 'Commander à Claude', action: draftWithAiBulkAction, confirm: 'Commander {n} à Claude ? Rédaction, relecture et correction par des agents séparés, puis publication. Suivi : Connecteur Claude › Circuit.' }
               : { label: 'Rédiger avec l’IA', action: draftWithAiBulkAction, confirm: 'Faire rédiger {n} par l’IA ? Chaque cours arrivera en brouillon dans « À relire » (quelques minutes par cours).' }] : []),
             ...(reviewReady ? [claude.includes('relecture')
-              ? { label: 'Faire relire par Claude', action: reviewBulkAction, confirm: 'Commander la relecture de {n} à Claude ? Dans claude.ai : « fais le travail en attente de Syllig Study ». Les versions corrigées arriveront dans « À relire ».' }
+              ? { label: 'Faire relire par Claude', action: reviewBulkAction, confirm: 'Faire relire {n} par Claude ? Relecture et correction par des agents séparés, puis publication. Suivi : Connecteur Claude › Circuit.' }
               : { label: 'Relire avec l’IA', action: reviewBulkAction, confirm: 'Faire relire {n} par l’IA ? Les problèmes relevés s’afficheront sur chaque cours.' }] : []),
             { label: 'Publier les brouillons', action: publishCoursesDraftsAction, confirm: 'Publier les brouillons de {n} ? Les élèves les verront aussitôt. (Les cours sans brouillon sont ignorés.)' }]} />
       </div>
@@ -96,11 +96,12 @@ function Row({ c, showLevel, aiReady, reviewReady, claude }: { c: CatRow; showLe
       <span className="min-w-0 muted text-[13px] lg:truncate">{showLevel ? `${c.level_name} · ` : ''}{c.subject} · {c.chapter}</span>
       <span className="cat-status flex items-center gap-2 min-w-0">
         {running
-          ? <span className="pill !py-0.5 text-xs bg-brand-soft text-brand-dark inline-flex items-center gap-1 min-w-0 max-w-full" data-tip={`${kind} par ${byClaude ? 'Claude' : 'l’IA'} : ${c.ai_job === 'en_attente' ? (byClaude ? 'commandée. Dans claude.ai, dis « fais le travail en attente de Syllig Study »' : 'en attente') : c.ai_progress ?? 'en cours…'}`} data-ai-running>
-              <Bot size={13} aria-hidden="true" className="shrink-0" /><span className="truncate">{byClaude ? 'Claude' : `${kind} IA`} · {c.ai_job === 'en_attente' ? (byClaude ? 'commandée' : 'en attente') : c.ai_progress ?? 'en cours…'}</span></span>
+          ? <span className="pill !py-0.5 text-xs bg-brand-soft text-brand-dark inline-flex items-center gap-1 min-w-0 max-w-full" data-tip={byClaude ? `Circuit automatique : ${c.ai_job === 'en_cours' ? 'un agent Claude y travaille' : 'attend le prochain passage de Claude (toutes les heures)'}` : `${kind} par l’IA : ${c.ai_job === 'en_attente' ? 'en attente' : c.ai_progress ?? 'en cours…'}`} data-ai-running>
+              <Bot size={13} aria-hidden="true" className="shrink-0" /><span className="truncate">{byClaude ? `Claude · ${c.ai_progress ?? 'commandé'}` : `${kind} IA · ${c.ai_job === 'en_attente' ? 'en attente' : c.ai_progress ?? 'en cours…'}`}</span></span>
           : <span className={`pill !py-0.5 text-xs shrink-0 ${status.cls}`}>{status.label}</span>}
         {!c.live && <span className="text-xs font-semibold muted shrink-0" data-tip="Niveau, matière ou chapitre désactivé dans Programmes : invisible pour les élèves">Désactivé</span>}
         {running ? null
+          : c.pipe_blocked ? <Link href={`/contenu/claude/circuit/${c.pipe_blocked}`} className="text-xs font-semibold no-underline text-warm-dark" data-tip="Le circuit n’a pas abouti : voir pourquoi">Bloqué</Link>
           : c.ai_job === 'echec' ? <span className="min-w-0" data-tip={c.ai_error ?? undefined} data-tip-pos="bottom"><span className="block text-xs text-warm-dark font-semibold truncate">{kind} {who} : échec</span></span>
           : c.review_verdict ? <Link href={`/contenu/cours/${c.id}`} className={`text-xs font-semibold no-underline truncate ${c.review_verdict === 'publiable' ? 'text-brand-dark' : 'text-warm-dark'}`}>
               {c.review_verdict === 'publiable' ? 'Relu : publiable' : `Relu : ${c.review_count} problème${(c.review_count ?? 0) > 1 ? 's' : ''}`}</Link> : null}

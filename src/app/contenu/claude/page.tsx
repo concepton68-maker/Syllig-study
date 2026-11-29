@@ -6,32 +6,42 @@ import { PageTitle } from '@/components/Shell';
 import { Screen } from '@/components/Layout';
 import { BulkBar, BulkCheck } from '@/components/Bulk';
 import { CopyUrl } from './CopyUrl';
-import { revokeAction, cancelOrdersAction, reorderAction, removeOrdersAction } from './actions';
+import { revokeAction, stopCircuitAction, relaunchCircuitAction, saveCircuitAction } from './actions';
+import { AutoRefresh } from '@/components/AutoRefresh';
+import { adoptAll, circuitSettings, STATUS_LABEL, type PipelineStatus } from '@/lib/pipeline';
 
 export const metadata = { title: 'Connecteur Claude' };
 export const dynamic = 'force-dynamic';
 
 const when = (d: Date) => d.toLocaleString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-const TOOL: Record<string, string> = { consigne_cours: 'a lu la consigne', lire_cours: 'a lu le cours', deposer_cours: 'a déposé', deposer_partie: 'a déposé une partie', finaliser_cours: 'a finalisé' };
+const TOOL: Record<string, string> = { mission: 'a pris une mission', deposer_relecture: 'a déposé une relecture', consigne_cours: 'a lu la consigne', lire_cours: 'a lu le cours', deposer_cours: 'a déposé', deposer_partie: 'a déposé une partie', finaliser_cours: 'a finalisé' };
 
 // Connecteur Claude (MCP) : Claude rédige et relit les cours avec l'abonnement du propriétaire ; tout arrive en brouillon « À relire »
-const TABS = [{ id: 'commandes', label: 'Commandes' }, { id: 'relier', label: 'Relier Claude' }, { id: 'connexions', label: 'Connexions' }, { id: 'journal', label: 'Journal' }] as const;
-const STATE: Record<string, { label: string; cls: string }> = {
-  en_attente: { label: 'Commandée', cls: 'bg-soft text-ink-2' }, en_cours: { label: 'En cours', cls: 'bg-brand-soft text-brand-dark' },
-  fait: { label: 'Faite', cls: 'bg-[#E7F8EE] text-[#1B5E3A]' }, echec: { label: 'Arrêtée', cls: 'bg-warm-soft text-warm-dark' },
+const TABS = [{ id: 'circuit', label: 'Circuit' }, { id: 'relier', label: 'Relier Claude' }, { id: 'connexions', label: 'Connexions' }, { id: 'journal', label: 'Journal' }] as const;
+// une pastille courte par cours ; le détail au survol (infobulle)
+const PILL: Record<PipelineStatus, string> = {
+  redaction: 'bg-brand-soft text-brand-dark', relecture: 'bg-brand-soft text-brand-dark', correction: 'bg-brand-soft text-brand-dark',
+  publie: 'bg-[#E7F8EE] text-[#1B5E3A]', pret: 'bg-[#E7F8EE] text-[#1B5E3A]', bloque: 'bg-warm-soft text-warm-dark', arrete: 'bg-soft text-ink-2',
 };
 
 export default async function ClaudeConnector({ searchParams }: { searchParams: Promise<{ onglet?: string }> }) {
   await requireUser('admin');
   const sp = await searchParams;
-  const tab = TABS.find(t => t.id === sp.onglet)?.id ?? 'commandes';
-  const jobs = await sql<{ id: string; kind: string; status: string; progress: string | null; error: string | null; result: Record<string, unknown> | null; created_at: Date; started_at: Date | null; finished_at: Date | null; course_id: number | null; title: string | null; code: string | null }[]>`
-    select j.id::text, j.kind, j.status, j.progress, j.error, j.result, j.created_at, j.started_at, j.finished_at, x.course_id, c.title, c.code
-    from jobs j cross join lateral (select coalesce((j.payload->>'courseId')::int, (select r.course_id from course_reviews r where r.id::text = j.payload->>'reviewId')) as course_id) x
-    left join courses c on c.id = x.course_id
-    where j.kind in ('cours', 'relecture', 'cours_corrige') and (j.status in ('en_attente', 'en_cours') or j.created_at > now() - interval '30 days')
-    order by case j.status when 'en_cours' then 0 when 'en_attente' then 1 else 2 end, coalesce(j.finished_at, j.created_at) desc limit 200`;
-  const count = (st: string) => jobs.filter(j => j.status === st).length;
+  const tab = TABS.find(t => t.id === sp.onglet)?.id ?? 'circuit';
+  await adoptAll();
+  const settings = await circuitSettings();
+  const pipes = await sql<{ id: string; course_id: number; title: string; status: PipelineStatus; round: number; max_rounds: number; claimed: boolean; claimed_at: Date | null; error: string | null; updated_at: Date; last: string | null }[]>`
+    select p.id::text, p.course_id, c.title, p.status, p.round, p.max_rounds, p.claimed_at > now() - interval '90 minutes' as claimed, p.claimed_at, p.error, p.updated_at,
+      (select s.detail from pipeline_steps s where s.pipeline_id = p.id order by s.at desc, s.id desc limit 1) as last
+    from course_pipelines p join courses c on c.id = p.course_id
+    where p.status in ('redaction', 'relecture', 'correction') or p.updated_at > now() - interval '30 days'
+    order by p.status in ('redaction', 'relecture', 'correction') desc, p.status = 'bloque' desc, p.updated_at desc limit 300`;
+  const open = pipes.filter(p => ['redaction', 'relecture', 'correction'].includes(p.status)).length;
+  const pill = (p: typeof pipes[number]) => ['relecture', 'correction'].includes(p.status) ? `${STATUS_LABEL[p.status]} ${p.round}/${p.max_rounds}` : STATUS_LABEL[p.status];
+  const tip = (p: typeof pipes[number]) => [
+    p.last, p.error,
+    ['redaction', 'relecture', 'correction'].includes(p.status) ? (p.claimed ? `Un agent y travaille depuis ${when(p.claimed_at!)}` : 'Attend le prochain passage de Claude') : `Le ${when(p.updated_at)}`,
+  ].filter(Boolean).join(' · ');
   const conns = await sql<{ client_id: string; client_name: string; user: string; last: Date | null; created: Date }[]>`
     select t.client_id, c.client_name, u.login as user, max(t.last_used_at) as last, min(t.created_at) as created
     from oauth_tokens t join oauth_clients c on c.client_id = t.client_id join users u on u.id = t.user_id
@@ -40,31 +50,30 @@ export default async function ClaudeConnector({ searchParams }: { searchParams: 
     select l.id, l.tool, l.ok, l.detail, l.at, l.course_id, c.title from mcp_log l left join courses c on c.id = l.course_id order by l.at desc limit 30`;
   return (
     <Screen top={<>
-      <PageTitle kicker="Contenu" title="Connecteur Claude" sub="Claude rédige et relit les cours avec ton abonnement Claude, sans clé API. Tout arrive en brouillon « À relire »." />
+      <PageTitle kicker="Contenu" title="Connecteur Claude" sub="Claude rédige, relit, corrige et publie les cours, avec ton abonnement." />
       <nav aria-label="Parties" className="flex gap-1 border-b border-line overflow-x-auto" data-claude-tabs>
         {TABS.map(t => <Link key={t.id} href={`/contenu/claude?onglet=${t.id}`} aria-current={t.id === tab ? 'page' : undefined} data-tab={t.id}
-          className={`shrink-0 px-3.5 py-2.5 text-sm font-semibold no-underline border-b-[3px] -mb-px ${t.id === tab ? 'border-brand text-brand-dark' : 'border-transparent text-ink-2'}`}>{t.label}{t.id === 'commandes' && count('en_attente') + count('en_cours') ? ` (${count('en_attente') + count('en_cours')})` : ''}</Link>)}
+          className={`shrink-0 px-3.5 py-2.5 text-sm font-semibold no-underline border-b-[3px] -mb-px ${t.id === tab ? 'border-brand text-brand-dark' : 'border-transparent text-ink-2'}`}>{t.label}{t.id === 'circuit' && open ? ` (${open})` : ''}</Link>)}
       </nav>
     </>}>
-      {tab === 'commandes' && <section className="card max-w-[980px] flex flex-col gap-3" data-claude-orders>
-        <div className="flex flex-wrap gap-2 text-sm">
-          {(['en_attente', 'en_cours', 'fait', 'echec'] as const).map(st => <span key={st} className={`pill ${STATE[st].cls}`} data-count={st}>{STATE[st].label} : {count(st)}</span>)}
-        </div>
-        <p className="m-0 text-sm muted">Commander : dans le catalogue, coche des cours puis « Commander à Claude » (ou « Faire relire par Claude »). Lancer : dans claude.ai, « fais le travail en attente de Syllig Study ». Une tâche passe « En cours » quand Claude ouvre le cours, « Faite » quand il dépose le brouillon.</p>
-        {jobs.length === 0 ? <span className="text-sm muted">Aucune commande.</span> : <>
-          {jobs.map(j => (
-            <div key={j.id} className="grid grid-cols-[22px_minmax(0,1fr)] sm:grid-cols-[22px_110px_minmax(0,1fr)_auto] gap-x-3 gap-y-1 items-center py-2 border-t border-soft text-sm" data-order={j.status}>
-              <BulkCheck formId="bulk-orders" value={j.id} label={j.title ?? j.id} />
-              <span className={`pill !py-0.5 text-xs justify-self-start ${STATE[j.status]?.cls ?? ''}`}>{STATE[j.status]?.label ?? j.status}</span>
-              <span className="min-w-0 col-start-2 sm:col-start-auto"><strong>{j.kind === 'cours' ? 'Rédiger' : 'Relire'}</strong> · {j.course_id ? <Link href={`/contenu/cours/${j.course_id}`}>{j.title}</Link> : j.title}
-                <span className="block text-xs muted">commandée le {when(j.created_at)}{j.started_at ? ` · ouverte par Claude le ${when(j.started_at)}` : ''}{j.finished_at ? ` · ${j.status === 'fait' ? 'faite' : 'arrêtée'} le ${when(j.finished_at)}` : ''}
-                  {j.status === 'en_cours' && j.progress ? ` · ${j.progress}` : ''}{j.status === 'fait' && j.result?.version ? ` · brouillon v${j.result.version}` : ''}{j.status === 'fait' && j.result?.resultat ? ` · ${String(j.result.resultat)}` : ''}{j.error && j.status !== 'fait' ? ` · ${j.error.slice(0, 160)}` : ''}</span></span>
-              {j.status === 'fait' && j.course_id ? <Link className="btn btn-sm" href={`/contenu/cours/${j.course_id}`}>Relire</Link> : <span />}
+      {tab === 'circuit' && <section className="card max-w-[860px] flex flex-col gap-2" data-circuit>
+        <AutoRefresh active={open > 0} every={15000} />
+        <form action={saveCircuitAction} className="flex flex-wrap items-center gap-2 text-sm" data-circuit-settings>
+          <span className="muted" data-tip="Rédaction, relecture et correction par des agents Claude séparés ; publication quand un relecteur juge le cours publiable. Claude passe toutes les heures.">Circuit automatique ·</span>
+          <label className="flex items-center gap-1.5">au plus <select name="max_rounds" defaultValue={String(settings.max_rounds)} className="input !w-auto !py-1">{[2, 3, 4].map(n => <option key={n} value={n}>{n} tours</option>)}</select></label>
+          <label className="flex items-center gap-1.5">· à la fin <select name="auto_publish" defaultValue={settings.auto_publish ? '1' : '0'} className="input !w-auto !py-1"><option value="1">publier seul</option><option value="0">prêt à publier</option></select></label>
+          <button className="btn btn-sm" type="submit">Enregistrer</button>
+        </form>
+        {pipes.length === 0 ? <span className="text-sm muted py-2">Rien dans le circuit. Commande des cours dans le catalogue.</span> : <>
+          {pipes.map(p => (
+            <div key={p.id} className="grid grid-cols-[22px_minmax(0,1fr)_auto] gap-3 items-center py-1.5 border-t border-soft text-sm" data-pipe={p.status}>
+              <BulkCheck formId="bulk-circuit" value={p.id} label={p.title} />
+              <Link href={`/contenu/claude/circuit/${p.id}`} className="truncate no-underline text-ink font-medium hover:underline">{p.title}</Link>
+              <span className={`pill !py-0.5 text-xs ${PILL[p.status]}`} data-tip={tip(p)} data-tip-pos="bottom">{pill(p)}{p.error ? ' ⚠' : ''}</span>
             </div>))}
-          <BulkBar formId="bulk-orders" noun="commande" feminine actions={[
-            { label: 'Commander de nouveau', action: reorderAction, tone: 'primary', confirm: 'Commander de nouveau {n} ? Les commandes faites ou arrêtées repartent dans le travail en attente de Claude.' },
-            { label: 'Annuler', action: cancelOrdersAction, confirm: 'Annuler {n} ? Seules les commandes pas encore faites sont annulées ; Claude ne les verra plus.' },
-            { label: 'Retirer de la liste', action: removeOrdersAction, tone: 'danger', confirm: 'Retirer {n} de la liste ? Seules les commandes faites ou arrêtées sont retirées ; les cours ne changent pas.' },
+          <BulkBar formId="bulk-circuit" noun="cours" actions={[
+            { label: 'Relancer', action: relaunchCircuitAction, tone: 'primary', confirm: 'Relancer {n} ? Une nouvelle relecture repart sur la dernière version (cours terminés, bloqués ou arrêtés).' },
+            { label: 'Arrêter', action: stopCircuitAction, tone: 'danger', confirm: 'Arrêter {n} ? Claude ne les traitera plus.' },
           ]} />
         </>}
       </section>}
@@ -74,7 +83,7 @@ export default async function ClaudeConnector({ searchParams }: { searchParams: 
           <li>Dans claude.ai : <strong>Réglages › Connecteurs › Ajouter un connecteur personnalisé</strong>, nom « Syllig Study », adresse :<div className="mt-1.5"><CopyUrl url={resourceUrl()} /></div></li>
           <li>Claude ouvre une page Syllig : connecte-toi avec ce compte administrateur et clique « Autoriser ».</li>
           <li>Dans Contenu › IA, choisis « Claude (connecteur, ton abonnement) » pour la rédaction et la relecture des cours.</li>
-          <li>Commande des cours dans le catalogue, puis dans claude.ai : « fais le travail en attente de Syllig Study ». Le suivi est dans l’onglet Commandes.</li>
+          <li>Commande des cours dans le catalogue : Claude passe toutes les heures et fait tout le circuit. Le suivi est dans l’onglet Circuit.</li>
         </ol>
         <p className="m-0 text-sm muted">Claude lit le catalogue et la consigne, dépose chaque cours (en trois parties s’il est long) ; le validateur le vérifie comme un import. Aucune donnée d’élève n’est accessible.</p>
       </section>}

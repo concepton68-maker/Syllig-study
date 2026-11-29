@@ -4,6 +4,7 @@ import { promptContext, pickExample } from './prompt-context';
 import { buildPrompt, suggestOptions, FIGURE_RULE, MATH_RULE } from './prompt-builder';
 import { importCourse } from './import-course';
 import { appUrl } from './mailer';
+import { adoptAll, pendingTasks, mission, depositReview, onDeposit, onRefused, openPipelineFor, ROLE } from './pipeline';
 
 // Outils du connecteur Claude (MCP) : lire le catalogue et la consigne, lire un cours, déposer un cours (en entier ou en
 // trois parties) → validé comme un import, puis brouillon « À relire ». Aucune donnée d'élève. Tout est consigné (mcp_log).
@@ -11,15 +12,20 @@ type Json = Record<string, unknown>;
 export type ToolResult = { content: { type: 'text'; text: string }[]; isError?: boolean };
 const text = (t: string, isError = false): ToolResult => ({ content: [{ type: 'text', text: t }], ...(isError ? { isError } : {}) });
 
-export const MCP_INSTRUCTIONS = `Syllig Study est une plateforme française de suivi scolaire (collège, lycée). Ce connecteur sert à rédiger et relire les cours.
-Si l'administrateur dit « fais le travail en attente » : appelle travail_en_attente et traite chaque tâche, une par une (rédaction : consigne_cours puis dépôt ; relecture : lire_cours, corrige, dépose la version corrigée, ou terminer_tache si rien n'est à changer).
-Méthode : 1) liste_cours (statut « sans_contenu ») ; 2) consigne_cours pour un cours : suis-la exactement (format JSON, barème, schémas, écriture mathématique) ; 3) dépose le cours : en entier avec deposer_cours si c'est court, sinon en trois parties avec deposer_partie (« lecon » = tout le document sauf « exercises » et « evaluation », puis « exercices » = la valeur de « exercises », puis « evaluation »), puis finaliser_cours. Si le validateur refuse, corrige la partie concernée et redépose. Les cours arrivent en brouillon « À relire » : l'administrateur les relit et les publie.
-Pour relire un cours publié : lire_cours, puis dépose une version corrigée complète (même méthode).`;
+export const MCP_INSTRUCTIONS = `Syllig Study est une plateforme française de suivi scolaire (collège, lycée). Ce connecteur sert à rédiger, relire et corriger les cours, en circuit automatique.
+Si on te demande « fais le travail en attente » : appelle travail_en_attente et suis sa méthode. Chaque tâche (rédaction, relecture, correction) est confiée à un AGENT SÉPARÉ (sous-agent, contexte neuf) qui appelle mission(tache_id) et suit sa mission jusqu'au dépôt ; tu ne fais pas les tâches toi-même. Rappelle travail_en_attente après chaque agent : le circuit crée l'étape suivante (relecture après rédaction, correction après relecture…) ; arrête-toi quand il n'y a plus rien.
+Les cours arrivent publiés automatiquement quand un relecteur indépendant les juge publiables. Aucune donnée d'élève.`;
 
 const LIMIT = { type: 'integer', minimum: 1, maximum: 200 };
 export const TOOLS = [
   { name: 'travail_en_attente', description: 'Ce que l’administrateur a commandé dans Syllig (cours à rédiger, cours à relire), avec l’état de chaque tâche. À traiter une par une.',
     inputSchema: { type: 'object', properties: {} } },
+  { name: 'mission', description: 'Mission complète d’un agent pour une tâche du circuit (rédaction, relecture ou correction) : son rôle, le cours, ce qu’il doit déposer.',
+    inputSchema: { type: 'object', properties: { tache_id: { type: 'integer' } }, required: ['tache_id'] } },
+  { name: 'deposer_relecture', description: 'Rapport de l’agent relecteur. Le circuit avance tout seul : correction, publication ou blocage.',
+    inputSchema: { type: 'object', properties: { tache_id: { type: 'integer' }, verdict: { type: 'string', enum: ['publiable', 'a_corriger', 'a_reecrire'] }, synthese: { type: 'string' },
+      problemes: { type: 'array', items: { type: 'object', properties: { gravite: { type: 'string', enum: ['bloquant', 'important', 'mineur'] }, ou: { type: 'string' }, constat: { type: 'string' }, correction: { type: 'string' } }, required: ['gravite', 'ou', 'constat', 'correction'] } },
+      points_forts: { type: 'array', items: { type: 'string' } } }, required: ['tache_id', 'verdict', 'synthese', 'problemes', 'points_forts'] } },
   { name: 'terminer_tache', description: 'Clôt une tâche de relecture sans nouvelle version (cours déjà correct), avec une phrase d’explication.',
     inputSchema: { type: 'object', properties: { tache_id: { type: 'integer' }, resultat: { type: 'string' } }, required: ['tache_id', 'resultat'] } },
   { name: 'liste_niveaux', description: 'Niveaux scolaires, leurs matières et le nombre de cours (avec ou sans contenu).', inputSchema: { type: 'object', properties: {} } },
@@ -56,11 +62,10 @@ async function markRefused(courseId: number, errors: string) {
 
 /** Commandes en attente, rappelées en tête des listes : visibles même si Claude n'a pas encore l'outil « travail_en_attente ». */
 async function pendingNote(): Promise<string> {
-  const rows = await sql<{ id: string; kind: string; status: string; course_id: number | null; title: string | null }[]>`
-    select j.id::text, j.kind, j.status, ${jobCourse} as course_id, c.title from jobs j left join courses c on c.id = ${jobCourse}
-    where j.kind in ${sql(KINDS)} and j.status in ('en_attente', 'en_cours') order by j.id`;
+  await adoptAll();
+  const rows = await pendingTasks();
   if (!rows.length) return '';
-  return `TRAVAIL COMMANDÉ PAR L’ADMINISTRATEUR (${rows.length}) — à traiter en priorité, un cours à la fois :\n${rows.map(r => `- ${r.kind === 'cours' ? 'RÉDIGER' : 'RELIRE et corriger'} le cours #${r.course_id} « ${r.title ?? '?'} »${r.status === 'en_cours' ? ' (en cours)' : ''}`).join('\n')}\nRédiger : consigne_cours puis deposer_cours (ou deposer_partie ×3 + finaliser_cours). Relire : lire_cours puis déposer la version corrigée.\n\n`;
+  return `TRAVAIL EN ATTENTE DANS LE CIRCUIT (${rows.length}) : appelle travail_en_attente pour la méthode (un agent séparé par tâche).\n\n`;
 }
 
 async function log(userId: string, tool: string, courseId: number | null, ok: boolean, detail: string) {
@@ -74,25 +79,49 @@ const courseRow = async (id: number) => (await sql<{ id: number; code: string | 
 async function store(userId: string, tool: string, id: number, doc: Json): Promise<ToolResult> {
   const c = await courseRow(id);
   if (!c) return text(`Cours ${id} introuvable.`, true);
+  const open = await openPipelineFor(id);
+  if (open?.status === 'relecture') return text(`Ce cours attend une relecture (tâche ${open.id}) : le relecteur dépose un rapport avec deposer_relecture, pas un cours.`, true);
   const ctx = await promptContext(id);
   const fixed = { ...doc, code: ctx?.code ?? c.code, level: c.level, subject: c.subject, chapter: c.chapter, title: c.title };
   const r = await importCourse(JSON.stringify(fixed), 'Rédigé par Claude (connecteur)', userId);
-  if (!r.ok) { await log(userId, tool, id, false, r.errors.join(' · ')); await markRefused(id, r.errors.join(' · ')); return text(`Le validateur refuse le cours :\n- ${r.errors.join('\n- ')}\nCorrige puis redépose.`, true); }
+  if (!r.ok) { await log(userId, tool, id, false, r.errors.join(' · ')); await markRefused(id, r.errors.join(' · ')); await onRefused(id, r.errors.join(' · ')); return text(`Le validateur refuse le cours :\n- ${r.errors.join('\n- ')}\nCorrige puis redépose.`, true); }
   await sql`delete from mcp_parts where course_id = ${id}`;
   await markDone(id, { par: 'claude-connecteur', version: r.version, versionId: r.versionId });
+  const next = await onDeposit(id, r.versionId, r.version);
   await log(userId, tool, id, true, `brouillon v${r.version}${r.warnings.length ? ` · ${r.warnings.length} remarque(s)` : ''}`);
-  return text(`Cours « ${c.title} » enregistré en brouillon v${r.version}, à relire : ${appUrl()}/contenu/cours/${r.courseId}${r.warnings.length ? `\nRemarques du validateur (non bloquantes) :\n- ${r.warnings.join('\n- ')}` : ''}`);
+  return text(`Cours « ${c.title} » enregistré en brouillon v${r.version}${next ? ` : il passe à la relecture par un autre agent (tâche ${next}). Ta mission est terminée.` : `, à relire : ${appUrl()}/contenu/cours/${r.courseId}`}${r.warnings.length ? `\nRemarques du validateur (non bloquantes) :\n- ${r.warnings.join('\n- ')}` : ''}`);
 }
 
 export async function callTool(userId: string, name: string, a: Json): Promise<ToolResult> {
   const id = Number(a.cours_id);
   switch (name) {
     case 'travail_en_attente': {
-      const rows = await sql<{ id: string; kind: string; status: string; progress: string | null; course_id: number | null; title: string | null; created_at: Date }[]>`
-        select j.id::text, j.kind, j.status, j.progress, ${jobCourse} as course_id, c.title, j.created_at from jobs j left join courses c on c.id = ${jobCourse}
-        where j.kind in ${sql(KINDS)} and j.status in ('en_attente', 'en_cours') order by j.id`;
-      if (!rows.length) return text('Rien en attente : l’administrateur n’a rien commandé (dans Syllig : cocher des cours puis « Rédiger avec l’IA » ou « Relire avec l’IA »).');
-      return text(`${rows.length} tâche(s) à traiter, une par une :\n${rows.map(r => `tâche ${r.id} · ${r.kind === 'cours' ? 'RÉDIGER' : 'RELIRE et corriger'} le cours #${r.course_id} « ${r.title ?? '?'} » · ${r.status === 'en_cours' ? `en cours (${r.progress ?? ''})` : 'commandée'}`).join('\n')}\n\nRédiger : consigne_cours puis deposer_cours (ou deposer_partie ×3 + finaliser_cours). Relire : lire_cours, puis dépose la version corrigée complète, ou terminer_tache si rien n’est à changer.`);
+      await adoptAll();
+      const rows = await pendingTasks();
+      if (!rows.length) return text('Rien en attente : le circuit est vide. Fin du travail.');
+      const free = rows.filter(r => !r.claimed);
+      return text(`${rows.length} tâche(s) dans le circuit${free.length < rows.length ? ` (${rows.length - free.length} déjà prise(s) par un agent)` : ''} :
+${rows.map(r => `- tâche ${r.id} · ${ROLE[r.status]} · cours #${r.course_id} « ${r.title} »${r.status !== 'redaction' ? ` · tour ${r.round}/${r.max_rounds}` : ''}${r.claimed ? ' · déjà prise' : ''}`).join('\n')}
+
+Méthode (obligatoire) :
+1. Pour chaque tâche libre, lance un AGENT SÉPARÉ (sous-agent, contexte neuf ; au plus 3 en même temps, jamais deux sur le même cours) avec ce message : « Tu es l'agent <RÔLE> de Syllig Study. Appelle l'outil mission avec tache_id=<id> et suis-la exactement jusqu'au dépôt accepté. »
+2. Ne fais pas les tâches toi-même : un rédacteur ne relit jamais son propre cours.
+3. Quand un agent a fini, rappelle travail_en_attente : l'étape suivante du même cours apparaît (relecture, correction…) et doit être confiée à un NOUVEL agent.
+4. Arrête-toi quand travail_en_attente dit que le circuit est vide.
+Si tu ne peux pas lancer d'agents, traite les tâches une par une avec mission, en ne te fiant qu'au texte de chaque mission.`);
+    }
+    case 'mission': {
+      const m = await mission(Number(a.tache_id));
+      if ('error' in m) return text(m.error, true);
+      await log(userId, name, null, true, `tâche ${a.tache_id}`);
+      return { content: m.text.map(t => ({ type: 'text' as const, text: t })) };
+    }
+    case 'deposer_relecture': {
+      const { tache_id, ...report } = a;
+      const r = await depositReview(Number(tache_id), report);
+      if ('error' in r) return text(String(r.error), true);
+      await log(userId, name, null, true, `tâche ${tache_id} · ${String(r.done).slice(0, 200)}`);
+      return text(String(r.done));
     }
     case 'terminer_tache': {
       const [j] = await sql<{ course_id: number | null }[]>`update jobs j set status = 'fait', finished_at = now(), progress = null, result = ${sql.json({ par: 'claude-connecteur', resultat: String(a.resultat ?? '').slice(0, 500) } as never)}

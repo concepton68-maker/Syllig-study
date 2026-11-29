@@ -739,3 +739,9 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 - Catalogue : bouton de ligne plus discret (« Commander » ou « Rédiger », même taille que « Ouvrir »).
 - Catalogue : la bulle du titre complet n’est plus coupée (ombre grise au survol) ; elle s’affiche sous le titre, seulement pour les titres longs.
 - Catalogue : statut court « Claude · commandée » ; la bulle rappelle quoi dire dans claude.ai.
+
+## 0.85 — 29/11/2026
+- Circuit automatique des cours par Claude (maquette validée le 29/11/2026) : rédaction → relecture → correction → relecture… → publication, chaque étape par un agent Claude séparé (contexte neuf, il ne voit que sa mission). Publication automatique quand le relecteur ne relève aucun problème bloquant ni important ; au plus 3 tours (réglable), sinon « Bloqué ». Plus aucune correction à la main.
+- Les brouillons déjà écrits et pas encore publiés, et les anciennes commandes, entrent seuls dans le circuit à l’étape où ils sont.
+- Connecteur Claude › Circuit : une ligne par cours, une pastille courte (le détail au survol), actions groupées Relancer / Arrêter ; page d’un cours avec ses étapes (relecture dépliable), « Ce qui a changé » et « Revenir à la version d’avant ».
+- Outils du connecteur : mission (le travail d’un agent) et deposer_relecture (rapport du relecteur).

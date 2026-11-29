@@ -135,6 +135,8 @@ export async function runCourseJob(courseId: number, userId: string | null, jobI
 }
 
 export async function draftCourse(courseId: number, userId: string | null) {
+  // rédaction confiée à Claude (connecteur) : le cours entre dans le circuit automatique (rédaction → relecture → correction → publication)
+  if ((await (await import('./ai')).connectorTasks()).includes('cours')) return (await import('./pipeline')).startPipeline(courseId, userId);
   return enqueue('cours', { courseId, userId }, `cours:${courseId}`);
 }
 
