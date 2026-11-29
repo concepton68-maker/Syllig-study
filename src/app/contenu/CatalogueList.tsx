@@ -92,16 +92,16 @@ function Row({ c, showLevel, aiReady, reviewReady, claude }: { c: CatRow; showLe
     <div className="cat-grid grid shrink-0 items-center gap-x-3 gap-y-1 px-3 py-1.5 lg:py-1 lg:min-h-[44px] border-t border-soft first:border-t-0 hover:bg-surface-2/60 text-sm" data-cat-row data-title={c.title}>
       <BulkCheck formId="bulk-catalogue" value={c.id} label={c.title} />
       <span className="num muted">{c.code ?? '—'}</span>
-      <span className="min-w-0 font-medium lg:truncate" data-tip={c.title}>{c.priority === 'prioritaire' && <span className="text-warm font-semibold" aria-label="Prioritaire" data-tip="Notion prioritaire du programme">▲ </span>}{c.title}</span>
+      <span className="min-w-0" data-tip={c.title.length > 40 ? c.title : undefined} data-tip-pos="bottom"><span className="flex min-w-0 font-medium">{c.priority === 'prioritaire' && <span className="text-warm font-semibold shrink-0 mr-1" aria-label="Prioritaire" data-tip="Notion prioritaire du programme" data-tip-pos="bottom">▲</span>}<span className="min-w-0 lg:truncate">{c.title}</span></span></span>
       <span className="min-w-0 muted text-[13px] lg:truncate">{showLevel ? `${c.level_name} · ` : ''}{c.subject} · {c.chapter}</span>
       <span className="cat-status flex items-center gap-2 min-w-0">
         {running
-          ? <span className="pill !py-0.5 text-xs bg-brand-soft text-brand-dark inline-flex items-center gap-1 min-w-0 max-w-full" data-tip={`${kind} par ${byClaude ? 'Claude' : 'l’IA'} : ${c.ai_job === 'en_attente' ? (byClaude ? 'commandée, en attente de Claude (claude.ai)' : 'en attente') : c.ai_progress ?? 'en cours…'}`} data-ai-running>
-              <Bot size={13} aria-hidden="true" className="shrink-0" /><span className="truncate">{kind} {who} · {c.ai_job === 'en_attente' ? (byClaude ? 'commandée' : 'en attente') : c.ai_progress ?? 'en cours…'}</span></span>
+          ? <span className="pill !py-0.5 text-xs bg-brand-soft text-brand-dark inline-flex items-center gap-1 min-w-0 max-w-full" data-tip={`${kind} par ${byClaude ? 'Claude' : 'l’IA'} : ${c.ai_job === 'en_attente' ? (byClaude ? 'commandée. Dans claude.ai, dis « fais le travail en attente de Syllig Study »' : 'en attente') : c.ai_progress ?? 'en cours…'}`} data-ai-running>
+              <Bot size={13} aria-hidden="true" className="shrink-0" /><span className="truncate">{byClaude ? 'Claude' : `${kind} IA`} · {c.ai_job === 'en_attente' ? (byClaude ? 'commandée' : 'en attente') : c.ai_progress ?? 'en cours…'}</span></span>
           : <span className={`pill !py-0.5 text-xs shrink-0 ${status.cls}`}>{status.label}</span>}
         {!c.live && <span className="text-xs font-semibold muted shrink-0" data-tip="Niveau, matière ou chapitre désactivé dans Programmes : invisible pour les élèves">Désactivé</span>}
         {running ? null
-          : c.ai_job === 'echec' ? <span className="text-xs text-warm-dark font-semibold truncate" data-tip={c.ai_error ?? undefined}>{kind} {who} : échec</span>
+          : c.ai_job === 'echec' ? <span className="min-w-0" data-tip={c.ai_error ?? undefined} data-tip-pos="bottom"><span className="block text-xs text-warm-dark font-semibold truncate">{kind} {who} : échec</span></span>
           : c.review_verdict ? <Link href={`/contenu/cours/${c.id}`} className={`text-xs font-semibold no-underline truncate ${c.review_verdict === 'publiable' ? 'text-brand-dark' : 'text-warm-dark'}`}>
               {c.review_verdict === 'publiable' ? 'Relu : publiable' : `Relu : ${c.review_count} problème${(c.review_count ?? 0) > 1 ? 's' : ''}`}</Link> : null}
       </span>

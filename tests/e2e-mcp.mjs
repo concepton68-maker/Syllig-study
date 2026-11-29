@@ -107,7 +107,7 @@ await ad.fill('input[placeholder^="Rechercher"]', t1title);
 const row = ad.locator(`[data-cat-row][data-title="${t1title}"]`);
 await row.locator('button:has-text("Commander")').click();
 await ad.waitForSelector(`[data-cat-row][data-title="${t1title}"] [data-ai-running]:has-text("Claude · commandée")`);
-ok(true, 'catalogue : « Commander à Claude », puis « Rédaction Claude · commandée »');
+ok(true, 'catalogue : « Commander à Claude », puis « Claude · commandée »');
 await sql`insert into jobs (kind, payload, dedupe) values ('cours', ${sql.json({ courseId: c2 })}, ${'cours:' + c2})`;
 await ad.waitForTimeout(2500);
 const [j1] = await sql`select status from jobs where kind = 'cours' and payload->>'courseId' = ${String(c1)}`;

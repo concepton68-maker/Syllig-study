@@ -737,3 +737,5 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 ## 0.84 — 29/11/2026
 - Connecteur Claude › Commandes : une case à cocher sur chaque commande (faite et arrêtée comprises), actions groupées « Commander de nouveau » (remet le travail dans la file de Claude), « Annuler » (commandes pas encore faites) et « Retirer de la liste » (commandes terminées ; les cours ne changent pas).
 - Catalogue : bouton de ligne plus discret (« Commander » ou « Rédiger », même taille que « Ouvrir »).
+- Catalogue : la bulle du titre complet n’est plus coupée (ombre grise au survol) ; elle s’affiche sous le titre, seulement pour les titres longs.
+- Catalogue : statut court « Claude · commandée » ; la bulle rappelle quoi dire dans claude.ai.
