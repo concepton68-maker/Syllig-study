@@ -85,7 +85,7 @@ for (let i = 0; i < 40 && (await sql`select settings->>'idle_seconds' as v from 
 const [s15] = await sql`select settings->>'idle_seconds' as v from students where id = ${st.id}`;
 ok(s15.v === '900', 'réglage enregistré : 15 min');
 await pa.goto(BASE + '/parent/suivi');
-ok((await pa.locator('[data-live]').innerText()).includes('rien touché depuis 15 min'), 'En direct : la définition dit 15 min');
+ok((await pa.locator('[data-live] [data-tip]').first().getAttribute('data-tip')).includes('rien touché depuis 15 min'), 'En direct : la définition (infobulle « ⓘ ») dit 15 min');
 ok(await pa.locator('[data-rythm]').count() === 0, 'En direct : pas de rythme affiché sous 5 min de travail mesurées (ici 240 s)');
 await el.clock.resume(); await el.goto(BASE + '/eleve');
 ok((await el.locator('main').innerText()).includes('tu as 15 min sans rien toucher'), 'élève : « tu as 15 min sans rien toucher »');

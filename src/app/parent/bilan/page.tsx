@@ -27,6 +27,8 @@ import { TabFromHash } from './TabFromHash';
 import { duree } from '@/lib/duration';
 import { skillOverview } from '@/lib/skills-data';
 import { SkillsCard } from '@/components/SkillsCard';
+import { Info } from '@/components/Info';
+import { Tabs } from '@/components/Tabs';
 
 export const metadata = { title: 'Bilan' };
 export const dynamic = 'force-dynamic';
@@ -40,7 +42,7 @@ const TABS = [{ id: 'matieres', label: 'Matières' }, { id: 'competences', label
   { id: 'tests', label: 'Tests et questionnaire' }, { id: 'ia', label: 'Bilan par l’IA' }, { id: 'confidentialite', label: 'Confidentialité' }] as const;
 type TabId = typeof TABS[number]['id'];
 
-export default async function Bilan({ searchParams }: { searchParams: Promise<{ eleve?: string; rapport?: string; erreur?: string; note?: string; test?: string; consentement?: string; onglet?: string }> }) {
+export default async function Bilan({ searchParams }: { searchParams: Promise<{ eleve?: string; rapport?: string; erreur?: string; note?: string; test?: string; consentement?: string; onglet?: string; vue?: string }> }) {
   const sp = await searchParams;
   const { students, student } = await requireParent(sp.eleve);
   if (!student) return <Screen top={<PageTitle kicker="Bilan" title="Aucun enfant" />}><p className="muted">Ajoutez d’abord un enfant.</p></Screen>;
@@ -64,6 +66,10 @@ export default async function Bilan({ searchParams }: { searchParams: Promise<{ 
   // onglets (validé le 28/11/2026) : un lien par onglet ; les retours d'action ouvrent le bon onglet
   const tab: TabId = TABS.some(t => t.id === sp.onglet) ? sp.onglet as TabId : sp.consentement ? 'confidentialite' : sp.test ? 'tests' : sp.rapport ? 'ia' : 'matieres';
   const tabHref = (id: TabId) => `/parent/bilan?${new URLSearchParams({ ...(sp.eleve ? { eleve: sp.eleve } : {}), onglet: id })}`;
+  // « Chiffres détaillés » en trois vues (règle « Onglets plutôt que défilement ») : 28 jours, 12 semaines, cours par cours
+  const VIEWS = [{ id: 'jours', label: '28 derniers jours' }, { id: 'semaines', label: '12 semaines' }, { id: 'cours', label: 'Par cours' }] as const;
+  const view = VIEWS.find(v => v.id === sp.vue)?.id ?? 'jours';
+  const viewHref = (id: string) => `/parent/bilan?${new URLSearchParams({ ...(sp.eleve ? { eleve: sp.eleve } : {}), onglet: 'chiffres', vue: id })}`;
   const where = (t: 'correction' | 'bilan') => { const c = ai.tasks[t]; const i = c ? ai.catalog[c.provider] : null; return i ? `${i.name} (${i.eu ? 'Union européenne' : i.where})` : 'aucune IA configurée'; };
 
   return (
@@ -84,62 +90,62 @@ export default async function Bilan({ searchParams }: { searchParams: Promise<{ 
       {tab === 'matieres' && <SubjectCards s={sum} />}
       {tab === 'competences' && <SkillsCard s={await skillOverview(student.id)} />}
       {tab === 'temps' && <>
-      <div className="grid gap-4 xl:grid-cols-2 items-start">
+      <div className="grid gap-4 grid-cols-1 xl:grid-cols-2 items-start [&>*]:min-w-0">
       <RevisionsCard r={revs} />
 
       <section className="card flex flex-col gap-2" aria-labelledby="temps-semaine" data-weekly-time>
-        <div className="flex flex-wrap items-baseline justify-between gap-2"><h2 id="temps-semaine" className="text-lg font-semibold m-0">Temps de travail par semaine <span className="muted font-normal text-sm">· 12 dernières semaines</span></h2>
-          <span className="text-[13px] muted">pointillés : objectif {duree(student.settings.weekly_goal_minutes)} · semaine en cours en pointillés</span></div>
+        <h2 id="temps-semaine" className="text-lg font-semibold m-0">Temps de travail par semaine <Info label="Période et lecture" tip={`Les 12 dernières semaines. Ligne pointillée : l’objectif (${duree(student.settings.weekly_goal_minutes)}). Semaine en cours en pointillés : elle n’est pas finie.${traj.timeNote ? ` ${traj.timeNote}` : ''}`} /></h2>
         <WeeklyBars unit="hhmm" goal={student.settings.weekly_goal_minutes} bars={traj.weeks.map(w => ({ key: w.week, label: w.label, value: w.minutes, current: w.current,
           tip: w.started ? [`Semaine du ${w.label}${w.current ? ' (en cours)' : ''}`, `${duree(w.minutes)} de travail`, `${w.days} jour${w.days > 1 ? 's' : ''} avec 10 min ou plus`] : [`Semaine du ${w.label}`, 'avant la première activité'] }))} />
-        {traj.timeNote && <span className="muted text-xs" data-rule-note>{traj.timeNote}</span>}
+        {traj.timeNote && <span className="muted text-xs" data-rule-note>Changement de mesure <Info tip={traj.timeNote} label="Changement de mesure" /></span>}
       </section>
       </div>
 
       </>}
       {tab === 'chiffres' && <>
-          <EngagementCard f={eng} name={name} idleMin={student.settings.idle_seconds / 60} />
-          <TrajectoryCard tr={traj} name={name} goalMin={student.settings.weekly_goal_minutes} />
-      <section className="card flex flex-col gap-3" aria-labelledby="faits">
-        <h2 id="faits" className="text-xl font-semibold m-0 flex items-center gap-2"><Gauge size={20} aria-hidden="true" />Ce que montrent les chiffres</h2>
+        <Tabs label="Vues des chiffres" tabs={[...VIEWS]} current={view} href={viewHref} />
+        {view === 'jours' && <EngagementCard f={eng} name={name} idleMin={student.settings.idle_seconds / 60} />}
+        {view === 'semaines' && <TrajectoryCard tr={traj} name={name} goalMin={student.settings.weekly_goal_minutes} />}
+        {view === 'cours' && <section className="card flex flex-col gap-2" aria-labelledby="faits">
+        <h2 id="faits" className="text-lg font-semibold m-0 flex items-center gap-2"><Gauge size={20} aria-hidden="true" />Cours par cours
+          <Info label="Définitions" tip={`Chiffres depuis l’inscription. Temps de travail : page de travail visible à l’écran, réflexion et brouillon compris ; il s’arrête si la page est cachée (autre onglet, fenêtre réduite, écran verrouillé) ou après ${student.settings.idle_seconds / 60} min sans rien toucher, et ces minutes ne comptent pas si personne ne répond à « Tu es là ? ».`} /></h2>
         <p className="muted text-sm m-0">
-          {profile.global.courses} cours commencé{profile.global.courses > 1 ? 's' : ''} · {duree(profile.global.active_min)} de travail sur {profile.global.days_active} jour{profile.global.days_active > 1 ? 's' : ''}
-          {' · '}{profile.global.evaluations ? `moyenne des évaluations ${fr(profile.global.eval_avg!)}/20 (${profile.global.evaluations})` : 'aucune évaluation notée'}
+          {profile.global.courses} cours · {duree(profile.global.active_min)} sur {profile.global.days_active} jour{profile.global.days_active > 1 ? 's' : ''}
+          {' · '}{profile.global.evaluations ? <span tabIndex={0} data-tip={`moyenne des ${profile.global.evaluations} évaluation${profile.global.evaluations > 1 ? 's' : ''} notée${profile.global.evaluations > 1 ? 's' : ''}`}>moyenne {fr(profile.global.eval_avg!)}/20 ({profile.global.evaluations})</span> : 'aucune évaluation notée'}
         </p>
         {profile.courses.length === 0 ? <p className="m-0 text-sm">Pas encore de travail enregistré.</p> : (
           <div className="flex flex-col">
+            <div className="hidden md:grid grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))] gap-x-4 py-1.5 text-[11.5px] font-semibold uppercase tracking-wide muted">
+              <span>Cours</span>{FACTS.map(f => <span key={f.label} tabIndex={0} data-tip={f.def} data-tip-pos="bottom">{f.label}</span>)}
+            </div>
             {profile.courses.map(c => <CourseRow key={c.course_id} c={c} />)}
           </div>
         )}
-        <p className="muted text-xs m-0">Temps de travail : page de travail visible à l’écran, réflexion et brouillon compris ; il s’arrête si la page est cachée (autre onglet, fenêtre réduite, écran verrouillé) ou après {student.settings.idle_seconds / 60} min sans rien toucher, et ces minutes ne comptent pas si personne ne répond à « Tu es là ? ». Chiffres depuis l’inscription.</p>
-      </section>
+      </section>}
       </>}
       {tab === 'tests' && <>
       <section className="card flex flex-col gap-3" aria-labelledby="positionnement">
-        <h2 id="positionnement" className="text-xl font-semibold m-0 flex items-center gap-2"><Compass size={20} aria-hidden="true" />Test de positionnement</h2>
-        <p className="muted text-sm m-0">Un court test sur les bases des années précédentes, corrigé automatiquement. Il ne compte pas dans les notes. Il donne un score par matière et la liste des questions ratées, à vérifier ensuite.</p>
+        <h2 id="positionnement" className="text-lg font-semibold m-0 flex items-center gap-2"><Compass size={20} aria-hidden="true" />Test de positionnement <Info label="À savoir" tip="Un court test sur les bases des années précédentes, corrigé automatiquement. Il ne compte pas dans les notes. Il donne un score par matière et la liste des questions ratées, à vérifier ensuite." /></h2>
         {shown && !openTest && shown.data.test_positionnement.questions.length > 0 && (
-          <form action={assignPlacement.bind(null, shown.id)} className="flex flex-wrap items-center gap-3 rounded-xl bg-surface-2 border border-line px-4 py-3">
-            <span className="flex-1 text-sm"><strong>Test préparé par le bilan du {day(shown.created_at)}</strong> · {shown.data.test_positionnement.questions.length} questions sur {[...new Set(shown.data.test_positionnement.questions.map(q => q.notion))].slice(0, 4).join(', ')}{shown.data.test_positionnement.questions.length > 4 ? '…' : ''}</span>
-            <button className="btn btn-primary" type="submit">Proposer ce test à {name}</button>
+          <form action={assignPlacement.bind(null, shown.id)} className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-surface-2 border border-line px-3 py-2">
+            <span className="flex-[1_1_200px] min-w-0 text-sm" tabIndex={0} data-tip={`Préparé par le bilan du ${day(shown.created_at)} · notions : ${[...new Set(shown.data.test_positionnement.questions.map(q => q.notion))].join(', ')}`}><strong>Test du bilan</strong> · {shown.data.test_positionnement.questions.length} questions</span>
+            <button className="btn btn-primary btn-sm" type="submit">Proposer ce test à {name}</button>
           </form>
         )}
         {bank && !openTest && (
-          <form action={assignEntry.bind(null, student.id)} className="flex flex-wrap items-center gap-3 rounded-xl bg-surface-2 border border-line px-4 py-3" data-entry-test>
-            <span className="flex-1 text-sm"><strong>Test de rentrée de {student.level_name}</strong> · {bank.questions.length} questions sur les bases des années précédentes ({[...new Set(bank.questions.map(q => q.matiere))].join(', ')}), environ {bank.duree_min} min. Sans IA, rien n’est envoyé.</span>
-            <button className="btn" type="submit">Proposer le test de rentrée</button>
+          <form action={assignEntry.bind(null, student.id)} className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-surface-2 border border-line px-3 py-2" data-entry-test>
+            <span className="flex-[1_1_200px] min-w-0 text-sm" tabIndex={0} data-tip={`${bank.questions.length} questions sur les bases des années précédentes (${[...new Set(bank.questions.map(q => q.matiere))].join(', ')}), environ ${bank.duree_min} min. Sans IA, rien n’est envoyé.`}><strong>Test de rentrée</strong> · {bank.questions.length} questions · {duree(bank.duree_min)}</span>
+            <button className="btn btn-sm" type="submit">Proposer le test de rentrée</button>
           </form>
         )}
         {tests.length === 0 ? <p className="m-0 text-sm">{shown || bank ? '' : 'Demandez d’abord un bilan : il prépare le test.'}</p> : (
           <>
-            {tests.length > 1 && <BulkBar formId="bulk-tests" noun="test" actions={[{ label: 'Retirer', action: deletePlacementTests, tone: 'danger', confirm: 'Retirer {n} ? Les réponses éventuelles seront effacées.' }]} />}
+            {tests.length > 1 && <BulkBar compact formId="bulk-tests" noun="test" actions={[{ label: 'Retirer', action: deletePlacementTests, tone: 'danger', confirm: 'Retirer {n} ? Les réponses éventuelles seront effacées.' }]} />}
             {tests.map(t => <TestRow key={t.id} t={t} name={name} multi={tests.length > 1} />)}
           </>
         )}
       </section>
-          <section className="card flex flex-col gap-3" aria-label="Comment je travaille" id="questionnaire">
-          <CheckinCard rows={checkins} name={name} requestAction={requestCheckin.bind(null, student.id)} requested={!!(student.settings as { checkin_requested?: boolean }).checkin_requested} fille={student.settings.gender === 'fille'} />
-          </section>
+          <div id="questionnaire"><CheckinCard rows={checkins} name={name} requestAction={requestCheckin.bind(null, student.id)} requested={!!(student.settings as { checkin_requested?: boolean }).checkin_requested} fille={student.settings.gender === 'fille'} /></div>
       </>}
       {tab === 'ia' && <>
       <section className="card flex flex-col gap-4" aria-labelledby="bilan-ia">
@@ -155,11 +161,11 @@ export default async function Bilan({ searchParams }: { searchParams: Promise<{ 
       {reports.length > 1 && (
         <section className="card flex flex-col" aria-labelledby="historique">
           <h2 id="historique" className="text-lg font-semibold mb-2">Bilans précédents</h2>
-          <div className="mb-2"><BulkBar formId="bulk-bilans" noun="bilan" actions={[{ label: 'Supprimer', action: deleteReports, tone: 'danger', confirm: 'Supprimer {n} ? (les leçons à créer déjà proposées restent dans l’espace Contenu)' }]} hidden={{ eleve: student.id }} /></div>
+          <div className="mb-2"><BulkBar compact formId="bulk-bilans" noun="bilan" actions={[{ label: 'Supprimer', action: deleteReports, tone: 'danger', confirm: 'Supprimer {n} ? (les leçons à créer déjà proposées restent dans l’espace Contenu)' }]} hidden={{ eleve: student.id }} /></div>
           {reports.map(r => (
-            <div key={r.id} className="flex flex-wrap items-center gap-3 py-2.5 border-t border-soft text-sm">
+            <div key={r.id} className="flex items-center gap-3 py-2 border-t border-soft text-sm">
               <BulkCheck formId="bulk-bilans" value={r.id} label={`bilan du ${day(r.created_at)}`} />
-              <span className="flex-1"><strong>{day(r.created_at)}</strong><span className="muted"> · {ai.catalog[r.provider]?.name ?? r.provider}</span>{oldStyle(r) && <span className="block text-[13px] text-warm-dark">Ancienne consigne : ce bilan supposait des causes. Demandez un nouveau bilan.</span>}</span>
+              <span className="flex-1 min-w-0" tabIndex={0} data-tip={`Rédigé par ${ai.catalog[r.provider]?.name ?? r.provider} (${r.model})${oldStyle(r) ? ' · Ancienne consigne : ce bilan supposait des causes. Demandez un nouveau bilan.' : ''}`}><strong>{day(r.created_at)}</strong>{oldStyle(r) && <span className="pill !py-0 ml-2 bg-warm-soft text-warm-dark text-xs">ancienne consigne</span>}</span>
               {r.id === shown?.id ? <span className="pill bg-brand-soft text-brand-dark">Affiché</span> : <Link className="font-semibold" href={`/parent/bilan?eleve=${student.id}&onglet=ia&rapport=${r.id}`}>Voir</Link>}
             </div>
           ))}
@@ -198,7 +204,7 @@ export default async function Bilan({ searchParams }: { searchParams: Promise<{ 
         <h3 className="text-base font-semibold m-0 mt-2">Ce qui a été envoyé à une IA</h3>
         {sent.length === 0 ? <p className="m-0 text-sm muted">Aucun envoi pour {name}.</p> : (
           <>
-            <BulkBar formId="bulk-envois" noun="envoi" actions={[{ label: 'Effacer du journal', action: deleteAiRequests, tone: 'danger', confirm: 'Effacer {n} du journal ? (le fournisseur ne conserve pas ces données au-delà de ses propres règles)' }]} />
+            <BulkBar compact formId="bulk-envois" noun="envoi" actions={[{ label: 'Effacer du journal', action: deleteAiRequests, tone: 'danger', confirm: 'Effacer {n} du journal ? (le fournisseur ne conserve pas ces données au-delà de ses propres règles)' }]} />
             {sent.map(r => (
               <div key={r.id} className="flex flex-wrap items-start gap-3 py-2.5 border-t border-soft text-sm">
                 <BulkCheck formId="bulk-envois" value={r.id} label={`envoi du ${day(r.created_at)}`} />
@@ -218,20 +224,30 @@ export default async function Bilan({ searchParams }: { searchParams: Promise<{ 
   );
 }
 
+// Colonnes de « Cours par cours » : libellé court, définition en infobulle
+const FACTS = [
+  { label: 'Leçon', def: 'Leçon : temps de travail / durée prévue' },
+  { label: 'Contrôles', def: 'Points de contrôle de la leçon réussis du premier coup' },
+  { label: 'Exercices', def: 'Exercices : meilleure série, questions corrigées par la plateforme' },
+  { label: 'Évaluation', def: 'Évaluation : dernière note · temps utilisé / temps accordé' },
+];
 function CourseRow({ c }: { c: CourseFacts }) {
   const e = c.evaluations.at(-1);
+  const v = [
+    c.lesson.active_min || c.lesson.done ? `${duree(c.lesson.active_min)} / ${duree(c.lesson.expected_min)}` : '—',
+    c.checkpoints.parts ? `${c.checkpoints.first_try_ok} / ${c.checkpoints.parts}` : '—',
+    c.exercises.score !== null ? `${c.exercises.score}/10` : '—',
+    e ? `${e.score === null ? 'en correction' : `${fr(e.score)}/20`}${e.used_min ? ` · ${duree(e.used_min)} / ${duree(e.allowed_min)}` : ''}` : '—',
+  ];
   return (
-    <div className="grid gap-x-4 gap-y-1.5 py-3 border-t border-soft text-sm md:grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))]">
-      <span className="min-w-0"><strong>{c.title}</strong><span className="block muted">{c.subject}</span></span>
-      <Fact label="Leçon (temps de travail / durée prévue)" value={c.lesson.active_min || c.lesson.done ? `${duree(c.lesson.active_min)} / ${duree(c.lesson.expected_min)}` : '—'} />
-      <Fact label="Contrôles 1er coup" value={c.checkpoints.parts ? `${c.checkpoints.first_try_ok} / ${c.checkpoints.parts}` : '—'} />
-      <Fact label="Exercices, meilleure série (corrigés par la plateforme)" value={c.exercises.score !== null ? `${c.exercises.score}/10` : '—'} />
-      <Fact label="Évaluation" value={e ? `${e.score === null ? 'en correction' : `${fr(e.score)}/20`}${e.used_min ? ` · ${duree(e.used_min)} / ${duree(e.allowed_min)}` : ''}` : '—'} />
+    <div className="grid grid-cols-4 gap-x-3 gap-y-1 py-2 border-t border-soft text-sm md:grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))] md:gap-x-4 md:items-center" data-course-facts>
+      <span className="min-w-0 col-span-4 md:col-span-1" tabIndex={0} data-tip={`${c.title} · ${c.subject}`}><strong className="block truncate">{c.title}</strong></span>
+      {FACTS.map((f, i) => <Fact key={f.label} label={f.label} def={f.def} value={v[i]} />)}
     </div>
   );
 }
-const Fact = ({ label, value }: { label: string; value: string }) => (
-  <span className="flex md:flex-col justify-between gap-2"><span className="muted text-xs uppercase tracking-wide font-semibold">{label}</span><span className="num">{value}</span></span>
+const Fact = ({ label, def, value }: { label: string; def: string; value: string }) => (
+  <span className="flex flex-col min-w-0" tabIndex={0} data-tip={def}><span className="md:hidden muted text-[11px] uppercase tracking-wide font-semibold">{label}</span><span className="num text-[13px] md:text-sm">{value}</span></span>
 );
 
 function ReportView({ r, name }: { r: Report; name: string }) {

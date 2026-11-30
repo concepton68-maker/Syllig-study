@@ -128,7 +128,7 @@ await ad.selectOption('select[aria-label="Niveau"]', 'premiere-generale');
 ok(await ad.locator('[data-empty-level]').count() === 1 && (await ad.locator('[data-empty-level] a').first().getAttribute('href')).includes('niveau=premiere-generale'), 'catalogue : le niveau tout juste ajouté apparaît, avec la marche à suivre pour créer ses cours');
 await ad.goto(BASE + '/contenu/programmes?niveau=premiere-generale');
 const pa = await login('parent@test.local', 'parent-test-1234');
-await pa.goto(BASE + '/parent/enfants');
+await pa.goto(BASE + '/parent/enfants?onglet=ajouter');
 ok((await pa.locator('select[name=level] option').allInnerTexts()).includes('Première générale'), 'le nouveau niveau est proposé aux parents');
 await ad.goto(BASE + '/contenu/programmes?niveau=premiere-generale');
 { // « ⋯ » de la ligne : Désactiver, avec la confirmation de l'application
@@ -138,7 +138,7 @@ await ad.goto(BASE + '/contenu/programmes?niveau=premiere-generale');
   await ad.click('[data-dialog-ok]'); await waitDone(prev);
   ok((await done()).includes('1 niveau désactivé') && (await ad.locator('[data-level="premiere-generale"]').innerText()).includes('off'), '« ⋯ › Désactiver » sur un niveau : confirmé, grisé avec la pastille « off »');
 }
-await pa.goto(BASE + '/parent/enfants');
+await pa.goto(BASE + '/parent/enfants?onglet=ajouter');
 ok(!(await pa.locator('select[name=level] option').allInnerTexts()).includes('Première générale'), 'désactivé : plus proposé aux parents');
 await bulk('bulk-levels', ['premiere-generale'], 'Supprimer');
 ok((await done()).includes('Première générale : supprimé') && await ad.locator('[data-level="premiere-generale"]').count() === 0, 'niveau jamais utilisé : supprimé');

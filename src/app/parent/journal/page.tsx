@@ -8,6 +8,7 @@ import { pauseRuleSince, ruleNote } from '@/lib/time-rule';
 import { PageTitle } from '@/components/Shell';
 import { ChildPicker } from '@/components/ChildPicker';
 import { Screen } from '@/components/Layout';
+import { Info } from '@/components/Info';
 
 export const metadata = { title: 'Activité' };
 export const dynamic = 'force-dynamic';
@@ -22,7 +23,7 @@ const ICON: Record<Kind, { letter: string; cls: string; label: string }> = {
   other: { letter: '·', cls: 'bg-soft text-ink-2', label: 'Autre' },
 };
 const FILTERS: { id: string; label: string; kind?: Kind }[] = [
-  { id: '', label: 'Tout' }, { id: 'lecons', label: 'Leçons', kind: 'lesson' }, { id: 'exercices', label: 'Exercices', kind: 'exercises' }, { id: 'evaluations', label: 'Évaluations', kind: 'evaluation' }, { id: 'revisions', label: 'Révisions et entraînements', kind: 'review' },
+  { id: '', label: 'Tout' }, { id: 'lecons', label: 'Leçons', kind: 'lesson' }, { id: 'exercices', label: 'Exercices', kind: 'exercises' }, { id: 'evaluations', label: 'Évaluations', kind: 'evaluation' }, { id: 'revisions', label: 'Révisions', kind: 'review' },
 ];
 const dayName = (d: string) => { const s = new Date(`${d}T12:00:00Z`).toLocaleDateString('fr-FR', { timeZone: 'UTC', weekday: 'long', day: 'numeric' }); return s.charAt(0).toUpperCase() + s.slice(1); };
 
@@ -63,12 +64,14 @@ function courseRows(items: TimelineItem[]): Row[] {
   }
   return [...by.values()];
 }
+// Une case : la valeur seule ; le détail (« contrôles réussis », nombre de séries) en infobulle, la valeur mène à « Revoir » (Minimalisme)
 function Cell({ label, c }: { label: string; c: CellV }) {
+  const v = c && <>{c.value}{c.redo && <span className="ml-1 pill !py-0 text-[11px] bg-warm-soft text-warm-dark">à refaire</span>}</>;
   return (
-    <span className="min-w-0 flex flex-col leading-tight text-[13.5px]" data-cell={label}>
+    <span className="min-w-0 flex flex-col leading-tight text-[13.5px]" data-cell={label} {...(c?.sub ? { tabIndex: 0, 'data-tip': `${label} : ${c.value} ${c.sub}` } : {})}>
       <span className="sm:hidden text-[11px] muted uppercase tracking-wide">{label}</span>
-      {c ? <><strong className={`tabular-nums ${c.warn ? 'text-warm-dark' : ''}`}>{c.value}{c.redo && <span className="ml-1.5 pill !py-0 text-[11px] bg-warm-soft text-warm-dark">à refaire</span>}</strong>
-        {c.href ? <Link className="text-xs font-semibold no-underline" href={c.href}>Revoir ›</Link> : c.sub ? <span className="text-xs muted">{c.sub}</span> : null}</>
+      {c ? (c.href ? <Link className={`font-bold tabular-nums no-underline ${c.warn ? 'text-warm-dark' : ''}`} href={c.href}>{v}<span className="sr-only"> · Revoir</span> ›</Link>
+        : <strong className={`tabular-nums ${c.warn ? 'text-warm-dark' : ''}`}>{v}</strong>)
         : <span className="muted">—</span>}
     </span>
   );
@@ -94,10 +97,10 @@ export default async function Activite({ searchParams }: { searchParams: Promise
   return (
     <Screen top={<>
       <ChildPicker students={students} current={student} path="/parent/journal" />
-      <PageTitle kicker="Activité" title={`La semaine de ${name}`} sub={w.label}>
+      <PageTitle kicker="Activité" title={`La semaine de ${name}`}>
         <nav aria-label="Changer de semaine" className="flex items-center gap-2">
           <Link className="btn min-w-11" href={q(w.prev, filter.id)} aria-label="Semaine précédente">‹</Link>
-          <span className="pill bg-white border border-line text-ink min-h-11 px-4" data-week={w.start}>{w.isCurrent ? 'Cette semaine' : `Semaine du ${new Date(`${w.start}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' })}`}</span>
+          <span className="pill bg-white border border-line text-ink min-h-11 px-4" data-week={w.start} tabIndex={0} data-tip={w.label} data-tip-pos="bottom">{w.isCurrent ? 'Cette semaine' : `Semaine du ${new Date(`${w.start}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' })}`}</span>
           {w.next ? <Link className="btn min-w-11" href={q(w.next, filter.id)} aria-label="Semaine suivante">›</Link> : <span className="btn min-w-11 opacity-40" aria-hidden="true">›</span>}
         </nav>
       </PageTitle>
@@ -108,7 +111,7 @@ export default async function Activite({ searchParams }: { searchParams: Promise
             <circle cx="32" cy="32" r={R} fill="none" stroke="var(--color-track)" strokeWidth="8" />
             {pct > 0 && <circle cx="32" cy="32" r={R} fill="none" stroke="var(--color-brand)" strokeWidth="8" strokeLinecap="round" strokeDasharray={`${pct * L} ${L}`} transform="rotate(-90 32 32)" />}
           </svg>
-          <span className="flex flex-col"><span className="text-[13px] muted">Temps de travail</span><strong className="text-[22px]">{hm(w.active_min)}</strong><span className="text-[13px] muted">objectif {hm(w.goal_min)} · <Link className="font-semibold no-underline" href={`/parent/enfants/${student.id}?onglet=regles&partie=temps`} data-goal-edit>Modifier</Link></span></span>
+          <span className="flex flex-col"><span className="text-[13px] muted">Temps de travail{weekNote && <> <Info tip={weekNote} label="Changement de mesure" hook="rule-note" /></>}</span><strong className="text-[22px]">{hm(w.active_min)}</strong><span className="text-[13px] muted">objectif {hm(w.goal_min)} · <Link className="font-semibold no-underline" href={`/parent/enfants/${student.id}?onglet=regles&partie=temps`} data-goal-edit>Modifier</Link></span></span>
         </div>
         <div className="card !py-3 flex flex-col gap-2" data-days>
           <span className="text-[13px] muted" data-tip="jours avec au moins 10 minutes de travail" tabIndex={0}>Jours travaillés</span>
@@ -134,14 +137,14 @@ export default async function Activite({ searchParams }: { searchParams: Promise
           )}
         </div>
       </section>
-      {weekNote && <p className="m-0 -mt-3 text-xs muted" data-rule-note>{weekNote}</p>}
 
       <section aria-labelledby="fil" className="card flex flex-col">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3">
           <h2 id="fil" className="text-lg font-semibold m-0">Ce que {name} a fait</h2>
           <nav aria-label="Filtrer" className="flex flex-wrap gap-1.5">
             {FILTERS.map(f => <Link key={f.id} href={q(semaine ? w.start : null, f.id)} aria-current={f.id === filter.id ? 'page' : undefined} data-type={f.id || 'tout'}
-              className={`btn rounded-full min-h-10 px-3.5 text-sm ${f.id === filter.id ? 'btn-primary' : ''}`}>{f.label}</Link>)}
+              {...(f.id === 'revisions' ? { 'data-tip': 'Révisions, entraînements et petits entraînements', 'data-tip-pos': 'bottom' } : {})}
+              className={`btn btn-sm shrink-0 rounded-full !min-h-9 px-3 text-[13px] ${f.id === filter.id ? 'btn-primary' : ''}`}>{f.label}</Link>)}
           </nav>
         </div>
         {(() => {
@@ -180,7 +183,7 @@ export default async function Activite({ searchParams }: { searchParams: Promise
                   <details key={r.key} className="border-t border-soft group/row" data-course-row={r.title}>
                     <summary className={`list-none cursor-pointer grid grid-cols-[16px_minmax(0,1fr)_auto] ${cols} items-center gap-x-2.5 gap-y-1.5 px-2 py-2 rounded-lg hover:bg-surface-2`}>
                       <span className="muted transition-transform group-open/row:rotate-90" aria-hidden="true">›</span>
-                      <span className="min-w-0 flex flex-col leading-snug"><strong className="text-[14.5px] sm:truncate">{r.title}</strong><span className="text-[13px] muted">{r.subject}</span></span>
+                      <span className="min-w-0 leading-snug" tabIndex={0} data-tip={`${r.title} · ${r.subject}`}><strong className="block text-[14.5px] truncate">{r.title}</strong></span>
                       <span className="row-start-1 col-start-3 sm:row-auto sm:col-auto sm:order-last text-right tabular-nums text-sm muted">{r.minutes ? hm(r.minutes) : ''}</span>
                       <span className="col-span-3 sm:col-span-1 grid grid-cols-3 gap-2 sm:contents">
                         <Cell label="Leçon" c={r.lesson} />

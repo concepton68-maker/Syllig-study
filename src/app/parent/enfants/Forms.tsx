@@ -3,6 +3,7 @@ import { useActionState, useEffect, useState } from 'react';
 import { expectedClass, LEVEL_OF_CLASS, pathNote, ageAt } from '@/lib/school-class';
 import { addChild, resetChildPassword } from './actions';
 import { THEMES } from '@/lib/settings';
+import { Info } from '@/components/Info';
 
 function Msg({ s }: { s: { error?: string; ok?: string } | undefined }) {
   if (s?.error) return <p role="alert" className="m-0 rounded-lg bg-warm-soft text-warm-dark px-3 py-2 text-sm">{s.error}</p>;
@@ -62,7 +63,7 @@ export function BirthClassFields({ levels, birth, gender, level, extraTime, onLe
       </div>
       <label className="flex items-start gap-3 text-[15px]">
         <input type="checkbox" name="extra_time" defaultChecked={extraTime} className="mt-1 w-5 h-5" />
-        <span><strong>Tiers-temps aux évaluations</strong><span className="block muted text-sm">Si l’enfant a un aménagement (PAP, PPS : dyslexie, TDAH…), le temps de chaque évaluation est majoré d’un tiers, comme au brevet.</span></span>
+        <span><strong>Tiers-temps aux évaluations</strong> <Info label="À savoir" tip="Si l’enfant a un aménagement (PAP, PPS : dyslexie, TDAH…), le temps de chaque évaluation est majoré d’un tiers, comme au brevet." /></span>
       </label>
     </>
   );
@@ -85,7 +86,7 @@ export function AddChildForm({ levels }: { levels: { code: string; name: string 
       </div>
       <label className="flex items-start gap-3 text-[15px]">
         <input type="checkbox" name="entry_test" defaultChecked className="mt-1 w-5 h-5" />
-        <span><strong>Commencer par le test de rentrée</strong><span className="block muted text-sm">25 à 30 minutes sur les bases des années précédentes, non noté, corrigé automatiquement (sans IA). Il donne un score par matière et la liste des questions ratées : des pistes pour savoir par où commencer.</span></span>
+        <span><strong>Commencer par le test de rentrée</strong> <Info label="À savoir" tip="25 à 30 minutes sur les bases des années précédentes, non noté, corrigé automatiquement (sans IA). Il donne un score par matière et la liste des questions ratées : des pistes pour savoir par où commencer." /></span>
       </label>
       <Msg s={state} />
       <div><button className="btn btn-primary" type="submit" disabled={pending}>Créer le compte</button></div>

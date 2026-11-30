@@ -5,7 +5,7 @@
     {
       "id": "RM-IA-001",
       "titre": "Mesurer ce qui est sûr : seulement des faits mesurés, définis et datés",
-      "enonce": "Les pages du parent n'affichent que des faits mesurés par la plateforme, chacun avec sa définition et sa période. Aucun score composite, aucun profil psychologique, aucune tendance extrapolée, aucune cause supposée. Tout nouvel indicateur passe par l'agent de conformité (vérification des calculs et de la base scientifique).",
+      "enonce": "Les pages du parent n'affichent que des faits mesurés par la plateforme, chacun avec sa définition et sa période (à côté du chiffre, ou dans son infobulle). Aucun score composite, aucun profil psychologique, aucune tendance extrapolée, aucune cause supposée. Tout nouvel indicateur passe par l'agent de conformité (vérification des calculs et de la base scientifique).",
       "fondement": "choix",
       "source": "Décision du propriétaire.",
       "decidee": "25/11/2026, décision du propriétaire",
@@ -128,7 +128,7 @@
         "src/components/Trajectory.tsx"
       ],
       "ecrans": [
-        "Parent › Bilan › Temps et révisions"
+        "Parent › Bilan › Chiffres détaillés › 12 semaines"
       ],
       "test": {
         "fichier": "tests/e2e-trajectoire.mjs",
@@ -387,7 +387,7 @@
     {
       "id": "RM-IA-015",
       "titre": "Message du lundi : les faits, un point à regarder, une idée",
-      "enonce": "Chaque semaine, un message court au parent : les faits mesurés de la semaine écoulée (lundi → dimanche), un seul point à regarder ensemble (la copie notée la plus récente avec des questions à 0 point ou sans réponse, sinon la dernière série d'exercices avec des erreurs) et une idée liée à ce point. Le message est figé à sa création (sa date est affichée). Il existe à partir du lundi 7 h, heure de Paris, pour les élèves inscrits avant la fin de la semaine décrite. Sur l'écran, chaque fait tient sur une ligne courte (ex. « 15 dont 2 en correction ») ; le détail (notes et cours, définition d'un jour travaillé : au moins 10 minutes) est en infobulle et, dans l'e-mail, en petite ligne sous le libellé.",
+      "enonce": "Chaque semaine, un message court au parent : les faits mesurés de la semaine écoulée (lundi → dimanche), un seul point à regarder ensemble (la copie notée la plus récente avec des questions à 0 point ou sans réponse, sinon la dernière série d'exercices avec des erreurs) et une idée liée à ce point. Le message est figé à sa création (sa date est donnée par l’infobulle « ⓘ » du titre). Il existe à partir du lundi 7 h, heure de Paris, pour les élèves inscrits avant la fin de la semaine décrite. Sur l'écran, chaque fait tient sur une ligne courte (ex. « 15 dont 2 en correction ») ; le détail (notes et cours, définition d'un jour travaillé : au moins 10 minutes) est en infobulle et, dans l'e-mail, en petite ligne sous le libellé.",
       "fondement": "science",
       "source": "Forme inspirée de deux essais contrôlés auprès de parents, sans promesse d'effet : Kraft & Rogers 2015 (messages courts de l'enseignant ; ceux qui signalent un point à améliorer ont eu plus d'effet) et Bergman & Chan 2021 (alertes automatiques). « Une idée » n'est tirée d'aucune de ces études.",
       "decidee": "27/11/2026, maquette validée (migration 022)",

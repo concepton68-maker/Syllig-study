@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { duree } from '@/lib/duration';
 import { DayChart, C_WORK, C_PAUSE, type ChartSegment, type ChartPause } from '@/components/DayChart';
+import { Info } from '@/components/Info';
 
 // Partie « en direct » : état de l'élève à l'instant et frise de la journée, rafraîchis toutes les 10 secondes.
 type Live = { state: 'travaille' | 'pause' | 'hors_ligne'; since: string | null; lastSeen: string | null; kind: string | null; course: string | null; sessionMin: number; sessionActiveMin: number };
@@ -32,27 +33,27 @@ export function LiveBoard({ studentId, name, initial, idleMin = 10 }: { studentI
   const dot = live.state === 'travaille' ? C_WORK : live.state === 'pause' ? C_PAUSE : '#98A2B3';
   return (
     <>
-      <section className="card flex flex-wrap items-center gap-x-6 gap-y-3" data-live={live.state} aria-live="polite">
+      <section className="card !py-4 flex flex-wrap items-center gap-x-5 gap-y-2" data-live={live.state} aria-live="polite">
         <span className="relative flex size-4 shrink-0" aria-hidden>
           {live.state !== 'hors_ligne' && <span className="absolute inline-flex size-full rounded-full opacity-60 animate-ping" style={{ background: dot }} />}
           <span className="relative inline-flex size-4 rounded-full" style={{ background: dot }} />
         </span>
-        <span className="flex-[1_1_240px] min-w-0">
-          <span className="block text-2xl font-bold" data-live-label>{label}</span>
-          <span className="block muted text-sm">
+        <span className="flex-[1_1_200px] min-w-0">
+          <span className="flex items-baseline gap-2"><span className="text-xl sm:text-2xl font-bold" data-live-label>{label}</span>
+            <Info pos="bottom" label="Ce que veut dire l’état" tip={`Mise à jour toutes les 10 secondes. « Au travail » : page de travail visible à l’écran (réflexion et brouillon compris). « En pause » : page cachée (autre onglet, fenêtre réduite, écran verrouillé) ou rien touché depuis ${idleMin} min. Si personne ne répond alors à « Tu es là ? » dans les 60 s, la séance se ferme et ces ${idleMin} min ne sont pas comptées.`} /></span>
+          <span className="block muted text-sm truncate">
             {live.state === 'hors_ligne'
               ? (live.lastSeen ? `Dernière activité ${ago(live.lastSeen, now).replace('depuis', 'il y a').replace('il y a le', 'le')}` : `${name} n’a encore jamais travaillé sur la plateforme.`)
               : `${live.since ? ago(live.since, now) : ''} · ${KIND[live.kind ?? 'other']}${live.course ? ` : ${live.course}` : ''}`}
           </span>
         </span>
         {live.state !== 'hors_ligne' && (
-          <span className="text-sm"><strong className="text-lg">{duree(live.sessionActiveMin)}</strong> de travail sur cette page</span>
+          <span className="text-sm" tabIndex={0} data-tip="temps de travail depuis l’ouverture de cette page"><strong className="text-lg">{duree(live.sessionActiveMin)}</strong> sur cette page</span>
         )}
-        <span className="muted text-xs basis-full">Mise à jour toutes les 10 secondes. « Au travail » : page de travail visible à l’écran (réflexion et brouillon compris). « En pause » : page cachée (autre onglet, fenêtre réduite, écran verrouillé) ou rien touché depuis {idleMin} min. Si personne ne répond alors à « Tu es là ? » dans les 60 s, la séance se ferme et ces {idleMin} min ne sont pas comptées.</span>
       </section>
 
       <section className="card flex flex-col gap-3">
-        <h2 className="text-lg font-semibold m-0">Aujourd’hui, le temps de la journée</h2>
+        <h2 className="text-lg font-semibold m-0">Aujourd’hui</h2>
         <DayChart day={today.day} segments={today.segments} pauses={today.pauses ?? []} now={data.now} totals={{ active: today.active, pause: today.pause, requested: today.requested ?? 0 }} />
       </section>
     </>

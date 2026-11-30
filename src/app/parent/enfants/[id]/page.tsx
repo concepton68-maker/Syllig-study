@@ -15,6 +15,10 @@ import { YearCard } from '@/components/Dossier';
 import { LevelForm, SubjectsForm } from './LevelForms';
 import { levels as allLevels, yearsOf, yearSummary } from '@/lib/school-years';
 import { duree } from '@/lib/duration';
+import { MASTERY } from '@/lib/settings';
+import { Tabs } from '@/components/Tabs';
+import { Info } from '@/components/Info';
+import { RowMenu, MenuPanel } from '@/components/RowMenu';
 
 export const metadata = { title: 'Fiche enfant' };
 export const dynamic = 'force-dynamic';
@@ -29,7 +33,8 @@ const PARTS = [
 ] as const;
 const TABS = [
   { id: 'cours', label: 'Cours' },
-  { id: 'dossier', label: 'Dossier scolaire' },
+  { id: 'ordre', label: 'Ordre' },
+  { id: 'dossier', label: 'Dossier' },
   { id: 'regles', label: 'Réglages' },
   { id: 'compte', label: 'Compte' },
   { id: 'zero', label: 'Repartir de zéro' },
@@ -47,7 +52,7 @@ export default async function ChildSheet({ params, searchParams }: { params: Pro
   const [acc] = await sql<{ login: string; last_login_at: Date | null }[]>`select login, last_login_at from users where id = ${s.user_id}`;
 
   let body: React.ReactNode = null;
-  if (tab === 'cours') {
+  if (tab === 'cours' || tab === 'ordre') {
     const rows = await sql<Row[]>`
       with touched as (
         select course_id from course_progress where student_id = ${s.id} and (mastery > 0 or lesson_done_at is not null)
@@ -72,52 +77,50 @@ export default async function ChildSheet({ params, searchParams }: { params: Pro
       <>
         {sp.groupe !== undefined && <p role="status" className="m-0 rounded-xl bg-brand-soft text-brand-ink px-4 py-3 text-sm"><strong>{Number(sp.groupe) || 0} cours remis à zéro.</strong> {Number(sp.t) || 0} tentative(s) d’évaluation et {Number(sp.p) || 0} gain(s) de points effacés.{Number(sp.refus) ? ` ${Number(sp.refus)} cours non réinitialisé(s) : une évaluation y est en cours.` : ''}</p>}
         {resetTitle && <p role="status" className="m-0 rounded-xl bg-brand-soft text-brand-ink px-4 py-3 text-sm"><strong>« {resetTitle.title} » est remis à zéro.</strong> {Number(sp.t) || 0} tentative(s) d’évaluation et {Number(sp.p) || 0} gain(s) de points effacés ; le cours redevient « Pas encore commencé ».</p>}
-        <section className="card flex flex-col">
-          <h2 className="text-xl font-semibold">Cours commencés</h2>
-          <p className="muted text-sm mt-1 mb-3">Réinitialiser un cours efface ses tentatives et ses notes : elles ne comptent plus nulle part (moyenne, niveaux, points).</p>
+        {tab === 'cours' && <section className="card flex flex-col">
+          <h2 className="text-lg font-semibold mb-2">Cours commencés <Info label="À savoir" tip="Réinitialiser un cours (menu « ⋯ » de la ligne) efface ses tentatives et ses notes : elles ne comptent plus nulle part (moyenne, niveaux, points)." /></h2>
           {rows.length === 0 && <span className="muted text-sm">Aucun cours commencé pour l’instant.</span>}
-          {rows.length > 1 && <div className="mb-2"><BulkBar formId="bulk-reset" noun="cours" hidden={{ student: s.id }}
+          {rows.length > 1 && <div className="mb-2"><BulkBar compact formId="bulk-reset" noun="cours" hidden={{ student: s.id }}
             actions={[{ label: 'Réinitialiser la sélection', action: resetCoursesBulkAction, tone: 'danger', confirm: 'Remettre à zéro {n} ? Tentatives, notes, exercices et points de ces cours seront effacés.' }]}>
-            <label className="flex items-center gap-2"><input type="checkbox" name="sessions" defaultChecked className="w-4 h-4" /> effacer aussi le temps de travail</label>
+            <label className="flex items-center gap-2"><input type="checkbox" name="sessions" defaultChecked className="w-4 h-4" /> avec le temps de travail</label>
           </BulkBar></div>}
           {rows.map(r => (
-            <div key={r.course_id} className="flex flex-wrap items-center gap-3 py-3 border-t border-soft text-sm">
+            <div key={r.course_id} className="flex items-center gap-x-3 py-2 border-t border-soft text-sm" data-started-course={r.course_id}>
               {rows.length > 1 && <BulkCheck formId="bulk-reset" value={r.course_id} label={r.title} />}
-              <span className="flex-[1_1_260px] min-w-0"><strong>{r.title}</strong><span className="block muted">{r.subject}</span></span>
-              <MasteryPill level={r.mastery} />
-              <span className="w-32">{r.attempts} tentative{r.attempts > 1 ? 's' : ''}{r.best ? ` · ${Number(r.best).toLocaleString('fr-FR')}/20` : ''}</span>
-              <span className="w-20 muted tabular-nums">{duree(r.minutes)}</span>
-              <ResetCourse studentId={s.id} courseId={r.course_id} title={r.title} />
+              <span className="flex-1 min-w-0" tabIndex={0} data-tip={`${r.title} · ${r.subject} · ${MASTERY.labels[r.mastery]} · ${r.attempts} tentative${r.attempts > 1 ? 's' : ''} d’évaluation · ${duree(r.minutes)} de travail`}><strong className="block truncate">{r.title}</strong></span>
+              <span className="hidden sm:inline-flex"><MasteryPill level={r.mastery} /></span>
+              <span className="tabular-nums whitespace-nowrap">{r.best ? `${Number(r.best).toLocaleString('fr-FR')}/20` : <span className="muted">—</span>}</span>
+              <span className="hidden sm:inline w-12 text-right muted tabular-nums">{duree(r.minutes)}</span>
+              <RowMenu width={340}><MenuPanel label="Réinitialiser…" tone="danger"><ResetCourse studentId={s.id} courseId={r.course_id} title={r.title} startOpen /></MenuPanel></RowMenu>
             </div>
           ))}
-        </section>
-        <section className="card flex flex-col">
-          <h2 className="text-xl font-semibold">Ordre du parcours</h2>
-          <p className="muted text-sm mt-1 mb-3">Par défaut, le parcours suit les priorités du programme en alternant les matières. Faites passer un cours en premier, ou repoussez-le : le choix est enregistré aussitôt.</p>
+        </section>}
+        {tab === 'ordre' && <section className="card flex flex-col">
+          <h2 className="text-lg font-semibold mb-2">Ordre du parcours <Info label="À savoir" tip="Par défaut, le parcours suit les priorités du programme en alternant les matières. Faites passer un cours en premier, ou repoussez-le : le choix est enregistré aussitôt." /></h2>
           {pub.length === 0 && <span className="muted text-sm">Aucun cours publié pour ce niveau.</span>}
-          {pub.length > 1 && <div className="mb-2"><BulkBar formId="bulk-ordre" noun="cours" hidden={{ student: s.id }}
+          {pub.length > 1 && <div className="mb-2"><BulkBar compact formId="bulk-ordre" noun="cours" hidden={{ student: s.id }}
             actions={[{ label: 'Appliquer à la sélection', action: setForcedBulkAction, tone: 'primary' }]}>
-            <select className="field w-auto min-w-[200px] !min-h-10" name="forced" aria-label="Place des cours sélectionnés">
+            <select className="field w-auto !min-h-8 !py-1 text-[13px]" name="forced" aria-label="Place des cours sélectionnés">
               <option value="">Ordre normal</option><option value="now">À faire en premier</option><option value="later">Plus tard</option>
             </select>
           </BulkBar></div>}
           {[...new Set(pub.map(c => c.subject))].map(subj => (
             <div key={subj} className="flex flex-col">
-              <h3 className="text-sm font-bold uppercase tracking-wide text-muted mt-4 mb-1">{subj}</h3>
+              <h3 className="text-xs font-bold uppercase tracking-wide text-muted mt-3 mb-0.5">{subj}</h3>
               {pub.filter(c => c.subject === subj).map(c => (
-                <form key={c.course_id} action={setForcedAction} className="flex flex-wrap items-center gap-3 py-2.5 border-t border-soft text-sm">
+                <form key={c.course_id} action={setForcedAction} className="flex items-center gap-x-3 py-1.5 border-t border-soft text-sm">
                   {pub.length > 1 && <BulkCheck formId="bulk-ordre" value={c.course_id} label={c.title} />}
                   <input type="hidden" name="student" value={s.id} /><input type="hidden" name="course" value={c.course_id} />
-                  <span className="flex-[1_1_260px] min-w-0"><strong>{c.title}</strong></span>
-                  <MasteryPill level={c.mastery} />
-                  <AutoSubmitSelect className={`field w-auto min-w-[200px] ${c.forced ? 'border-brand bg-brand-soft' : ''}`} name="forced" defaultValue={c.forced ?? ''} aria-label={`Place de « ${c.title} » dans le parcours`}>
-                    <option value="">Ordre normal</option><option value="now">À faire en premier</option><option value="later">Plus tard</option>
+                  <span className="flex-1 min-w-0" tabIndex={0} data-tip={`${c.title} · ${MASTERY.labels[c.mastery]}`}><span className="block truncate font-semibold">{c.title}</span></span>
+                  {c.mastery > 0 && <span className="hidden sm:inline-flex"><MasteryPill level={c.mastery} /></span>}
+                  <AutoSubmitSelect className={`field w-[124px] sm:w-[168px] !min-h-9 !py-1 text-[13px] ${c.forced ? 'border-brand bg-brand-soft' : ''}`} name="forced" defaultValue={c.forced ?? ''} aria-label={`Place de « ${c.title} » dans le parcours`}>
+                    <option value="">Normal</option><option value="now">En premier</option><option value="later">Plus tard</option>
                   </AutoSubmitSelect>
                 </form>
               ))}
             </div>
           ))}
-        </section>
+        </section>}
       </>
     );
   } else if (tab === 'dossier') {
@@ -147,18 +150,14 @@ export default async function ChildSheet({ params, searchParams }: { params: Pro
   } else if (tab === 'regles') {
     body = (
       <>
-        <div className="flex flex-wrap gap-4 items-start" data-reglages>
-          <nav aria-label="Parties des réglages" className="card !p-2 flex flex-col gap-0.5 w-full sm:w-[240px]">
+        <div className="flex flex-col gap-3" data-reglages>
+          <nav aria-label="Parties des réglages" className="flex flex-nowrap gap-1.5 overflow-x-auto [scrollbar-width:none]">
             {PARTS.map(p => <Link key={p.id} href={`/parent/enfants/${s.id}?onglet=regles&partie=${p.id}`} aria-current={p.id === part ? 'page' : undefined} data-part-link={p.id}
-              className={`flex flex-col px-3 py-2.5 rounded-xl no-underline ${p.id === part ? 'bg-brand-soft text-brand-dark' : 'text-ink hover:bg-surface-2'}`}>
-              <strong className="text-sm">{p.label}</strong><span className="text-xs muted">{p.sub}</span></Link>)}
+              data-tip={p.sub} data-tip-pos="bottom" className={`btn btn-sm shrink-0 rounded-full !min-h-9 px-3 text-[13px] no-underline ${p.id === part ? 'btn-primary' : ''}`}>{p.label}</Link>)}
           </nav>
-          <section className="card flex-[1_1_480px] max-w-[760px]"><RulesForm key={part} part={part} studentId={s.id} s={s.settings} level={s.level_code} levels={(await allLevels()).map(l => ({ code: l.code, name: l.name }))} /></section>
+          <section className="card max-w-[760px]"><RulesForm key={part} part={part} studentId={s.id} s={s.settings} level={s.level_code} levels={(await allLevels()).map(l => ({ code: l.code, name: l.name }))} /></section>
         </div>
-        <section className="card max-w-[900px] bg-surface-2 flex flex-col gap-2">
-          <h2 className="text-lg font-semibold">Ce que Syllig Study ne fait jamais</h2>
-          <ul className="m-0 pl-5 list-disc text-sm text-ink-2 flex flex-col gap-1"><li>Filmer, enregistrer le micro ou l’écran</li><li>Lire ce que l’élève fait hors de Syllig Study</li><li>Comparer l’élève à d’autres ou afficher un classement</li></ul>
-        </section>
+        <p className="m-0 text-[13px] muted">Ce que Syllig Study ne fait jamais <Info label="Ce que Syllig Study ne fait jamais" tip="Filmer, enregistrer le micro ou l’écran ; lire ce que l’élève fait hors de Syllig Study ; comparer l’élève à d’autres ou afficher un classement." /></p>
       </>
     );
   } else if (tab === 'compte') {
@@ -179,16 +178,11 @@ export default async function ChildSheet({ params, searchParams }: { params: Pro
   }
 
   return (
-    <Screen top={<div className="flex flex-col gap-4">
+    <Screen top={<div className="flex flex-col gap-3">
       <PageTitle kicker="Enfants" title={s.first_name} sub={`${s.level_name} · identifiant ${acc?.login ?? '—'}`}>
-        <Link className="btn" href="/parent/enfants">‹ Tous les enfants</Link>
+        <Link className="btn btn-sm" href="/parent/enfants" aria-label="Tous les enfants">‹ Enfants</Link>
       </PageTitle>
-      <nav aria-label="Rubriques" className="flex flex-nowrap sm:flex-wrap overflow-x-auto gap-2 border-b border-line pb-3 [scrollbar-width:none]">
-        {TABS.map(t => (
-          <Link key={t.id} href={`/parent/enfants/${s.id}?onglet=${t.id}`} aria-current={tab === t.id ? 'page' : undefined}
-            className={`navlink border shrink-0 whitespace-nowrap ${tab === t.id ? (t.id === 'zero' ? 'bg-warm text-white border-warm hover:text-white' : 'bg-brand text-white border-brand hover:bg-brand-dark hover:text-white') : t.id === 'zero' ? 'border-warm-mid text-warm-dark' : 'border-line'}`}>{t.label}</Link>
-        ))}
-      </nav>
+      <Tabs label="Rubriques" current={tab} href={id => `/parent/enfants/${s.id}?onglet=${id}`} tabs={TABS.map(t => ({ id: t.id, label: t.id === 'zero' ? <span className="text-warm-dark">{t.label}</span> : t.label }))} />
     </div>}>
       {body}
     </Screen>

@@ -22,7 +22,7 @@ const year = new Date().getMonth() >= 8 ? new Date().getFullYear() : new Date().
 const has4e = (await sql`select 1 from levels where code = 'quatrieme'`).length > 0;
 
 console.log('Ajouter une fille née en juillet, 13 ans');
-await pa.goto(BASE + '/parent/enfants');
+await pa.goto(BASE + '/parent/enfants?onglet=ajouter');   // l'ajout a son onglet (Minimalisme)
 const f = pa.locator('[data-add-child]');
 await f.locator('input[name=first_name]').fill('Hajar');
 await f.locator('input[name=gender][value=fille]').check();
@@ -43,7 +43,7 @@ const [y] = await sql`select level_code from student_years where student_id = (s
 ok(y.level_code === h.level_code, 'année scolaire ouverte dans le dossier');
 
 console.log('Redoublement : classe différente de l’âge');
-await pa.goto(BASE + '/parent/enfants');
+await pa.goto(BASE + '/parent/enfants?onglet=ajouter');
 await f.locator('input[name=first_name]').fill('Haroun');
 await f.locator('input[name=gender][value=garcon]').check();
 await f.locator('select[name=birth_month]').selectOption('02');
@@ -57,7 +57,7 @@ await f.locator('button[type=submit]').click();
 await pa.waitForSelector('text=Compte de Haroun créé');
 const [g] = await sql`select settings from students where first_name = 'Haroun'`;
 ok(g.settings.extra_time === true && g.settings.theme === 'graphite', 'tiers-temps enregistré, thème garçon par défaut');
-await pa.reload();
+await pa.goto(BASE + '/parent/enfants');
 ok((await pa.locator('section:has-text("Haroun")').first().innerText()).includes('tiers-temps'), 'liste des enfants : âge et tiers-temps visibles');
 
 console.log('Fiche : profil modifiable');
@@ -89,7 +89,7 @@ ok(Math.abs(att.s - expect * 60) < 5, `durée accordée par le serveur : ${Math.
 
 console.log('Téléphone');
 const ph = await page('parent@test.local', 'parent-test-1234', { width: 375, height: 667 });
-await ph.goto(BASE + '/parent/enfants');
+await ph.goto(BASE + '/parent/enfants?onglet=ajouter');
 ok(await ph.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'formulaire sans débordement sur téléphone');
 
 for (const p of [pa, el, ph]) ok(p.errs.length === 0, `aucune erreur JS ni fenêtre native (${p.errs.join(' | ')})`);

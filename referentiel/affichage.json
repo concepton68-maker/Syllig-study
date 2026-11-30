@@ -39,7 +39,10 @@
         "Parent › Bilan",
         "Contenu › Connecteur Claude",
         "Contenu › Comptes",
-        "Contenu › Règles"
+        "Contenu › Règles",
+        "Parent › Bilan › Chiffres détaillés (28 derniers jours, 12 semaines, Par cours)",
+        "Parent › Enfants (Mes enfants, Ajouter un enfant)",
+        "Parent › Enfant (Cours, Ordre du parcours, Réglages)"
       ],
       "test": {
         "fichier": "tests/e2e-regles.mjs",
@@ -54,7 +57,7 @@
     {
       "id": "RM-AFF-003",
       "titre": "Minimalisme : une ligne par élément, détail en infobulle",
-      "enonce": "Au premier abord, le minimum utile : une ligne par élément dans les listes (pas de sous-titre, date ni pavé de texte), pastilles courtes, détail en infobulle (data-tip), actions secondaires dans un menu « ⋯ », onglets plutôt que blocs empilés. Listes pensées pour des centaines de lignes et pour le téléphone ; cocher et décocher doit rester confortable.",
+      "enonce": "Au premier abord, le minimum utile : une ligne par élément dans les listes (pas de sous-titre, date ni pavé de texte), pastilles courtes, détail en infobulle (data-tip), actions secondaires dans un menu « ⋯ », onglets plutôt que blocs empilés. Listes pensées pour des centaines de lignes et pour le téléphone ; cocher et décocher doit rester confortable. Une définition, une période ou une explication n'est jamais retirée : elle passe dans une infobulle (« ⓘ » ou le libellé lui-même), qui s'ouvre au survol, au clavier et au toucher sur téléphone.",
       "fondement": "choix",
       "source": "Décision du propriétaire.",
       "decidee": "29/11/2026, décision du propriétaire",
@@ -62,13 +65,24 @@
       "code": [
         "src/components/RowMenu.tsx",
         "src/components/Tabs.tsx",
-        "src/components/Bulk.tsx"
+        "src/components/Bulk.tsx",
+        "src/components/Info.tsx"
       ],
       "ecrans": [
         "Contenu › Programmes",
         "Contenu › Comptes",
         "Contenu › IA",
-        "Contenu › Règles"
+        "Contenu › Règles",
+        "Parent › Accueil",
+        "Parent › À faire",
+        "Parent › En direct",
+        "Parent › Activité",
+        "Parent › Activité › Détail minute par minute",
+        "Parent › Bilan",
+        "Parent › Enfants",
+        "Parent › Enfant",
+        "Parent › Messages",
+        "Parent › Copies › une copie"
       ],
       "test": null,
       "liees": [
@@ -76,7 +90,7 @@
         "RM-AFF-006"
       ],
       "couverture": "partiel",
-      "ecart": "Appliqué aux écrans simplifiés le 29/11/2026 (Programmes, Comptes, IA) ; les autres écrans n'ont pas tous été repris (ex. le journal du connecteur Claude affiche date, outil et détail sur une ligne qui se replie)."
+      "ecart": "Appliqué aux écrans simplifiés le 29/11/2026 (Programmes, Comptes, IA) et à tout l'espace parent le 30/11/2026 ; les autres écrans n'ont pas tous été repris (ex. le journal du connecteur Claude affiche date, outil et détail sur une ligne qui se replie). Côté parent restent volontairement en clair : le formulaire d'accord pour l'IA (Confidentialité), le contenu des bilans rédigés et les questions des copies."
     },
     {
       "id": "RM-AFF-004",

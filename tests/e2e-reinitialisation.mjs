@@ -21,6 +21,7 @@ try {
   await sql`insert into review_schedule (student_id, course_id, step, due_at) values (${cp.student_id}, ${cp.course_id}, 1, now() + interval '3 days') on conflict do nothing`;
   await p.goto(BASE + '/parent/enfants'); await p.click('text=Ouvrir la fiche');
   await p.waitForSelector('text=Cours commencés');
+  await p.locator('[data-started-course] [aria-label="Autres actions"]').first().click();   // menu « ⋯ » de la ligne
   await p.click('button:has-text("Réinitialiser…")');
   await p.click('button:has-text("Oui, réinitialiser ce cours")');
   await p.waitForSelector('text=est remis à zéro');

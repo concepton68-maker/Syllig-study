@@ -19,6 +19,7 @@ import { FigureView } from '@/components/Figure';
 import { MathText } from '@/components/MathText';
 import { scratchOf } from '@/lib/scratch';
 import { ScratchView } from '@/components/Scratchpad';
+import { Info } from '@/components/Info';
 
 export const dynamic = 'force-dynamic';
 
@@ -57,7 +58,7 @@ export default async function CopyReview({ params, searchParams }: { params: Pro
         <Link className="btn" href="/parent/a-faire">‹ À faire</Link>
       </div>
     }>
-      {redo && (redo.canRequest || redo.requested) && <section id="refaire" className="card flex flex-col gap-3" data-redo={redo.requested ? 'demande' : 'possible'}>
+      {redo && (redo.canRequest || redo.requested) && <section id="refaire" className="card !py-3 flex flex-col gap-3" data-redo={redo.requested ? 'demande' : 'possible'}>
         {refaire && refaire !== 'ok' && refaire !== 'annule' && <p role="alert" className="m-0 rounded-xl bg-warm-soft text-warm-dark px-4 py-2 text-sm">{refaire}</p>}
         {redo.requested ? <>
           <div className="flex flex-wrap items-center gap-3">
@@ -68,16 +69,15 @@ export default async function CopyReview({ params, searchParams }: { params: Pro
           {redo.requested.canCancel && <form action={cancelRedoAction}><input type="hidden" name="attempt" value={a.id} /><button className="btn btn-sm" type="submit">Annuler la demande</button></form>}
         </> : <details className="group" open={refaire === 'annule' ? false : undefined}>
           <summary className="flex flex-wrap items-center gap-3 cursor-pointer list-none">
-            <span className="btn">Faire refaire</span>
-            <span className="text-sm muted">{graded ? 'La copie reste dans l’historique mais ne compte plus.' : 'Sans la noter : elle reste dans l’historique, non notée.'} {student.first_name} refait une série d’exercices, puis l’évaluation sur l’autre sujet.</span>
+            <span className="btn btn-sm">Faire refaire</span>
+            <Info label="Ce que ça fait" tip={`${graded ? 'La copie reste dans l’historique mais ne compte plus.' : 'Sans la noter : elle reste dans l’historique, non notée.'} ${student.first_name} refait une série d’exercices, puis l’évaluation sur l’autre sujet.`} />
           </summary>
           <form action={requestRedoAction} className="flex flex-col gap-3 pt-3" data-redo-form>
             <input type="hidden" name="attempt" value={a.id} />
-            <fieldset className="m-0 p-0 border-0 flex flex-wrap gap-x-5 gap-y-2 text-sm"><legend className="font-semibold mb-1">Nouvelle évaluation possible</legend>
+            <fieldset className="m-0 p-0 border-0 flex flex-wrap gap-x-5 gap-y-2 text-sm"><legend className="font-semibold mb-1">Nouvelle évaluation possible <Info label="Pourquoi pas le jour même" tip="Pas le jour même : repasser aussitôt mesure surtout la correction qu’on vient de lire. Réviser puis laisser passer au moins une nuit aide à retenir." /></legend>
               <label className="flex items-center gap-2"><input type="radio" name="when" value="demain" defaultChecked />dès demain</label>
               <label className="flex items-center gap-2"><input type="radio" name="when" value="delai" />dans {student.settings.retry_delay_days} jour{student.settings.retry_delay_days > 1 ? 's' : ''} (délai habituel)</label>
             </fieldset>
-            <span className="text-xs muted">Pas le jour même : repasser aussitôt mesure surtout la correction qu’on vient de lire. Réviser puis laisser passer au moins une nuit aide à retenir.</span>
             <label className="flex flex-col gap-1 text-sm font-semibold">Un mot pour {student.first_name} (facultatif)<input className="field" name="note" maxLength={300} placeholder="Prends ton temps et relis-toi." /></label>
             <button className="btn btn-primary self-start" type="submit">Demander de refaire</button>
           </form>

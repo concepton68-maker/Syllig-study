@@ -56,7 +56,8 @@ await pa.goto(fiche);
 await pa.getByRole('heading', { name: '3e générale' }).waitFor({ timeout: 10000 });
 const dz = (await pa.locator('main').innerText()).replace(/\s+/g, ' ');
 ok(!dz.includes('points de progrès'), 'parent : pas de points de progrès (pas une mesure du travail)');
-ok(dz.includes('cours évalués · dont') && dz.includes('au programme') && dz.includes('moyenne des meilleures notes') && dz.includes('de travail') && !dz.includes('de travail actif'), 'parent : chaque chiffre dit ce qu’il compte (évalués, acquis, disponibles, programme)');
+const dzTips = (await pa.locator('main [data-kpi-sub]').evaluateAll(xs => xs.map(x => x.getAttribute('data-kpi-sub')))).join(' ');   // précisions en infobulle
+ok(dz.includes('cours évalués · dont') && dzTips.includes('au programme') && dz.includes('moyenne des meilleures notes') && dz.includes('de travail') && !dz.includes('de travail actif'), 'parent : chaque chiffre dit ce qu’il compte (évalués, acquis, disponibles, programme)');
 
 console.log('Passage dans une nouvelle année → Seconde générale');
 await pa.goto(fiche);

@@ -1,4 +1,5 @@
 import { LogOut, KeyRound } from 'lucide-react';
+import { Info } from './Info';
 import { Logo } from './Logo';
 import { NavLinks, TabBar, type NavItem } from './NavLinks';
 import { logoutAction } from '@/app/actions';
@@ -66,12 +67,14 @@ export function Shell({ role, nav, theme, spaces, user, showVersion = false, chi
   );
 }
 
-export function PageTitle({ kicker, title, sub, children, spark }: { kicker?: string; title: string; sub?: React.ReactNode; children?: React.ReactNode; spark?: boolean }) {
+export function PageTitle({ kicker, title, sub, children, spark, info }: { kicker?: string; title: string; sub?: React.ReactNode; children?: React.ReactNode; spark?: boolean;
+  info?: string;   // explication de la page en infobulle « ⓘ » à côté du titre (Minimalisme)
+}) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="flex flex-col gap-1.5">
         {kicker && <span className="page-kicker">{kicker}</span>}
-        <h1 className={`font-bold leading-tight ${spark ? 'spark' : ''}`}>{title}</h1>
+        <h1 className={`font-bold leading-tight ${spark ? 'spark' : ''}`}>{title}{info && <> <Info pos="bottom" label="À savoir" tip={info} className="!text-base align-middle" /></>}</h1>
         {sub && <span className="muted text-[15px]">{sub}</span>}
       </div>
       {children && <div className="flex flex-wrap gap-2">{children}</div>}

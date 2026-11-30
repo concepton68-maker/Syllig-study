@@ -77,11 +77,12 @@ ok(await val('moy-completes') === '14/20', `moyenne des copies sans question vid
 ok(await val('moy-incompletes') === '3/20', `copies avec questions vides à part : ${await val('moy-incompletes')}`);
 ok(await val('controles') === '2 sur 3', `contrôles du premier coup : ${await val('controles')}`);
 ok(await val('exercices') === '3 sur 4', `exercices corrigés par la plateforme : ${await val('exercices')}`);
-ok((await card.locator('[data-fact="exercices"]').innerText()).includes('1 sur 1 réponses rédigées'), 'auto-évaluation de l’élève comptée à part');
+ok((await card.locator('[data-fact="exercices"]').getAttribute('data-def')).includes('1 sur 1 réponses rédigées'), 'auto-évaluation de l’élève comptée à part (en infobulle)');
 console.log('Aucune interprétation');
 const txt = await card.innerText();
 ok(!/ne veut pas|n’arrive pas|capacités|diagnostic|fiable|investissement \d/i.test(txt), 'pas de profil, pas de note composite, pas de verdict');
-ok((await card.innerText()).includes('notées ou non') && (await card.innerText()).includes('tiers-temps compris'), 'chaque chiffre porte sa définition');
+const defs = await card.locator('[data-fact]').evaluateAll(xs => xs.map(x => x.querySelector('[data-tip]')?.getAttribute('data-tip') ?? ''));
+ok(defs.length > 0 && defs.every(Boolean) && defs.join(' ').includes('notées ou non') && defs.join(' ').includes('tiers-temps compris'), 'chaque chiffre porte sa définition (infobulle du libellé)');
 const ph = await (await b.newContext({ viewport: { width: 375, height: 667 }, storageState: await pa.context().storageState() })).newPage();
 await ph.goto(BASE + '/parent/bilan?onglet=chiffres');
 ok(await ph.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'aucun débordement sur téléphone');

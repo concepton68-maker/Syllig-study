@@ -97,7 +97,7 @@ await pa.click('summary:has-text("Importer la réponse de Claude")');
 await pa.setInputFiles('input[name=file]', rf);
 await pa.click('text=Importer les propositions');
 await pa.waitForSelector('text=1 copie pré-corrigée');
-await pa.click('a:has-text("Vérifier et valider")');
+await pa.click('a:has-text("Vérifier")');
 await pa.click('button:has-text("Valider la note")');
 await pa.click('[data-dialog-ok]');   // fenêtre de confirmation de l’application
 await pa.waitForSelector('text=Note validée.');

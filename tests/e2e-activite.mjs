@@ -93,7 +93,8 @@ ok(!/hausse|baisse|motivation|implication|concentration/i.test(await pa.locator(
 console.log('Accueil (mêmes chiffres que l’Activité)');
 await pa.goto(BASE + '/parent');
 const hw = await txt('[data-home-week]');
-ok(hw.includes('Cette semaine 01:15 sur 05:00') && hw.includes('1 / 7 jours') && await pa.locator('[data-home-week] [data-tip]').count() === 7, `cette semaine : 01:15 sur 05:00, 1 / 7 jours, 7 cases (« ${hw} »)`);
+const hwDays = await pa.locator('[data-home-week] [data-week-days]').getAttribute('data-tip');   // le détail est en infobulle (Minimalisme)
+ok(hw.includes('Cette semaine 01:15 sur 05:00') && hwDays.includes('1 / 7 jours') && await pa.locator('[data-home-week] .grid [data-tip]').count() === 7, `cette semaine : 01:15 sur 05:00, 1 / 7 jours, 7 cases (« ${hw} » ; « ${hwDays} »)`);
 const hn = await txt('[data-home-notes]');
 ok(hn.includes('3/20') && await pa.locator('[data-home-notes] a[href^="/parent/revoir/copie/"]').count() === 1, 'dernières notes : 3/20 avec « Revoir »');
 ok((await txt('[data-home-next="revoir"]')).includes('1') && (await txt('[data-home-next="cours"]')).length > 0, 'la suite : prochain cours et 1 cours à revoir (la copie à 3/20 a des questions sans réponse)');

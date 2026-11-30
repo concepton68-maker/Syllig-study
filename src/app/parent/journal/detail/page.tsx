@@ -5,6 +5,7 @@ import { ChildPicker } from '@/components/ChildPicker';
 import { Screen } from '@/components/Layout';
 import Link from 'next/link';
 import { duree } from '@/lib/duration';
+import { Info } from '@/components/Info';
 
 export const metadata = { title: 'Détail de l’activité' };
 export const dynamic = 'force-dynamic';
@@ -88,34 +89,38 @@ export default async function Journal({ searchParams }: { searchParams: Promise<
   return (
     <Screen top={<>
       <ChildPicker students={students} current={student} path="/parent/journal/detail" />
-      <PageTitle kicker="Détail minute par minute" title={`La trace de ${student.first_name}`} sub={intact ? `Journal intact · ${chk.total} événements vérifiés` : `Journal altéré : ${chk.broken_ids.length} ligne(s)`}>
+      <PageTitle kicker="Détail minute par minute" title={`La trace de ${student.first_name}`} sub={<>{intact ? `Journal intact · ${chk.total} événements vérifiés` : `Journal altéré : ${chk.broken_ids.length} ligne(s)`} <Info pos="bottom" label="Comment lire cette page" tip={`Une ligne par événement, heures du serveur. Temps de travail : page de travail visible à l’écran ; il s’arrête si la page est cachée ou après ${Math.round(student.settings.idle_seconds / 60)} min sans rien toucher ; si personne ne répond alors à « Tu es là ? » dans les 60 s, la séance se ferme et ces minutes ne sont pas comptées. Rythme (au moins 5 min de travail mesurées) : part de ce temps avec un geste (clic, défilement, saisie, souris ou toucher) dans la minute ; ni bon ni mauvais en soi, mesuré depuis le 26/11/2026. Chaque événement porte l’empreinte du précédent : une ligne effacée ou modifiée serait détectée.`} /></>}>
         <Link className="btn" href={`/parent/journal${eleve ? `?eleve=${eleve}` : ''}`}>‹ La semaine</Link>
       </PageTitle>
     </>}>
       {days.length === 0 && <p className="card m-0 text-sm muted">Rien d’enregistré pour l’instant.</p>}
-      {days.map((d, i) => {
+      {days.length > 0 && <section className="card !py-2 flex flex-col">{days.map((d, i) => {
         const ev = events.filter(e => dayKey(e.at) === d);
         const t = totals.find(x => x.d === d);
         const min = Math.floor((t?.s ?? 0) / 60);
         const rythm = t && t.g !== null && t.gs >= 300 ? Math.round((t.g / t.gs) * 100) : null;
         return (
-          <details key={d} open={i === 0} className="card" data-day={d}>
-            <summary className="cursor-pointer flex flex-wrap justify-between gap-x-4 gap-y-1 items-baseline">
-              <strong className="text-[15px]">{dayTitle(d)}</strong>
-              <span className="text-sm muted">{min ? `${duree(min)} de travail` : 'pas de travail'}{rythm !== null ? ` · rythme ${rythm} %` : ''} · {ev.length} événement{ev.length > 1 ? 's' : ''}</span>
+          <details key={d} open={i === 0} className={`group/day ${i ? 'border-t border-line' : ''}`} data-day={d}>
+            <summary className="cursor-pointer list-none grid grid-cols-[16px_minmax(0,1fr)_auto] gap-x-2 items-center py-2.5 text-sm">
+              <span className="muted transition-transform group-open/day:rotate-90" aria-hidden="true">›</span>
+              <strong className="truncate">{dayTitle(d)}</strong>
+              <span className="muted whitespace-nowrap" tabIndex={0} data-tip={`${min ? `${duree(min)} de travail` : 'pas de travail'}${rythm !== null ? ` · rythme ${rythm} %` : ''} · ${ev.length} événement${ev.length > 1 ? 's' : ''}`}>
+                <strong className="text-ink tabular-nums">{min ? duree(min) : '—'}</strong>{rythm !== null ? <span className="hidden sm:inline"> · rythme {rythm} %</span> : ''} · {ev.length} év.</span>
             </summary>
-            <ol className="list-none m-0 mt-3 p-0 flex flex-col text-sm">
-              {ev.map(e => (
-                <li key={e.id} className="grid grid-cols-[48px_minmax(0,1fr)] gap-3 py-1.5 border-t border-soft" data-event={e.event}>
-                  <span className="muted tabular-nums">{hhmm(e.at)}</span>
-                  <span>{e.title && <strong>{e.title} · </strong>}{EVENT[e.event] ?? e.event}{(() => { const x = describe(e.event, e.data ?? {}); return x ? <span className="muted"> · {x}</span> : null; })()}</span>
-                </li>
-              ))}
+            <ol className="list-none m-0 mb-2 p-0 flex flex-col text-sm">
+              {ev.map(e => {
+                const x = describe(e.event, e.data ?? {});
+                const full = [EVENT[e.event] ?? e.event, e.title, x].filter(Boolean).join(' · ');
+                return (
+                  <li key={e.id} className="grid grid-cols-[44px_minmax(0,1fr)] gap-2.5 py-1.5 border-t border-soft" data-event={e.event}>
+                    <span className="muted tabular-nums">{hhmm(e.at)}</span>
+                    <span className="min-w-0" tabIndex={0} data-tip={full}><span className="block truncate">{EVENT[e.event] ?? e.event}{e.title && <strong className="font-semibold"> · {e.title}</strong>}{x ? <span className="muted"> · {x}</span> : null}</span></span>
+                  </li>);
+              })}
             </ol>
           </details>
         );
-      })}
-      <p className="m-0 text-xs muted">Temps de travail : page de travail visible à l’écran ; il s’arrête si la page est cachée ou après {Math.round(student.settings.idle_seconds / 60)} min sans rien toucher ; si personne ne répond alors à « Tu es là ? » dans les 60 s, la séance se ferme et ces minutes ne sont pas comptées. Rythme (au moins 5 min de travail mesurées) : part de ce temps avec un geste (clic, défilement, saisie, souris ou toucher) dans la minute ; ni bon ni mauvais en soi, mesuré depuis le 26/11/2026. Chaque événement porte l’empreinte du précédent : une ligne effacée ou modifiée serait détectée. Heures du serveur.</p>
+      })}</section>}
       {more && <Link className="btn self-start" href={q({ avant: days.at(-1)! })}>Jours précédents ›</Link>}
     </Screen>
   );

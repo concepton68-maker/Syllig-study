@@ -59,17 +59,16 @@ export function DayChart({ day, segments, pauses, now, totals }: { day: string; 
 
   return (
     <div className="flex flex-col gap-2" data-day-chart={day}>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]">
-        <span className="flex items-center gap-1.5"><i className="inline-block w-3 h-3 rounded-sm" style={{ background: C_WORK }} />Travail <strong data-today-active>{dureeSec(totals.active)}</strong></span>
-        <span className="flex items-center gap-1.5"><i className="inline-block w-3 h-3 rounded-sm" style={{ background: C_ASKED }} />Pause demandée <strong data-total-asked>{dureeSec(totals.requested)}</strong></span>
-        <span className="flex items-center gap-1.5"><i className="inline-block w-3 h-3 rounded-sm" style={{ background: C_PAUSE }} />Pause automatique <strong>{dureeSec(totals.pause)}</strong></span>
-        <span className="flex items-center gap-1.5"><i className="inline-block w-3 h-3 rounded-sm bg-track border border-line-strong" />Rien</span>
-        {segs.length > 0 && <span className="ml-auto flex gap-1.5">
-          <button type="button" className={`btn btn-sm ${!full ? 'btn-primary' : ''}`} onClick={() => { setFull(false); setTip(null); }} data-chart-zoom>Zoom sur l’activité</button>
-          <button type="button" className={`btn btn-sm ${full ? 'btn-primary' : ''}`} onClick={() => { setFull(true); setTip(null); }} data-chart-full>Toute la journée</button>
+      <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[13px]">
+        <span className="flex items-center gap-1.5 whitespace-nowrap"><i className="inline-block w-3 h-3 rounded-sm" style={{ background: C_WORK }} />Travail <strong data-today-active>{dureeSec(totals.active)}</strong></span>
+        <span className="flex items-center gap-1.5 whitespace-nowrap" tabIndex={0} data-tip="Pause demandée par l’élève (bouton « Pause », en disant pourquoi)"><i className="inline-block w-3 h-3 rounded-sm" style={{ background: C_ASKED }} />Pause élève <strong data-total-asked>{dureeSec(totals.requested)}</strong></span>
+        <span className="flex items-center gap-1.5 whitespace-nowrap" tabIndex={0} data-tip="Pause automatique : page cachée ou rien touché"><i className="inline-block w-3 h-3 rounded-sm" style={{ background: C_PAUSE }} />Pause auto <strong>{dureeSec(totals.pause)}</strong></span>
+        {segs.length > 0 && <span className="ml-auto flex gap-1" role="group" aria-label="Fenêtre de temps">
+          <button type="button" className={`btn btn-sm !min-h-8 !px-2.5 ${!full ? 'btn-primary' : ''}`} onClick={() => { setFull(false); setTip(null); }} data-chart-zoom aria-label="Zoom sur l’activité">Zoom</button>
+          <button type="button" className={`btn btn-sm !min-h-8 !px-2.5 ${full ? 'btn-primary' : ''}`} onClick={() => { setFull(true); setTip(null); }} data-chart-full aria-label="Toute la journée">Journée</button>
         </span>}
       </div>
-      <div className="relative pt-12" onMouseLeave={() => setTip(null)}>
+      <div className="relative pt-11" onMouseLeave={() => setTip(null)}>
         <div ref={box} className="relative h-[34px] cursor-crosshair touch-none" onMouseMove={e => point(e.clientX)} onPointerDown={e => point(e.clientX)}>
           <svg viewBox={`0 0 ${W} 34`} preserveAspectRatio="none" className="absolute inset-0 w-full h-full block rounded-md" role="img"
             aria-label={`Journée : ${dureeSec(totals.active)} de travail, ${dureeSec(totals.requested)} de pause demandée, ${dureeSec(totals.pause)} de pause automatique`}>
@@ -96,11 +95,11 @@ export function DayChart({ day, segments, pauses, now, totals }: { day: string; 
       </div>
       {segs.length === 0 && <span className="muted text-sm">Aucune activité mesurée ce jour-là.</span>}
       {pauses.length > 0 && (
-        <div className="flex flex-col gap-1 text-[13px] border-t border-soft pt-2" data-pauses>
-          <strong>Pauses demandées</strong>
+        <div className="flex flex-col text-[13px] border-t border-soft pt-1.5" data-pauses aria-label="Pauses demandées">
           {pauses.map((p, i) => {
             const a = new Date(p.start).getTime(), b = new Date(p.end).getTime();
-            return <span key={i} data-pause-row><span className="muted tabular-nums">{hhmm(a)} – {hhmm(b)} ({len((b - a) / 1000)})</span> · {KIND[p.kind] ?? 'Travail'}{p.course ? ` « ${p.course} »` : ''} · <strong>{p.reason}</strong>{p.note ? ` « ${p.note} »` : ''}</span>;
+            return <span key={i} data-pause-row className="min-w-0 py-0.5" tabIndex={0} data-tip={`Pause demandée · ${hhmm(a)} – ${hhmm(b)} (${len((b - a) / 1000)}) · ${KIND[p.kind] ?? 'Travail'}${p.course ? ` « ${p.course} »` : ''}`}>
+              <span className="block truncate"><span className="muted tabular-nums">Pause {hhmm(a)}</span> · <strong>{p.reason}</strong>{p.note ? ` « ${p.note} »` : ''}</span></span>;
           })}
         </div>
       )}

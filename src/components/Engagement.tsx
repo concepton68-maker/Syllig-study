@@ -1,6 +1,7 @@
 import { ClipboardCheck } from 'lucide-react';
 import { type Facts } from '@/lib/engagement';
 import { duree } from '@/lib/duration';
+import { Info } from './Info';
 
 // « Travail et résultats » : les faits mesurés, chacun avec sa définition. Pas de note composite, pas de diagnostic.
 const fr = (n: number) => n.toLocaleString('fr-FR');
@@ -9,9 +10,9 @@ const ratio = (a: number, b: number) => b ? `${a} sur ${b}` : '—';
 
 function Row({ label, value, def, testid }: { label: string; value: React.ReactNode; def: string; testid?: string }) {
   return (
-    <li className="grid grid-cols-[1fr_auto] gap-x-4 py-2 border-t border-soft first:border-t-0" data-fact={testid}>
-      <span className="text-sm">{label}<span className="block muted text-[12px]">{def}</span></span>
-      <strong className="text-sm tabular-nums text-right">{value}</strong>
+    <li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 py-2 border-t border-soft first:border-t-0" data-fact={testid} data-def={def}>
+      <span className="text-sm min-w-0" tabIndex={0} data-tip={def}>{label}</span>
+      <strong className="text-sm tabular-nums text-right whitespace-nowrap">{value}</strong>
     </li>
   );
 }
@@ -19,15 +20,15 @@ function Row({ label, value, def, testid }: { label: string; value: React.ReactN
 export function EngagementCard({ f, name, idleMin = 10 }: { f: Facts; name: string; idleMin?: number }) {
   const w = f.work, e = f.evals, l = f.learning;
   return (
-    <section className="card flex flex-col gap-4" aria-labelledby="faits-travail" data-facts>
+    <section className="card flex flex-col gap-3" aria-labelledby="faits-travail" data-facts>
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h2 id="faits-travail" className="text-xl font-semibold m-0 flex items-center gap-2 mr-auto"><ClipboardCheck size={20} aria-hidden="true" />Travail et résultats de {name}</h2>
-        <span className="muted text-sm">du {day(f.from)} au {day(f.to)} (28 jours)</span>
+        <h2 id="faits-travail" className="text-lg font-semibold m-0 flex items-center gap-2 mr-auto"><ClipboardCheck size={20} aria-hidden="true" />Travail et résultats
+          <Info pos="bottom" label="À savoir" tip="Uniquement ce que la plateforme mesure ; pointez un libellé pour sa définition. Le travail fourni et les résultats obtenus sont présentés séparément, côte à côte." /></h2>
+        <span className="muted text-sm" tabIndex={0} data-tip={`du ${day(f.from)} au ${day(f.to)}`} data-tip-pos="bottom" data-period>28 jours</span>
       </div>
-      <p className="muted text-sm m-0">Uniquement ce que la plateforme mesure, avec la définition de chaque chiffre. Le travail fourni et les résultats obtenus sont présentés séparément, côte à côte.</p>
-      <div className="grid gap-x-8 gap-y-4 md:grid-cols-2">
+      <div className="grid gap-x-8 gap-y-4 grid-cols-1 md:grid-cols-2 [&>*]:min-w-0">
         <div>
-          <h3 className="text-base font-semibold m-0 mb-1">Le travail fourni</h3>
+          <h3 className="text-[15px] font-semibold m-0 mb-1">Le travail fourni</h3>
           <ul className="list-none m-0 p-0">
             <Row testid="jours" label="Jours travaillés" value={`${w.days} sur 28`} def="jours où le temps de travail cumulé atteint 10 minutes" />
             <Row testid="temps" label="Temps de travail" value={duree(w.active_min)} def={`page de travail visible à l’écran, réflexion comprise ; objectif que vous avez fixé : ${duree(w.goal_min)} sur 28 jours`} />
@@ -38,7 +39,7 @@ export function EngagementCard({ f, name, idleMin = 10 }: { f: Facts; name: stri
           </ul>
         </div>
         <div>
-          <h3 className="text-base font-semibold m-0 mb-1">Les résultats obtenus</h3>
+          <h3 className="text-[15px] font-semibold m-0 mb-1">Les résultats obtenus</h3>
           <ul className="list-none m-0 p-0">
             <Row testid="moy-completes" label="Moyenne des copies sans question vide" value={e.full.avg === null ? '—' : `${fr(e.full.avg)}/20`} def={e.full.n ? `${e.full.n} copie${e.full.n > 1 ? 's' : ''} notée${e.full.n > 1 ? 's' : ''}` : 'aucune copie notée'} />
             <Row testid="moy-incompletes" label="Moyenne des copies avec questions vides" value={e.withBlank.avg === null ? '—' : `${fr(e.withBlank.avg)}/20`} def={e.withBlank.n ? `${e.withBlank.n} copie${e.withBlank.n > 1 ? 's' : ''} notée${e.withBlank.n > 1 ? 's' : ''}` : 'aucune copie notée'} />

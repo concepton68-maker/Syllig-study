@@ -48,10 +48,10 @@ export function ReviewView({ r, name, back, all, base }: { r: Review; name: stri
         {list.length === 0 && <p className="card m-0 text-[15px]">Tout est juste.</p>}
         {list.map(q => (
           <article key={q.id} className="card flex flex-col gap-3" data-review-q={q.status}>
-            <div className="flex items-start justify-between gap-3">
-              <span className="text-[16px] font-semibold leading-snug"><span className="muted mr-1.5">{q.n}.</span><RichText text={q.prompt} /></span>
+            <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+              <span className={`pill shrink-0 text-[13px] font-bold sm:order-last ${TONE[q.status]}`}>{badge(q.status)}{q.points ? ` · ${q.points}` : ''}</span>
+              <span className="basis-full sm:basis-auto sm:flex-1 min-w-0 text-[16px] font-semibold leading-snug"><span className="muted mr-1.5">{q.n}.</span><RichText text={q.prompt} /></span>
               {q.figure && <FigureView f={q.figure} className="self-start" />}
-              <span className={`pill shrink-0 text-[13px] font-bold ${TONE[q.status]}`}>{badge(q.status)}{q.points ? ` · ${q.points}` : ''}</span>
             </div>
             <div className="grid gap-2.5 sm:grid-cols-2">
               <div className={`rounded-xl px-3.5 py-3 flex flex-col gap-1 ${ANSWER_BG[q.status] ?? 'bg-surface-2'}`}>

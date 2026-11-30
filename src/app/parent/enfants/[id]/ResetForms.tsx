@@ -2,20 +2,20 @@
 import { useActionState, useState } from 'react';
 import { resetCourseAction, resetStudentAction } from './actions';
 
-export function ResetCourse({ studentId, courseId, title }: { studentId: string; courseId: number; title: string }) {
-  const [open, setOpen] = useState(false);
+export function ResetCourse({ studentId, courseId, title, startOpen }: { studentId: string; courseId: number; title: string; startOpen?: boolean }) {
+  const [open, setOpen] = useState(!!startOpen);   // dans le menu « ⋯ » de la ligne : la confirmation s'affiche aussitôt
   const [state, action, pending] = useActionState(resetCourseAction, undefined);
   if (state?.ok) return <span role="status" className="text-sm text-brand-ink">{state.ok}</span>;
   if (!open) return <button className="btn" type="button" onClick={() => setOpen(true)}>Réinitialiser…</button>;
   return (
-    <form action={action} className="basis-full rounded-xl border border-warm-mid bg-warm-soft p-4 flex flex-col gap-3">
+    <form action={action} className={`basis-full rounded-xl border border-warm-mid bg-warm-soft flex flex-col gap-3 ${startOpen ? 'p-3' : 'p-4'}`}>
       <input type="hidden" name="student" value={studentId} /><input type="hidden" name="course" value={courseId} />
       <strong className="text-sm text-warm-dark">Remettre « {title} » à zéro ?</strong>
       <span className="text-sm text-ink-2">Effacés : leçon validée, réponses aux exercices, toutes les tentatives d’évaluation et leurs notes, points de progrès gagnés sur ce cours. Le cours redevient « Pas encore commencé ». Le journal garde une trace de la réinitialisation.</span>
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="sessions" defaultChecked className="w-4 h-4" /> Effacer aussi le temps de travail passé sur ce cours</label>
       <div className="flex gap-2">
         <button className="btn btn-danger" type="submit" disabled={pending}>{pending ? 'Réinitialisation…' : 'Oui, réinitialiser ce cours'}</button>
-        <button className="btn" type="button" onClick={() => setOpen(false)}>Annuler</button>
+        {!startOpen && <button className="btn" type="button" onClick={() => setOpen(false)}>Annuler</button>}
       </div>
       {state?.error && <span role="alert" className="text-sm text-warm-dark">{state.error}</span>}
     </form>

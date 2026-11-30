@@ -3,6 +3,7 @@ import { useActionState, useState } from 'react';
 import { THEMES, type StudentSettings } from '@/lib/settings';
 import { saveRulesAction } from './actions';
 import { BirthClassFields } from '../Forms';
+import { Info } from '@/components/Info';
 
 export function RulesForm({ studentId, s, levels, level, part }: { studentId: string; s: StudentSettings; levels: { code: string; name: string }[]; level: string; part: 'profil' | 'temps' | 'evaluations' | 'theme' }) {
   const [state, action, pending] = useActionState(saveRulesAction, undefined);
@@ -37,30 +38,27 @@ export function RulesForm({ studentId, s, levels, level, part }: { studentId: st
                     <input type="checkbox" name="goal_days" value={d} checked={on} onChange={() => setDays(x => on ? x.filter(y => y !== d) : [...x, d].sort())} className="sr-only" aria-label={['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'][i]} />{l}</label>); })}</div>
               </div>
             </div>
-            <span className="text-sm text-ink-2" data-goal-week>Soit <strong>{fmt(daily * days.length)} par semaine</strong> ({fmt(daily)} × {days.length} jour{days.length > 1 ? 's' : ''}) : c’est ce chiffre qu’affichent l’Activité, le Bilan et le message du lundi. Un changement s’applique aussi aux jours déjà passés.</span>
+            <span className="text-sm text-ink-2" data-goal-week>Soit <strong>{fmt(daily * days.length)} par semaine</strong> ({fmt(daily)} × {days.length} jour{days.length > 1 ? 's' : ''}) <Info label="À savoir" tip="C’est ce chiffre qu’affichent l’Activité, le Bilan et le message du lundi. Un changement s’applique aussi aux jours déjà passés." /></span>
           </>) : (
-            <div className="flex flex-col gap-1.5 text-sm font-semibold">Temps de travail visé par semaine
-              <Hm name="week" value={week} onChange={setWeek} maxH={40} />
-              <span className="text-xs muted font-normal">Un changement s’applique aussi aux semaines déjà passées dans l’Activité et le Bilan.</span></div>
+            <div className="flex flex-col gap-1.5 text-sm font-semibold"><span>Temps de travail visé par semaine <Info label="À savoir" tip="Un changement s’applique aussi aux semaines déjà passées dans l’Activité et le Bilan." /></span>
+              <Hm name="week" value={week} onChange={setWeek} maxH={40} /></div>
           )}
         </fieldset>
-        <label className="max-w-[340px] flex flex-col gap-1.5 text-sm font-semibold">Pause automatique du temps après
+        <label className="max-w-[340px] flex flex-col gap-1.5 text-sm font-semibold"><span>Pause automatique du temps après <Info label="À savoir" tip="Au-delà, « Tu es là ? » ; sans réponse, le temps s’arrête au dernier geste." /></span>
           <select className="field" name="idle" defaultValue={String([300, 600, 900].includes(s.idle_seconds) ? s.idle_seconds : 600)}>{[300, 600, 900].map(d => <option key={d} value={d}>{d / 60} min sans rien toucher</option>)}</select>
         </label>
-        <span className="text-xs muted -mt-3">Au-delà, « Tu es là ? » ; sans réponse, le temps s’arrête au dernier geste.</span>
       </>}
       {part === 'evaluations' && <>
       <label className="flex items-start gap-3 text-[15px]">
         <input type="checkbox" name="approval" defaultChecked={s.eval_requires_approval} className="mt-1 w-5 h-5" />
-        <span><strong>Évaluation avec mon accord</strong><span className="block muted text-sm">L’élève vous envoie une demande avant chaque évaluation (elle apparaît dans « À faire »). Sinon, l’évaluation s’ouvre dès que les exercices sont faits.</span></span>
+        <span><strong>Évaluation avec mon accord</strong> <Info label="À savoir" tip="L’élève vous envoie une demande avant chaque évaluation (elle apparaît dans « À faire »). Sinon, l’évaluation s’ouvre dès que les exercices sont faits." /></span>
       </label>
         <label className="flex items-start gap-3 text-[15px]">
           <input type="checkbox" name="eval_pause" defaultChecked={s.eval_pause} className="mt-1 w-5 h-5" />
-          <span><strong>Pause possible pendant une évaluation</strong><span className="block muted text-sm">L’élève peut cliquer « Pause » en disant pourquoi : les questions sont cachées et le chrono s’arrête. Chaque pause apparaît sur la copie.</span></span>
+          <span><strong>Pause possible pendant une évaluation</strong> <Info label="À savoir" tip="L’élève peut cliquer « Pause » en disant pourquoi : les questions sont cachées et le chrono s’arrête. Chaque pause apparaît sur la copie." /></span>
         </label>
-        <label className="flex flex-col gap-1.5 text-sm font-semibold">Délai avant une nouvelle tentative
-          <span className="flex items-center gap-2 font-normal"><input className="field w-20 text-right tabular-nums" type="number" inputMode="numeric" min={1} max={30} name="retry" defaultValue={Math.max(1, s.retry_delay_days)} aria-label="Délai en jours" />jour(s)</span>
-          <span className="text-xs muted font-normal">Laisser passer quelques jours permet de vérifier que c’est bien retenu. « Faire refaire » une copie se fait depuis la copie.</span></label>
+        <label className="flex flex-col gap-1.5 text-sm font-semibold"><span>Délai avant une nouvelle tentative <Info label="À savoir" tip="Laisser passer quelques jours permet de vérifier que c’est bien retenu. « Faire refaire » une copie se fait depuis la copie." /></span>
+          <span className="flex items-center gap-2 font-normal"><input className="field w-20 text-right tabular-nums" type="number" inputMode="numeric" min={1} max={30} name="retry" defaultValue={Math.max(1, s.retry_delay_days)} aria-label="Délai en jours" />jour(s)</span></label>
       </>}
       {part === 'theme' && <>
       <fieldset className="flex flex-col gap-2 border-0 p-0 m-0">

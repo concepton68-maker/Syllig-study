@@ -592,7 +592,15 @@ section.card > h2, section.card > div > h2, section.card h2.text-xl { font-size:
   background: #1b1f3b; color: #fff; font-size: 12.5px; font-weight: 600; line-height: 1.35; padding: 6px 10px; border-radius: 8px;
   width: max-content; max-width: 260px; white-space: normal; text-align: center; box-shadow: 0 8px 20px -6px rgb(0 0 0 / .35); animation: dlg-fade .12s ease-out; }
 [data-tip][data-tip-pos="bottom"]:hover::after, [data-tip][data-tip-pos="bottom"]:focus-visible::after { bottom: auto; top: calc(100% + 8px); }
-@media (hover: none) { [data-tip]:hover::after { display: none; } }
+@media (hover: none) {
+  [data-tip]:hover::after { display: none; }
+  /* téléphone : toucher un élément qui porte une infobulle (tabIndex=0) l'affiche (règle Minimalisme : le détail reste accessible) */
+  [data-tip][tabindex]:focus::after {
+    content: attr(data-tip); display: block; position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); z-index: 70; pointer-events: none;
+    background: #1b1f3b; color: #fff; font-size: 12.5px; font-weight: 600; line-height: 1.35; padding: 6px 10px; border-radius: 8px;
+    width: max-content; max-width: min(260px, calc(100vw - 32px)); white-space: normal; text-align: center; box-shadow: 0 8px 20px -6px rgb(0 0 0 / .35); }
+  [data-tip][tabindex][data-tip-pos="bottom"]:focus::after { bottom: auto; top: calc(100% + 8px); }
+}
 
 
 /* ── Catalogue en tableau, boutons compacts, menu « ⋯ » ── */

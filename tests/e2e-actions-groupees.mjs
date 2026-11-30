@@ -37,7 +37,7 @@ ok(pub === 2, '2 brouillons publiés d’un coup');
 console.log('Parent · ordre du parcours groupé');
 const pa = await login('parent@test.local', 'parent-test-1234');
 const [st] = await sql`select id from students limit 1`;
-await pa.goto(`${BASE}/parent/enfants/${st.id}?onglet=cours`);
+await pa.goto(`${BASE}/parent/enfants/${st.id}?onglet=ordre`);   // « Ordre du parcours » a son onglet
 for (const t of others) await pa.getByLabel(`Sélectionner ${t.title}`).last().check();
 await pa.locator('select[name=forced][form], form#bulk-ordre select[name=forced]').first().selectOption('now');
 await pa.getByRole('button', { name: /Appliquer à la sélection \(2\)/ }).click();

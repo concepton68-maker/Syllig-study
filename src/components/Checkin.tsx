@@ -1,5 +1,6 @@
 import { MessageCircleHeart } from 'lucide-react';
 import { ITEMS, SCALE } from '@/lib/checkin';
+import { Info } from './Info';
 
 // Ressenti de l'élève : ses réponses exactes, phrase par phrase (aucun score calculé, aucune interprétation).
 export type CheckinRow = { created_at: Date; answers: Record<string, number>; free: { aide?: string; bloque?: string } };
@@ -8,16 +9,16 @@ export function CheckinCard({ rows, name, requestAction, requested, fille }: { r
   const [last, prev] = rows;
   const day = (d: Date) => d.toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long' });
   return (
-    <section className="card flex flex-col gap-4" aria-labelledby="ressenti" data-checkin-card>
+    <section className="card flex flex-col gap-3" aria-labelledby="ressenti" data-checkin-card>
       <div className="flex flex-wrap items-center gap-3">
-        <h2 id="ressenti" className="text-xl font-semibold m-0 flex items-center gap-2 mr-auto"><MessageCircleHeart size={20} aria-hidden="true" />Ce que {name} dit de son travail</h2>
+        <h2 id="ressenti" className="text-lg font-semibold m-0 flex items-center gap-2 mr-auto"><MessageCircleHeart size={20} aria-hidden="true" />Ce que {name} dit de son travail
+          <Info label="À savoir" tip={`Ses réponses au questionnaire « Comment tu travailles ? » (proposé toutes les 6 semaines), telles qu’${fille ? 'elle' : 'il'} les a données. C’est son propre avis sur sa façon de travailler, pas une mesure.`} /></h2>
         {requested ? <span className="pill bg-soft text-ink-2">Proposé à {name}</span>
           : <form action={requestAction}><button className="btn btn-sm" type="submit">{last ? 'Lui reproposer maintenant' : 'Lui proposer maintenant'}</button></form>}
       </div>
-      <p className="muted text-sm m-0">Ses réponses au questionnaire « Comment tu travailles ? » (proposé toutes les 6 semaines), telles qu’{fille ? 'elle' : 'il'} les a données. C’est son propre avis sur sa façon de travailler, pas une mesure.</p>
       {!last ? <p className="m-0 text-sm">Pas encore de réponse. Le questionnaire apparaît dans son espace (« Aujourd’hui »), après le test de rentrée s’il y en a un.</p> : (
         <>
-          <span className="text-sm muted">Réponses du {day(last.created_at)}{prev ? ` · entre parenthèses, la réponse du ${day(prev.created_at)} quand elle était différente` : ''}</span>
+          <span className="text-sm muted">Réponses du {day(last.created_at)}{prev && <> <Info label="Entre parenthèses" tip={`Entre parenthèses, la réponse du ${day(prev.created_at)} quand elle était différente.`} /></>}</span>
           <ul className="list-none m-0 p-0 grid gap-x-8 sm:grid-cols-2">
             {ITEMS.filter(it => typeof last.answers?.[it.id] === 'number').map(it => {
               const a = SCALE[last.answers[it.id]], b = prev && typeof prev.answers?.[it.id] === 'number' ? SCALE[prev.answers[it.id]] : null;

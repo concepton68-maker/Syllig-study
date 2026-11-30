@@ -26,7 +26,7 @@ export function YearCard({ year, summary, firstName, audience = 'parent', childr
 
       {s ? (
         <>
-          <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(150px,1fr))]">
+          <div className="grid gap-2 sm:gap-3 grid-cols-2 sm:grid-cols-[repeat(auto-fit,minmax(150px,1fr))]">
             {s.evaluated !== undefined
               ? <Kpi icon={<BookCheck size={18} />} tone="tone-green" value={`${s.evaluated}`} unit={`/ ${s.published}`} label={`cours évalués · dont ${s.acquired} acquis (14/20 ou plus)`} sub={`depuis l’inscription · ${s.published} disponibles sur ${s.courses_total} au programme`} />
               : <Kpi icon={<BookCheck size={18} />} tone="tone-green" value={`${s.acquired}`} unit={`/ ${s.courses_total}`} label="cours acquis (14/20 ou plus)" sub={`sur ${s.courses_total} au programme`} />}
@@ -66,9 +66,10 @@ export function YearCard({ year, summary, firstName, audience = 'parent', childr
 
 function Kpi({ icon, tone, value, unit, label, sub }: { icon: React.ReactNode; tone: string; value: string; unit?: string; label: string; sub?: string }) {
   return (
-    <div className="rounded-2xl bg-surface-2 border border-line px-4 py-3 flex items-center gap-3">
-      <span className={`kpi-icon ${tone} !w-9 !h-9`} aria-hidden="true">{icon}</span>
-      <span className="flex flex-col leading-tight"><strong className="num text-lg">{value}{unit && <span className="muted text-sm font-semibold"> {unit}</span>}</strong><span className="muted text-xs">{label}</span>{sub && <span className="muted text-[11px]">{sub}</span>}</span>
+    // la précision (période, ce qui est compté) en infobulle : Minimalisme
+    <div className="rounded-2xl bg-surface-2 border border-line px-3 sm:px-4 py-2.5 flex items-center gap-3 min-w-0" {...(sub ? { tabIndex: 0, 'data-tip': sub, 'data-kpi-sub': sub } : {})}>
+      <span className={`kpi-icon ${tone} !w-9 !h-9 hidden sm:inline-flex`} aria-hidden="true">{icon}</span>
+      <span className="flex flex-col leading-tight min-w-0"><strong className="num text-lg">{value}{unit && <span className="muted text-sm font-semibold"> {unit}</span>}</strong><span className="muted text-xs">{label}</span></span>
     </div>
   );
 }

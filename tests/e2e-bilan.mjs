@@ -134,7 +134,7 @@ console.log('Indicateurs');
 const pa = await page('parent@test.local', 'parent-test-1234');
 // Bilan : les lignes « Pour aller plus loin » sont repliées ; ce test vérifie leur contenu, il les ouvre toutes
 await pa.addInitScript(() => { const f = () => document.querySelectorAll('details[data-fold]:not([open])').forEach(d => { d.open = true; }); new MutationObserver(f).observe(document, { childList: true, subtree: true }); });
-await pa.goto(BASE + '/parent/bilan?onglet=chiffres');
+await pa.goto(BASE + '/parent/bilan?onglet=chiffres&vue=cours');
 const facts = await pa.locator('section[aria-labelledby="faits"]').innerText();
 ok(/00:04 \/ \d\d:\d\d/.test(facts) && !/survol|bâcl|distraction|temps correct/i.test(facts), 'leçon : 4 min de travail à côté de la durée prévue, sans jugement');
 ok(/\/20 · \d\d:\d\d \/ \d\d:\d\d/.test(facts), 'évaluation : note, temps utilisé sur temps accordé, sans jugement');

@@ -136,7 +136,7 @@ try {
   const pa = await ctx();
   await login(pa, 'parent@test.local', 'parent-test-1234');
   await shot(pa, '09-parent-tableau-de-bord');
-  ok((await pa.locator('[data-home-todo]').innerText()).includes('Copie à valider'), 'le parent voit la copie à valider dès l’accueil');
+  ok(/Copie[\s\S]*Valider/.test(await pa.locator('[data-home-todo]').innerText()), 'le parent voit la copie à valider dès l’accueil');
   await pa.click('nav >> text=À faire');
   await pa.waitForURL(/a-faire/);
   const [dl] = await Promise.all([pa.waitForEvent('download'), pa.click('text=Tout exporter pour Claude (1)')]);
@@ -154,7 +154,7 @@ try {
   await pa.click('text=Importer les propositions');
   await pa.waitForSelector('text=1 copie pré-corrigée');
   ok(true, 'import des propositions de Claude');
-  await pa.click('a:has-text("Vérifier et valider")');
+  await pa.click('a:has-text("Vérifier")');
   await pa.waitForSelector('button:has-text("Valider la note")');
   await shot(pa, '10-parent-validation-copie');
   await pa.click('button:has-text("Valider la note")');

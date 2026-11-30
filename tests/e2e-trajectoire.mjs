@@ -44,6 +44,7 @@ await pa.goto(BASE + '/parent/bilan');
 await pa.click('[data-tab="temps"]'); await pa.waitForURL(/onglet=temps/);
 ok(await pa.locator('[data-weekly-time] [data-bar-week]').count() === 12, 'onglet « Temps et révisions » : 12 barres du temps de travail par semaine');
 await pa.click('[data-tab="chiffres"]'); await pa.waitForURL(/onglet=chiffres/);
+await pa.click('[data-tab="semaines"]'); await pa.waitForURL(/vue=semaines/);   // « Chiffres détaillés » en vues (onglets)
 const card = pa.locator('[data-trajectory]');
 const row = async label => (await card.locator(`[data-compare-row="${label}"]`).innerText()).replace(/\s+/g, ' ');
 ok((await row('Temps de travail')).includes(`${hhmm(minutesBefore)} → ${hhmm(minutesAfter)}`), `temps : ${await row('Temps de travail')} (attendu ${minutesBefore} → ${minutesAfter})`);
@@ -61,7 +62,7 @@ ok(!/hausse|baisse|lassitude|effort paie|découragement/i.test(await card.innerT
 await card.locator('[data-bar-week]').nth(10).hover();
 ok((await card.innerText()).includes(' de travail'), 'bulle au survol');
 const ph = await (await b.newContext({ viewport: { width: 375, height: 667 }, storageState: await pa.context().storageState() })).newPage();
-await ph.goto(BASE + '/parent/bilan?onglet=chiffres');
+await ph.goto(BASE + '/parent/bilan?onglet=chiffres&vue=semaines');
 ok(await ph.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'aucun débordement sur téléphone');
 ok(errs.length === 0, `aucune erreur JS (${errs.join(' | ')})`);
 await b.close(); await sql.end();
