@@ -1,6 +1,6 @@
 -- Thèmes exclus par le propriétaire (décision du 30/11/2026, RM-CRS-020) : rien n'est rédigé ni montré aux élèves.
--- Matières entières désactivées (réversible dans Contenu › Programmes) : EMC et Arts plastiques, à tous les niveaux.
-update subjects set active = false where name in ('Enseignement moral et civique', 'EMC', 'Arts plastiques');
+-- Matières entières désactivées (réversible dans Contenu › Programmes) : EMC, arts plastiques et éducation musicale, à tous les niveaux.
+update subjects set active = false where name in ('Enseignement moral et civique', 'EMC', 'Arts plastiques', 'Éducation musicale');
 -- Cours retirés : éducation sexuelle (SVT 4e), théorie de l'évolution et ce qui s'y rattache (SVT 3e et Seconde, débuts de l'humanité en 6e).
 update courses set removed_at = coalesce(removed_at, now())
   where code in ('QG113', 'QG114', 'QG115', 'TG124', 'TG125', 'SX073')

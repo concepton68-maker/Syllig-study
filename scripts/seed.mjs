@@ -7,7 +7,7 @@ import postgres from 'postgres';
 const EXCLUDED_SUBJECTS = new Set(['EPS']); // décision de cadrage : EPS hors programme suivi
 // Thèmes écartés par le propriétaire (RM-CRS-020) : créés désactivés / retirés à leur PREMIÈRE création seulement,
 // pour que le propriétaire puisse les réactiver ensuite dans Contenu › Programmes sans que ce script les écarte de nouveau.
-const OFF_SUBJECTS = new Set(['Enseignement moral et civique', 'EMC', 'Arts plastiques']);
+const OFF_SUBJECTS = new Set(['Enseignement moral et civique', 'EMC', 'Arts plastiques', 'Éducation musicale']);
 const OFF_CODES = new Set(['QG113', 'QG114', 'QG115', 'TG124', 'TG125', 'SX073']);
 const OFF_TITLES = new Set(['seconde-generale|Biodiversité et évolution', 'seconde-generale|Parenté entre les êtres vivants']);
 const url = process.env.DATABASE_URL;
