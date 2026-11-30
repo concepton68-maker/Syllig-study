@@ -1,0 +1,936 @@
+{
+ "niveau": "troisieme-generale",
+ "annee_scolaire": "2026-2027",
+ "note": "Versions en vigueur en 2026-2027 : en mathématiques et en français, la 3e reste sur le programme du cycle 4 de 2015 consolidé (BOEN n°31 du 30 juillet 2020) ; les nouveaux programmes du BOEN n°10 du 5 mars 2026 ne s’y appliqueront qu’à la rentrée 2028-2029 (article 3 de l’arrêté du 18-2-2026). Ce programme étant écrit pour le cycle, la répartition par année est celle des documents Éduscol « Attendus de fin d’année de 3e » (mathématiques, français), dont les items « Ce que sait faire l’élève » sont repris ici mot pour mot.",
+ "sources": [
+  {
+   "id": "EDUSCOL-ATT-3E-MATH",
+   "titre": "Mathématiques — Attendus de fin d’année de 3e",
+   "reference": "Éduscol, page « Repères annuels de progression et attendus de fin d’année du CP à la troisième » (documents d’avril-mai 2019)",
+   "url": "https://eduscol.education.gouv.fr/sites/default/files/document/18-maths-3e-attendus-eduscol1114748pdf-74688.pdf",
+   "page_eduscol": "https://eduscol.education.gouv.fr/6910/reperes-annuels-de-progression-et-attendus-de-fin-d-annee-du-cp-la-troisieme",
+   "lu_le": "2026-11-30"
+  },
+  {
+   "id": "EDUSCOL-ATT-3E-FR",
+   "titre": "Français — Attendus de fin d’année de 3e",
+   "reference": "Éduscol, page « Repères annuels de progression et attendus de fin d’année du CP à la troisième » (documents d’avril-mai 2019)",
+   "url": "https://eduscol.education.gouv.fr/sites/default/files/document/17-francais-3e-attendus-eduscolpdf-74685.pdf",
+   "page_eduscol": "https://eduscol.education.gouv.fr/6910/reperes-annuels-de-progression-et-attendus-de-fin-d-annee-du-cp-la-troisieme",
+   "lu_le": "2026-11-30"
+  },
+  {
+   "id": "BO10-2026",
+   "titre": "Bulletin officiel n°10 du 5 mars 2026 (numéro complet, PDF) — arrêté du 18-2-2026 fixant les programmes de français et de mathématiques du cycle 4",
+   "reference": "BOEN n°10 du 5 mars 2026 (NOR MENE2602912A)",
+   "url": "https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2010%20du%205%20mars%202026-480719.pdf",
+   "lu_le": "2026-11-30",
+   "usage": "Article 3 lu : « Les dispositions du présent arrêté entrent en application à la rentrée de l’année scolaire 2026-2027 en tant qu’elles s’appliquent à la classe de cinquième, à la rentrée de l’année scolaire 2027-2028 en tant qu’elles s’appliquent à la classe de quatrième et à la rentrée de l’année scolaire 2028-2029 en tant qu’elles s’appliquent à la classe de troisième. »"
+  }
+ ],
+ "matieres": [
+  {
+   "matiere": "Français",
+   "statut": "lu",
+   "attendus": [
+    {
+     "id": "3-FR-ORAL-01",
+     "theme": "Comprendre et interpréter des messages et des discours oraux complexes",
+     "texte": "Il Identifie les visées d’un discours oral, hiérarchise les informations qu’il contient.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Comprendre et interpréter des messages et des discours oraux complexes › Ce que sait faire l’élève (p. 2)"
+    },
+    {
+     "id": "3-FR-ORAL-02",
+     "theme": "Comprendre et interpréter des messages et des discours oraux complexes",
+     "texte": "Il comprend et est capable d’expliquer l'implicite d'un discours oral.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Comprendre et interpréter des messages et des discours oraux complexes › Ce que sait faire l’élève (p. 2)"
+    },
+    {
+     "id": "3-FR-ORAL-03",
+     "theme": "S’exprimer de façon maîtrisée en s’adressant à un auditoire",
+     "texte": "Il maîtrise les fonctions et les formes du compte rendu, et utilise efficacement des documents supports à l’exposé.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › S’exprimer de façon maîtrisée en s’adressant à un auditoire › Ce que sait faire l’élève (p. 2)"
+    },
+    {
+     "id": "3-FR-ORAL-04",
+     "theme": "S’exprimer de façon maîtrisée en s’adressant à un auditoire",
+     "texte": "Il exprime un avis personnel à propos d’une œuvre ou d’une situation en utilisant un vocabulaire précis et étendu et en visant à faire partager son point de vue.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › S’exprimer de façon maîtrisée en s’adressant à un auditoire › Ce que sait faire l’élève (p. 2)"
+    },
+    {
+     "id": "3-FR-ORAL-05",
+     "theme": "Participer de façon constructive à des échanges oraux",
+     "texte": "Il participe à un débat, exprime une opinion argumentée et réagit à une opinion différente.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Participer de façon constructive à des échanges oraux › Ce que sait faire l’élève (p. 2)"
+    },
+    {
+     "id": "3-FR-ORAL-06",
+     "theme": "Participer de façon constructive à des échanges oraux",
+     "texte": "Il anime ou arbitre un débat au sein de la classe.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Participer de façon constructive à des échanges oraux › Ce que sait faire l’élève (p. 2)"
+    },
+    {
+     "id": "3-FR-ORAL-07",
+     "theme": "Exploiter les ressources expressives et créatives de la parole",
+     "texte": "Il lit un texte à voix haute.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Exploiter les ressources expressives et créatives de la parole › Ce que sait faire l’élève (p. 3)"
+    },
+    {
+     "id": "3-FR-ORAL-08",
+     "theme": "Exploiter les ressources expressives et créatives de la parole",
+     "texte": "Il récite un texte mémorisé en utilisant les ressources de la voix, de la respiration, du regard et de la gestuelle.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Exploiter les ressources expressives et créatives de la parole › Ce que sait faire l’élève (p. 3)"
+    },
+    {
+     "id": "3-FR-ORAL-09",
+     "theme": "Exploiter les ressources expressives et créatives de la parole",
+     "texte": "Il recourt à des technologies numériques pour enregistrer la voix, associer des sons, des textes et des images.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Exploiter les ressources expressives et créatives de la parole › Ce que sait faire l’élève (p. 3)"
+    },
+    {
+     "id": "3-FR-LEC-01",
+     "theme": "Contrôler sa compréhension, devenir un lecteur autonome",
+     "texte": "Il recourt à des stratégies de lecture pour comprendre un texte",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Contrôler sa compréhension, devenir un lecteur autonome › Ce que sait faire l’élève (p. 3)"
+    },
+    {
+     "id": "3-FR-LEC-02",
+     "theme": "Contrôler sa compréhension, devenir un lecteur autonome",
+     "texte": "Il justifie d’une interprétation en s’appuyant sur le texte.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Contrôler sa compréhension, devenir un lecteur autonome › Ce que sait faire l’élève (p. 3)"
+    },
+    {
+     "id": "3-FR-LEC-03",
+     "theme": "Contrôler sa compréhension, devenir un lecteur autonome",
+     "texte": "Il choisit un livre adapté à son niveau de lecture, à ses goûts et à ses besoins.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Contrôler sa compréhension, devenir un lecteur autonome › Ce que sait faire l’élève (p. 3)"
+    },
+    {
+     "id": "3-FR-LEC-04",
+     "theme": "Lire des textes non littéraires, des images et des documents composites (y compris numériques)",
+     "texte": "Il lit et comprend en autonomie des textes variés, des images et des documents composites sur différents supports (papier, numérique).",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Lire des textes non littéraires, des images et des documents composites (y compris numériques) › Ce que sait faire l’élève (p. 3)"
+    },
+    {
+     "id": "3-FR-LEC-05",
+     "theme": "Lire des textes non littéraires, des images et des documents composites (y compris numériques)",
+     "texte": "Il décrit une image fixe ou mobile en utilisant un vocabulaire adapté (formes, couleurs, contrastes, plans, cadrage et point de vue). Il comprend le hors champ et l’implicite.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Lire des textes non littéraires, des images et des documents composites (y compris numériques) › Ce que sait faire l’élève (p. 3)"
+    },
+    {
+     "id": "3-FR-LEC-06",
+     "theme": "Lire des œuvres littéraires et fréquenter des œuvres d’art",
+     "texte": "Il lit au moins trois œuvres complètes du patrimoine en lecture intégrale, étudiées en classe, au moins trois œuvres complètes en lecture cursive (de littérature jeunesse notamment) et au moins trois groupements de textes.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Lire des œuvres littéraires et fréquenter des œuvres d’art › Ce que sait faire l’élève (p. 4)"
+    },
+    {
+     "id": "3-FR-LEC-07",
+     "theme": "Lire des œuvres littéraires et fréquenter des œuvres d’art",
+     "texte": "Il lit des textes appartenant à différentes époques, en lien avec le programme d’histoire.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Lire des œuvres littéraires et fréquenter des œuvres d’art › Ce que sait faire l’élève (p. 4)"
+    },
+    {
+     "id": "3-FR-LEC-08",
+     "theme": "Lire des œuvres littéraires et fréquenter des œuvres d’art",
+     "texte": "Il relie production littéraire et production artistique.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Lire des œuvres littéraires et fréquenter des œuvres d’art › Ce que sait faire l’élève (p. 4)"
+    },
+    {
+     "id": "3-FR-LEC-09",
+     "theme": "Élaborer une interprétation de textes littéraires",
+     "texte": "II identifie différentes formes argumentatives.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Élaborer une interprétation de textes littéraires › Ce que sait faire l’élève (p. 4)"
+    },
+    {
+     "id": "3-FR-LEC-10",
+     "theme": "Élaborer une interprétation de textes littéraires",
+     "texte": "Il contextualise une œuvre littéraire à partir de ses connaissances historiques et culturelles.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Élaborer une interprétation de textes littéraires › Ce que sait faire l’élève (p. 4)"
+    },
+    {
+     "id": "3-FR-LEC-11",
+     "theme": "Élaborer une interprétation de textes littéraires",
+     "texte": "Il perçoit les effets esthétiques et significatifs de la langue littéraire, et les interprète pour formuler un jugement.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Élaborer une interprétation de textes littéraires › Ce que sait faire l’élève (p. 4)"
+    },
+    {
+     "id": "3-FR-ECR-01",
+     "theme": "Exploiter les principales fonctions de l’écrit",
+     "texte": "Il utilise l’écrit pour penser et pour apprendre.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Exploiter les principales fonctions de l’écrit › Ce que sait faire l’élève (p. 4)"
+    },
+    {
+     "id": "3-FR-ECR-02",
+     "theme": "Exploiter les principales fonctions de l’écrit",
+     "texte": "Il recourt régulièrement aux écrits réflexifs pour expliquer une démarche, justifier une réponse, argumenter un propos.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Exploiter les principales fonctions de l’écrit › Ce que sait faire l’élève (p. 4)"
+    },
+    {
+     "id": "3-FR-ECR-03",
+     "theme": "Exploiter les principales fonctions de l’écrit",
+     "texte": "Il connaît les techniques et usages de la prise de notes.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Exploiter les principales fonctions de l’écrit › Ce que sait faire l’élève (p. 4)"
+    },
+    {
+     "id": "3-FR-ECR-04",
+     "theme": "Adopter des stratégies et des procédures d’écriture efficaces",
+     "texte": "Il planifie la production de son écrit et met en œuvre des stratégies pour trouver des idées ou des éléments du texte à rédiger.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Adopter des stratégies et des procédures d’écriture efficaces › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-FR-ECR-05",
+     "theme": "Adopter des stratégies et des procédures d’écriture efficaces",
+     "texte": "Il révise ses écrits en utilisant différents outils.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Adopter des stratégies et des procédures d’écriture efficaces › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-FR-ECR-06",
+     "theme": "Exploiter des lectures pour enrichir son écrit",
+     "texte": "Il connaît les principaux genres littéraires et leurs caractéristiques.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Exploiter des lectures pour enrichir son écrit › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-FR-ECR-07",
+     "theme": "Exploiter des lectures pour enrichir son écrit",
+     "texte": "Il transfère dans ses propres écrits le lexique, les tournures syntaxiques, découverts lors de lectures.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Exploiter des lectures pour enrichir son écrit › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-FR-ECR-08",
+     "theme": "Exploiter des lectures pour enrichir son écrit",
+     "texte": "Il utilise des outils d’analyse des textes.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Exploiter des lectures pour enrichir son écrit › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-FR-ECR-09",
+     "theme": "Exploiter des lectures pour enrichir son écrit",
+     "texte": "Il est capable d’adopter une distance critique sur son texte pour en apprécier la pertinence et les effets.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Exploiter des lectures pour enrichir son écrit › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-FR-ECR-10",
+     "theme": "Passer du recours intuitif à l’argumentation à un usage plus maîtrisé",
+     "texte": "Il connaît les principales fonctions et caractéristiques des discours argumentatifs et distingue dans l’argumentation le fait de persuader ou de convaincre.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Passer du recours intuitif à l’argumentation à un usage plus maîtrisé › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-FR-ECR-11",
+     "theme": "Passer du recours intuitif à l’argumentation à un usage plus maîtrisé",
+     "texte": "Il repère et identifie des procédés destinés à étayer une argumentation (organisation du propos, choix des exemples, modalisation).",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Passer du recours intuitif à l’argumentation à un usage plus maîtrisé › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-FR-ECR-12",
+     "theme": "Passer du recours intuitif à l’argumentation à un usage plus maîtrisé",
+     "texte": "Il structure clairement un texte argumentatif et l’illustre d’exemples précis.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Passer du recours intuitif à l’argumentation à un usage plus maîtrisé › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-FR-ECR-13",
+     "theme": "Passer du recours intuitif à l’argumentation à un usage plus maîtrisé",
+     "texte": "Il donne une cohérence aux paragraphes qu’il rédige, qu’ils soient d’analyse littéraire ou argumentatifs.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Passer du recours intuitif à l’argumentation à un usage plus maîtrisé › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-FR-LANG-01",
+     "theme": "Connaître les différences entre l'oral et l'écrit",
+     "texte": "Il transpose des énoncés oraux à l’écrit et inversement.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Connaître les différences entre l'oral et l'écrit › Ce que sait faire l’élève (p. 6)"
+    },
+    {
+     "id": "3-FR-LANG-02",
+     "theme": "Connaître les différences entre l'oral et l'écrit",
+     "texte": "Il insère dans un texte des paroles rapportées, y compris en utilisant éventuellement le discours indirect libre.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Connaître les différences entre l'oral et l'écrit › Ce que sait faire l’élève (p. 6)"
+    },
+    {
+     "id": "3-FR-LANG-03",
+     "theme": "Connaître les différences entre l'oral et l'écrit",
+     "texte": "Il recourt, dans le cadre de l’oral scolaire, à des éléments lexicaux de niveau soutenu.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Connaître les différences entre l'oral et l'écrit › Ce que sait faire l’élève (p. 6)"
+    },
+    {
+     "id": "3-FR-LANG-04",
+     "theme": "Analyser le fonctionnement de la phrase simple et de la phrase complexe",
+     "texte": "Il élargit ses connaissances des fonctions grammaticales et identifie l’attribut du COD dans une phrase.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Analyser le fonctionnement de la phrase simple et de la phrase complexe › Ce que sait faire l’élève (p. 6)"
+    },
+    {
+     "id": "3-FR-LANG-05",
+     "theme": "Analyser le fonctionnement de la phrase simple et de la phrase complexe",
+     "texte": "Il comprend la fonction grammaticale des propositions subordonnées dans la phrase.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Analyser le fonctionnement de la phrase simple et de la phrase complexe › Ce que sait faire l’élève (p. 6)"
+    },
+    {
+     "id": "3-FR-LANG-06",
+     "theme": "Analyser le fonctionnement de la phrase simple et de la phrase complexe",
+     "texte": "Il comprend le fonctionnement du pronom relatif dans la phrase et sa fonction dans la proposition subordonnée.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Analyser le fonctionnement de la phrase simple et de la phrase complexe › Ce que sait faire l’élève (p. 6)"
+    },
+    {
+     "id": "3-FR-LANG-07",
+     "theme": "Analyser le fonctionnement de la phrase simple et de la phrase complexe",
+     "texte": "Il analyse le rôle syntaxique de tous les signes de ponctuation et utilise ces signes à bon escient.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Analyser le fonctionnement de la phrase simple et de la phrase complexe › Ce que sait faire l’élève (p. 6)"
+    },
+    {
+     "id": "3-FR-LANG-08",
+     "theme": "Consolider l’orthographe lexicale et grammaticale",
+     "texte": "Il maîtrise l’accord dans tout groupe nominal complexe dont le groupe nominal comportant une proposition subordonnée relative.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Consolider l’orthographe lexicale et grammaticale › Ce que sait faire l’élève (p. 6)"
+    },
+    {
+     "id": "3-FR-LANG-09",
+     "theme": "Consolider l’orthographe lexicale et grammaticale",
+     "texte": "Il maîtrise l’accord de l’adjectif et du participe passé en fonction d’apposition.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Consolider l’orthographe lexicale et grammaticale › Ce que sait faire l’élève (p. 6)"
+    },
+    {
+     "id": "3-FR-LANG-10",
+     "theme": "Consolider l’orthographe lexicale et grammaticale",
+     "texte": "Il consolide sa maîtrise de l’accord du participe passé employé avec l’auxiliaire avoir, et l’orthographie correctement quand le COD est un pronom relatif.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Consolider l’orthographe lexicale et grammaticale › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-FR-LANG-11",
+     "theme": "Consolider l’orthographe lexicale et grammaticale",
+     "texte": "Il maîtrise l’accord du verbe dans les cas complexes (pronom collectif ou distributif).",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Consolider l’orthographe lexicale et grammaticale › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-FR-LANG-12",
+     "theme": "Consolider l’orthographe lexicale et grammaticale",
+     "texte": "Il maîtrise la morphologie verbale écrite : il connaît les régularités et décompose un verbe : radical et terminaison (marque de temps et marque de personne).",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Consolider l’orthographe lexicale et grammaticale › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-FR-LANG-13",
+     "theme": "Consolider l’orthographe lexicale et grammaticale",
+     "texte": "Il identifie les principaux temps (présent, futur simple, imparfait, passé simple, passé composé et plus-que-parfait, futur antérieur) et modes indicatif, conditionnel, impératif et subjonctif.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Consolider l’orthographe lexicale et grammaticale › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-FR-LANG-14",
+     "theme": "Consolider l’orthographe lexicale et grammaticale",
+     "texte": "Il forme les temps simples et les temps composés de l’indicatif, le présent et le passé du subjonctif, l’impératif présent à partir de la connaissance des bases verbales.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Consolider l’orthographe lexicale et grammaticale › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-FR-LANG-15",
+     "theme": "Consolider l’orthographe lexicale et grammaticale",
+     "texte": "Il construit le passif et analyse ses effets de sens.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Consolider l’orthographe lexicale et grammaticale › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-FR-LANG-16",
+     "theme": "Consolider l’orthographe lexicale et grammaticale",
+     "texte": "Il accroît sa connaissance des conjugaisons en mémorisant l'imparfait et le plus-que-parfait du subjonctif à toutes les personnes pour : être et avoir ; les verbes des trois groupes ; les verbes irréguliers du 3e groupe : faire, aller, dire, venir, pouvoir, voir, vouloir, prendre ET savoir, falloir, valoir.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Consolider l’orthographe lexicale et grammaticale › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-FR-LANG-17",
+     "theme": "Consolider l’orthographe lexicale et grammaticale",
+     "texte": "À partir d’observations et de comparaisons, il approfondit sa connaissance de la valeur aspectuelle des temps : non accompli/accompli ; borné/non borné.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Consolider l’orthographe lexicale et grammaticale › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-FR-LANG-18",
+     "theme": "Consolider l’orthographe lexicale et grammaticale",
+     "texte": "Il observe l’incidence de la valeur aspectuelle des temps sur leurs emplois (premier plan/arrière-plan).",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Consolider l’orthographe lexicale et grammaticale › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-FR-LANG-19",
+     "theme": "Consolider l’orthographe lexicale et grammaticale",
+     "texte": "Il élargit sa connaissance des principaux emplois du mode subjonctif pour exprimer un souhait, un désir, un commandement, un doute et après certaines conjonctions (à condition que, bien que, pour que, de crainte que…).",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Consolider l’orthographe lexicale et grammaticale › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-FR-LANG-20",
+     "theme": "Consolider l’orthographe lexicale et grammaticale",
+     "texte": "Il mémorise l’orthographe de préfixes et des suffixes moins fréquents et mémorise leur effet éventuel sur le sens du radical.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Consolider l’orthographe lexicale et grammaticale › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-FR-LANG-21",
+     "theme": "Consolider l’orthographe lexicale et grammaticale",
+     "texte": "Il mémorise l’orthographe des étymons les plus productifs",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Consolider l’orthographe lexicale et grammaticale › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-FR-LANG-22",
+     "theme": "Consolider l’orthographe lexicale et grammaticale",
+     "texte": "Il mémorise l’orthographe du lexique appris.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Consolider l’orthographe lexicale et grammaticale › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-FR-LANG-23",
+     "theme": "Enrichir et structurer le lexique",
+     "texte": "Il enrichit son lexique par les lectures, en lien avec les entrées du programme de culture littéraire et artistique de troisième, par l’écriture et les diverses activités conduites dans toutes les disciplines.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Enrichir et structurer le lexique › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-FR-LANG-24",
+     "theme": "Enrichir et structurer le lexique",
+     "texte": "Il enrichit son lexique par l’usage du dictionnaire ou autres outils en version papier ou numérique.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Enrichir et structurer le lexique › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-FR-LANG-25",
+     "theme": "Enrichir et structurer le lexique",
+     "texte": "Il réutilise à bon escient, à l’écrit et à l’oral, le lexique appris.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Enrichir et structurer le lexique › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-FR-LANG-26",
+     "theme": "Enrichir et structurer le lexique",
+     "texte": "Il connaît le sens des affixes les plus fréquents et de certains étymons latins et grecs.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Enrichir et structurer le lexique › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-FR-LANG-27",
+     "theme": "Enrichir et structurer le lexique",
+     "texte": "Il met en réseau des mots (groupements par champ lexical et par champ sémantique) et maîtrise leur classement par degré d'intensité et de généralité.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Enrichir et structurer le lexique › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-FR-LANG-28",
+     "theme": "Enrichir et structurer le lexique",
+     "texte": "Il analyse le sens des mots : nuances et glissements de sens, expressions figées, construction des verbes et variations de sens.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Enrichir et structurer le lexique › Ce que sait faire l’élève (p. 8)"
+    },
+    {
+     "id": "3-FR-LANG-29",
+     "theme": "Construire les notions permettant l’analyse et l’élaboration des textes et des discours",
+     "texte": "Il observe la variation à travers le repérage de différentes manières d’exprimer une même idée ou une idée nouvelles : évolution du sens des mots selon les époques, néologie, emprunts ; variation en fonction du lieu, du contexte, du moyen de communication.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Construire les notions permettant l’analyse et l’élaboration des textes et des discours › Ce que sait faire l’élève (p. 8)"
+    },
+    {
+     "id": "3-FR-LANG-30",
+     "theme": "Construire les notions permettant l’analyse et l’élaboration des textes et des discours",
+     "texte": "Il reconnaît et utilise les paroles rapportées directement, indirectement.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Construire les notions permettant l’analyse et l’élaboration des textes et des discours › Ce que sait faire l’élève (p. 8)"
+    },
+    {
+     "id": "3-FR-LANG-31",
+     "theme": "Construire les notions permettant l’analyse et l’élaboration des textes et des discours",
+     "texte": "Il reconnaît le discours indirect libre.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Construire les notions permettant l’analyse et l’élaboration des textes et des discours › Ce que sait faire l’élève (p. 8)"
+    },
+    {
+     "id": "3-FR-LANG-32",
+     "theme": "Construire les notions permettant l’analyse et l’élaboration des textes et des discours",
+     "texte": "Il repère et interprète des marques de modalisation et les réinvestit dans des situations d’écriture ou d’oral.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Construire les notions permettant l’analyse et l’élaboration des textes et des discours › Ce que sait faire l’élève (p. 8)"
+    },
+    {
+     "id": "3-FR-LANG-33",
+     "theme": "Construire les notions permettant l’analyse et l’élaboration des textes et des discours",
+     "texte": "Il identifie et utilise des éléments linguistiques de cohérence textuelle : il repère des éléments de reprise dans un texte, les indicateurs de temps et de lieu, de relation logique. Il identifie le système des temps (énoncés longs).",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Construire les notions permettant l’analyse et l’élaboration des textes et des discours › Ce que sait faire l’élève (p. 8)"
+    },
+    {
+     "id": "3-FR-LANG-34",
+     "theme": "Construire les notions permettant l’analyse et l’élaboration des textes et des discours",
+     "texte": "Il utilise des marques d’organisation du texte (mise en page, typographie, ponctuation, connecteurs).",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Construire les notions permettant l’analyse et l’élaboration des textes et des discours › Ce que sait faire l’élève (p. 8)"
+    },
+    {
+     "id": "3-FR-LANG-35",
+     "theme": "Construire les notions permettant l’analyse et l’élaboration des textes et des discours",
+     "texte": "Il reconnaît des formes actives/passives et leurs valeurs sémantiques; la valeur sémantique de la phrase impersonnelle.",
+     "source": "EDUSCOL-ATT-3E-FR",
+     "ou": "Attendus de fin d’année de 3e › Construire les notions permettant l’analyse et l’élaboration des textes et des discours › Ce que sait faire l’élève (p. 8)"
+    }
+   ]
+  },
+  {
+   "matiere": "Mathématiques",
+   "statut": "lu",
+   "attendus": [
+    {
+     "id": "3-MATH-NC-01",
+     "theme": "Nombres",
+     "texte": "Il utilise les puissances d’exposants positifs ou négatifs pour simplifier l’écriture des produits.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Nombres › Ce que sait faire l’élève (p. 2)"
+    },
+    {
+     "id": "3-MATH-NC-02",
+     "theme": "Pratiquer le calcul exact ou approché, mental, à la main ou instrumenté",
+     "texte": "Il calcule avec les nombres rationnels, notamment dans le cadre de résolution de problèmes.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Pratiquer le calcul exact ou approché, mental, à la main ou instrumenté › Ce que sait faire l’élève (p. 2)"
+    },
+    {
+     "id": "3-MATH-NC-03",
+     "theme": "Pratiquer le calcul exact ou approché, mental, à la main ou instrumenté",
+     "texte": "Il résout des problèmes mettant en jeu des racines carrées.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Pratiquer le calcul exact ou approché, mental, à la main ou instrumenté › Ce que sait faire l’élève (p. 2)"
+    },
+    {
+     "id": "3-MATH-NC-04",
+     "theme": "Pratiquer le calcul exact ou approché, mental, à la main ou instrumenté",
+     "texte": "Il résout des problèmes avec des puissances, notamment en utilisant la notation scientifique.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Pratiquer le calcul exact ou approché, mental, à la main ou instrumenté › Ce que sait faire l’élève (p. 2)"
+    },
+    {
+     "id": "3-MATH-NC-05",
+     "theme": "Comprendre et utiliser les notions de divisibilité et de nombres premiers",
+     "texte": "Il décompose un nombre entier en produit de facteurs premiers (à la main, à l’aide d’un tableur ou d’un logiciel de programmation).",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Comprendre et utiliser les notions de divisibilité et de nombres premiers › Ce que sait faire l’élève (p. 2)"
+    },
+    {
+     "id": "3-MATH-NC-06",
+     "theme": "Comprendre et utiliser les notions de divisibilité et de nombres premiers",
+     "texte": "Il simplifie une fraction pour la rendre irréductible.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Comprendre et utiliser les notions de divisibilité et de nombres premiers › Ce que sait faire l’élève (p. 2)"
+    },
+    {
+     "id": "3-MATH-NC-07",
+     "theme": "Comprendre et utiliser les notions de divisibilité et de nombres premiers",
+     "texte": "Il modélise et résout des problèmes mettant en jeu la divisibilité (engrenages, conjonction de phénomènes…).",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Comprendre et utiliser les notions de divisibilité et de nombres premiers › Ce que sait faire l’élève (p. 2)"
+    },
+    {
+     "id": "3-MATH-NC-08",
+     "theme": "Utiliser le calcul littéral",
+     "texte": "Il détermine l’opposé d’une expression littérale.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Utiliser le calcul littéral › Ce que sait faire l’élève (p. 3)"
+    },
+    {
+     "id": "3-MATH-NC-09",
+     "theme": "Utiliser le calcul littéral",
+     "texte": "Il développe (par simple et double distributivités), factorise, réduit des expressions algébriques simples. 2 2",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Utiliser le calcul littéral › Ce que sait faire l’élève (p. 3)"
+    },
+    {
+     "id": "3-MATH-NC-10",
+     "theme": "Utiliser le calcul littéral",
+     "texte": "Il factorise une expression du type a² - b² et développe des expression du type (a + b)(a - b).",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Utiliser le calcul littéral › Ce que sait faire l’élève (p. 3)",
+     "note": "Exposants « ² » composés en exposant dans le document ; transcrits ici en ligne."
+    },
+    {
+     "id": "3-MATH-NC-11",
+     "theme": "Utiliser le calcul littéral",
+     "texte": "Il résout algébriquement différents types d’équations : - équation du premier degré ; - équation s’y ramenant (équations produits) ; - équations de la forme x² = a sur des exemples simples.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Utiliser le calcul littéral › Ce que sait faire l’élève (p. 3)",
+     "note": "Exposant « ² » composé en exposant dans le document ; transcrit ici en ligne."
+    },
+    {
+     "id": "3-MATH-NC-12",
+     "theme": "Utiliser le calcul littéral",
+     "texte": "Il résout des problèmes s’y ramenant, qui peuvent être internes aux mathématiques ou en lien avec d’autres disciplines.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Utiliser le calcul littéral › Ce que sait faire l’élève (p. 3)"
+    },
+    {
+     "id": "3-MATH-OGD-01",
+     "theme": "Interpréter, représenter et traiter des données",
+     "texte": "Il lit, interprète et représente des données sous forme d’histogrammes pour des classes de même amplitude.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Interpréter, représenter et traiter des données › Ce que sait faire l’élève (p. 4)"
+    },
+    {
+     "id": "3-MATH-OGD-02",
+     "theme": "Interpréter, représenter et traiter des données",
+     "texte": "Il calcule et interprète l’étendue d’une série présentée sous forme de données brutes, d’un tableau, d’un diagramme en bâtons, d’un diagramme circulaire ou d’un histogramme.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Interpréter, représenter et traiter des données › Ce que sait faire l’élève (p. 4)"
+    },
+    {
+     "id": "3-MATH-OGD-03",
+     "theme": "Interpréter, représenter et traiter des données",
+     "texte": "Il calcule des effectifs et des fréquences.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Interpréter, représenter et traiter des données › Ce que sait faire l’élève (p. 4)"
+    },
+    {
+     "id": "3-MATH-OGD-04",
+     "theme": "Comprendre et utiliser des notions élémentaires de probabilités",
+     "texte": "À partir de dénombrements, il calcule des probabilités pour des expériences aléatoires simples à une ou deux épreuves.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Comprendre et utiliser des notions élémentaires de probabilités › Ce que sait faire l’élève (p. 4)"
+    },
+    {
+     "id": "3-MATH-OGD-05",
+     "theme": "Comprendre et utiliser des notions élémentaires de probabilités",
+     "texte": "Il fait le lien entre stabilisation des fréquences et probabilités.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Comprendre et utiliser des notions élémentaires de probabilités › Ce que sait faire l’élève (p. 4)"
+    },
+    {
+     "id": "3-MATH-FCT-01",
+     "theme": "Résoudre des problèmes de proportionnalité",
+     "texte": "Il modélise une situation de proportionnalité à l’aide d’une fonction linéaire.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Résoudre des problèmes de proportionnalité › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-MATH-FCT-02",
+     "theme": "Résoudre des problèmes de proportionnalité",
+     "texte": "Il utilise le lien entre pourcentage d’évolution et coefficient multiplicateur.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Résoudre des problèmes de proportionnalité › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-MATH-FCT-03",
+     "theme": "Résoudre des problèmes de proportionnalité",
+     "texte": "Il résout des problèmes en utilisant la proportionnalité dans le cadre de la géométrie.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Résoudre des problèmes de proportionnalité › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-MATH-FCT-04",
+     "theme": "Comprendre et utiliser la notion de fonction",
+     "texte": "Il utilise les notations et le vocabulaire fonctionnels.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Comprendre et utiliser la notion de fonction › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-MATH-FCT-05",
+     "theme": "Comprendre et utiliser la notion de fonction",
+     "texte": "Il passe d’un mode de représentation d’une fonction à un autre.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Comprendre et utiliser la notion de fonction › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-MATH-FCT-06",
+     "theme": "Comprendre et utiliser la notion de fonction",
+     "texte": "Il détermine, à partir de tous les modes de représentation, l’image d’un nombre.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Comprendre et utiliser la notion de fonction › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-MATH-FCT-07",
+     "theme": "Comprendre et utiliser la notion de fonction",
+     "texte": "Il détermine un antécédent à partir d‘une représentation graphique ou d’un tableau de valeurs d’une fonction.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Comprendre et utiliser la notion de fonction › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-MATH-FCT-08",
+     "theme": "Comprendre et utiliser la notion de fonction",
+     "texte": "Il détermine de manière algébrique l’antécédent par une fonction, dans des cas se ramenant à la résolution d’une équation du premier degré.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Comprendre et utiliser la notion de fonction › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-MATH-FCT-09",
+     "theme": "Comprendre et utiliser la notion de fonction",
+     "texte": "Il représente graphiquement une fonction linéaire, une fonction affine.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Comprendre et utiliser la notion de fonction › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-MATH-FCT-10",
+     "theme": "Comprendre et utiliser la notion de fonction",
+     "texte": "Il interprète les paramètres d’une fonction affine suivant l’allure de sa courbe représentative.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Comprendre et utiliser la notion de fonction › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-MATH-FCT-11",
+     "theme": "Comprendre et utiliser la notion de fonction",
+     "texte": "Il modélise un phénomène continu par une fonction.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Comprendre et utiliser la notion de fonction › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-MATH-FCT-12",
+     "theme": "Comprendre et utiliser la notion de fonction",
+     "texte": "Il modélise une situation de proportionnalité à l’aide d’une fonction linéaire.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Comprendre et utiliser la notion de fonction › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-MATH-FCT-13",
+     "theme": "Comprendre et utiliser la notion de fonction",
+     "texte": "Il résout des problèmes modélisés par des fonctions en utilisant un ou plusieurs modes de représentation.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Comprendre et utiliser la notion de fonction › Ce que sait faire l’élève (p. 5)"
+    },
+    {
+     "id": "3-MATH-GM-01",
+     "theme": "Calculer avec des grandeurs mesurables ; exprimer les résultats dans les unités adaptées",
+     "texte": "Il calcule le volume d’une boule.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Calculer avec des grandeurs mesurables ; exprimer les résultats dans les unités adaptées › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-MATH-GM-02",
+     "theme": "Calculer avec des grandeurs mesurables ; exprimer les résultats dans les unités adaptées",
+     "texte": "Il calcule les volumes d’assemblages de solides étudiés au cours du cycle.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Calculer avec des grandeurs mesurables ; exprimer les résultats dans les unités adaptées › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-MATH-GM-03",
+     "theme": "Calculer avec des grandeurs mesurables ; exprimer les résultats dans les unités adaptées",
+     "texte": "Il mène des calculs sur des grandeurs mesurables, notamment des grandeurs composées, et exprime les résultats dans les unités adaptées.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Calculer avec des grandeurs mesurables ; exprimer les résultats dans les unités adaptées › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-MATH-GM-04",
+     "theme": "Calculer avec des grandeurs mesurables ; exprimer les résultats dans les unités adaptées",
+     "texte": "Il résout des problèmes utilisant les conversions d’unités sur des grandeurs composées.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Calculer avec des grandeurs mesurables ; exprimer les résultats dans les unités adaptées › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-MATH-GM-05",
+     "theme": "Calculer avec des grandeurs mesurables ; exprimer les résultats dans les unités adaptées",
+     "texte": "Il vérifie la cohérence des résultats du point de vue des unités pour les calculs de grandeurs simples ou composées.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Calculer avec des grandeurs mesurables ; exprimer les résultats dans les unités adaptées › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-MATH-EG-01",
+     "theme": "Comprendre l’effet de quelques transformations sur les figures géométriques",
+     "texte": "Il calcule des grandeurs géométriques (longueurs, aires et volumes) en utilisant les transformations (symétries, rotations, translations, homothétie).",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Comprendre l’effet de quelques transformations sur les figures géométriques › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-MATH-EG-02",
+     "theme": "Comprendre l’effet de quelques transformations sur les figures géométriques",
+     "texte": "Il résout des problèmes en utilisant la proportionnalité en géométrie dans le cadre de certaines configurations ou transformations (agrandissement, réduction, triangles semblables, homothéties).",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Comprendre l’effet de quelques transformations sur les figures géométriques › Ce que sait faire l’élève (p. 7)"
+    },
+    {
+     "id": "3-MATH-EG-03",
+     "theme": "Représenter l’espace",
+     "texte": "Il se repère sur une sphère (latitude, longitude).",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Représenter l’espace › Ce que sait faire l’élève (p. 8)"
+    },
+    {
+     "id": "3-MATH-EG-04",
+     "theme": "Représenter l’espace",
+     "texte": "Il construit et met en relation différentes représentations des solides étudiés au cours du cycle (représentations en perspective cavalière, vues de face, de dessus, en coupe, patrons) et leurs sections planes.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Représenter l’espace › Ce que sait faire l’élève (p. 8)"
+    },
+    {
+     "id": "3-MATH-EG-05",
+     "theme": "Utiliser les notions de géométrie plane pour démontrer",
+     "texte": "À partir des connaissances suivantes : - le théorème de Thalès et sa réciproque dans la configuration papillon ; - les triangles semblables : une définition et une propriété caractéristique ; - les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente, il transforme une figure par rotation et par homothétie et il comprend l’effet d’une rotation et d’une homothétie.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Utiliser les notions de géométrie plane pour démontrer › Ce que sait faire l’élève (p. 8)"
+    },
+    {
+     "id": "3-MATH-EG-06",
+     "theme": "Utiliser les notions de géométrie plane pour démontrer",
+     "texte": "Il identifie des rotations et des homothéties dans des frises, des pavages et des rosaces.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Utiliser les notions de géométrie plane pour démontrer › Ce que sait faire l’élève (p. 8)"
+    },
+    {
+     "id": "3-MATH-EG-07",
+     "theme": "Utiliser les notions de géométrie plane pour démontrer",
+     "texte": "Il mobilise les connaissances des figures, des configurations, de la rotation et de l’homothétie pour déterminer des grandeurs géométriques.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Utiliser les notions de géométrie plane pour démontrer › Ce que sait faire l’élève (p. 8)"
+    },
+    {
+     "id": "3-MATH-EG-08",
+     "theme": "Utiliser les notions de géométrie plane pour démontrer",
+     "texte": "Il mène des raisonnements en utilisant des propriétés des figures, des configurations, de la rotation et de l’homothétie.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Utiliser les notions de géométrie plane pour démontrer › Ce que sait faire l’élève (p. 8)"
+    },
+    {
+     "id": "3-MATH-ALGO-01",
+     "theme": "Écrire, mettre au point, exécuter un programme",
+     "texte": "Il réalise des activités d’algorithmique débranchée.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Écrire, mettre au point, exécuter un programme › Ce que sait faire l’élève › Niveau 1 (p. 10)"
+    },
+    {
+     "id": "3-MATH-ALGO-02",
+     "theme": "Écrire, mettre au point, exécuter un programme",
+     "texte": "Il met en ordre et/ou complète des blocs fournis par le professeur pour construire un programme simple sur un logiciel de programmation.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Écrire, mettre au point, exécuter un programme › Ce que sait faire l’élève › Niveau 1 (p. 10)"
+    },
+    {
+     "id": "3-MATH-ALGO-03",
+     "theme": "Écrire, mettre au point, exécuter un programme",
+     "texte": "Il écrit un script de déplacement ou de construction géométrique utilisant des instructions conditionnelles et/ou la boucle « Répéter … fois ».",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Écrire, mettre au point, exécuter un programme › Ce que sait faire l’élève › Niveau 1 (p. 10)"
+    },
+    {
+     "id": "3-MATH-ALGO-04",
+     "theme": "Écrire, mettre au point, exécuter un programme",
+     "texte": "Il gère le déclenchement d'un script en réponse à un événement.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Écrire, mettre au point, exécuter un programme › Ce que sait faire l’élève › Niveau 2 (p. 10)"
+    },
+    {
+     "id": "3-MATH-ALGO-05",
+     "theme": "Écrire, mettre au point, exécuter un programme",
+     "texte": "Il écrit une séquence d’instructions (condition « si … alors » et boucle « répéter … fois »).",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Écrire, mettre au point, exécuter un programme › Ce que sait faire l’élève › Niveau 2 (p. 10)"
+    },
+    {
+     "id": "3-MATH-ALGO-06",
+     "theme": "Écrire, mettre au point, exécuter un programme",
+     "texte": "Il intègre une variable dans un programme de déplacement, de construction géométrique ou de calcul.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Écrire, mettre au point, exécuter un programme › Ce que sait faire l’élève › Niveau 2 (p. 10)"
+    },
+    {
+     "id": "3-MATH-ALGO-07",
+     "theme": "Écrire, mettre au point, exécuter un programme",
+     "texte": "Il décompose un problème en sous-problèmes et traduit un sous-problème en créant un « bloc-personnalisé ».",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Écrire, mettre au point, exécuter un programme › Ce que sait faire l’élève › Niveau 3 (p. 10)"
+    },
+    {
+     "id": "3-MATH-ALGO-08",
+     "theme": "Écrire, mettre au point, exécuter un programme",
+     "texte": "Il construit une figure en créant un motif et en le reproduisant à l’aide d’une boucle.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Écrire, mettre au point, exécuter un programme › Ce que sait faire l’élève › Niveau 3 (p. 10)"
+    },
+    {
+     "id": "3-MATH-ALGO-09",
+     "theme": "Écrire, mettre au point, exécuter un programme",
+     "texte": "Il utilise simultanément les boucles « Répéter … fois » et « Répéter jusqu’à … » ainsi que les instructions conditionnelles pour réaliser des figures, des programmes de calculs, des déplacements, des simulations d’expérience aléatoire.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Écrire, mettre au point, exécuter un programme › Ce que sait faire l’élève › Niveau 3 (p. 10)"
+    },
+    {
+     "id": "3-MATH-ALGO-10",
+     "theme": "Écrire, mettre au point, exécuter un programme",
+     "texte": "Il écrit plusieurs scripts fonctionnant en parallèle pour gérer des interactions et créer des jeux.",
+     "source": "EDUSCOL-ATT-3E-MATH",
+     "ou": "Attendus de fin d’année de 3e › Écrire, mettre au point, exécuter un programme › Ce que sait faire l’élève › Niveau 3 (p. 10)"
+    }
+   ]
+  },
+  {
+   "matiere": "Histoire-Géographie",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "Physique-Chimie",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "SVT",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "Technologie",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "Anglais (LV1)",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "Espagnol (LV2)",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "Allemand (LV2)",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  }
+ ]
+}

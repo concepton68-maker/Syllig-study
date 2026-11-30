@@ -1,0 +1,1431 @@
+{
+ "niveau": "cinquieme",
+ "annee_scolaire": "2026-2027",
+ "note": "Versions en vigueur en 2026-2027 : mathématiques et français = nouveaux programmes du cycle 4 (BOEN n°10 du 5 mars 2026), applicables en cinquième à la rentrée 2026-2027 (article 3 de l’arrêté du 18-2-2026, lu dans le BO), écrits classe par classe.",
+ "sources": [
+  {
+   "id": "BO10-2026-C4-MATH",
+   "titre": "Annexe 2 – Programme de mathématiques pour le cycle 4",
+   "reference": "BOEN n°10 du 5 mars 2026, arrêté du 18-2-2026 (NOR MENE2602912A), article 3 : applicable en classe de cinquième à la rentrée 2026-2027",
+   "url": "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf",
+   "page_bo": "https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A",
+   "lu_le": "2026-11-30"
+  },
+  {
+   "id": "BO10-2026-C4-FR",
+   "titre": "Annexe 1 – Programme de français pour le cycle 4",
+   "reference": "BOEN n°10 du 5 mars 2026, arrêté du 18-2-2026 (NOR MENE2602912A), article 3 : applicable en classe de cinquième à la rentrée 2026-2027",
+   "url": "https://www.education.gouv.fr/sites/default/files/document/Annexe%201%20%E2%80%93%20Programme%20de%20fran%C3%A7ais%20pour%20le%20cycle%204-480713.pdf",
+   "page_bo": "https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A",
+   "lu_le": "2026-11-30"
+  },
+  {
+   "id": "BO10-2026",
+   "titre": "Bulletin officiel n°10 du 5 mars 2026 (numéro complet, PDF) — arrêté du 18-2-2026 fixant les programmes de français et de mathématiques du cycle 4",
+   "reference": "BOEN n°10 du 5 mars 2026 (NOR MENE2602912A)",
+   "url": "https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2010%20du%205%20mars%202026-480719.pdf",
+   "lu_le": "2026-11-30",
+   "usage": "Article 3 lu : « Les dispositions du présent arrêté entrent en application à la rentrée de l’année scolaire 2026-2027 en tant qu’elles s’appliquent à la classe de cinquième, à la rentrée de l’année scolaire 2027-2028 en tant qu’elles s’appliquent à la classe de quatrième et à la rentrée de l’année scolaire 2028-2029 en tant qu’elles s’appliquent à la classe de troisième. »"
+  }
+ ],
+ "matieres": [
+  {
+   "matiere": "Français",
+   "statut": "lu",
+   "attendus": [
+    {
+     "id": "5-FR-LEC-01",
+     "theme": "Lecture",
+     "texte": "Rédiger un texte personnel pour rendre compte de sa réception et s’approprier sa lecture.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre, interpréter, apprécier › Objectifs d’apprentissage (p. 3)"
+    },
+    {
+     "id": "5-FR-LEC-02",
+     "theme": "Lecture",
+     "texte": "Travailler la lecture silencieuse et développer les différentes stratégies de compréhension.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre, interpréter, apprécier › Objectifs d’apprentissage (p. 3)"
+    },
+    {
+     "id": "5-FR-LEC-03",
+     "theme": "Lecture",
+     "texte": "Poursuivre son apprentissage de lecteur autonome, contrôler sa compréhension.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre, interpréter, apprécier › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-04",
+     "theme": "Lecture",
+     "texte": "Formuler un jugement fondé sur des émotions, sur des critères esthétiques, sur des idées et des valeurs.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre, interpréter, apprécier › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-05",
+     "theme": "Lecture",
+     "texte": "Justifier son point de vue de lecteur.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre, interpréter, apprécier › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-06",
+     "theme": "Lecture",
+     "texte": "Apprendre à recourir à quelques outils d’analyse pertinents pour lire les textes rencontrés.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre, interpréter, apprécier › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-07",
+     "theme": "Lecture",
+     "texte": "Lire un texte d’une vingtaine de lignes avec aisance devant un auditoire.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Lire à voix haute, seul ou à plusieurs › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-08",
+     "theme": "Lecture",
+     "texte": "Lire un texte de manière expressive en utilisant les ressources de la voix, du rythme, du regard et éventuellement de la gestuelle.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Lire à voix haute, seul ou à plusieurs › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-09",
+     "theme": "Lecture",
+     "texte": "Réciter un court texte en vers ou en prose.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Lire à voix haute, seul ou à plusieurs › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-10",
+     "theme": "Lecture",
+     "texte": "Repérer des éléments à améliorer dans sa lecture oralisée ou celle des autres.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Lire à voix haute, seul ou à plusieurs › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-11",
+     "theme": "Lecture",
+     "texte": "Rendre compte de sa lecture personnelle d’une œuvre.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Appréhender une œuvre dans des contextes artistiques variés › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-12",
+     "theme": "Lecture",
+     "texte": "Comprendre et interpréter le parcours d’un ou de plusieurs personnages afin d’appréhender les enjeux de l’œuvre et la situer dans son contexte.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Appréhender une œuvre dans des contextes artistiques variés › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-13",
+     "theme": "Lecture",
+     "texte": "Comparer les langages différents d’une œuvre littéraire et d’une œuvre artistique.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Appréhender une œuvre dans des contextes artistiques variés › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-14",
+     "theme": "Lecture",
+     "texte": "Tirer parti des informations sur le contexte de production d’une œuvre pour la comprendre et l’interpréter.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Appréhender une œuvre dans des contextes artistiques variés › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-15",
+     "theme": "Lecture",
+     "texte": "S’approprier les mots importants de l’univers de l’œuvre étudiée.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Acquérir, structurer et mobiliser des connaissances littéraires et culturelles › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-16",
+     "theme": "Lecture",
+     "texte": "Mémoriser pour une œuvre intégrale étudiée un passage choisi d’une dizaine de lignes ou vers.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Acquérir, structurer et mobiliser des connaissances littéraires et culturelles › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-17",
+     "theme": "Lecture",
+     "texte": "Se constituer des repères dans l’histoire littéraire.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Acquérir, structurer et mobiliser des connaissances littéraires et culturelles › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-18",
+     "theme": "Lecture",
+     "texte": "Mettre en relation les textes nouveaux avec ceux de lus ou étudiés précédemment.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Acquérir, structurer et mobiliser des connaissances littéraires et culturelles › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-ECR-01",
+     "theme": "Écriture",
+     "texte": "Utiliser différents supports pour écrire, apprendre et mémoriser.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écrire pour réfléchir, apprendre et mémoriser › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-FR-ECR-02",
+     "theme": "Écriture",
+     "texte": "Repérer l’idée principale d’un message écrit ou oral.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écrire pour réfléchir, apprendre et mémoriser › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-FR-ECR-03",
+     "theme": "Écriture",
+     "texte": "Produire des écrits de travail : listes, synthèses, brouillons d’oral, etc.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écrire pour réfléchir, apprendre et mémoriser › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-FR-ECR-04",
+     "theme": "Écriture",
+     "texte": "Planifier un écrit en étant accompagné dans sa démarche.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écrire des textes d’invention et de réflexion pour soi et pour autrui › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-FR-ECR-05",
+     "theme": "Écriture",
+     "texte": "S’initier à une pratique artistique et créative de l’écriture, seul ou avec ses pairs.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écrire des textes d’invention et de réflexion pour soi et pour autrui › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-FR-ECR-06",
+     "theme": "Écriture",
+     "texte": "Écrire des textes narratifs et descriptifs.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écrire des textes d’invention et de réflexion pour soi et pour autrui › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "5-FR-ECR-07",
+     "theme": "Écriture",
+     "texte": "Écrire un texte à visée argumentative à partir de consignes simples et explicitées.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écrire des textes d’invention et de réflexion pour soi et pour autrui › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "5-FR-ECR-08",
+     "theme": "Écriture",
+     "texte": "Savoir utiliser le brouillon comme un écrit pour retravailler son texte.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Évaluer son écrit et savoir le faire évoluer › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "5-FR-ECR-09",
+     "theme": "Écriture",
+     "texte": "Réviser un écrit en suivant les consignes des professeurs.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Évaluer son écrit et savoir le faire évoluer › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "5-FR-ECR-10",
+     "theme": "Écriture",
+     "texte": "Faire évoluer un écrit en fonction de nouvelles consignes.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Évaluer son écrit et savoir le faire évoluer › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "5-FR-ORAL-01",
+     "theme": "Oral",
+     "texte": "Pratiquer un oral adapté à la situation de communication.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Prendre la parole, communiquer et interagir › Objectifs d’apprentissage (p. 11)"
+    },
+    {
+     "id": "5-FR-ORAL-02",
+     "theme": "Oral",
+     "texte": "Prendre la parole seul et s’exprimer de façon fluide.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Prendre la parole, communiquer et interagir › Objectifs d’apprentissage (p. 11)"
+    },
+    {
+     "id": "5-FR-ORAL-03",
+     "theme": "Oral",
+     "texte": "Entrer dans un dialogue.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Prendre la parole, communiquer et interagir › Objectifs d’apprentissage (p. 11)"
+    },
+    {
+     "id": "5-FR-ORAL-04",
+     "theme": "Oral",
+     "texte": "Intervenir dans un débat en respectant les règles d’un échange argumentatif.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Prendre la parole, communiquer et interagir › Objectifs d’apprentissage (p. 11)"
+    },
+    {
+     "id": "5-FR-ORAL-05",
+     "theme": "Oral",
+     "texte": "Écouter une production orale et en mémoriser les principaux éléments.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écouter, comprendre et interpréter › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-FR-ORAL-06",
+     "theme": "Oral",
+     "texte": "Comprendre les visées d’une production orale spécifique.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écouter, comprendre et interpréter › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-FR-ORAL-07",
+     "theme": "Oral",
+     "texte": "Lire et réciter avec fluidité.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Dire, lire, jouer un texte › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-FR-ORAL-08",
+     "theme": "Oral",
+     "texte": "Utiliser les ressources de la voix et du corps pour faire vivre un texte.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Dire, lire, jouer un texte › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-FR-ORAL-09",
+     "theme": "Oral",
+     "texte": "S’exercer à la pratique théâtrale.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Dire, lire, jouer un texte › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-FR-VOC-01",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Savoir déduire, vérifier ou rechercher le sens d’un mot.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Enrichir son vocabulaire › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-FR-VOC-02",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Mobiliser le vocabulaire nouveau pour améliorer ses productions écrites et orales.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Enrichir son vocabulaire › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-FR-VOC-03",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Organiser les savoirs lexicaux (collections, familles de mots, portfolios, etc.).",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Enrichir son vocabulaire › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-FR-VOC-04",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Maitriser l’usage du dictionnaire de langue en version papier et numérique.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Enrichir son vocabulaire › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-FR-VOC-05",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Reconnaitre et savoir nommer les relations de sens entre les mots.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Identifier les types de relations entre les mots › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-FR-VOC-06",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Reconnaitre et savoir nommer les relations de forme (morphologie) entre les mots.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Identifier les types de relations entre les mots › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-FR-VOC-07",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "S’appuyer sur la composition d’un mot (préfixe, radical, suffixe) pour en déduire le sens.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Identifier les types de relations entre les mots › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-FR-VOC-08",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Utiliser les mots en exploitant les variations de sens.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Réemployer son lexique et jouer avec les mots › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-VOC-09",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Distinguer les registres de langue et les utiliser en s’ajustant au contexte, à l’écrit comme à l’oral.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Réemployer son lexique et jouer avec les mots › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-VOC-10",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Comprendre le fonctionnement du néologisme (de forme et de sens).",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Réemployer son lexique et jouer avec les mots › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-VOC-11",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Jouer avec les mots comme matériau sonore.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Réemployer son lexique et jouer avec les mots › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-VOC-12",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Consolider la connaissance de la formation des mots, repérer les analogies, les régularités entre eux.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre la formation des mots › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-VOC-13",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Connaitre le sens des préfixes et suffixes les plus fréquents.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre la formation des mots › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-VOC-14",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Appréhender la dimension historique des mots (étymologie) en maitrisant quelques éléments latins, grecs ou empruntés aux langues étrangères.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre la formation des mots › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-VOC-15",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Comprendre le principe de la dérivation des mots et son incidence sur l’orthographe.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre la formation des mots › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-VOC-16",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Mémoriser l’orthographe du vocabulaire rencontré.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écrire avec justesse (orthographe) › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-VOC-17",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Utiliser sa connaissance de l’étymologie pour orthographier des mots ayant le même radical.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écrire avec justesse (orthographe) › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-VOC-18",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Construire des réflexes d’écriture en s’appuyant sur les régularités orthographiques.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écrire avec justesse (orthographe) › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-GRAM-01",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier et réinvestir le rôle des différents signes de ponctuation en lien avec les constituants de la phrase.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre ce qu’est une phrase pour mieux lire et mieux écrire › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-FR-GRAM-02",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier trois types de phrases et analyser leurs effets dans un texte.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre ce qu’est une phrase pour mieux lire et mieux écrire › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-FR-GRAM-03",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Reconnaitre trois formes de phrases et leurs caractéristiques (exclamative et négative).",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre ce qu’est une phrase pour mieux lire et mieux écrire › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-FR-GRAM-04",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Comprendre et expliciter la différence entre phrase simple, phrase complexe, phrase non verbale.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre ce qu’est une phrase pour mieux lire et mieux écrire › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-FR-GRAM-05",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Comprendre, identifier et employer les relations entre les propositions.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre ce qu’est une phrase pour mieux lire et mieux écrire › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-FR-GRAM-06",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Comprendre les effets de sens produits par les relations de juxtaposition et coordination.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre ce qu’est une phrase pour mieux lire et mieux écrire › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-FR-GRAM-07",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Organiser la progression d’un texte et assurer sa cohérence par l’enchainement des phrases.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre ce qu’est une phrase pour mieux lire et mieux écrire › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-FR-GRAM-08",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Analyser les constituants du groupe sujet, du groupe verbal et du groupe circonstanciel.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Connaitre les différents constituants d’une phrase › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-FR-GRAM-09",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier le sujet, les compléments d’objet direct et indirect, l’attribut du sujet, les compléments circonstanciels de lieu, de cause, de temps et de manière, en utilisant des manipulations syntaxiques et en verbalisant son raisonnement pour s’assurer de sa compréhension.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Connaitre les différents constituants d’une phrase › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-FR-GRAM-10",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Comprendre la structure du groupe nominal minimal et du groupe nominal étendu ; les identifier dans une phrase ou un court passage.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Connaitre les différents constituants d’une phrase › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-11",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier les prépositions, les adverbes et les mots subordonnants.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Connaitre les différents constituants d’une phrase › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-12",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Distinguer les déterminants et les pronoms.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Connaitre les différents constituants d’une phrase › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-13",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier les pronoms personnels, démonstratifs et indéfinis, sans chercher l’exhaustivité.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Connaitre les différents constituants d’une phrase › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-14",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier les mots coordonnants et comprendre leurs rôles syntaxique et sémantique dans la phrase.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Connaitre les différents constituants d’une phrase › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-15",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Découvrir et comprendre les différences entre grammaire de l’écrit et grammaire de l’oral (registre de langue, syntaxe, langue écrite ou parlée plus ou moins normée, contexte d’énonciation).",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Connaitre les différents constituants d’une phrase › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-16",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier des paroles rapportées aux discours direct et indirect.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Analyser et employer des paroles rapportées › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-17",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Insérer des paroles au discours direct dans un texte.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Analyser et employer des paroles rapportées › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-18",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Découvrir, comprendre et mémoriser les éléments qui constituent une forme verbale : radical verbal et terminaison (marques de temps et de personne).",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Maitriser la composition des formes verbales pour identifier un temps et le conjuguer › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-19",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Comprendre la morphologie des temps simples (présent, futur simple, imparfait, passé simple de l’indicatif, conditionnel et présent de l’impératif) et des temps composés (passé composé et plus-que-parfait de l’indicatif).",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Maitriser la composition des formes verbales pour identifier un temps et le conjuguer › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-20",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Conjuguer un verbe par imitation, au passé antérieur et au futur antérieur de l’indicatif.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Maitriser la composition des formes verbales pour identifier un temps et le conjuguer › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-21",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Consolider la conjugaison des verbes réguliers et des principaux verbes irréguliers en fonction de la variation de leur radical.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Maitriser la composition des formes verbales pour identifier un temps et le conjuguer › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-22",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Approfondir sa maitrise des valeurs temporelles et aspectuelles des temps simples et composés.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Maitriser l’emploi des temps et des modes › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-23",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Approfondir sa maitrise des modes indicatif et impératif.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Maitriser l’emploi des temps et des modes › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-24",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Maitriser les chaines d’accord du groupe nominal en développant son raisonnement.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Savoir accorder les mots dans la phrase et expliquer ses choix › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-25",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Maitriser les chaines d’accord de l’attribut du sujet en développant son raisonnement.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Savoir accorder les mots dans la phrase et expliquer ses choix › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-26",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Maitriser les cas complexes de l’accord sujet-verbe (sujet séparé du verbe par un complément, sujet comportant plusieurs noms).",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Savoir accorder les mots dans la phrase et expliquer ses choix › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-27",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Justifier à l'oral ou à l'écrit l'accord du participe passé employé avec l'auxiliaire être et avec l'auxiliaire avoir (COD antéposé dont pronom personnel COD, à distinguer du COI). Identifier les verbes attributifs en repérant l’emploi occasionnellement attributif de certains verbes.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Savoir accorder les mots dans la phrase et expliquer ses choix › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-28",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier et comprendre les caractéristiques spécifiques de l’attribut du sujet.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Savoir accorder les mots dans la phrase et expliquer ses choix › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-CLA-01",
+     "theme": "Culture littéraire et artistique",
+     "texte": "Perspective annuelle – Éprouver, expérimenter : la découverte de soi, d’autrui et du monde",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Culture littéraire et artistique › Cinquième : intitulé de la perspective annuelle ou d’une entrée du programme (sommaire et section correspondante)"
+    },
+    {
+     "id": "5-FR-CLA-02",
+     "theme": "Culture littéraire et artistique",
+     "texte": "Devenir héroïne/héros : destins romanesques (récit, fiction)",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Culture littéraire et artistique › Cinquième : intitulé de la perspective annuelle ou d’une entrée du programme (sommaire et section correspondante)"
+    },
+    {
+     "id": "5-FR-CLA-03",
+     "theme": "Culture littéraire et artistique",
+     "texte": "Voyager en poésie : « Du monde entier au cœur du monde » (poésie)",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Culture littéraire et artistique › Cinquième : intitulé de la perspective annuelle ou d’une entrée du programme (sommaire et section correspondante)"
+    },
+    {
+     "id": "5-FR-CLA-04",
+     "theme": "Culture littéraire et artistique",
+     "texte": "Expérimenter et jouer au théâtre : la société sens dessus dessous (théâtre)",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Culture littéraire et artistique › Cinquième : intitulé de la perspective annuelle ou d’une entrée du programme (sommaire et section correspondante)"
+    },
+    {
+     "id": "5-FR-CLA-05",
+     "theme": "Culture littéraire et artistique",
+     "texte": "Imaginer, sentir, raisonner : des histoires pour plaire et instruire (récit, fiction)",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Culture littéraire et artistique › Cinquième : intitulé de la perspective annuelle ou d’une entrée du programme (sommaire et section correspondante)"
+    }
+   ]
+  },
+  {
+   "matiere": "Mathématiques",
+   "statut": "lu",
+   "attendus": [
+    {
+     "id": "5-MATH-NC-01",
+     "theme": "Nombres et calculs",
+     "texte": "Additionner, soustraire, multiplier et diviser pour résoudre des problèmes et contrôler la vraisemblance de son résultat.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-02",
+     "theme": "Nombres et calculs",
+     "texte": "Connaitre le sens et les situations d’emploi de ces opérations.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-03",
+     "theme": "Nombres et calculs",
+     "texte": "Diviser par un nombre décimal.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-04",
+     "theme": "Nombres et calculs",
+     "texte": "Enchainer des opérations.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-05",
+     "theme": "Nombres et calculs",
+     "texte": "Traduire un problème, une succession donnée d’opérations, un programme de calcul, en une seule expression, en faisant appel ou non à des parenthèses.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-06",
+     "theme": "Nombres et calculs",
+     "texte": "Nommer un calcul, distinguer sommes et produits, termes et facteurs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-07",
+     "theme": "Nombres et calculs",
+     "texte": "Connaitre et utiliser les priorités opératoires.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-08",
+     "theme": "Nombres et calculs",
+     "texte": "Connaitre et utiliser la distributivité simple sur des exemples numériques.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-09",
+     "theme": "Nombres et calculs",
+     "texte": "Utiliser les notions de multiples et diviseurs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-10",
+     "theme": "Nombres et calculs",
+     "texte": "Connaitre les critères de divisibilité par 3 et par 9.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-11",
+     "theme": "Nombres et calculs",
+     "texte": "Mobiliser un algorithme dans le cadre du calcul numérique.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-12",
+     "theme": "Nombres et calculs",
+     "texte": "Définir les nombres relatifs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-13",
+     "theme": "Nombres et calculs",
+     "texte": "Définir l’opposé et la valeur absolue d’un nombre.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-14",
+     "theme": "Nombres et calculs",
+     "texte": "Définir la notion de nombre positif, strictement positif, négatif, strictement négatif.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-15",
+     "theme": "Nombres et calculs",
+     "texte": "Utiliser les nombres relatifs pour représenter des grandeurs observables qui peuvent prendre des valeurs inférieures à zéro (température, temps, altitude, etc.), en particulier dans le cadre de la résolution de problèmes.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-16",
+     "theme": "Nombres et calculs",
+     "texte": "Lire l’abscisse d’un nombre relatif sur une droite graduée et placer un nombre relatif d’abscisse donnée.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-17",
+     "theme": "Nombres et calculs",
+     "texte": "Comparer et ranger dans l’ordre croissant et décroissant des nombres décimaux relatifs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-18",
+     "theme": "Nombres et calculs",
+     "texte": "Additionner deux nombres décimaux relatifs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-19",
+     "theme": "Nombres et calculs",
+     "texte": "Additionner plusieurs nombres décimaux relatifs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-20",
+     "theme": "Nombres et calculs",
+     "texte": "Soustraire deux nombres décimaux relatifs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-21",
+     "theme": "Nombres et calculs",
+     "texte": "Connaitre et justifier les situations dans lesquelles des parenthèses sont indispensables au sens des écritures.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-22",
+     "theme": "Nombres et calculs",
+     "texte": "Simplifier l’écriture de sommes comportant des parenthèses.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-23",
+     "theme": "Nombres et calculs",
+     "texte": "Enchainer additions et soustractions de décimaux relatifs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-24",
+     "theme": "Nombres et calculs",
+     "texte": "Résoudre des problèmes mobilisant addition et soustraction de nombres décimaux relatifs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-25",
+     "theme": "Nombres et calculs",
+     "texte": "Comparer des fractions.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres rationnels › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-26",
+     "theme": "Nombres et calculs",
+     "texte": "Additionner et soustraire des fractions de dénominateurs quelconques.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres rationnels › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-27",
+     "theme": "Nombres et calculs",
+     "texte": "Résoudre des problèmes avec des additions et soustractions de fractions.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres rationnels › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-28",
+     "theme": "Nombres et calculs",
+     "texte": "Découvrir la notion de puissance d’un nombre et sa notation dans le cas du carré et du cube.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Puissances › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-29",
+     "theme": "Nombres et calculs",
+     "texte": "Connaitre les carrés des entiers de 0 à 12.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Puissances › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-30",
+     "theme": "Nombres et calculs",
+     "texte": "Connaitre le cube de 10.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Puissances › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-31",
+     "theme": "Nombres et calculs",
+     "texte": "Savoir écrire un nombre sous la forme d’une puissance 2 ou 3.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Puissances › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-32",
+     "theme": "Nombres et calculs",
+     "texte": "Calculer la valeur numérique d’expressions contenant des puissances simples, additions, soustractions et produits.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Puissances › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-33",
+     "theme": "Nombres et calculs",
+     "texte": "Calculer la valeur d’une expression littérale contenant une puissance simple.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Puissances › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-34",
+     "theme": "Nombres et calculs",
+     "texte": "Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.).",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-35",
+     "theme": "Nombres et calculs",
+     "texte": "Calculer la valeur d’une expression littérale par substitution.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-36",
+     "theme": "Nombres et calculs",
+     "texte": "Tester si une égalité entre expressions algébriques comportant une variable est vraie ou fausse.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-MATH-NC-37",
+     "theme": "Nombres et calculs",
+     "texte": "Déterminer si une expression littérale est une somme ou un produit.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-MATH-NC-38",
+     "theme": "Nombres et calculs",
+     "texte": "Exploiter les relations k(a + b) = ka + kb ou k(a – b) = ka – kb pour factoriser, ou développer une expression littérale.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-MATH-NC-39",
+     "theme": "Nombres et calculs",
+     "texte": "Réduire une expression littérale de la forme a𝑥 + b, où a et b sont des nombres décimaux.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-MATH-NC-40",
+     "theme": "Nombres et calculs",
+     "texte": "Démontrer une propriété générale par le calcul littéral.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-MATH-NC-41",
+     "theme": "Nombres et calculs",
+     "texte": "Utiliser un contre-exemple pour démontrer qu’une assertion est fausse.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-MATH-NC-42",
+     "theme": "Nombres et calculs",
+     "texte": "Formuler des conjectures en s’appuyant sur un langage algorithmique ou un tableur.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-MATH-NC-43",
+     "theme": "Nombres et calculs",
+     "texte": "Donner à la lettre le statut d’inconnue.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-MATH-NC-44",
+     "theme": "Nombres et calculs",
+     "texte": "Modéliser des problèmes relevant des opérations à trous par des équations du type a𝑥 = c ou 𝑥 + b = c .",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-MATH-NC-45",
+     "theme": "Nombres et calculs",
+     "texte": "Résoudre des équations du type a𝑥 = c ou 𝑥 + b = c par des méthodes arithmétiques s'appuyant sur les opérations inverses.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-MATH-EG-01",
+     "theme": "Espace et géométrie",
+     "texte": "Sur une droite graduée : - lire l’abscisse d’un point donné ; - placer un point d’abscisse donnée.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Repérage sur une droite et dans le plan › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-MATH-EG-02",
+     "theme": "Espace et géométrie",
+     "texte": "Dans le plan muni d’un repère orthogonal : - lire les coordonnées d’un point donné ; - placer un point de coordonnées données.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Repérage sur une droite et dans le plan › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-MATH-EG-03",
+     "theme": "Espace et géométrie",
+     "texte": "Construire et mettre en relation différentes représentations en perspectives cavalières des solides suivants : pavé droit, cube, cylindre de révolution, prisme droit.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Représentation de l’espace › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-MATH-EG-04",
+     "theme": "Espace et géométrie",
+     "texte": "Savoir mettre en relation une représentation en perspective cavalière et un patron d’un pavé, d’un prisme droit ou d’un cylindre de révolution.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Représentation de l’espace › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-MATH-EG-05",
+     "theme": "Espace et géométrie",
+     "texte": "Calculer le volume du cube, du pavé droit, du prisme droit.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Représentation de l’espace › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-MATH-EG-06",
+     "theme": "Espace et géométrie",
+     "texte": "Connaitre et convertir des unités usuelles (volume et capacité).",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Représentation de l’espace › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-MATH-EG-07",
+     "theme": "Espace et géométrie",
+     "texte": "Calculer l’aire du disque, le volume du cylindre de révolution.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Représentation de l’espace › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-MATH-EG-08",
+     "theme": "Espace et géométrie",
+     "texte": "Définir le demi-tour, ou symétrie centrale.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Transformations › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-MATH-EG-09",
+     "theme": "Espace et géométrie",
+     "texte": "Connaitre les propriétés du demi-tour.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Transformations › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-MATH-EG-10",
+     "theme": "Espace et géométrie",
+     "texte": "Caractériser le parallélisme par les angles : angles alternes internes, angles correspondants.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Angles › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-11",
+     "theme": "Espace et géométrie",
+     "texte": "Connaitre la somme des angles d’un triangle et savoir la démontrer.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Triangles › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-12",
+     "theme": "Espace et géométrie",
+     "texte": "Construire des triangles à partir de données partielles.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Triangles › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-13",
+     "theme": "Espace et géométrie",
+     "texte": "Connaitre les propriétés des médiatrices et du cercle circonscrit dans le cas de triangles particuliers.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Triangles › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-14",
+     "theme": "Espace et géométrie",
+     "texte": "Calculer l’aire d’un triangle.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Triangles › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-15",
+     "theme": "Espace et géométrie",
+     "texte": "Définir et tracer les hauteurs dans un triangle.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Triangles › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-16",
+     "theme": "Espace et géométrie",
+     "texte": "Savoir que les hauteurs d’un triangle sont concourantes.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Triangles › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-17",
+     "theme": "Espace et géométrie",
+     "texte": "Définir et tracer les médianes dans un triangle.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Triangles › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-18",
+     "theme": "Espace et géométrie",
+     "texte": "Démontrer qu’une médiane partage un triangle en deux triangles d’aires égales.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Triangles › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-19",
+     "theme": "Espace et géométrie",
+     "texte": "Utiliser ces propriétés dans le cas de triangles particuliers.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Triangles › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-20",
+     "theme": "Espace et géométrie",
+     "texte": "Définir le parallélogramme.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Parallélogrammes › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-21",
+     "theme": "Espace et géométrie",
+     "texte": "Construire des parallélogrammes.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Parallélogrammes › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-22",
+     "theme": "Espace et géométrie",
+     "texte": "Connaitre les propriétés caractéristiques des côtés opposés et des diagonales.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Parallélogrammes › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-23",
+     "theme": "Espace et géométrie",
+     "texte": "Utiliser une propriété caractéristique sur les diagonales ou les côtés pour les construire ou donner la nature du quadrilatère.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Parallélogrammes › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-24",
+     "theme": "Espace et géométrie",
+     "texte": "Définir les parallélogrammes particuliers (rectangle, losange, carré).",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Parallélogrammes › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-25",
+     "theme": "Espace et géométrie",
+     "texte": "Connaitre les propriétés caractéristiques.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Parallélogrammes › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-26",
+     "theme": "Espace et géométrie",
+     "texte": "Savoir calculer l’aire d’un parallélogramme et de figures complexes.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Parallélogrammes › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-27",
+     "theme": "Espace et géométrie",
+     "texte": "Résoudre des problèmes faisant appel à des conversions d’unités de longueur et d’unités d’aires.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Parallélogrammes › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-OGD-01",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Recueillir et organiser des données.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Statistiques › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-MATH-OGD-02",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage).",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Statistiques › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-MATH-OGD-03",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Lire et interpréter des informations présentées sous forme de tableaux, de diagrammes et de graphiques.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Statistiques › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-MATH-OGD-04",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Représenter, sur papier ou à l’aide d’un tableur-grapheur, des données sous la forme d’un tableau, d’un diagramme (diagramme en barres, diagramme circulaire) ou d’un graphique cartésien.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Statistiques › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-MATH-OGD-05",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Choisir une représentation adaptée à ce qu’il convient de mettre en avant.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Statistiques › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-MATH-OGD-06",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Calculer et interpréter la moyenne simple d’une série de données.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Statistiques › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-MATH-OGD-07",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Aborder les questions relatives au hasard à partir de problèmes simples.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Probabilités › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-MATH-OGD-08",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Utiliser le vocabulaire des probabilités dans des contextes concrets : expérience aléatoire, issue, évènement.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Probabilités › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-MATH-OGD-09",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Attribuer des probabilités dans des cas simples (équiprobabilité).",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Probabilités › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-MATH-OGD-10",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Répéter matériellement une expérience aléatoire simple. Enregistrer les résultats observés dans un tableau d’effectifs et de fréquences.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Probabilités › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-MATH-PF-01",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Utiliser des proportions, des pourcentages.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Proportionnalité › Objectifs d’apprentissage (p. 18)"
+    },
+    {
+     "id": "5-MATH-PF-02",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Calculer, appliquer des proportions, des pourcentages.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Proportionnalité › Objectifs d’apprentissage (p. 18)"
+    },
+    {
+     "id": "5-MATH-PF-03",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Identifier des situations de proportionnalité dans des contextes concrets (prix, recettes, distances, échelles).",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Proportionnalité › Objectifs d’apprentissage (p. 18)"
+    },
+    {
+     "id": "5-MATH-PF-04",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.).",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Proportionnalité › Objectifs d’apprentissage (p. 18)"
+    },
+    {
+     "id": "5-MATH-PF-05",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Représenter une situation de proportionnalité par un tableau ou un graphique.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Proportionnalité › Objectifs d’apprentissage (p. 18)"
+    },
+    {
+     "id": "5-MATH-PF-06",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Reconnaitre une situation de proportionnalité à partir d’un tableau ou d’un graphique.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Proportionnalité › Objectifs d’apprentissage (p. 18)"
+    },
+    {
+     "id": "5-MATH-PF-07",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Reconnaitre graphiquement qu’un nuage de points est ou n’est pas associé à une situation de proportionnalité entre données discrètes.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Proportionnalité › Objectifs d’apprentissage (p. 18)"
+    },
+    {
+     "id": "5-MATH-PF-08",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Introduire l’expression : « en fonction de » dans des contextes concrets ou mathématiques.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Fonctions › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "5-MATH-PF-09",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Produire un tableau de valeurs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Fonctions › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "5-MATH-PF-10",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Lire et interpréter un tableau de valeurs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Fonctions › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "5-MATH-PF-11",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Placer dans un repère orthogonal donné des points correspondant à un tableau de valeurs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Fonctions › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "5-MATH-PF-12",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Lire et interpréter un graphique cartésien donné par une courbe ou un nuage de points.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Fonctions › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "5-MATH-PF-13",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Traduire la relation de dépendance entre deux grandeurs par un tableau de valeurs à partir d’une formule.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Fonctions › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "5-MATH-PF-14",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Produire une formule simple représentant la dépendance de deux grandeurs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Fonctions › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "5-MATH-PF-15",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Caractériser graphiquement la proportionnalité.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Fonctions › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "5-MATH-INFO-01",
+     "theme": "La pensée informatique",
+     "texte": "Manipuler des instructions simples et les séquencer.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "5-MATH-INFO-02",
+     "theme": "La pensée informatique",
+     "texte": "Identifier les entrées et sorties d’un programme.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "5-MATH-INFO-03",
+     "theme": "La pensée informatique",
+     "texte": "Représenter des formules sous la forme d’une expression informatique dans un langage de programmation par blocs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "5-MATH-INFO-04",
+     "theme": "La pensée informatique",
+     "texte": "Calculer la valeur de formules à l’aide d’une suite d’instruction dans un langage de programmation par blocs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "5-MATH-INFO-05",
+     "theme": "La pensée informatique",
+     "texte": "Prévoir la valeur d’une expression informatique avant son exécution.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "5-MATH-INFO-06",
+     "theme": "La pensée informatique",
+     "texte": "Analyser un programme simple donné et modifier ses paramètres.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "5-MATH-INFO-07",
+     "theme": "La pensée informatique",
+     "texte": "Effectuer une boucle inconditionnelle simple permettant de répéter une séquence linéaire d’instructions un nombre précis de fois.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Objectifs d’apprentissage (p. 20)"
+    }
+   ]
+  },
+  {
+   "matiere": "Histoire-Géographie",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "Physique-Chimie",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "SVT",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "Technologie",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "Anglais (LV1)",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "Espagnol (LV2)",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "Allemand (LV2)",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  }
+ ]
+}

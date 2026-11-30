@@ -1,0 +1,61 @@
+{
+ "niveau": "seconde-generale",
+ "annee_scolaire": "2026-2027",
+ "sources": [],
+ "matieres": [
+  {
+   "matiere": "Français",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "Mathématiques",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "Histoire-Géographie",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "LVA",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "LVB",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "SES",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "Physique-Chimie",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "SVT",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "SNT",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  }
+ ]
+}
