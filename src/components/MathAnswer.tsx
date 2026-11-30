@@ -1,11 +1,12 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { asciiToPlain, plainToAscii, MATH_MODE_SPACE, SPACE_MARK } from '@/lib/math-text';
 
 // Saisie mathématique (maquette validée le 29/11/2026) : champ MathLive (libre, chargé seulement sur les questions de maths),
 // fractions empilées dès qu'on tape « / », puissances avec « ^ », touches pour ce qu'un clavier n'a pas.
 // La réponse est enregistrée « au clavier » (31/9, (3×4)/5, √(2), x^2) : la correction automatique et l'affichage la relisent.
 type MF = HTMLElement & { value: string; getValue: (f?: string) => string; setValue: (v: string, o?: object) => void; executeCommand: (c: unknown) => boolean; focus: () => void;
-  mathVirtualKeyboardPolicy?: string; smartFence?: boolean; disabled?: boolean };
+  mathVirtualKeyboardPolicy?: string; mathModeSpace?: string; menuItems?: unknown[]; smartFence?: boolean; disabled?: boolean };
 
 const KEYS: { label: string; aria: string; cmd: unknown }[] = [
   { label: '▭⁄▭', aria: 'Fraction', cmd: ['insert', '\\frac{#@}{#?}'] },
@@ -22,16 +23,14 @@ const KEYS: { label: string; aria: string; cmd: unknown }[] = [
   { label: '⌫', aria: 'Effacer', cmd: 'deleteBackward' },
 ];
 
-/** ASCII-math de MathLive → écriture « au clavier » de la plateforme. */
-export function asciiToPlain(a: string) {
-  return a.replace(/\(([\w.,]+)\)/g, '$1').replace(/\*/g, '×').replace(/sqrt\(/g, '√(').replace(/\bpi\b/g, 'π').replace(/<=/g, '≤').replace(/>=/g, '≥')
-    .replace(/\^\((\d+)\)/g, '^$1').replace(/\s+/g, ' ').trim();
-}
+export { asciiToPlain };
 
 let loaded: Promise<unknown> | null = null;
+let asciiToLatex: (a: string) => string = a => a;
 const load = () => loaded ??= import('mathlive').then(m => {
   const MFE = (m as unknown as { MathfieldElement: { fontsDirectory: string | null; soundsDirectory: string | null } }).MathfieldElement;
   MFE.fontsDirectory = '/mathlive/fonts'; MFE.soundsDirectory = null;
+  asciiToLatex = (m as unknown as { convertAsciiMathToLatex: (a: string) => string }).convertAsciiMathToLatex;
 });
 
 export function MathAnswer({ id, value, onChange, disabled, label }: { id: string; value: string; onChange: (v: string) => void; disabled?: boolean; label: string }) {
@@ -42,12 +41,21 @@ export function MathAnswer({ id, value, onChange, disabled, label }: { id: strin
   useEffect(() => {
     const mf = ref.current;
     if (!ready || !mf) return;
-    mf.mathVirtualKeyboardPolicy = 'auto';
+    // Téléphone (validé le 30/11/2026) : le clavier du téléphone et notre barre de touches, jamais le grand clavier virtuel
+    // de MathLive (il cachait la moitié de l'écran et n'avait pas d'espace). MathLive met `inputmode=none` sur son champ
+    // caché : on le remet à `text` pour que le clavier du téléphone s'ouvre. La barre d'espace insère une espace.
+    mf.mathVirtualKeyboardPolicy = 'manual';
+    mf.mathModeSpace = MATH_MODE_SPACE;
+    mf.menuItems = [];
     mf.smartFence = true;
-    if (value) mf.setValue(value.replace(/×/g, '*').replace(/√\(/g, 'sqrt('), { format: 'ascii-math' });
+    const nativeKeyboard = () => mf.shadowRoot?.querySelector('[part=keyboard-sink]')?.setAttribute('inputmode', 'text');
+    nativeKeyboard();
+    // réponse rechargée : les espaces tapées restent des espaces
+    if (value) mf.setValue(asciiToLatex(plainToAscii(value)).split(SPACE_MARK).join(MATH_MODE_SPACE));
     const onInput = () => { const v = asciiToPlain(mf.getValue('ascii-math')); last.current = v; onChange(v); };
     mf.addEventListener('input', onInput);
-    return () => mf.removeEventListener('input', onInput);
+    mf.addEventListener('focusin', nativeKeyboard);
+    return () => { mf.removeEventListener('input', onInput); mf.removeEventListener('focusin', nativeKeyboard); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready]);
   return (
@@ -57,12 +65,12 @@ export function MathAnswer({ id, value, onChange, disabled, label }: { id: strin
           class={`field !min-h-[60px] !text-[22px] ${disabled ? 'opacity-60 pointer-events-none' : ''}`} style={{ display: 'block' }} />
       ) : <input className="field" value={value} onChange={e => onChange(e.target.value)} disabled={disabled} aria-label={label} />}
       {ready && !disabled && (
-        <div className="flex flex-wrap gap-1.5" role="toolbar" aria-label="Touches mathématiques">
+        <div className="flex flex-wrap gap-1.5 math-keys" role="toolbar" aria-label="Touches mathématiques">
           {KEYS.map(k => <button key={k.aria} type="button" className="btn btn-sm min-w-11 text-base" aria-label={k.aria} data-math-key={k.aria}
             onMouseDown={e => e.preventDefault()} onClick={() => { ref.current?.executeCommand(k.cmd); ref.current?.focus(); }}>{k.label}</button>)}
         </div>
       )}
-      {ready && !disabled && <span className="text-xs muted">Au clavier aussi : « / » fait une fraction, « ^ » une puissance.</span>}
+      {ready && !disabled && <span className="text-xs muted math-hint">Au clavier aussi : « / » fait une fraction, « ^ » une puissance, la barre d’espace une espace.</span>}
     </div>
   );
 }

@@ -1,10 +1,11 @@
 import { sql } from '@/lib/db';
 import { todayInfo } from '@/lib/goal';
-import Link from 'next/link';
 import { loadCourse } from '../data';
 import { lessonState } from './state';
 import { LessonBook, type BookPage } from './Book';
 import { ActivityTracker } from '@/components/ActivityTracker';
+import { WorkHeader } from '@/components/WorkHeader';
+import { SkipForward } from 'lucide-react';
 import { PaneScreen } from '@/components/Layout';
 import { completeLessonWithoutCheckpoint } from './actions';
 import { skipCourse } from '../../../skip-actions';
@@ -37,16 +38,12 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
     and reason = 'Leçon terminée' and at > now() - interval '15 minutes') as fresh`;
   return (
     <PaneScreen top={
-      <div className="card p-4 flex flex-wrap items-center justify-between gap-3 qhead">
-        <div className="flex items-center gap-3 flex-wrap">
-          <Link className="btn" href={`/eleve/cours/${course.id}`}>‹ Quitter</Link>
-          <div><div className="lbl">{course.subject} · {course.chapter}{course.code ? ` · ${course.code}` : ''}</div>
-            <h1 className="font-[family-name:var(--font-display)] !text-lg font-bold m-0 leading-snug">{course.title} · ① Leçon</h1></div>
-        </div>
-        <div className="flex items-center gap-2.5"><ActivityTracker kind="lesson" courseId={course.id} where={`${course.title} · ① Leçon`} idleSeconds={student.settings.idle_seconds} {...(await todayInfo(student.id, student.settings))} />
-          <span className="pill bg-soft text-ink-2">{done ? 'Leçon terminée' : `Partie ${st.current + 1} sur ${parts.length}`}</span>
-          {!done && <form action={skipCourse.bind(null, course.id)}><button className="btn" type="submit" data-skip>Passer cette leçon</button></form>}</div>
-      </div>
+      <WorkHeader back={`/eleve/cours/${course.id}`} kicker={`${course.subject} · ${course.chapter}${course.code ? ` · ${course.code}` : ''}`} title={course.title} step="① Leçon"
+        end={!done && <form action={skipCourse.bind(null, course.id)}><button className="btn work-skip" type="submit" data-skip data-tip="Passer cette leçon, sans sanction : elle t’attend dans Tous mes cours" data-tip-pos="bottom">
+          <SkipForward size={16} aria-hidden="true" className="sm:hidden" /><span className="max-sm:sr-only">Passer cette leçon</span></button></form>}>
+        <ActivityTracker kind="lesson" courseId={course.id} where={`${course.title} · ① Leçon`} idleSeconds={student.settings.idle_seconds} {...(await todayInfo(student.id, student.settings))} />
+        <span className="pill bg-soft text-ink-2 work-aside">{done ? 'Leçon terminée' : `Partie ${st.current + 1} sur ${parts.length}`}</span>
+      </WorkHeader>
     }>
       <LessonBook pointsJustEarned={fresh} courseId={id} pages={pages} startPage={startPage} current={st.current} checkpoint={st.checkpoint}
         totalParts={parts.length} lessonDone={!!progress.lesson_done_at} exercisesHref={`/eleve/cours/${course.id}/exercices`}

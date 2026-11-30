@@ -15,7 +15,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   icons: { icon: '/favicon.svg' },
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
+// resizes-content : sur Android, le clavier du téléphone réduit la zone de l'application au lieu de la recouvrir (écran fixe)
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, interactiveWidget: 'resizes-content' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

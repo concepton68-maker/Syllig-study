@@ -8,6 +8,7 @@ import { publicQuestion } from '@/lib/course-format';
 import { versionById } from '@/lib/progress';
 import { getAttempt, expireIfNeeded } from '@/lib/evaluation';
 import { ActivityTracker } from '@/components/ActivityTracker';
+import { WorkHeader } from '@/components/WorkHeader';
 import { Screen, PaneScreen } from '@/components/Layout';
 import { EvalRunner } from './Runner';
 import { startEvaluation } from './actions';
@@ -28,13 +29,10 @@ export default async function EvaluationPage({ params }: { params: Promise<{ id:
   if (attempt?.status === 'submitted') redirect(`/eleve/cours/${course.id}/bilan/${attempt.id}`);
 
   const header = (
-    <div className="card p-4 flex flex-wrap items-center justify-between gap-3 qhead">
-      <div className="flex items-center gap-3 flex-wrap">
-        {attempt?.status !== 'in_progress' && <Link className="btn" href={`/eleve/cours/${course.id}`}>‹ Quitter</Link>}
-        <div><div className="lbl">{course.subject} · {course.chapter}</div><h1 className="font-[family-name:var(--font-display)] !text-lg font-bold m-0 leading-snug">{course.title} · ③ Évaluation{attempt ? ` · tentative ${attempt.attempt_no}` : ''}</h1></div>
-      </div>
+    <WorkHeader back={attempt?.status !== 'in_progress' ? `/eleve/cours/${course.id}` : undefined} kicker={`${course.subject} · ${course.chapter}`} title={course.title} step="③ Évaluation"
+      stepMore={attempt ? `tentative ${attempt.attempt_no}` : undefined}>
       {attempt?.status === 'in_progress' && <ActivityTracker kind="evaluation" courseId={course.id} idleSeconds={student.settings.idle_seconds} canPause={student.settings.eval_pause} where={`${course.title} · ③ Évaluation`} />}
-    </div>
+    </WorkHeader>
   );
 
   if (attempt?.status === 'in_progress') {

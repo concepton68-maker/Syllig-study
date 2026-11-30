@@ -93,7 +93,7 @@ export function ReviewRunner({ sessionId, questions, answered: initial, training
         </div>
       ) : (
         <form className="flex gap-2" onSubmit={e => { e.preventDefault(); send(value); }}>
-          <input className="field flex-1" value={value} onChange={e => setValue(e.target.value)} disabled={!!res} aria-label="Ta réponse" inputMode={q.type === 'numeric' ? 'decimal' : 'text'} autoComplete="off" />
+          <input className="field flex-1 min-w-0" value={value} onChange={e => setValue(e.target.value)} disabled={!!res} aria-label="Ta réponse" inputMode={q.type === 'numeric' ? 'decimal' : 'text'} autoComplete="off" />
           {!res && <button className="btn btn-primary" type="submit" disabled={!value.trim() || pending}>Valider</button>}
         </form>
       )}

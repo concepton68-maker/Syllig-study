@@ -5,18 +5,23 @@
     {
       "id": "RM-AFF-001",
       "titre": "Écran fixe : seules les zones de contenu défilent",
-      "enonce": "Sur grand écran, la page ne défile jamais en entier : la barre du haut et les titres restent en place, seules les zones de contenu défilent (Screen, Panes, Pane). Sur téléphone, défilement simple.",
+      "enonce": "Sur grand écran, la page ne défile jamais en entier : la barre du haut et les titres restent en place, seules les zones de contenu défilent (Screen, Panes, Pane). Sur téléphone, défilement simple de la zone de contenu, jamais de la page ; l'application occupe la hauteur visible de l'écran (100dvh, et sur Android le clavier réduit la zone au lieu de la recouvrir : interactive-widget=resizes-content).",
       "fondement": "choix",
       "source": "Décision du propriétaire.",
       "decidee": "22/11/2026, cadrage initial (socle v1)",
       "reglage": null,
       "code": [
-        "src/components/Layout.tsx"
+        "src/components/Layout.tsx",
+        "src/components/Shell.tsx",
+        "src/app/layout.tsx"
       ],
       "ecrans": [
         "Toutes les pages"
       ],
-      "test": null,
+      "test": {
+        "fichier": "tests/e2e-telephone.mjs",
+        "verifie": "sur téléphone, la page ne s'élargit ni ne défile en entier"
+      },
       "liees": [
         "RM-AFF-002"
       ],
@@ -279,6 +284,69 @@
       ],
       "couverture": "oui",
       "ecart": null
+    },
+    {
+      "id": "RM-AFF-012",
+      "titre": "Sur téléphone, le clavier du téléphone et la barre de touches maths, jamais le clavier virtuel de MathLive",
+      "enonce": "Dans un champ maths, le téléphone ouvre son propre clavier (lettres, chiffres, barre d'espace) et l'élève dispose de la barre de touches de la plateforme (fraction, puissance, √, ×, ÷, −, ( ), π, ≤, ≥, °, effacer). Le grand clavier virtuel de MathLive ne s'ouvre jamais, son bouton et son menu sont masqués. La barre d'espace insère une espace, enregistrée comme une espace normale dans la réponse (« 3 cm ») ; les espaces que MathLive ajoute entre deux lettres ne sont pas gardées. Une réponse rechargée garde ses espaces.",
+      "fondement": "choix",
+      "source": "Demande du propriétaire (touche espace inopérante, clavier qui cache l'écran sur téléphone).",
+      "decidee": "30/11/2026, demande du propriétaire",
+      "reglage": null,
+      "code": [
+        "src/components/MathAnswer.tsx",
+        "src/lib/math-text.ts",
+        "src/app/globals.css"
+      ],
+      "ecrans": [
+        "Élève › Cours › Exercices",
+        "Élève › Cours › Évaluation",
+        "Élève › Test de positionnement"
+      ],
+      "test": {
+        "fichier": "tests/e2e-telephone.mjs",
+        "verifie": "clavier virtuel de MathLive en mode manuel, champ caché en inputmode text, barre d'espace → « 3 cm » enregistré et corrigé, espace gardée au rechargement"
+      },
+      "liees": [
+        "RM-CRS-008",
+        "RM-AFF-013"
+      ],
+      "couverture": "partiel",
+      "ecart": "Vérifié en émulation (Playwright, iPhone 13 et Pixel 7 avec écran tactile) ; l'ouverture effective du clavier natif ne peut être observée qu'en vrai sur un téléphone."
+    },
+    {
+      "id": "RM-AFF-013",
+      "titre": "Sur téléphone : en-tête de séance compact, rien de plus large que l'écran, champ visible au-dessus du clavier",
+      "enonce": "Sur un écran de moins de 640 px, l'en-tête d'une leçon, des exercices ou d'une évaluation tient en deux lignes fines (moins de 100 px) : « ‹ », titre sur une ligne (titre entier en infobulle) et étape, puis Pause, temps du jour et une pastille de couleur pour « temps compté » (texte en infobulle) ; la matière est cachée. Aucun contenu (formule, tableau, schéma, mot long, champ, brouillon) ne rend la page plus large que l'écran : une formule ou un tableau vraiment large défile dans son propre cadre, à taille normale, jamais réduit. Quand un champ de réponse prend le focus sur un écran tactile, la barre d'onglets et la barre du haut s'effacent et la question est ramenée dans la partie visible, au-dessus du clavier.",
+      "fondement": "choix",
+      "source": "Demande du propriétaire (affichage réduit à cause des équations, clavier qui cache l'écran).",
+      "decidee": "30/11/2026, demande du propriétaire",
+      "reglage": null,
+      "code": [
+        "src/components/WorkHeader.tsx",
+        "src/components/ActivityTracker.tsx",
+        "src/components/PhoneKeyboard.tsx",
+        "src/app/globals.css"
+      ],
+      "ecrans": [
+        "Élève › Cours › Leçon",
+        "Élève › Cours › Exercices",
+        "Élève › Cours › Évaluation",
+        "Élève › Révision du jour",
+        "Élève › M'entraîner"
+      ],
+      "test": {
+        "fichier": "tests/e2e-telephone.mjs",
+        "verifie": "aucun débordement sur les pages de travail, en-tête < 100 px, barres masquées et question visible au-dessus d'un clavier simulé"
+      },
+      "liees": [
+        "RM-AFF-001",
+        "RM-AFF-003",
+        "RM-AFF-012",
+        "RM-TPS-009"
+      ],
+      "couverture": "partiel",
+      "ecart": "Clavier simulé en réduisant la hauteur de l'écran (comportement d'Android avec resizes-content) ; sur iPhone, le clavier recouvre la page sans la redimensionner : le champ est placé d'après la partie visible (visualViewport), non vérifiable en émulation."
     }
   ]
 }

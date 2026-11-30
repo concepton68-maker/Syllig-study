@@ -225,7 +225,7 @@
     {
       "id": "RM-TPS-009",
       "titre": "Barre du jour pendant le travail, jamais en évaluation",
-      "enonce": "Pendant la leçon, les exercices et les révisions, une barre montre le temps du jour (compté par le serveur) et l'objectif du jour s'il y en a un. Elle n'apparaît pas en évaluation.",
+      "enonce": "Pendant la leçon, les exercices et les révisions, une barre montre le temps du jour (compté par le serveur) et l'objectif du jour s'il y en a un. Elle n'apparaît pas en évaluation. Sur téléphone, elle reste dans l'en-tête compact (barre plus courte) et « temps compté » devient une pastille de couleur dont le texte est en infobulle (RM-AFF-013).",
       "fondement": "choix",
       "source": "Décision du propriétaire.",
       "decidee": "27/11/2026, maquette validée",
@@ -244,6 +244,7 @@
         "verifie": "barre pendant le travail"
       },
       "liees": [
+        "RM-AFF-013",
         "RM-TPS-008"
       ],
       "couverture": "oui",

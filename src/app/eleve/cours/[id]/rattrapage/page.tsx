@@ -22,7 +22,7 @@ export default async function PracticePage({ params, searchParams }: { params: P
   const label = s.questions[0]?.skill ?? '';
   return (
     <Screen top={<div className="flex items-center justify-between gap-3 flex-wrap"><Link className="btn" href="/eleve">‹ Quitter</Link>
-      <ActivityTracker kind="review" courseId={course.id} where={`${course.title} · petit entraînement`} idleSeconds={student.settings.idle_seconds} {...(await todayInfo(student.id, student.settings))} /></div>}>
+      <div className="flex items-center gap-2.5"><ActivityTracker kind="review" courseId={course.id} where={`${course.title} · petit entraînement`} idleSeconds={student.settings.idle_seconds} {...(await todayInfo(student.id, student.settings))} /></div></div>}>
       <span className="lbl max-w-xl" data-practice-skill>Petit entraînement · {label}</span>
       <ReviewRunner sessionId={s.id} questions={view.questions} answered={view.answered} training={{ courseId: course.id, title: course.title, practice: label }} />
     </Screen>

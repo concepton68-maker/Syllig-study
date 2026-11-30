@@ -188,7 +188,7 @@
     {
       "id": "RM-CRS-008",
       "titre": "Écriture mathématique au clavier, affichée comme en maths",
-      "enonce": "Les contenus écrivent les maths au clavier (36/9, x², 10^-3, √(25/4)) ou en LaTeX entre $…$ ; l'affichage les met en forme (KaTeX) sans changer les données. Une fraction n'est reconnue que collée à ses deux termes, jamais dans une date, entre deux mots (km/h), dans une unité après un nombre ni dans un génotype (A/O). En maths, l'élève saisit avec un champ mathématique et sa réponse est enregistrée au clavier. Règle donnée à l'IA : MATH_RULE.",
+      "enonce": "Les contenus écrivent les maths au clavier (36/9, x², 10^-3, √(25/4)) ou en LaTeX entre $…$ ; l'affichage les met en forme (KaTeX) sans changer les données. Une fraction n'est reconnue que collée à ses deux termes, jamais dans une date, entre deux mots (km/h), dans une unité après un nombre ni dans un génotype (A/O). En maths, l'élève saisit avec un champ mathématique et sa réponse est enregistrée au clavier. Règle donnée à l'IA : MATH_RULE. Sur téléphone : clavier du téléphone et barre de touches, la barre d'espace insère une espace (RM-AFF-012).",
       "fondement": "choix",
       "source": "Décision du propriétaire.",
       "decidee": "29/11/2026, maquette validée",
@@ -205,9 +205,10 @@
       ],
       "test": {
         "fichier": "tests/unit-math.ts",
-        "verifie": "écriture au clavier → LaTeX, dates et unités exclues"
+        "verifie": "écriture au clavier → LaTeX, dates et unités exclues ; ASCII-math du champ → réponse au clavier (espaces tapées gardées, séparateurs de MathLive retirés) et corrigée"
       },
       "liees": [
+        "RM-AFF-012",
         "RM-EVA-014"
       ],
       "couverture": "oui",

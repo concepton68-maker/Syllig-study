@@ -1,6 +1,7 @@
 import { LogOut, KeyRound } from 'lucide-react';
 import { Info } from './Info';
 import { Logo } from './Logo';
+import { PhoneKeyboard } from './PhoneKeyboard';
 import { NavLinks, TabBar, type NavItem } from './NavLinks';
 import { logoutAction } from '@/app/actions';
 
@@ -59,9 +60,10 @@ export function Shell({ role, nav, theme, spaces, user, showVersion = false, chi
         </header>
         <main className="flex-1 min-h-0 overflow-y-auto pane px-4 sm:px-6 lg:px-10 pt-6 lg:pt-8 lg:pb-8">
           {/* sur téléphone, réserve la hauteur de la barre d'onglets sous le contenu */}
-          <div className="max-w-[1320px] mx-auto lg:h-full flex flex-col gap-6 pb-[calc(96px+env(safe-area-inset-bottom))] lg:pb-0">{children}</div>
+          <div className="main-inner max-w-[1320px] mx-auto lg:h-full flex flex-col gap-6 pb-[calc(96px+env(safe-area-inset-bottom))] lg:pb-0">{children}</div>
         </main>
         <TabBar items={nav} />
+        <PhoneKeyboard />
       </div>
     </div>
   );

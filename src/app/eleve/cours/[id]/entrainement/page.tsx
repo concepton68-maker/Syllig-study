@@ -19,7 +19,7 @@ export default async function TrainingPage({ params }: { params: Promise<{ id: s
   const view = await sessionView(s);
   return (
     <Screen top={<div className="flex items-center justify-between gap-3 flex-wrap"><Link className="btn" href={`/eleve/cours/${course.id}`}>‹ Quitter</Link>
-      <ActivityTracker kind="review" courseId={course.id} where={`${course.title} · entraînement`} idleSeconds={student.settings.idle_seconds} {...(await todayInfo(student.id, student.settings))} /></div>}>
+      <div className="flex items-center gap-2.5"><ActivityTracker kind="review" courseId={course.id} where={`${course.title} · entraînement`} idleSeconds={student.settings.idle_seconds} {...(await todayInfo(student.id, student.settings))} /></div></div>}>
       <ReviewRunner sessionId={s.id} questions={view.questions} answered={view.answered} training={{ courseId: course.id, title: course.title }} />
     </Screen>
   );

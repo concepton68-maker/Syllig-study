@@ -1,5 +1,6 @@
 // Écriture mathématique au clavier → LaTeX (src/lib/math-text.ts). Usage : npx tsx tests/unit-math.ts
-import { mathSegments } from '../src/lib/math-text';
+import { mathSegments, asciiToPlain, plainToAscii } from '../src/lib/math-text';
+import { autoCorrect } from '../src/lib/course-format';
 const show = (t: string) => mathSegments(t).map(s => s.t === 'math' ? `[${s.latex}]` : s.v).join('');
 const cases: [string, string][] = [
   ['Calcule 4 - 5/9.', 'Calcule 4 - [\\dfrac{5}{9}].'],
@@ -16,5 +17,35 @@ const cases: [string, string][] = [
 ];
 let fail = 0;
 for (const [i, o] of cases) { const r = show(i); if (r !== o) { fail++; console.error('ÉCHEC', JSON.stringify(i), '→', r, 'attendu', o); } }
-console.log(fail ? `${fail} échec(s)` : `${cases.length} cas OK`);
+// Champ maths (MathLive 0.107) : ASCII-math réellement produit pour ce que l'élève tape (relevé dans le navigateur, 30/11/2026).
+// Espace tapée = U+2009 (mathModeSpace) ; espaces ordinaires = séparateurs ajoutés par MathLive entre deux lettres.
+const T = '\u2009';
+const typed: [string, string, string][] = [
+  ['3 cm', `3${T}c m`, '3 cm'],
+  ['3cm', '3c m ', '3cm'],
+  ['ab', 'a b', 'ab'],
+  ['2 x + 1', `2${T}x${T}+${T}1`, '2 x + 1'],
+  ['12 345', `12${T}345`, '12 345'],
+  ['x^2 + 3', `x^2${T}+${T}3`, 'x^2 + 3'],
+  ['31/9', '31/9', '31/9'],
+  ['(2+3)×4', '(2+3) * 4', '(2+3)×4'],
+];
+for (const [what, ascii, plain] of typed) {
+  const r = asciiToPlain(ascii);
+  if (r !== plain) { fail++; console.error('ÉCHEC saisie', JSON.stringify(what), '→', JSON.stringify(r), 'attendu', JSON.stringify(plain)); }
+  if (plainToAscii(plain).replace(/ /g, '') !== plain.replace(/ /g, '¤').replace(/×/g, '*')) { fail++; console.error('ÉCHEC rechargement', JSON.stringify(plain)); }
+}
+// la réponse enregistrée est corrigée comme une réponse tapée au clavier
+const short = (answer: string[]) => ({ id: 'q', type: 'short', prompt: '', answer, points: 1 }) as unknown as Parameters<typeof autoCorrect>[0];
+const num = (answer: number) => ({ id: 'q', type: 'numeric', prompt: '', answer, points: 1 }) as unknown as Parameters<typeof autoCorrect>[0];
+const corr: [Parameters<typeof autoCorrect>[0], string, boolean][] = [
+  [short(['3 cm']), asciiToPlain(`3${T}c m`), true],
+  [num(3), asciiToPlain(`3${T}c m`), true],
+  [num(12345), asciiToPlain(`12${T}345`), true],
+  [short(['2x+1']), asciiToPlain(`2${T}x${T}+${T}1`), true],
+  [short(['xy']), asciiToPlain('x y'), true],
+  [short(['31/9']), asciiToPlain('31/9'), true],
+];
+for (const [q, a, want] of corr) if (autoCorrect(q, a) !== want) { fail++; console.error('ÉCHEC correction', JSON.stringify(a), 'attendu', want); }
+console.log(fail ? `${fail} échec(s)` : `${cases.length} cas d’affichage, ${typed.length} saisies et ${corr.length} corrections OK`);
 process.exit(fail ? 1 : 0);

@@ -106,3 +106,24 @@ export function mathQuestionIds(subject: string | null | undefined, qs: { id: st
 
 /** Des choix courts (nombres, fractions, mots brefs) s'affichent côte à côte plutôt qu'en colonne. */
 export const shortOptions = (opts: string[] | undefined) => !!opts && opts.length > 1 && opts.every(o => o.replace(/\*\*/g, '').length <= 14);
+
+// Espace tapée dans le champ maths (MathLive `mathModeSpace`, validé le 30/11/2026) : une espace fine U+2009, qui s'affiche
+// comme une espace et ressort telle quelle de l'ASCII-math de MathLive. Les espaces ordinaires de cet ASCII-math sont, elles,
+// ajoutées par MathLive entre deux lettres (« ab » → « a b », « cm » → « c m ») : elles ne viennent pas de l'élève.
+export const TYPED_SPACE = '\u2009';
+export const MATH_MODE_SPACE = '\\unicode{"2009}';
+
+/** ASCII-math de MathLive → écriture « au clavier » de la plateforme (« 3 cm », « 31/9 », « √(2) », « x^2 »). */
+export function asciiToPlain(a: string) {
+  return a.replace(/\(([\w.,]+)\)/g, '$1').replace(/\*/g, '×').replace(/sqrt\(/g, '√(').replace(/\bpi\b/g, 'π').replace(/<=/g, '≤').replace(/>=/g, '≥')
+    .replace(/\^\((\d+)\)/g, '^$1')
+    .replace(/[ \t\n]+/g, '')                     // séparateurs ajoutés par MathLive
+    .replace(/\u2009+/g, ' ').trim();               // une espace tapée par l'élève = une espace normale
+}
+
+/** Écriture « au clavier » → ASCII-math pour recharger une réponse dans le champ. Chaque espace devient la marque `SPACE_MARK`
+ *  (entourée d'espaces, que l'analyseur ASCII-math ignore), remplacée ensuite par `MATH_MODE_SPACE` dans le LaTeX obtenu. */
+export const SPACE_MARK = '¤';
+export function plainToAscii(v: string) {
+  return v.replace(/×/g, '*').replace(/√\(/g, 'sqrt(').trim().replace(/\s+/g, ` ${SPACE_MARK} `);
+}

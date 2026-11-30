@@ -30,7 +30,7 @@ export default async function RevisionPage() {
   const nT = s.questions.filter(q => q.bucket === 'cible').length, nU = s.questions.length - nT;
   const plural = (n: number, w: string) => `${n} ${w}${n > 1 ? 's' : ''}`;
   return (
-    <Screen top={<div className="flex items-center justify-between gap-3"><Link className="btn" href="/eleve">‹ Quitter</Link><ActivityTracker kind="review" courseId={null} idleSeconds={student.settings.idle_seconds} {...(await todayInfo(student.id, student.settings))} /></div>}>
+    <Screen top={<div className="flex items-center justify-between gap-3"><Link className="btn" href="/eleve">‹ Quitter</Link><div className="flex items-center gap-2.5"><ActivityTracker kind="review" courseId={null} idleSeconds={student.settings.idle_seconds} {...(await todayInfo(student.id, student.settings))} /></div></div>}>
       <section className="card !py-3 flex flex-col gap-0.5 max-w-xl text-sm" data-review-plan>
         <span className="lbl">Aujourd’hui</span>
         {nT > 0 && <span data-plan-targets><strong>{plural(nT, 'question')} à revoir</strong> <span className="muted">· ratées récemment</span></span>}

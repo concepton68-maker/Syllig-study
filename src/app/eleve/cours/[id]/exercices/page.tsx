@@ -7,6 +7,7 @@ import { loadCourse } from '../data';
 import { publicQuestion } from '@/lib/course-format';
 import { versionById } from '@/lib/progress';
 import { ActivityTracker } from '@/components/ActivityTracker';
+import { WorkHeader } from '@/components/WorkHeader';
 import { PaneScreen } from '@/components/Layout';
 import { ExercisesPlayer, type Solved } from './Player';
 import { restartExercises } from './actions';
@@ -39,14 +40,9 @@ export default async function ExercisesPage({ params }: { params: Promise<{ id: 
     and reason = 'Exercices terminés' and at > now() - interval '15 minutes') as fresh`;
   return (
     <PaneScreen top={
-      <div className="card p-4 flex flex-wrap items-center justify-between gap-3 qhead">
-        <div className="flex items-center gap-3 flex-wrap">
-          <Link className="btn" href={`/eleve/cours/${course.id}`}>‹ Quitter</Link>
-          <div><div className="lbl">{course.subject} · {course.chapter} · environ {ex.duration_min} min · {ex.pass_threshold}/10 conseillé avant l’évaluation</div>
-            <h1 className="font-[family-name:var(--font-display)] !text-lg font-bold m-0 leading-snug">{course.title} · ② Exercices</h1></div>
-        </div>
+      <WorkHeader back={`/eleve/cours/${course.id}`} kicker={`${course.subject} · ${course.chapter} · environ ${ex.duration_min} min · ${ex.pass_threshold}/10 conseillé avant l’évaluation`} title={course.title} step="② Exercices">
         {!sub.checked_at && <ActivityTracker kind="exercises" courseId={course.id} where={`${course.title} · ② Exercices`} idleSeconds={student.settings.idle_seconds} {...(await todayInfo(student.id, student.settings))} />}
-      </div>
+      </WorkHeader>
     }>
       <ExercisesPlayer pointsJustEarned={fresh} key={sub.id} courseId={id} mathIds={mathQuestionIds(course.subject, ex.items)} submissionId={sub.id} scratch={await scratchOf('exercises', sub.id)} items={ex.items.map(publicQuestion)} texts={ex.texts} initial={sub.answers} submitted={!!sub.submitted_at}
         solved={solved} checked={!!sub.checked_at} initialSelf={sub.self_check ?? {}} threshold={ex.pass_threshold}

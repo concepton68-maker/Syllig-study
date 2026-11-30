@@ -104,11 +104,12 @@ export function ActivityTracker({ kind, courseId, idleSeconds = 600, todaySec, g
   const reasonLabel = (r: string) => REASONS.find(x => x[0] === r)?.[1] ?? r;
 
   const mins = Math.floor(today / 60);
+  const statusText = pause ? 'En pause' : paused ? (kind === 'evaluation' ? 'Temps de travail en pause (le chrono de l’évaluation continue)' : 'Temps de travail en pause') : 'Temps de travail compté';
   return (
     <>
       {canPause && !pause && (
-        <button type="button" className="btn btn-sm inline-flex items-center gap-1.5" onClick={() => { setErr(null); setAsking(true); }} data-pause-open>
-          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1" width="3" height="10" rx="1" fill="currentColor" /><rect x="7.5" y="1" width="3" height="10" rx="1" fill="currentColor" /></svg>Pause</button>
+        <button type="button" className="btn btn-sm inline-flex items-center gap-1.5 work-pause" onClick={() => { setErr(null); setAsking(true); }} data-pause-open>
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1" width="3" height="10" rx="1" fill="currentColor" /><rect x="7.5" y="1" width="3" height="10" rx="1" fill="currentColor" /></svg><span className="max-sm:sr-only">Pause</span></button>
       )}
       {asking && (
         <div role="dialog" aria-modal="true" aria-labelledby="pause-title" className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" data-pause-dialog>
@@ -142,13 +143,14 @@ export function ActivityTracker({ kind, courseId, idleSeconds = 600, todaySec, g
       {todaySec !== undefined && (
         <span className="flex items-center gap-2 text-[13px] font-semibold whitespace-nowrap" data-today-bar aria-label={goalMin ? `Aujourd’hui ${mins} minutes sur ${goalMin}` : `Aujourd’hui ${mins} minutes`}>
           {goalMin ? <>{mins >= goalMin ? 'Objectif du jour atteint' : `Aujourd’hui ${mins} / ${goalMin} min`}
-            <span className="w-20 h-2 rounded-full bg-track overflow-hidden"><span className="block h-2 rounded-full bg-brand" style={{ width: `${Math.min(100, (mins / goalMin) * 100)}%` }} /></span></>
+            <span className="w-20 max-sm:w-10 h-2 rounded-full bg-track overflow-hidden"><span className="block h-2 rounded-full bg-brand" style={{ width: `${Math.min(100, (mins / goalMin) * 100)}%` }} /></span></>
             : <>Aujourd’hui {mins} min</>}
         </span>
       )}
-      <span className={`pill ${paused ? 'bg-soft text-ink-2' : 'bg-brand-soft text-brand-dark'}`} aria-live="polite">
-        <span className={`w-2 h-2 rounded-full ${paused ? 'bg-muted-2' : 'bg-brand'}`} />
-        {pause ? 'En pause' : paused ? (kind === 'evaluation' ? 'Temps de travail en pause (le chrono de l’évaluation continue)' : 'Temps de travail en pause') : 'Temps de travail compté'}
+      {/* sur téléphone : une simple pastille de couleur, le texte en infobulle (Minimalisme) */}
+      <span className={`pill work-status ${paused ? 'bg-soft text-ink-2' : 'bg-brand-soft text-brand-dark'}`} aria-live="polite" tabIndex={0} data-tip-pos="bottom" data-tip={statusText} data-status={paused ? 'pause' : 'compte'}>
+        <span className={`w-2 h-2 rounded-full shrink-0 ${paused ? 'bg-muted-2' : 'bg-brand'}`} aria-hidden="true" />
+        <span className="max-sm:sr-only">{statusText}</span>
       </span>
       {away && (
         <div role="dialog" aria-modal="true" aria-labelledby="away-title" className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-6">
