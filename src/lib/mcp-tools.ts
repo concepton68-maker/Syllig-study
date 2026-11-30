@@ -73,7 +73,7 @@ async function log(userId: string, tool: string, courseId: number | null, ok: bo
 }
 const courseRow = async (id: number) => (await sql<{ id: number; code: string | null; title: string; level: string; subject: string; chapter: string }[]>`
   select c.id, c.code, c.title, s.level_code as level, s.name as subject, ch.name as chapter from courses c join chapters ch on ch.id = c.chapter_id
-  join subjects s on s.id = ch.subject_id where c.id = ${id} and c.removed_at is null`)[0];
+  join subjects s on s.id = ch.subject_id where c.id = ${id} and c.id in (select id from live_courses)`)[0];
 
 /** Vérifie et enregistre le document en brouillon ; le rattachement au catalogue vient toujours du cours choisi. */
 async function store(userId: string, tool: string, id: number, doc: Json): Promise<ToolResult> {
@@ -163,6 +163,7 @@ Si l'outil mission n'existe pas chez toi (liste d'outils ancienne : reconnecter 
     case 'consigne_cours': {
       const ctx = Number.isInteger(id) ? await promptContext(id) : null;
       if (!ctx) return text(`Cours ${a.cours_id} introuvable.`, true);
+      if (!(await courseRow(id))) return text('Ce cours est écarté ou désactivé par l’administrateur : ne le rédige pas.', true);
       const ex = pickExample(ctx.level.code, ctx.subject);
       await log(userId, name, id, true, ctx.title);
       await markStarted(id, 'Claude rédige');

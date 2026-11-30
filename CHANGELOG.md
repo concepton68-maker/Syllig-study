@@ -779,3 +779,7 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 - Prénom de l’élève écrit joliment à la place du carré à l’initiale (barre du haut, barre latérale) et en grand sur l’accueil ; trois écritures au choix dans « Mon espace » (Calligraphie par défaut, Élégant, Manuscrit), une couleur pleine du thème.
 - Plus aucun dégradé dans l’application (règle du propriétaire) : barres, boutons, fonds en couleurs pleines ; un test l’empêche de revenir.
 - Nouvelle page de connexion (design du propriétaire) : « Comprendre. S’entraîner. Progresser. », logo, quatre points, livres ; formulaire avec « Voir » et « Rester connecté sur cet appareil » (coché : 30 jours ; sinon jusqu’à la fermeture du navigateur, 12 h au plus). Mot de passe oublié et nouveau mot de passe dans le même cadre.
+
+## 0.93 — 30/11/2026
+- Thèmes exclus par le propriétaire : enseignement moral et civique et arts plastiques désactivés à tous les niveaux ; éducation sexuelle (SVT 4e) et théorie de l’évolution (SVT 3e et Seconde, débuts de l’humanité en 6e) retirés. Ils ne sont plus rédigés, relus ni montrés aux élèves, et ne peuvent plus être commandés.
+- Règle permanente pour tous les cours : aucune mention de ces thèmes ni de l’homosexualité, et pudeur des textes et exemples ; les relecteurs classent tout manquement « bloquant ».

@@ -3,7 +3,7 @@ import { sql } from './db';
 import { Review, SYSTEM_REVIEW } from './course-review';
 import { publishVersion } from './import-course';
 import { promptContext, pickExample } from './prompt-context';
-import { buildPrompt, suggestOptions, FIGURE_RULE, MATH_RULE } from './prompt-builder';
+import { buildPrompt, suggestOptions, FIGURE_RULE, MATH_RULE, EXCLUSION_RULE } from './prompt-builder';
 
 // Circuit automatique des cours par Claude (maquette validée le 29/11/2026) :
 // rédaction → relecture → correction → relecture… ; chaque étape par un agent séparé (contexte neuf, il ne voit que sa mission).
@@ -40,6 +40,8 @@ async function step(pipelineId: string | number, kind: string, round: number, de
 
 /** Commande d'un cours : rédaction s'il n'a pas de contenu, sinon relecture de sa dernière version. Rien si un circuit est déjà ouvert. */
 export async function startPipeline(courseId: number, userId: string | null) {
+  // jamais rien pour un cours retiré, désactivé ou exclu par le propriétaire (RM-CRS-020)
+  if (!(await sql`select 1 from live_courses where id = ${courseId}`).length) return null;
   const s = await circuitSettings();
   const v = await latestVersion(courseId);
   const [p] = await sql<{ id: string }[]>`insert into course_pipelines (course_id, status, max_rounds, auto_publish, version_id, created_by)
@@ -50,7 +52,7 @@ export async function startPipeline(courseId: number, userId: string | null) {
 
 /** Brouillons déjà écrits et pas encore publiés (plus récents que la version publiée) : le circuit les reprend à la relecture. */
 export async function adoptDrafts() {
-  const rows = await sql<{ course_id: number }[]>`select distinct v.course_id from course_versions v join courses c on c.id = v.course_id and c.removed_at is null
+  const rows = await sql<{ course_id: number }[]>`select distinct v.course_id from course_versions v join live_courses c on c.id = v.course_id
     where v.status = 'draft' and v.version > coalesce((select max(version) from course_versions p where p.course_id = v.course_id and p.status = 'published'), 0)
       and not exists (select 1 from course_pipelines q where q.course_id = v.course_id and (q.status in ('redaction', 'relecture', 'correction') or q.version_id = v.id))`;
   for (const r of rows) await startPipeline(r.course_id, null);
@@ -87,7 +89,7 @@ export async function pendingTasks(): Promise<Task[]> {
   return sql<Task[]>`select p.id::text, p.course_id, c.title, c.code, p.status, p.round, p.max_rounds,
       (p.claimed_at is not null and p.claimed_at > now() - make_interval(mins => ${CLAIM_MINUTES})) as claimed
     from course_pipelines p join courses c on c.id = p.course_id
-    where p.status in ('redaction', 'relecture', 'correction') order by p.id`;
+    where p.status in ('redaction', 'relecture', 'correction') and p.course_id in (select id from live_courses) order by p.id`;
 }
 
 async function openPipeline(id: string | number) {
@@ -112,7 +114,7 @@ export async function mission(taskId: number): Promise<{ text: string[] } | { er
   if (p.status === 'redaction') {
     const ex = pickExample(ctx.level.code, ctx.subject);
     return { text: [
-      `Tu es l'agent RÉDACTEUR de Syllig Study (tâche ${p.id}). Rédige le cours « ${ctx.title} » (cours_id ${p.course_id}) en suivant exactement la consigne ci-dessous. Un autre agent le relira ensuite : soigne surtout l'exactitude des règles, des exemples, des corrigés et des barèmes.\n\n${buildPrompt(ctx, suggestOptions(ctx).options)}\n\nRappels : ${FIGURE_RULE}\n${MATH_RULE}\n\n${DEPOT(p.course_id)}`,
+      `Tu es l'agent RÉDACTEUR de Syllig Study (tâche ${p.id}). Rédige le cours « ${ctx.title} » (cours_id ${p.course_id}) en suivant exactement la consigne ci-dessous. Un autre agent le relira ensuite : soigne surtout l'exactitude des règles, des exemples, des corrigés et des barèmes.\n\n${buildPrompt(ctx, suggestOptions(ctx).options)}\n\nRappels : ${FIGURE_RULE}\n${MATH_RULE}\n${EXCLUSION_RULE}\n\n${DEPOT(p.course_id)}`,
       `Cours d'exemple (${ex.code}), à imiter pour la structure seulement :\n${ex.text}`,
     ] };
   }
@@ -123,7 +125,7 @@ export async function mission(taskId: number): Promise<{ text: string[] } | { er
   }
   const [r] = await sql<{ data: Review }[]>`select data from course_reviews where id = ${p.review_id}`;
   const todo = (r?.data.problemes ?? []).filter(x => x.gravite !== 'mineur' || (r?.data.problemes.length ?? 0) <= 12);
-  return { text: [`Tu es l'agent CORRECTEUR de Syllig Study (tâche ${p.id}). Un relecteur a examiné le cours « ${ctx.title} » (cours_id ${p.course_id}) et a relevé les problèmes ci-dessous. Corrige-les tous, sans rien changer d'autre : même structure, même code, même niveau, même matière, même chapitre, même titre. Un schéma manquant s'ajoute en bloc « figure ».\n\n${FIGURE_RULE}\n${MATH_RULE}\n\nProblèmes à corriger :\n${todo.map((x, i) => `${i + 1}. [${x.gravite}] ${x.ou} — ${x.constat} → ${x.correction}`).join('\n')}\n\n${DEPOT(p.course_id)}\n\nCours actuel, version ${v.version} (JSON) :\n${JSON.stringify(v.document)}`] };
+  return { text: [`Tu es l'agent CORRECTEUR de Syllig Study (tâche ${p.id}). Un relecteur a examiné le cours « ${ctx.title} » (cours_id ${p.course_id}) et a relevé les problèmes ci-dessous. Corrige-les tous, sans rien changer d'autre : même structure, même code, même niveau, même matière, même chapitre, même titre. Un schéma manquant s'ajoute en bloc « figure ».\n\n${FIGURE_RULE}\n${MATH_RULE}\n${EXCLUSION_RULE}\n\nProblèmes à corriger :\n${todo.map((x, i) => `${i + 1}. [${x.gravite}] ${x.ou} — ${x.constat} → ${x.correction}`).join('\n')}\n\n${DEPOT(p.course_id)}\n\nCours actuel, version ${v.version} (JSON) :\n${JSON.stringify(v.document)}`] };
 }
 
 /** Un cours vient d'être accepté par le validateur : la rédaction ou la correction est faite, la relecture suit. */

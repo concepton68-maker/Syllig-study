@@ -5,6 +5,11 @@ import path from 'node:path';
 import postgres from 'postgres';
 
 const EXCLUDED_SUBJECTS = new Set(['EPS']); // décision de cadrage : EPS hors programme suivi
+// Thèmes écartés par le propriétaire (RM-CRS-020) : créés désactivés / retirés à leur PREMIÈRE création seulement,
+// pour que le propriétaire puisse les réactiver ensuite dans Contenu › Programmes sans que ce script les écarte de nouveau.
+const OFF_SUBJECTS = new Set(['Enseignement moral et civique', 'EMC', 'Arts plastiques']);
+const OFF_CODES = new Set(['QG113', 'QG114', 'QG115', 'TG124', 'TG125', 'SX073']);
+const OFF_TITLES = new Set(['seconde-generale|Biodiversité et évolution', 'seconde-generale|Parenté entre les êtres vivants']);
 const url = process.env.DATABASE_URL;
 if (!url) { console.error('DATABASE_URL manquant'); process.exit(1); }
 const root = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'content');
@@ -27,7 +32,7 @@ try {
         if (EXCLUDED_SUBJECTS.has(s.name)) continue;
         let [subj] = await tx`select id from subjects where level_code = ${code} and coalesce(source_name, name) = ${s.name} order by (source_name = ${s.name}) desc limit 1`;
         if (subj) await tx`update subjects set position = ${++sPos}, official_sources = ${tx.json(s.official_sources ?? [])} where id = ${subj.id}`;
-        else [subj] = await tx`insert into subjects (level_code, name, source_name, position, official_sources) values (${code}, ${s.name}, ${s.name}, ${++sPos}, ${tx.json(s.official_sources ?? [])})
+        else [subj] = await tx`insert into subjects (level_code, name, source_name, position, official_sources, active) values (${code}, ${s.name}, ${s.name}, ${++sPos}, ${tx.json(s.official_sources ?? [])}, ${!OFF_SUBJECTS.has(s.name)})
           on conflict (level_code, name) do update set source_name = excluded.source_name returning id`;
         let chPos = 0;
         for (const ch of s.chapters) {
@@ -38,8 +43,9 @@ try {
           for (const c of ch.courses) {
             const [co] = await tx`select id from courses where chapter_id = ${chap.id} and coalesce(source_title, title) = ${c.title} order by (source_title = ${c.title}) desc limit 1`;
             if (co) await tx`update courses set priority = ${c.priority}, position = ${++cPos}, official_note = ${c.official_note ?? null}, code = coalesce(code, ${c.code ?? null}) where id = ${co.id}`;
-            else await tx`insert into courses (chapter_id, code, source_title, title, priority, position, official_note)
-              values (${chap.id}, ${c.code ?? null}, ${c.title}, ${c.title}, ${c.priority}, ${++cPos}, ${c.official_note ?? null})
+            else await tx`insert into courses (chapter_id, code, source_title, title, priority, position, official_note, removed_at)
+              values (${chap.id}, ${c.code ?? null}, ${c.title}, ${c.title}, ${c.priority}, ${++cPos}, ${c.official_note ?? null},
+                ${OFF_CODES.has(c.code ?? '') || OFF_TITLES.has(`${code}|${c.title}`) ? new Date() : null})
               on conflict (chapter_id, title) do update set source_title = excluded.source_title`;
             count++;
           }

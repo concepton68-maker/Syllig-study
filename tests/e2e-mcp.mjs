@@ -179,6 +179,13 @@ ok(!dc.isError && pb.status === 'relecture' && pb.round === r0 + 1 && dc.content
 const tt = await call('terminer_tache', { tache_id: T3b, resultat: 'Rien à corriger.' });
 ok(!tt.isError && (await sql`select status from course_pipelines where id = ${T3b}`)[0].status === 'publie', 'terminer_tache sur une relecture sans problème : publié');
 
+console.log('   Thèmes exclus par le propriétaire');
+ok((await call('consigne_cours', { cours_id: c2 })).content[0].text.includes('Thèmes exclus'), 'la consigne de rédaction contient la règle des thèmes exclus');
+const [ex] = await sql`select id from courses where code = 'QG115'`;
+if (ex) ok((await call('consigne_cours', { cours_id: ex.id })).isError, 'un cours écarté (éducation sexuelle) ne peut pas être rédigé');
+const [emc] = await sql`select count(*)::int as n from subjects where name in ('Enseignement moral et civique', 'EMC', 'Arts plastiques') and active`;
+ok(emc.n === 0, 'EMC et arts plastiques désactivés à tous les niveaux');
+
 console.log('5. Renouvellement et coupure');
 const t2 = await (await tok({ grant_type: 'refresh_token', refresh_token: t1.refresh_token, client_id: reg.client_id })).json();
 ok(t2.access_token && t2.access_token !== t1.access_token, 'jeton renouvelé');

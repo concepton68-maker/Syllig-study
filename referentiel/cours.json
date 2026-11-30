@@ -503,6 +503,35 @@
       ],
       "couverture": "oui",
       "ecart": null
+    },
+    {
+      "id": "RM-CRS-020",
+      "titre": "Thèmes exclus par le propriétaire et pudeur des contenus",
+      "enonce": "Ne sont ni rédigés, ni relus, ni montrés aux élèves : l'enseignement moral et civique (matière désactivée à tous les niveaux), les arts plastiques (matière désactivée), l'éducation sexuelle (SVT 4e : puberté et organes reproducteurs, reproduction humaine, sexualité et contraception), la théorie de l'évolution et ce qui s'y rattache (SVT 3e : parenté et classification, sélection naturelle ; Seconde : biodiversité et évolution, parenté ; 6e : les débuts de l'humanité). Dans tous les autres cours, la consigne de rédaction, de correction et de relecture interdit toute mention de ces thèmes (ni pour ni contre), ainsi que l'homosexualité et les orientations sexuelles, et impose la pudeur des textes et exemples ; un relecteur qui en trouve une la classe « bloquant ». Un cours écarté ne peut pas être commandé ni déposé, et ses circuits ouverts sont arrêtés.",
+      "fondement": "choix",
+      "source": "Décision du propriétaire (convictions familiales), 30/11/2026 ; les matières et cours écartés sont réactivables dans Contenu › Programmes.",
+      "decidee": "30/11/2026, à la demande du propriétaire",
+      "reglage": "liste des thèmes : constante EXCLUSION_RULE (src/lib/prompt-builder.ts) ; matières et cours : Contenu › Programmes (migration 033 pour l'état initial)",
+      "code": [
+        "src/lib/prompt-builder.ts",
+        "src/lib/course-review.ts",
+        "src/lib/pipeline.ts",
+        "src/lib/mcp-tools.ts",
+        "db/migrations/033_themes_exclus.sql"
+      ],
+      "ecrans": [
+        "Contenu › Programmes",
+        "Contenu › Connecteur Claude › Circuit"
+      ],
+      "test": {
+        "fichier": "tests/e2e-mcp.mjs",
+        "verifie": "un cours écarté n'est ni proposé ni accepté au dépôt ; la consigne contient la règle des thèmes exclus"
+      },
+      "liees": [
+        "RM-CRS-009"
+      ],
+      "couverture": "oui",
+      "ecart": null
     }
   ]
 }
