@@ -765,3 +765,7 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 
 ## 0.89 — 30/11/2026
 - Accueil parent, « La semaine de … » : un chiffre court par case (ex. « Évaluations rendues : 15 dont 2 en correction ») ; le détail (notes et cours) au survol, et en petite ligne dans l’e-mail. « Jours travaillés » sans parenthèse, la définition en infobulle (aussi dans l’Activité).
+
+## 0.90 — 30/11/2026
+- Pages parent simplifiées (règle « Minimalisme ») : une ligne par élément, le détail (dates, définitions, listes) en infobulle « ⓘ », les actions secondaires dans « ⋯ », des onglets au lieu de blocs empilés. Accueil, À faire, En direct, Activité et son détail, Bilan (Chiffres détaillés en sous-onglets : 28 jours, 12 semaines, par cours), Enfants (ajout dans son onglet), fiche de l’enfant (onglet Ordre), Messages, copies. Aucune information retirée.
+- Les infobulles s’ouvrent aussi d’un appui sur téléphone ; deux débordements sur téléphone corrigés (Accueil, Temps et révisions).
