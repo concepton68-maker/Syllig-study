@@ -10,7 +10,7 @@ export function WeeklyCard({ d, more }: { d: WeeklyData; more?: string }) {
         {more && <Link className="text-sm font-semibold" href={more}>Messages précédents</Link>}
       </div>
       <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(170px,1fr))]">
-        {rows(d).map(([k, v]) => <div key={k} className="rounded-xl bg-surface-2 px-3.5 py-3"><span className="text-[13px] muted">{k}</span><br /><strong className="text-[15px]">{v}</strong></div>)}
+        {rows(d).map(([k, v, x]) => <div key={k} className="rounded-xl bg-surface-2 px-3.5 py-3" data-tip={x} data-tip-pos="bottom" tabIndex={x ? 0 : undefined}><span className="text-[13px] muted whitespace-nowrap">{k}</span><br /><strong className="text-[15px] whitespace-nowrap">{v}</strong></div>)}
       </div>
       {(d.point || d.idea) && <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(260px,1fr))]">
         {d.point && <div className="rounded-xl bg-warm-soft px-3.5 py-3 flex flex-col gap-1" data-weekly-point><strong className="text-sm text-warm-dark">À regarder avec {d.first_name}</strong><span className="text-[15px]">{pointText(d.point)}</span>

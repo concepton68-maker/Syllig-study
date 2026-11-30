@@ -98,14 +98,17 @@ export async function ensureMessage(studentId: string, monday: string) {
 export const subject = (d: WeeklyData) => `La semaine de ${d.first_name} : ${hm(d.active_min)} de travail, ${d.days_worked} jour${d.days_worked > 1 ? 's' : ''} sur 7`;
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-export function rows(d: WeeklyData): [string, string][] {
-  const r: [string, string][] = [
+/** Les faits de la semaine : [libellé, valeur courte, détail (infobulle sur l'écran, ligne de détail dans l'e-mail)]. */
+export function rows(d: WeeklyData): [string, string, string?][] {
+  const r: [string, string, string?][] = [
     ['Temps de travail', `${hm(d.active_min)} / objectif ${hm(d.goal_min)}`],
-    ['Jours travaillés (10 min ou plus)', `${d.days_worked} sur 7`],
+    ['Jours travaillés', `${d.days_worked} sur 7`, 'jours avec au moins 10 minutes de travail'],
     ['Leçons finies', String(d.lessons_done)],
   ];
-  if (d.evals.length || d.pending) r.push([d.evals.length + (d.pending ?? 0) > 1 ? 'Évaluations rendues' : 'Évaluation rendue',
-    [...d.evals.map(e => `${e.note}/20 · ${e.title}`), ...(d.pending ? [`${d.pending} en correction`] : [])].join(' ; ')]);
+  const n = d.evals.length + (d.pending ?? 0);
+  if (n) r.push([n > 1 ? 'Évaluations rendues' : 'Évaluation rendue',
+    d.evals.length === 1 && !d.pending ? `${d.evals[0].note}/20` : `${n}${d.pending ? ` dont ${d.pending} en correction` : ''}`,
+    d.evals.map(e => `${e.note}/20 · ${e.title}`).join(' ; ') || undefined]);
   if (d.revisions) r.push(['Révisions', `${d.revisions.ok} justes sur ${d.revisions.total}`]);
   return r;
 }
@@ -116,7 +119,7 @@ export const pointText = (p: NonNullable<WeeklyData['point']>) =>
 export function renderEmail(d: WeeklyData, userId: string) {
   const base = appUrl(), elle = 'avec ' + d.first_name;
   const unsub = `${base}/desabonnement?u=${userId}&t=${unsubscribeToken(userId)}`;
-  const tr = rows(d).map(([k, v]) => `<tr><td style="padding:9px 0;border-top:1px solid #E4E7EC">${esc(k)}</td><td style="padding:9px 0;border-top:1px solid #E4E7EC;text-align:right"><strong>${esc(v)}</strong></td></tr>`).join('');
+  const tr = rows(d).map(([k, v, x]) => `<tr><td style="padding:9px 0;border-top:1px solid #E4E7EC">${esc(k)}${x ? `<br><span style="color:#667085;font-size:13px">${esc(x)}</span>` : ''}</td><td style="padding:9px 0;border-top:1px solid #E4E7EC;text-align:right;vertical-align:top"><strong>${esc(v)}</strong></td></tr>`).join('');
   const html = `<!doctype html><html lang="fr"><body style="margin:0;background:#EEF0F3;font-family:Arial,Helvetica,sans-serif;color:#101828">
 <div style="max-width:600px;margin:0 auto;padding:24px"><div style="background:#fff;border-radius:12px;padding:28px 32px">
 <div style="font-weight:700;font-size:18px;color:#2F4FD8">Syllig</div>
@@ -128,7 +131,7 @@ ${d.idea ? `<div style="background:#F2F4F7;border-radius:10px;padding:14px 16px;
 <p style="margin:20px 0"><a href="${base}/parent/journal?semaine=${d.week_start}" style="display:inline-block;padding:12px 20px;border-radius:10px;background:#2F4FD8;color:#fff;font-weight:600;text-decoration:none">Voir sa semaine</a></p>
 <p style="font-size:12px;color:#667085;border-top:1px solid #E4E7EC;padding-top:14px;margin:0">Message envoyé chaque lundi à partir de 7 h. Chiffres mesurés par la plateforme${frozenAt(d) ? `, arrêtés le ${esc(frozenAt(d)!)}` : ''} ; l’idée est une simple suggestion. <a href="${unsub}" style="color:#1E36A8">Ne plus recevoir ce message</a></p>
 </div></div></body></html>`;
-  const text = [`La semaine de ${d.first_name} (${d.label})`, '', ...rows(d).map(([k, v]) => `${k} : ${v}`),
+  const text = [`La semaine de ${d.first_name} (${d.label})`, '', ...rows(d).map(([k, v, x]) => `${k} : ${v}${x ? ` (${x})` : ''}`),
     ...(d.point ? ['', `À regarder ${elle} : ${pointText(d.point)}`, `${base}${d.point.href}`] : []),
     ...(d.idea ? ['', `Une idée : ${d.idea}`] : []), '', `Voir sa semaine : ${base}/parent/journal?semaine=${d.week_start}`, '', `Chiffres mesurés par la plateforme${frozenAt(d) ? `, arrêtés le ${frozenAt(d)}` : ''}.`, `Ne plus recevoir ce message : ${unsub}`].join('\n');
   return { html, text, unsub };

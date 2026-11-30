@@ -111,7 +111,7 @@ export default async function Activite({ searchParams }: { searchParams: Promise
           <span className="flex flex-col"><span className="text-[13px] muted">Temps de travail</span><strong className="text-[22px]">{hm(w.active_min)}</strong><span className="text-[13px] muted">objectif {hm(w.goal_min)} · <Link className="font-semibold no-underline" href={`/parent/enfants/${student.id}?onglet=regles&partie=temps`} data-goal-edit>Modifier</Link></span></span>
         </div>
         <div className="card !py-3 flex flex-col gap-2" data-days>
-          <span className="text-[13px] muted">Jours travaillés <span className="text-[12px]">(10 min ou plus)</span></span>
+          <span className="text-[13px] muted" data-tip="jours avec au moins 10 minutes de travail" tabIndex={0}>Jours travaillés</span>
           <span className="flex items-center gap-3 flex-wrap"><strong className="text-[22px]">{w.days_worked} / 7</strong>
             <span className="flex gap-1.5">{w.days.map(d => (
               <span key={d.day} data-tip={`${dayName(d.day)} : ${d.minutes ? hm(d.minutes) : 'rien'}`} tabIndex={0}

@@ -762,3 +762,6 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 - Petit entraînement : une compétence ratée 2 fois en 14 jours → 5 questions tout de suite, sans note.
 - Bilan › Compétences (parent) : par compétence, bonnes réponses au premier essai sur 60 jours, « réussie » à partir de 80 % sur au moins 5 réponses.
 - Écarts corrigés : copie « à refaire » exclue de la note précédente et des points de progrès ; pauses retirées des temps envoyés au bilan ; ancien rappel de révision retiré (et « à venir » de l’Activité lit les vraies échéances) ; durées en HH:MM dans le détail minute par minute ; purge des données toutes les 30 minutes ; plus aucun recours à la fenêtre du navigateur pour confirmer.
+
+## 0.89 — 30/11/2026
+- Accueil parent, « La semaine de … » : un chiffre court par case (ex. « Évaluations rendues : 15 dont 2 en correction ») ; le détail (notes et cours) au survol, et en petite ligne dans l’e-mail. « Jours travaillés » sans parenthèse, la définition en infobulle (aussi dans l’Activité).

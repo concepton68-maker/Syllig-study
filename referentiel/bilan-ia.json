@@ -10,10 +10,27 @@
       "source": "Décision du propriétaire.",
       "decidee": "25/11/2026, décision du propriétaire",
       "reglage": null,
-      "code": ["src/lib/profile.ts", "src/lib/engagement.ts", "src/lib/trajectory.ts", "src/lib/subject-summary.ts", "src/lib/week.ts"],
-      "ecrans": ["Parent › Bilan", "Parent › Activité", "Parent › Accueil"],
-      "test": { "fichier": "tests/e2e-serieux.mjs", "verifie": "uniquement des faits sur 28 jours, valeurs attendues calculées à la main" },
-      "liees": ["RM-IA-002", "RM-IA-003", "RM-IA-005"],
+      "code": [
+        "src/lib/profile.ts",
+        "src/lib/engagement.ts",
+        "src/lib/trajectory.ts",
+        "src/lib/subject-summary.ts",
+        "src/lib/week.ts"
+      ],
+      "ecrans": [
+        "Parent › Bilan",
+        "Parent › Activité",
+        "Parent › Accueil"
+      ],
+      "test": {
+        "fichier": "tests/e2e-serieux.mjs",
+        "verifie": "uniquement des faits sur 28 jours, valeurs attendues calculées à la main"
+      },
+      "liees": [
+        "RM-IA-002",
+        "RM-IA-003",
+        "RM-IA-005"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -25,10 +42,22 @@
       "source": "Décision du propriétaire, après l'audit de conformité.",
       "decidee": "25/11/2026, « Travail et résultats »",
       "reglage": "non réglable (constante WINDOW_DAYS = 28)",
-      "code": ["src/lib/engagement.ts", "src/components/Engagement.tsx"],
-      "ecrans": ["Parent › Bilan › Chiffres"],
-      "test": { "fichier": "tests/e2e-serieux.mjs", "verifie": "tiers-temps pris en compte pour une copie complète, copies incomplètes séparées des complètes" },
-      "liees": ["RM-IA-001", "RM-TPS-006", "RM-PAR-012"],
+      "code": [
+        "src/lib/engagement.ts",
+        "src/components/Engagement.tsx"
+      ],
+      "ecrans": [
+        "Parent › Bilan › Chiffres"
+      ],
+      "test": {
+        "fichier": "tests/e2e-serieux.mjs",
+        "verifie": "tiers-temps pris en compte pour une copie complète, copies incomplètes séparées des complètes"
+      },
+      "liees": [
+        "RM-IA-001",
+        "RM-TPS-006",
+        "RM-PAR-012"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -40,10 +69,21 @@
       "source": "Décision du propriétaire.",
       "decidee": "26/11/2026, décision du propriétaire (temps et rythme)",
       "reglage": null,
-      "code": ["src/lib/profile.ts", "src/lib/report.ts"],
-      "ecrans": ["Parent › Bilan"],
-      "test": { "fichier": "tests/e2e-bilan.mjs", "verifie": "indicateurs mesurés seulement, bilan rédigé à partir d'eux" },
-      "liees": ["RM-IA-001", "RM-EVA-009"],
+      "code": [
+        "src/lib/profile.ts",
+        "src/lib/report.ts"
+      ],
+      "ecrans": [
+        "Parent › Bilan"
+      ],
+      "test": {
+        "fichier": "tests/e2e-bilan.mjs",
+        "verifie": "indicateurs mesurés seulement, bilan rédigé à partir d'eux"
+      },
+      "liees": [
+        "RM-IA-001",
+        "RM-EVA-009"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -55,10 +95,23 @@
       "source": "Décision du propriétaire (IA branchée, 24/11/2026 ; « Mesurer ce qui est sûr », 25/11/2026).",
       "decidee": "24/11/2026, IA branchée",
       "reglage": "fournisseur : Contenu › IA (fonction « Bilan pédagogique ») ; consentement : Parent › Bilan › Confidentialité",
-      "code": ["src/lib/report.ts", "src/lib/profile.ts"],
-      "ecrans": ["Parent › Bilan › IA"],
-      "test": { "fichier": "tests/e2e-bilan.mjs", "verifie": "bilan rédigé, second bilan qui tient compte du test" },
-      "liees": ["RM-DON-002", "RM-DON-003", "RM-IA-006", "RM-COMP-003"],
+      "code": [
+        "src/lib/report.ts",
+        "src/lib/profile.ts"
+      ],
+      "ecrans": [
+        "Parent › Bilan › IA"
+      ],
+      "test": {
+        "fichier": "tests/e2e-bilan.mjs",
+        "verifie": "bilan rédigé, second bilan qui tient compte du test"
+      },
+      "liees": [
+        "RM-DON-002",
+        "RM-DON-003",
+        "RM-IA-006",
+        "RM-COMP-003"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -70,10 +123,21 @@
       "source": "Décision du propriétaire (« Mesurer ce qui est sûr »).",
       "decidee": "25/11/2026, « Mesurer ce qui est sûr »",
       "reglage": "non réglable (constante MIN_ITEMS = 5 ; 3 copies)",
-      "code": ["src/lib/trajectory.ts", "src/components/Trajectory.tsx"],
-      "ecrans": ["Parent › Bilan › Temps et révisions"],
-      "test": { "fichier": "tests/e2e-trajectoire.mjs", "verifie": "comparaison 4 semaines / 4 semaines, résultats par matière, réponses du questionnaire qui ont changé" },
-      "liees": ["RM-IA-001", "RM-TPS-013"],
+      "code": [
+        "src/lib/trajectory.ts",
+        "src/components/Trajectory.tsx"
+      ],
+      "ecrans": [
+        "Parent › Bilan › Temps et révisions"
+      ],
+      "test": {
+        "fichier": "tests/e2e-trajectoire.mjs",
+        "verifie": "comparaison 4 semaines / 4 semaines, résultats par matière, réponses du questionnaire qui ont changé"
+      },
+      "liees": [
+        "RM-IA-001",
+        "RM-TPS-013"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -85,10 +149,20 @@
       "source": "Décision du propriétaire.",
       "decidee": "26/11/2026, maquette validée",
       "reglage": null,
-      "code": ["src/lib/subject-summary.ts", "src/components/SubjectCards.tsx"],
-      "ecrans": ["Parent › Bilan › Matières"],
-      "test": { "fichier": "tests/e2e-objectif.mjs", "verifie": "notes par matière, erreurs à reprendre" },
-      "liees": ["RM-PAR-005"],
+      "code": [
+        "src/lib/subject-summary.ts",
+        "src/components/SubjectCards.tsx"
+      ],
+      "ecrans": [
+        "Parent › Bilan › Matières"
+      ],
+      "test": {
+        "fichier": "tests/e2e-objectif.mjs",
+        "verifie": "notes par matière, erreurs à reprendre"
+      },
+      "liees": [
+        "RM-PAR-005"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -100,10 +174,23 @@
       "source": "Décision du propriétaire.",
       "decidee": "24/11/2026, bilan et positionnement (migration 010)",
       "reglage": "automatisme du parent : test proposé dès qu'un bilan en prépare un",
-      "code": ["src/lib/automation.ts", "src/lib/placement.ts", "src/lib/report.ts"],
-      "ecrans": ["Parent › Bilan › Tests", "Élève › Positionnement"],
-      "test": { "fichier": "tests/e2e-bilan.mjs", "verifie": "test de positionnement proposé, passé, corrigé" },
-      "liees": ["RM-IA-004", "RM-IA-009"],
+      "code": [
+        "src/lib/automation.ts",
+        "src/lib/placement.ts",
+        "src/lib/report.ts"
+      ],
+      "ecrans": [
+        "Parent › Bilan › Tests",
+        "Élève › Positionnement"
+      ],
+      "test": {
+        "fichier": "tests/e2e-bilan.mjs",
+        "verifie": "test de positionnement proposé, passé, corrigé"
+      },
+      "liees": [
+        "RM-IA-004",
+        "RM-IA-009"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -115,10 +202,21 @@
       "source": "Décision du propriétaire.",
       "decidee": "24/11/2026, IA branchée",
       "reglage": "réglage de l'administrateur : rédaction automatique des leçons de rattrapage (Contenu › IA, auto_cours)",
-      "code": ["src/lib/report.ts", "src/lib/automation.ts"],
-      "ecrans": ["Contenu › Leçons à créer"],
-      "test": { "fichier": "tests/e2e-cours-manuel.mjs", "verifie": "leçon de rattrapage → catalogue → consigne → import → publication → en tête du parcours" },
-      "liees": ["RM-PAR-014", "RM-IA-010"],
+      "code": [
+        "src/lib/report.ts",
+        "src/lib/automation.ts"
+      ],
+      "ecrans": [
+        "Contenu › Leçons à créer"
+      ],
+      "test": {
+        "fichier": "tests/e2e-cours-manuel.mjs",
+        "verifie": "leçon de rattrapage → catalogue → consigne → import → publication → en tête du parcours"
+      },
+      "liees": [
+        "RM-PAR-014",
+        "RM-IA-010"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -130,10 +228,21 @@
       "source": "Décision du propriétaire.",
       "decidee": "25/11/2026, test de rentrée",
       "reglage": "contenu : content/<niveau>/positionnement.json",
-      "code": ["src/lib/entry-test.ts", "src/lib/placement.ts"],
-      "ecrans": ["Élève › Positionnement", "Parent › Bilan › Tests"],
-      "test": { "fichier": "tests/e2e-rentree.mjs", "verifie": "test de rentrée proposé d'emblée (sans IA)" },
-      "liees": ["RM-IA-007"],
+      "code": [
+        "src/lib/entry-test.ts",
+        "src/lib/placement.ts"
+      ],
+      "ecrans": [
+        "Élève › Positionnement",
+        "Parent › Bilan › Tests"
+      ],
+      "test": {
+        "fichier": "tests/e2e-rentree.mjs",
+        "verifie": "test de rentrée proposé d'emblée (sans IA)"
+      },
+      "liees": [
+        "RM-IA-007"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -145,10 +254,25 @@
       "source": "Décision du propriétaire (IA branchée).",
       "decidee": "24/11/2026, IA branchée (migration 012)",
       "reglage": "réglage de l'enfant : Parent › Bilan › Confidentialité et IA ; administrateur : Contenu › IA",
-      "code": ["src/lib/automation.ts", "src/lib/jobs.ts", "src/instrumentation.ts", "src/lib/settings.ts"],
-      "ecrans": ["Parent › Bilan › IA", "Contenu › IA"],
-      "test": { "fichier": "tests/e2e-automatismes.mjs", "verifie": "correction dès la remise, bilan automatique, test proposé seul, leçons rédigées" },
-      "liees": ["RM-DON-002", "RM-IA-012", "RM-IA-011"],
+      "code": [
+        "src/lib/automation.ts",
+        "src/lib/jobs.ts",
+        "src/instrumentation.ts",
+        "src/lib/settings.ts"
+      ],
+      "ecrans": [
+        "Parent › Bilan › IA",
+        "Contenu › IA"
+      ],
+      "test": {
+        "fichier": "tests/e2e-automatismes.mjs",
+        "verifie": "correction dès la remise, bilan automatique, test proposé seul, leçons rédigées"
+      },
+      "liees": [
+        "RM-DON-002",
+        "RM-IA-012",
+        "RM-IA-011"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -160,10 +284,21 @@
       "source": "Décision du propriétaire.",
       "decidee": "24/11/2026, IA branchée ; 29/11/2026, connecteur Claude",
       "reglage": "non réglable (MAX_ATTEMPTS = 3 ; JOBS_TICK_MS pour les tests)",
-      "code": ["src/lib/jobs.ts", "src/instrumentation.ts"],
-      "ecrans": ["Contenu › IA"],
-      "test": { "fichier": "tests/e2e-automatismes.mjs", "verifie": "file d'attente" },
-      "liees": ["RM-IA-010", "RM-CRS-012"],
+      "code": [
+        "src/lib/jobs.ts",
+        "src/instrumentation.ts"
+      ],
+      "ecrans": [
+        "Contenu › IA"
+      ],
+      "test": {
+        "fichier": "tests/e2e-automatismes.mjs",
+        "verifie": "file d'attente"
+      },
+      "liees": [
+        "RM-IA-010",
+        "RM-CRS-012"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -175,10 +310,23 @@
       "source": "Décision du propriétaire (24/11/2026). Rapprochement possible avec l'article 22 du RGPD (décision fondée exclusivement sur un traitement automatisé) : champ d'application à confirmer.",
       "decidee": "24/11/2026, IA branchée",
       "reglage": null,
-      "code": ["src/lib/ai.ts", "src/lib/corrections.ts", "src/app/parent/copies/actions.ts"],
-      "ecrans": ["Parent › À faire", "Parent › Copies › une copie"],
-      "test": { "fichier": "tests/e2e-ia-correction.mjs", "verifie": "correction en un clic puis validation groupée par le parent" },
-      "liees": ["RM-EVA-008", "RM-DON-002"],
+      "code": [
+        "src/lib/ai.ts",
+        "src/lib/corrections.ts",
+        "src/app/parent/copies/actions.ts"
+      ],
+      "ecrans": [
+        "Parent › À faire",
+        "Parent › Copies › une copie"
+      ],
+      "test": {
+        "fichier": "tests/e2e-ia-correction.mjs",
+        "verifie": "correction en un clic puis validation groupée par le parent"
+      },
+      "liees": [
+        "RM-EVA-008",
+        "RM-DON-002"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -190,10 +338,21 @@
       "source": "Décision du propriétaire.",
       "decidee": "24/11/2026, IA branchée",
       "reglage": "Contenu › IA",
-      "code": ["src/lib/ai.ts", "src/lib/ai-presets.ts"],
-      "ecrans": ["Contenu › IA"],
-      "test": { "fichier": "tests/e2e-ia-correction.mjs", "verifie": "clés par fournisseur, une IA par tâche" },
-      "liees": ["RM-DON-001", "RM-DON-008"],
+      "code": [
+        "src/lib/ai.ts",
+        "src/lib/ai-presets.ts"
+      ],
+      "ecrans": [
+        "Contenu › IA"
+      ],
+      "test": {
+        "fichier": "tests/e2e-ia-correction.mjs",
+        "verifie": "clés par fournisseur, une IA par tâche"
+      },
+      "liees": [
+        "RM-DON-001",
+        "RM-DON-008"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -205,25 +364,51 @@
       "source": "Inspiré de la théorie de l'autodétermination (envie, utilité, pression, sentiment de compétence, autonomie, soutien) et de facteurs pratiques (stress, sommeil, téléphone, lieu) ; le code ne cite ni auteurs ni année : référence à compléter.",
       "decidee": "25/11/2026, questionnaire élève (migration 016)",
       "reglage": null,
-      "code": ["src/lib/checkin.ts", "src/components/Checkin.tsx", "src/lib/report.ts"],
-      "ecrans": ["Élève › Questionnaire", "Parent › Bilan"],
-      "test": { "fichier": "tests/e2e-rentree.mjs", "verifie": "questionnaire, ressenti vu par le parent, re-proposition" },
-      "liees": ["RM-DON-009", "RM-IA-005"],
+      "code": [
+        "src/lib/checkin.ts",
+        "src/components/Checkin.tsx",
+        "src/lib/report.ts"
+      ],
+      "ecrans": [
+        "Élève › Questionnaire",
+        "Parent › Bilan"
+      ],
+      "test": {
+        "fichier": "tests/e2e-rentree.mjs",
+        "verifie": "questionnaire, ressenti vu par le parent, re-proposition"
+      },
+      "liees": [
+        "RM-DON-009",
+        "RM-IA-005"
+      ],
       "couverture": "oui",
       "ecart": null
     },
     {
       "id": "RM-IA-015",
       "titre": "Message du lundi : les faits, un point à regarder, une idée",
-      "enonce": "Chaque semaine, un message court au parent : les faits mesurés de la semaine écoulée (lundi → dimanche), un seul point à regarder ensemble (la copie notée la plus récente avec des questions à 0 point ou sans réponse, sinon la dernière série d'exercices avec des erreurs) et une idée liée à ce point. Le message est figé à sa création (sa date est affichée). Il existe à partir du lundi 7 h, heure de Paris, pour les élèves inscrits avant la fin de la semaine décrite.",
+      "enonce": "Chaque semaine, un message court au parent : les faits mesurés de la semaine écoulée (lundi → dimanche), un seul point à regarder ensemble (la copie notée la plus récente avec des questions à 0 point ou sans réponse, sinon la dernière série d'exercices avec des erreurs) et une idée liée à ce point. Le message est figé à sa création (sa date est affichée). Il existe à partir du lundi 7 h, heure de Paris, pour les élèves inscrits avant la fin de la semaine décrite. Sur l'écran, chaque fait tient sur une ligne courte (ex. « 15 dont 2 en correction ») ; le détail (notes et cours, définition d'un jour travaillé : au moins 10 minutes) est en infobulle et, dans l'e-mail, en petite ligne sous le libellé.",
       "fondement": "science",
       "source": "Forme inspirée de deux essais contrôlés auprès de parents, sans promesse d'effet : Kraft & Rogers 2015 (messages courts de l'enseignant ; ceux qui signalent un point à améliorer ont eu plus d'effet) et Bergman & Chan 2021 (alertes automatiques). « Une idée » n'est tirée d'aucune de ces études.",
       "decidee": "27/11/2026, maquette validée (migration 022)",
       "reglage": "abonnement : par parent (lien de désabonnement) ; envoi : Contenu › E-mails",
-      "code": ["src/lib/weekly.ts", "src/components/WeeklyCard.tsx"],
-      "ecrans": ["Parent › Accueil", "Parent › Messages", "E-mail du lundi"],
-      "test": { "fichier": "tests/e2e-message.mjs", "verifie": "faits de la semaine écoulée, un point, une idée ; valeurs calculées à la main" },
-      "liees": ["RM-DON-011", "RM-IA-001"],
+      "code": [
+        "src/lib/weekly.ts",
+        "src/components/WeeklyCard.tsx"
+      ],
+      "ecrans": [
+        "Parent › Accueil",
+        "Parent › Messages",
+        "E-mail du lundi"
+      ],
+      "test": {
+        "fichier": "tests/e2e-message.mjs",
+        "verifie": "faits de la semaine écoulée, un point, une idée ; valeurs calculées à la main"
+      },
+      "liees": [
+        "RM-DON-011",
+        "RM-IA-001"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -235,10 +420,22 @@
       "source": "Décision du propriétaire.",
       "decidee": "27/11/2026, maquette validée",
       "reglage": "Contenu › E-mails (service d'envoi) ; abonnement de chaque parent",
-      "code": ["src/lib/weekly.ts", "src/lib/mailer.ts"],
-      "ecrans": ["Contenu › E-mails", "E-mail du lundi"],
-      "test": { "fichier": "tests/e2e-message.mjs", "verifie": "envoi par un faux serveur SMTP local" },
-      "liees": ["RM-IA-015", "RM-DON-011"],
+      "code": [
+        "src/lib/weekly.ts",
+        "src/lib/mailer.ts"
+      ],
+      "ecrans": [
+        "Contenu › E-mails",
+        "E-mail du lundi"
+      ],
+      "test": {
+        "fichier": "tests/e2e-message.mjs",
+        "verifie": "envoi par un faux serveur SMTP local"
+      },
+      "liees": [
+        "RM-IA-015",
+        "RM-DON-011"
+      ],
       "couverture": "oui",
       "ecart": null
     },
@@ -250,10 +447,23 @@
       "source": "Décision du propriétaire ; inspiré de pratiques courantes (rapports d'usage et « questions ratées »), sans étude citée.",
       "decidee": "26/11/2026, maquette validée ; tableau validé le 28/11/2026",
       "reglage": null,
-      "code": ["src/lib/week.ts", "src/lib/review.ts", "src/app/parent/journal/page.tsx"],
-      "ecrans": ["Parent › Activité", "Parent › Revoir ensemble"],
-      "test": { "fichier": "tests/e2e-activite.mjs", "verifie": "3 chiffres, jour par jour, « Revoir ensemble » (copie et exercices)" },
-      "liees": ["RM-IA-001", "RM-TPS-012"],
+      "code": [
+        "src/lib/week.ts",
+        "src/lib/review.ts",
+        "src/app/parent/journal/page.tsx"
+      ],
+      "ecrans": [
+        "Parent › Activité",
+        "Parent › Revoir ensemble"
+      ],
+      "test": {
+        "fichier": "tests/e2e-activite.mjs",
+        "verifie": "3 chiffres, jour par jour, « Revoir ensemble » (copie et exercices)"
+      },
+      "liees": [
+        "RM-IA-001",
+        "RM-TPS-012"
+      ],
       "couverture": "oui",
       "ecart": null
     }
