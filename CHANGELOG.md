@@ -774,3 +774,8 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 - Élève sur téléphone : la touche espace marche dans les réponses de maths (« 3 cm » gardé tel quel, et à la relecture) ; le clavier du téléphone s’ouvre avec la barre de touches maths, jamais le grand clavier virtuel de MathLive.
 - En-tête de séance compact sur téléphone (deux lignes fines au lieu de quatre, plus rien ne dépasse) ; pendant la frappe, les barres du haut et du bas se cachent et la question reste visible au-dessus du clavier.
 - Rien ne peut élargir la page (formules, schémas, tableaux défilent dans leur cadre, sans réduire le texte).
+
+## 0.92 — 30/11/2026
+- Prénom de l’élève écrit joliment à la place du carré à l’initiale (barre du haut, barre latérale) et en grand sur l’accueil ; trois écritures au choix dans « Mon espace » (Calligraphie par défaut, Élégant, Manuscrit), une couleur pleine du thème.
+- Plus aucun dégradé dans l’application (règle du propriétaire) : barres, boutons, fonds en couleurs pleines ; un test l’empêche de revenir.
+- Nouvelle page de connexion (design du propriétaire) : « Comprendre. S’entraîner. Progresser. », logo, quatre points, livres ; formulaire avec « Voir » et « Rester connecté sur cet appareil » (coché : 30 jours ; sinon jusqu’à la fermeture du navigateur, 12 h au plus). Mot de passe oublié et nouveau mot de passe dans le même cadre.

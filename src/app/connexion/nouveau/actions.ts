@@ -10,6 +10,6 @@ export async function chooseNewPassword(_: { error?: string } | undefined, form:
   const err = checkNewPassword(pw, String(form.get('confirm') ?? ''));
   if (err) return { error: err };
   await setPassword(u.id, pw);
-  await createSession(u.id);
+  await createSession(u.id, false); // lien ouvert sur un appareil quelconque : session jusqu'à la fermeture du navigateur (12 h au plus)
   redirect('/');
 }

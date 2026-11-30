@@ -1,5 +1,5 @@
 'use server';
-import { requireUser, verifyLogin, createSession } from '@/lib/auth';
+import { requireUser, verifyLogin, createSession, sessionRemembered } from '@/lib/auth';
 import { checkNewPassword, setPassword } from '@/lib/password';
 import { sql } from '@/lib/db';
 import { studentsOfParent } from '@/lib/access';
@@ -12,8 +12,9 @@ export async function changeOwnPassword(_: { ok?: string; error?: string } | und
   const pw = String(form.get('password') ?? '');
   const err = checkNewPassword(pw, String(form.get('confirm') ?? ''));
   if (err) return { error: err };
+  const remember = await sessionRemembered();
   await setPassword(u.id, pw);   // ferme les autres sessions (autre appareil, ancien téléphone…)
-  await createSession(u.id);     // … mais garde celle-ci ouverte
+  await createSession(u.id, remember); // … mais garde celle-ci ouverte, de la même façon (30 jours ou jusqu'à la fermeture du navigateur)
   return { ok: 'Mot de passe modifié. Les autres appareils devront se reconnecter.' };
 }
 
