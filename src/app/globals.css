@@ -699,9 +699,9 @@ math-field::part(virtual-keyboard-toggle), math-field::part(menu-toggle) { displ
 @layer components {
   .sname { display: inline-flex; align-items: baseline; gap: .1em; min-width: 0; max-width: 100%; color: var(--name-color); letter-spacing: 0; }
   .sname-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.32; padding: 0 .2em 0 .06em; }
-  .sname[data-name-style="calligraphie"] .sname-text { font-family: var(--font-name-calligraphie), "Brush Script MT", cursive; font-weight: 400; font-style: normal; }
-  .sname[data-name-style="elegant"] .sname-text { font-family: var(--font-name-elegant), Georgia, serif; font-weight: 700; font-style: italic; padding-right: .08em; }
-  .sname[data-name-style="manuscrit"] .sname-text { font-family: var(--font-name-manuscrit), cursive; font-weight: 700; font-style: normal; }
+  .sname[data-name-style="calligraphie"] .sname-text { font-family: 'Great Vibes', "Brush Script MT", cursive; font-weight: 400; font-style: normal; }
+  .sname[data-name-style="elegant"] .sname-text { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-style: italic; padding-right: .08em; }
+  .sname[data-name-style="manuscrit"] .sname-text { font-family: 'Dancing Script', cursive; font-weight: 700; font-style: normal; }
   .sname-dot { display: inline-block; flex: 0 0 auto; width: .2em; height: .2em; border-radius: 50%; background: #C9A24B; }
   .sname-star { flex: 0 0 auto; align-self: center; font-size: .45em; line-height: 1; color: var(--color-accent); }
   /* sur la barre sombre (barre latérale, barre du haut du téléphone) */
