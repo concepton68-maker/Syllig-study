@@ -35,7 +35,9 @@ const el = await login('lea', 'lea-test-1234');
 const prog = async () => (await sql`select mastery, best_eval_score::float as best, forced, redo_at, redo_after, redo_note from course_progress where student_id = ${st.id} and course_id = ${c.id}`)[0];
 
 console.log('1. Le parent demande de refaire, puis annule');
-await pa.goto(`${BASE}/parent/journal`);
+// semaine de la copie (il y a 2 jours) : un lundi, c'est la semaine précédente
+const [{ wk }] = await sql`select to_char((now() - interval '2 days') at time zone 'Europe/Paris', 'YYYY-MM-DD') as wk`;
+await pa.goto(`${BASE}/parent/journal?semaine=${wk}`);
 const row = pa.locator(`[data-course-row="${c.title}"]:has([data-redo-link])`);
 await row.locator('xpath=ancestor::details[@data-day]').evaluate(d => { d.open = true; });
 await row.locator('> summary').click();
@@ -60,7 +62,7 @@ ok(p.redo_note === 'Prends ton temps et relis-toi.' && days > 2.9 && days < 3.1,
 ok((await pa.locator('[data-redo="demande"]').innerText()).includes('Votre mot'), 'la page de la copie dit « À refaire » et rappelle le mot');
 const [log] = await sql`select data from activity_log where student_id = ${st.id} and event = 'evaluation_a_refaire' order by at desc limit 1`;
 ok(log?.data?.note === 16 && log.data.quand === 'delai', 'demande consignée dans le journal (note 16, « délai habituel »)');
-await pa.goto(`${BASE}/parent/journal`);
+await pa.goto(`${BASE}/parent/journal?semaine=${wk}`);
 const evCell = pa.locator(`[data-course-row="${c.title}"] [data-cell="Évaluation"]:has-text("16/20")`);
 ok((await evCell.evaluate(e => e.textContent)).includes('à refaire'), 'Activité : la note 16/20 porte la mention « à refaire »');
 
