@@ -679,6 +679,18 @@ section.card > h2, section.card > div > h2, section.card h2.text-xl { font-size:
   .cat-grid > :nth-child(4), .cat-grid > .cat-status, .cat-grid > .cat-actions { grid-column: auto; }
   .cat-grid > .cat-actions { justify-content: flex-end; }
 }
+/* Qualité des cours : une ligne par cours, une colonne courte par contrôle ; sur téléphone, les contrôles passent sous le titre */
+.q-grid { grid-template-columns: 22px minmax(0, 1fr) auto 34px; column-gap: 10px; row-gap: 2px; }
+.q-grid > .q-cells { display: flex; flex-wrap: wrap; column-gap: 10px; row-gap: 0; grid-column: 2 / 4; grid-row: 2; font-size: 12.5px; }
+.q-grid > .q-state { grid-column: 3; grid-row: 1; }
+.q-grid > .q-menu { grid-column: 4; grid-row: 1 / 3; }
+.q-grid > .q-cells [data-l]::before { content: attr(data-l) ' '; font-weight: 600; color: var(--color-ink-2); }
+@media (min-width: 640px) {
+  .q-grid { grid-template-columns: 22px minmax(0, 1fr) repeat(5, 50px) 118px 34px; }
+  .q-grid > .q-cells { display: contents; }
+  .q-grid > .q-state, .q-grid > .q-menu { grid-column: auto; grid-row: auto; }
+  .q-grid > .q-cells [data-l]::before { content: none; }
+}
 .btn.btn-sm { min-height: 34px; padding: 6px 12px; font-size: 13.5px; border-radius: 10px; }
 .btn.btn-icon { width: 34px; padding: 0; justify-content: center; }
 .menu-pop { z-index: 80; min-width: 240px; background: #fff; border: 1px solid var(--color-line); border-radius: 12px; padding: 6px;

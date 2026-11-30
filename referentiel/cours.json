@@ -217,10 +217,10 @@
     {
       "id": "RM-CRS-009",
       "titre": "Cours rédigés par l'IA : brouillon « À relire », sauf circuit automatique Claude",
-      "enonce": "Un cours rédigé par une IA du serveur (tâche « cours ») ou corrigé après une relecture arrive en brouillon « À relire », jamais publié seul ; la rédaction fait deux essais, le second reçoit les refus du validateur. Exception décidée par le propriétaire le 29/11/2026 : dans le circuit automatique Claude, le cours est publié dès qu'un relecteur indépendant ne relève aucun problème bloquant ni important (réglage « à la fin : publier seul / prêt à publier »).",
+      "enonce": "Un cours rédigé par une IA du serveur (tâche « cours ») ou corrigé après une relecture arrive en brouillon « À relire », jamais publié seul ; la rédaction fait deux essais, le second reçoit les refus du validateur. Exception décidée par le propriétaire le 29/11/2026, précisée le 30/11/2026 (qualité des cours) : dans le circuit automatique Claude, un cours retenu par le propriétaire est publié seul quand la relecture de Claude ET la seconde relecture du serveur ne relèvent aucun problème bloquant ni important ET que les contrôles de la machine (calculs, cohérence) passent (réglage « à la fin : publier seul / prêt à publier »). Rien n'est rédigé ni relu pour un cours qui n'est pas retenu (RM-CRS-021).",
       "fondement": "choix",
       "source": "Décision du propriétaire (IA branchée, 24/11/2026).",
-      "decidee": "24/11/2026 ; exception du circuit automatique le 29/11/2026",
+      "decidee": "24/11/2026 ; exception du circuit automatique le 29/11/2026, conditions de publication précisées le 30/11/2026",
       "reglage": "fournisseur : Contenu › IA (fonctions « Rédaction » et « Relecture »)",
       "code": [
         "src/lib/automation.ts",
@@ -238,7 +238,9 @@
       },
       "liees": [
         "RM-CRS-010",
-        "RM-CRS-012"
+        "RM-CRS-012",
+        "RM-CRS-021",
+        "RM-CRS-025"
       ],
       "couverture": "oui",
       "ecart": null
@@ -275,14 +277,16 @@
     {
       "id": "RM-CRS-011",
       "titre": "Circuit automatique : rédaction, relecture, correction, par des agents séparés",
-      "enonce": "Commandé au connecteur Claude, un cours entre dans un circuit : rédaction s'il n'a pas de contenu, sinon relecture de sa dernière version ; puis relecture → correction → relecture… Chaque étape est faite par un agent Claude séparé, qui ne voit que sa mission. Un seul circuit ouvert par cours. Une étape prise sans dépôt depuis 90 minutes redevient libre. Claude passe toutes les heures.",
+      "enonce": "Commandé au connecteur Claude, un cours retenu par le propriétaire (RM-CRS-021) entre dans un circuit : rédaction s'il n'a pas de contenu, sinon relecture de sa dernière version ; puis relecture → vérification → correction → relecture… Chaque étape de rédaction, relecture et correction est faite par un agent Claude séparé, qui ne voit que sa mission ; l'étape « vérification » attend la seconde relecture et les contrôles du serveur (aucun agent). À chaque version déposée, les calculs et la cohérence sont refaits par la machine et la seconde relecture est mise en file (RM-CRS-022 à RM-CRS-024). Un seul circuit ouvert par cours. Une étape prise sans dépôt depuis 90 minutes redevient libre. Claude passe toutes les heures.",
       "fondement": "choix",
       "source": "Décision du propriétaire.",
-      "decidee": "29/11/2026, maquette validée (migration 030)",
+      "decidee": "29/11/2026, maquette validée (migration 030) ; étapes de contrôle ajoutées le 30/11/2026 (migration 034)",
       "reglage": "Contenu › Connecteur Claude › Circuit",
       "code": [
         "src/lib/pipeline.ts",
-        "src/lib/mcp-tools.ts"
+        "src/lib/mcp-tools.ts",
+        "src/lib/quality.ts",
+        "db/migrations/034_qualite_cours.sql"
       ],
       "ecrans": [
         "Contenu › Connecteur Claude › Circuit",
@@ -294,7 +298,9 @@
       },
       "liees": [
         "RM-CRS-012",
-        "RM-CRS-013"
+        "RM-CRS-013",
+        "RM-CRS-021",
+        "RM-CRS-024"
       ],
       "couverture": "oui",
       "ecart": null
@@ -302,24 +308,26 @@
     {
       "id": "RM-CRS-012",
       "titre": "« Publiable » est calculé, pas déclaré",
-      "enonce": "Le relecteur dépose un rapport structuré (verdict, synthèse, problèmes avec leur gravité : bloquant, important, mineur). Le cours est publiable s'il n'y a aucun problème bloquant ni important, quel que soit le verdict déclaré ; un verdict « publiable » contredit par les problèmes devient « à corriger ».",
+      "enonce": "Chaque relecteur (l'agent Claude, puis l'IA du serveur pour la seconde relecture) dépose un rapport structuré (verdict, synthèse, problèmes avec leur gravité : bloquant, important, mineur). Un rapport est « sans problème » s'il n'y a aucun problème bloquant ni important, quel que soit le verdict déclaré ; un verdict « publiable » contredit par les problèmes devient « à corriger ». Le cours est publiable seulement si les deux rapports sont sans problème et que les contrôles de la machine n'ont aucun échec (RM-CRS-025).",
       "fondement": "choix",
       "source": "Décision du propriétaire.",
       "decidee": "29/11/2026, maquette validée",
       "reglage": null,
       "code": [
-        "src/lib/pipeline.ts"
+        "src/lib/pipeline.ts",
+        "src/lib/quality.ts"
       ],
       "ecrans": [
         "Contenu › Connecteur Claude › un circuit"
       ],
       "test": {
-        "fichier": "tests/e2e-mcp.mjs",
-        "verifie": "relecture déposée, circuit qui avance seul"
+        "fichier": "tests/e2e-qualite.mjs",
+        "verifie": "relecteur Claude d’accord mais calcul faux, ou seconde relecture en désaccord : pas de publication"
       },
       "liees": [
         "RM-CRS-011",
-        "RM-CRS-013"
+        "RM-CRS-013",
+        "RM-CRS-025"
       ],
       "couverture": "oui",
       "ecart": null
@@ -327,13 +335,14 @@
     {
       "id": "RM-CRS-013",
       "titre": "Fin du circuit : publié, prêt à publier ou bloqué",
-      "enonce": "Publiable : le cours est publié (publication automatique, par défaut) ou marqué « prêt à publier ». Sinon une correction suit, tant que le nombre de relectures n'a pas atteint le maximum (3 par défaut, 2 à 4 au choix) ; au-delà, le circuit est « bloqué » et l'administrateur décide. L'administrateur peut arrêter ou relancer des circuits (un tour de plus sur la dernière version).",
+      "enonce": "Publiable (RM-CRS-025) : le cours est publié (publication automatique, par défaut) ou marqué « prêt à publier » ; les signalements ouverts sur ce cours, donnés aux relecteurs, sont alors marqués traités. Sinon une correction suit, avec les problèmes de toutes les sources (relecture de Claude, seconde relecture, calculs et cohérence de la machine), chacun avec la sienne, tant que le nombre de relectures n'a pas atteint le maximum (3 par défaut, 2 à 4 au choix) ; au-delà, le circuit est « bloqué » et l'administrateur décide. L'administrateur peut arrêter ou relancer des circuits (un tour de plus sur la dernière version).",
       "fondement": "choix",
       "source": "Décision du propriétaire.",
       "decidee": "29/11/2026, maquette validée",
       "reglage": "Contenu › Connecteur Claude › Circuit (max_rounds, auto_publish)",
       "code": [
         "src/lib/pipeline.ts",
+        "src/lib/quality.ts",
         "src/app/contenu/claude/page.tsx"
       ],
       "ecrans": [
@@ -345,7 +354,8 @@
       },
       "liees": [
         "RM-CRS-012",
-        "RM-CRS-009"
+        "RM-CRS-009",
+        "RM-CRS-025"
       ],
       "couverture": "oui",
       "ecart": null
@@ -353,7 +363,7 @@
     {
       "id": "RM-CRS-014",
       "titre": "Le circuit reprend seul les brouillons et les anciennes commandes",
-      "enonce": "Quand la rédaction ou la relecture est confiée au connecteur, chaque ouverture du suivi fait entrer dans le circuit, sans geste de l'administrateur : les brouillons plus récents que la version publiée (d'un cours non supprimé) et les commandes faites avant le circuit. Une rédaction ou une relecture commandée ouvre directement un circuit.",
+      "enonce": "Quand la rédaction ou la relecture est confiée au connecteur, chaque ouverture du suivi fait entrer dans le circuit, sans geste de l'administrateur : les brouillons plus récents que la version publiée (d'un cours non supprimé) et les commandes faites avant le circuit. Une rédaction ou une relecture commandée ouvre directement un circuit. Seulement pour les cours retenus par le propriétaire (RM-CRS-021) ; une ancienne commande d'un cours non retenu est close avec la raison.",
       "fondement": "choix",
       "source": "Décision du propriétaire.",
       "decidee": "29/11/2026, maquette validée",
@@ -370,7 +380,8 @@
         "verifie": "brouillons et commandes repris dans le circuit"
       },
       "liees": [
-        "RM-CRS-011"
+        "RM-CRS-011",
+        "RM-CRS-021"
       ],
       "couverture": "oui",
       "ecart": null
@@ -404,7 +415,7 @@
     {
       "id": "RM-CRS-016",
       "titre": "Cours visibles des élèves : la vue live_courses",
-      "enonce": "Un élève ne voit un cours que si ni le cours, ni son chapitre, ni sa matière, ni son niveau ne sont désactivés ou supprimés. Toute requête côté élève passe par la vue live_courses.",
+      "enonce": "Un élève ne voit un cours que si ni le cours, ni son chapitre, ni sa matière, ni son niveau ne sont désactivés ou supprimés, et si le cours n'est pas écarté par le propriétaire (état effectif, RM-CRS-021). Toute requête côté élève passe par la vue live_courses.",
       "fondement": "choix",
       "source": "Décision du propriétaire.",
       "decidee": "28/11/2026, maquette validée (migration 024)",
@@ -413,7 +424,8 @@
         "db/migrations/024_programmes_gerables.sql",
         "src/lib/progress.ts",
         "src/lib/revisions.ts",
-        "src/app/eleve/cours/[id]/data.ts"
+        "src/app/eleve/cours/[id]/data.ts",
+        "db/migrations/034_qualite_cours.sql"
       ],
       "ecrans": [
         "Élève › Parcours",
@@ -424,7 +436,8 @@
         "verifie": "élément désactivé invisible pour les élèves"
       },
       "liees": [
-        "RM-CRS-015"
+        "RM-CRS-015",
+        "RM-CRS-021"
       ],
       "couverture": "oui",
       "ecart": null
@@ -507,7 +520,7 @@
     {
       "id": "RM-CRS-020",
       "titre": "Thèmes exclus par le propriétaire et pudeur des contenus",
-      "enonce": "Ne sont ni rédigés, ni relus, ni montrés aux élèves : l'enseignement moral et civique (matière désactivée à tous les niveaux), les arts plastiques et l'éducation musicale (matières désactivées), l'éducation sexuelle (SVT 4e : puberté et organes reproducteurs, reproduction humaine, sexualité et contraception), la théorie de l'évolution et ce qui s'y rattache (SVT 3e : parenté et classification, sélection naturelle ; Seconde : biodiversité et évolution, parenté ; 6e : les débuts de l'humanité), l'histoire des religions (6e : naissance du monothéisme juif, chrétiens dans l'Empire ; 5e : naissance de l'islam, mondes en contact et croisades, l'Église médiévale, humanisme et réformes religieuses ; CM1 : le christianisme en Gaule ; Seconde : Renaissance, humanisme et réformes religieuses). Dans tous les autres cours, la consigne de rédaction, de correction et de relecture interdit toute mention de ces thèmes (ni pour ni contre), ainsi que l'homosexualité et les orientations sexuelles, et impose la pudeur des textes et exemples ; un relecteur qui en trouve une la classe « bloquant ». Un cours écarté ne peut pas être commandé ni déposé, et ses circuits ouverts sont arrêtés.",
+      "enonce": "Ne sont ni rédigés, ni relus, ni montrés aux élèves : l'enseignement moral et civique (matière désactivée à tous les niveaux), les arts plastiques et l'éducation musicale (matières désactivées), l'éducation sexuelle (SVT 4e : puberté et organes reproducteurs, reproduction humaine, sexualité et contraception), la théorie de l'évolution et ce qui s'y rattache (SVT 3e : parenté et classification, sélection naturelle ; Seconde : biodiversité et évolution, parenté ; 6e : les débuts de l'humanité), l'histoire des religions (6e : naissance du monothéisme juif, chrétiens dans l'Empire ; 5e : naissance de l'islam, mondes en contact et croisades, l'Église médiévale, humanisme et réformes religieuses ; CM1 : le christianisme en Gaule ; Seconde : Renaissance, humanisme et réformes religieuses). Dans tous les autres cours, la consigne de rédaction, de correction et de relecture interdit toute mention de ces thèmes (ni pour ni contre), ainsi que l'homosexualité et les orientations sexuelles, et impose la pudeur des textes et exemples ; un relecteur qui en trouve une la classe « bloquant ». Un cours écarté ne peut pas être commandé ni déposé, et ses circuits ouverts sont arrêtés. Ces cours et matières sont « écartés » au sens du feu vert (RM-CRS-021).",
       "fondement": "choix",
       "source": "Décision du propriétaire (convictions familiales), 30/11/2026 ; les matières et cours écartés sont réactivables dans Contenu › Programmes.",
       "decidee": "30/11/2026, à la demande du propriétaire",
@@ -528,7 +541,221 @@
         "verifie": "un cours écarté n'est ni proposé ni accepté au dépôt ; la consigne contient la règle des thèmes exclus"
       },
       "liees": [
-        "RM-CRS-009"
+        "RM-CRS-009",
+        "RM-CRS-021"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-CRS-021",
+      "titre": "Feu vert du propriétaire avant tout travail sur un cours",
+      "enonce": "Chaque matière, chapitre et cours porte un état : retenu, écarté ou à décider. L'état effectif d'un cours est le sien s'il est décidé, sinon celui de son chapitre, sinon celui de sa matière. Retenir une matière (ou un chapitre) retient ce qui y est encore « à décider » ; un élément peut être écarté à part. Écarter une matière (ou un chapitre) écarte tout ce qu'elle contient, y compris ce qui était retenu, et arrête les circuits ouverts. Rien n'entre dans le circuit, la commande du catalogue (« Commander », « Rédiger », « Relire »), la consigne ou les dépôts du connecteur, ni la reprise automatique des brouillons et anciennes commandes, si l'état effectif n'est pas « retenu » : refus avec la raison. Un cours écarté est invisible pour les élèves. État initial (migration 034) : cours déjà publiés → retenus ; cours retirés → écartés ; matières désactivées → écartées (leurs cours en héritent) ; le reste → à décider. Une leçon de rattrapage demandée par l'administrateur (ou par le réglage auto_cours) est retenue à sa création.",
+      "fondement": "choix",
+      "source": "Décision du propriétaire du 30/11/2026 : « on prétend à des cours de qualité, il faut s’en assurer : un système imparable anti-erreur, d’une précision chirurgicale, prouvé qu’il cadre le programme, avec possibilité de dégager les cours qu’on ne cautionne pas » ; « c’est moi qui donne le feu vert dès le départ ; ce que je ne retiens pas, on ne l’étudie ni ne le corrige : économie ».",
+      "decidee": "30/11/2026, décision du propriétaire (qualité des cours, maquette validée)",
+      "reglage": "Contenu › Programmes (pastille, « ⋯ › Retenir / Écarter », barre groupée)",
+      "code": [
+        "db/migrations/034_qualite_cours.sql",
+        "src/lib/quality.ts",
+        "src/lib/pipeline.ts",
+        "src/lib/mcp-tools.ts",
+        "src/lib/automation.ts",
+        "src/lib/course-review.ts",
+        "src/app/contenu/programmes/page.tsx",
+        "src/app/contenu/programmes/actions.ts",
+        "src/app/contenu/cours/[id]/actions.ts",
+        "scripts/seed.mjs"
+      ],
+      "ecrans": [
+        "Contenu › Programmes",
+        "Contenu › Catalogue"
+      ],
+      "test": {
+        "fichier": "tests/e2e-qualite.mjs",
+        "verifie": "cours « à décider » refusé (MCP, catalogue) ; matière retenue, cours écarté à part ; cours publié écarté invisible pour l’élève"
+      },
+      "liees": [
+        "RM-CRS-016",
+        "RM-CRS-020",
+        "RM-CRS-011"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-CRS-022",
+      "titre": "Calculs refaits par la machine",
+      "enonce": "À chaque version déposée dans le circuit (et à la demande, « Refaire les contrôles »), chaque question corrigée par la plateforme (numérique, réponse courte, QCM, point de contrôle) dont l'énoncé est un calcul pur (« Calcule… », « Effectue… », « Combien vaut… », valeur d'une expression « pour x = … ») est recalculée en arithmétique rationnelle exacte : + − × ÷, parenthèses, puissances entières, décimaux, fractions (« 2/3 » écrit sans espace est une fraction), racines carrées exactes. Comparaison avec la réponse attendue (à la tolérance près s'il y en a une) ; des fractions égales en valeur sont justes, sauf si l'énoncé demande la forme irréductible, qui doit alors l'être ; chaque réponse acceptée écrite en nombre est vérifiée ; en QCM, l'option désignée doit être la seule qui vaut le résultat. Un énoncé qui n'est pas un calcul pur (contexte, arrondi, calcul littéral, racine non exacte) est « non vérifiable par la machine », jamais une erreur. Un calcul faux bloque la publication.",
+      "fondement": "choix",
+      "source": "Décision du propriétaire du 30/11/2026 : « on prétend à des cours de qualité, il faut s’en assurer : un système imparable anti-erreur, d’une précision chirurgicale, prouvé qu’il cadre le programme, avec possibilité de dégager les cours qu’on ne cautionne pas » ; « c’est moi qui donne le feu vert dès le départ ; ce que je ne retiens pas, on ne l’étudie ni ne le corrige : économie ».",
+      "decidee": "30/11/2026, décision du propriétaire (qualité des cours, maquette validée)",
+      "reglage": null,
+      "code": [
+        "src/lib/verify-math.ts",
+        "src/lib/course-checks.ts",
+        "src/lib/quality.ts"
+      ],
+      "ecrans": [
+        "Contenu › Qualité (colonne Calc.)",
+        "Contenu › Qualité › dossier (Calculs)"
+      ],
+      "test": {
+        "fichier": "tests/unit-verify-math.ts",
+        "verifie": "calculs exacts, corrigés faux, formes irréductibles, alternatives, QCM, et aucune fausse alerte sur la bibliothèque"
+      },
+      "liees": [
+        "RM-CRS-025",
+        "RM-CRS-023"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-CRS-023",
+      "titre": "Cohérence du cours, contrôlée par la machine",
+      "enonce": "À chaque version déposée dans le circuit : le validateur du format (RM-CRS-002 : index de QCM, barème de 20 par sujet, compétences déclarées…), options de QCM distinctes (comparaison exacte aux espaces près : casse, accents et exposants comptent), une seule bonne option sauf si l'énoncé en annonce plusieurs, toute question rattachée à au moins une compétence déclarée, sujets d'évaluation équivalents (même nombre de questions et même barème, section par section, 20 points chacun), aucune question de l'évaluation identique à un exercice (même énoncé, mêmes options, sans texte support). Chaque écart est un échec, qui bloque la publication. Remarque mesurée, sans jugement ni seuil : longueur moyenne des phrases de chaque partie de la leçon (mots par phrase).",
+      "fondement": "choix",
+      "source": "Décision du propriétaire du 30/11/2026 : « on prétend à des cours de qualité, il faut s’en assurer : un système imparable anti-erreur, d’une précision chirurgicale, prouvé qu’il cadre le programme, avec possibilité de dégager les cours qu’on ne cautionne pas » ; « c’est moi qui donne le feu vert dès le départ ; ce que je ne retiens pas, on ne l’étudie ni ne le corrige : économie ».",
+      "decidee": "30/11/2026, décision du propriétaire (qualité des cours, maquette validée)",
+      "reglage": null,
+      "code": [
+        "src/lib/course-checks.ts",
+        "src/lib/course-format.ts",
+        "src/lib/quality.ts"
+      ],
+      "ecrans": [
+        "Contenu › Qualité (colonne Cohér.)",
+        "Contenu › Qualité › dossier (Cohérence)"
+      ],
+      "test": {
+        "fichier": "tests/unit-qualite.ts",
+        "verifie": "options identiques, sujets non équivalents, question sans compétence, doublon exercice / évaluation, plusieurs bonnes options"
+      },
+      "liees": [
+        "RM-CRS-002",
+        "RM-CRS-025"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-CRS-024",
+      "titre": "Deux relectures indépendantes : Claude et l’IA du serveur",
+      "enonce": "En plus de l'agent relecteur Claude, chaque version déposée est relue une seconde fois par l'IA du serveur choisie pour « Seconde relecture des cours (croisée) » (Contenu › IA ; sans choix, celle de la relecture, jamais le connecteur), avec la même consigne (SYSTEM_REVIEW, thèmes exclus compris) et le même format de rapport, sans voir la première relecture. Elle passe dans la file de tâches du serveur (« relecture_croisee »), jamais par le connecteur. Sans IA prête, la seconde relecture est enregistrée « non faite » avec la raison ; le cours n'est pas publié et attend (« Vérification »), puis repart seul dès qu'une IA est prête. Les signalements ouverts (question et raison, RM-DON-015) sont donnés aux deux relecteurs.",
+      "fondement": "choix",
+      "source": "Décision du propriétaire du 30/11/2026 : « on prétend à des cours de qualité, il faut s’en assurer : un système imparable anti-erreur, d’une précision chirurgicale, prouvé qu’il cadre le programme, avec possibilité de dégager les cours qu’on ne cautionne pas » ; « c’est moi qui donne le feu vert dès le départ ; ce que je ne retiens pas, on ne l’étudie ni ne le corrige : économie ».",
+      "decidee": "30/11/2026, décision du propriétaire (qualité des cours, maquette validée)",
+      "reglage": "Contenu › IA (« Seconde relecture des cours (croisée) »)",
+      "code": [
+        "src/lib/quality.ts",
+        "src/lib/ai.ts",
+        "src/lib/jobs.ts",
+        "src/lib/pipeline.ts",
+        "src/app/contenu/ia/Form.tsx"
+      ],
+      "ecrans": [
+        "Contenu › IA",
+        "Contenu › Connecteur Claude › un circuit",
+        "Contenu › Qualité › dossier (Relectures)"
+      ],
+      "test": {
+        "fichier": "tests/e2e-qualite.mjs",
+        "verifie": "seconde relecture par le faux fournisseur, sans voir la première ; désaccord bloquant ; sans IA, le cours attend puis repart"
+      },
+      "liees": [
+        "RM-CRS-012",
+        "RM-CRS-025",
+        "RM-DON-008"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-CRS-025",
+      "titre": "Publication seulement si tout est vert",
+      "enonce": "Dans le circuit, une version n'est publiable que si (1) la relecture de Claude et (2) la seconde relecture n'ont aucun problème bloquant ni important, (3) aucun calcul n'est faux (« sans objet » accepté quand le cours n'a pas de calcul pur) et (4) la cohérence n'a aucun échec. Sinon, les problèmes des quatre sources sont réunis dans la mission du correcteur, chacun avec sa source. La publication reste automatique quand tout est vert : le propriétaire a donné son feu vert en amont (RM-CRS-021). Rattachement au programme officiel : à venir (content/<niveau>/attendus.json).",
+      "fondement": "choix",
+      "source": "Décision du propriétaire du 30/11/2026 : « on prétend à des cours de qualité, il faut s’en assurer : un système imparable anti-erreur, d’une précision chirurgicale, prouvé qu’il cadre le programme, avec possibilité de dégager les cours qu’on ne cautionne pas » ; « c’est moi qui donne le feu vert dès le départ ; ce que je ne retiens pas, on ne l’étudie ni ne le corrige : économie ».",
+      "decidee": "30/11/2026, décision du propriétaire (qualité des cours, maquette validée)",
+      "reglage": "Contenu › Connecteur Claude › Circuit (à la fin : publier seul / prêt à publier)",
+      "code": [
+        "src/lib/pipeline.ts",
+        "src/lib/quality.ts"
+      ],
+      "ecrans": [
+        "Contenu › Connecteur Claude › un circuit",
+        "Contenu › Qualité"
+      ],
+      "test": {
+        "fichier": "tests/e2e-qualite.mjs",
+        "verifie": "corrigé faux, puis désaccord, puis tout vert : publié au troisième tour"
+      },
+      "liees": [
+        "RM-CRS-012",
+        "RM-CRS-022",
+        "RM-CRS-023",
+        "RM-CRS-024"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-CRS-026",
+      "titre": "Signaler une erreur sur une question",
+      "enonce": "Sur une question, l'élève (exercices corrigés, corrigé de l'évaluation, révision) et le parent (« Revoir ensemble ») peuvent « Signaler une erreur » : une raison (corrigé faux, énoncé ambigu, faute, autre) et un texte facultatif de 300 caractères au plus. On garde le cours, la version, la question, la raison, le texte et qui l'a signalé ; au plus 30 signalements par personne et par jour ; un même signalement encore ouvert est mis à jour, pas répété. Un cours qui a un signalement ouvert est « Signalé » dans Qualité ; « Faire corriger (circuit) » relit sa version actuelle, signalements compris ; à la publication suivante par le circuit, ils sont marqués traités.",
+      "fondement": "choix",
+      "source": "Décision du propriétaire du 30/11/2026 : « on prétend à des cours de qualité, il faut s’en assurer : un système imparable anti-erreur, d’une précision chirurgicale, prouvé qu’il cadre le programme, avec possibilité de dégager les cours qu’on ne cautionne pas » ; « c’est moi qui donne le feu vert dès le départ ; ce que je ne retiens pas, on ne l’étudie ni ne le corrige : économie ».",
+      "decidee": "30/11/2026, décision du propriétaire (qualité des cours, maquette validée)",
+      "reglage": null,
+      "code": [
+        "src/app/api/signalement/route.ts",
+        "src/components/ReportError.tsx",
+        "src/components/ReviewView.tsx",
+        "src/app/eleve/revision/ReviewRunner.tsx",
+        "db/migrations/034_qualite_cours.sql"
+      ],
+      "ecrans": [
+        "Élève › Exercices",
+        "Élève › Corrigé de l’évaluation",
+        "Élève › Révision du jour",
+        "Parent › Revoir ensemble",
+        "Contenu › Qualité"
+      ],
+      "test": {
+        "fichier": "tests/e2e-qualite.mjs",
+        "verifie": "signalement élève et parent enregistrés ; cours « Signalé » ; relu avec les signalements ; traités à la publication"
+      },
+      "liees": [
+        "RM-DON-015",
+        "RM-CRS-027"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-CRS-027",
+      "titre": "Questions au taux d’échec anormal",
+      "enonce": "Pour chaque question de la version publiée d'un cours, on prend la première réponse de chaque élève sur les 60 derniers jours (exercices, révisions et entraînements, évaluations notées ; questions corrigées par la plateforme seulement). Une question est signalée si elle a au moins 10 premières réponses et plus de 80 % de fausses. Le cours est alors « Signalé » dans Qualité (colonne Usage) et ces questions sont données aux relecteurs (nombres seulement, aucune donnée d'élève). Fait mesuré, sans cause supposée.",
+      "fondement": "choix",
+      "source": "Décision du propriétaire du 30/11/2026 : « on prétend à des cours de qualité, il faut s’en assurer : un système imparable anti-erreur, d’une précision chirurgicale, prouvé qu’il cadre le programme, avec possibilité de dégager les cours qu’on ne cautionne pas » ; « c’est moi qui donne le feu vert dès le départ ; ce que je ne retiens pas, on ne l’étudie ni ne le corrige : économie ».",
+      "decidee": "30/11/2026, décision du propriétaire (qualité des cours, maquette validée)",
+      "reglage": "constantes FLAG_RATE = 0,8, FLAG_MIN_ANSWERS = 10, FLAG_DAYS = 60 (src/lib/usage-flags.ts)",
+      "code": [
+        "src/lib/usage-flags.ts",
+        "src/lib/quality.ts"
+      ],
+      "ecrans": [
+        "Contenu › Qualité (colonne Usage)",
+        "Contenu › Qualité › dossier (Usage)"
+      ],
+      "test": {
+        "fichier": "tests/unit-qualite.ts",
+        "verifie": "seuils : 9 sur 10 signalée, 8 sur 10 non, moins de 10 non ; première réponse de chaque élève seulement"
+      },
+      "liees": [
+        "RM-CRS-026",
+        "RM-COMP-108"
       ],
       "couverture": "oui",
       "ecart": null

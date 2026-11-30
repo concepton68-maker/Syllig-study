@@ -33,7 +33,7 @@ try {
         if (EXCLUDED_SUBJECTS.has(s.name)) continue;
         let [subj] = await tx`select id from subjects where level_code = ${code} and coalesce(source_name, name) = ${s.name} order by (source_name = ${s.name}) desc limit 1`;
         if (subj) await tx`update subjects set position = ${++sPos}, official_sources = ${tx.json(s.official_sources ?? [])} where id = ${subj.id}`;
-        else [subj] = await tx`insert into subjects (level_code, name, source_name, position, official_sources, active) values (${code}, ${s.name}, ${s.name}, ${++sPos}, ${tx.json(s.official_sources ?? [])}, ${!OFF_SUBJECTS.has(s.name)})
+        else [subj] = await tx`insert into subjects (level_code, name, source_name, position, official_sources, active, approval) values (${code}, ${s.name}, ${s.name}, ${++sPos}, ${tx.json(s.official_sources ?? [])}, ${!OFF_SUBJECTS.has(s.name)}, ${OFF_SUBJECTS.has(s.name) ? 'ecarte' : 'a_decider'})
           on conflict (level_code, name) do update set source_name = excluded.source_name returning id`;
         let chPos = 0;
         for (const ch of s.chapters) {
@@ -44,10 +44,11 @@ try {
           for (const c of ch.courses) {
             const [co] = await tx`select id from courses where chapter_id = ${chap.id} and coalesce(source_title, title) = ${c.title} order by (source_title = ${c.title}) desc limit 1`;
             if (co) await tx`update courses set priority = ${c.priority}, position = ${++cPos}, official_note = ${c.official_note ?? null}, code = coalesce(code, ${c.code ?? null}) where id = ${co.id}`;
-            else await tx`insert into courses (chapter_id, code, source_title, title, priority, position, official_note, removed_at)
+            else { const off = OFF_CODES.has(c.code ?? '') || OFF_TITLES.has(`${code}|${c.title}`);
+              await tx`insert into courses (chapter_id, code, source_title, title, priority, position, official_note, removed_at, approval)
               values (${chap.id}, ${c.code ?? null}, ${c.title}, ${c.title}, ${c.priority}, ${++cPos}, ${c.official_note ?? null},
-                ${OFF_CODES.has(c.code ?? '') || OFF_TITLES.has(`${code}|${c.title}`) ? new Date() : null})
-              on conflict (chapter_id, title) do update set source_title = excluded.source_title`;
+                ${off ? new Date() : null}, ${off ? 'ecarte' : 'a_decider'})
+              on conflict (chapter_id, title) do update set source_title = excluded.source_title`; }
             count++;
           }
         }
@@ -81,6 +82,9 @@ try {
             await tx`update courses set code = coalesce(code, ${doc.code}) where id = ${course.id}`;
             await tx`insert into course_versions (course_id, version, status, document, source_name, published_at)
               values (${course.id}, 1, 'published', ${tx.json(doc)}, ${'Bibliothèque Syllig · ' + f}, now())`;
+            // cours prêt de la bibliothèque, publié : retenu (RM-CRS-021), sauf s'il est écarté par le propriétaire
+            await tx`update courses set approval = 'retenu', approval_at = now() where id = ${course.id} and approval = 'a_decider'
+              and (select approval from course_approval where id = ${course.id}) <> 'ecarte'`;
             published++;
             return;
           }

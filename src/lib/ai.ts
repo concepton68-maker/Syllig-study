@@ -14,7 +14,7 @@ import type { Attempt } from './evaluation';
 export type Provider = string;
 export type ProviderKind = 'claude' | 'gemini' | 'openai';
 export type ProviderInfo = { id: string; name: string; eu: boolean; where: string; help: string; placeholder: string; kind: ProviderKind; base?: string; custom?: boolean };
-export type Task = 'correction' | 'bilan' | 'cours' | 'relecture' | 'programme';
+export type Task = 'correction' | 'bilan' | 'cours' | 'relecture' | 'relecture_croisee' | 'programme';
 export type AiConfig = { provider: Provider; model: string; key: string; kind: ProviderKind; base?: string; eu: boolean; name: string };
 export type Model = { id: string; label: string };
 
@@ -35,11 +35,13 @@ export function providerInfo(id: string, s: Pick<AiSettings, 'custom'>): Provide
 }
 // Liste centrale des fonctions attribuables à une IA. Pour en ajouter une : une ligne ici (+ son traitement) ;
 // la page Contenu › IA, la règle Europe, le consentement et la page Confidentialité la prennent en compte d'elles-mêmes.
-export const TASKS: Record<Task, { label: string; desc: string; studentData: boolean; fallback?: Task }> = {
+// serverOnly : faite par une IA du serveur, jamais par le connecteur (la seconde relecture doit être indépendante de Claude)
+export const TASKS: Record<Task, { label: string; desc: string; studentData: boolean; fallback?: Task; serverOnly?: boolean }> = {
   correction: { label: 'Correction des copies', desc: 'Réponses rédigées des élèves (sans nom), énoncés et corrigés.', studentData: true },
   bilan: { label: 'Bilan pédagogique et test de positionnement', desc: 'Temps de travail, notes, questions ratées (sans nom).', studentData: true },
   cours: { label: 'Rédaction des cours', desc: 'Fiche du cours et programme officiel seulement : aucune donnée d’élève (toute IA possible).', studentData: false },
   relecture: { label: 'Relecture et correction des cours', desc: 'Le cours seulement : aucune donnée d’élève (toute IA possible).', studentData: false, fallback: 'cours' },
+  relecture_croisee: { label: 'Seconde relecture des cours (croisée)', desc: 'Le cours seulement, sans la première relecture : aucune donnée d’élève. Une IA du serveur (ex. Mistral), jamais le connecteur.', studentData: false, fallback: 'relecture', serverOnly: true },
   programme: { label: 'Programme d’un niveau', desc: 'Le nom du niveau et sa liste officielle de matières : aucune donnée d’élève (toute IA possible).', studentData: false, fallback: 'cours' },
 };
 // « Claude (connecteur) » : la fonction n'appelle aucune API ; le travail attend dans la file que Claude le prenne (connecteur MCP)
@@ -48,10 +50,15 @@ export const CONNECTOR = 'connecteur';
 export async function connectorTasks(): Promise<Task[]> {
   const s = await loadAiSettings();
   if (!s.enabled) return [];
-  return (Object.keys(TASKS) as Task[]).filter(t => !TASKS[t].studentData && taskConf(s, t)?.provider === CONNECTOR);
+  return (Object.keys(TASKS) as Task[]).filter(t => !TASKS[t].studentData && !TASKS[t].serverOnly && taskConf(s, t)?.provider === CONNECTOR);
 }
 // IA effectivement utilisée pour une fonction (sans choix : celle de la fonction de repli, ex. relecture → rédaction)
-const taskConf = (s: AiSettings, t: Task) => s.tasks[t] ?? (TASKS[t].fallback ? s.tasks[TASKS[t].fallback!] : undefined);
+// (une fonction « serveur seulement » ne passe jamais au connecteur, même par repli : elle est alors sans IA)
+const taskConf = (s: AiSettings, t: Task) => {
+  const fb = TASKS[t].fallback;
+  const c = s.tasks[t] ?? (fb ? s.tasks[fb] ?? (TASKS[fb].fallback ? s.tasks[TASKS[fb].fallback!] : undefined) : undefined);
+  return c?.provider === CONNECTOR && TASKS[t].serverOnly ? undefined : c;
+};
 export const CLAUDE_MODELS: Model[] = [
   { id: 'claude-opus-5-5', label: 'Claude Opus 5.5 — le plus fiable (≈ 5 centimes par copie)' },
   { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5 — intermédiaire (≈ 2 centimes par copie)' },

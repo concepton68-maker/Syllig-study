@@ -54,9 +54,19 @@ export async function draftWithAiAction(courseId: number) {
 export async function draftWithAiBulkAction(form: FormData) {
   const u = await requireUser('admin');
   const { draftCourse } = await import('@/lib/automation');
-  for (const id of form.getAll('ids').map(Number).filter(Number.isInteger)) await draftCourse(id, u.id);
+  const refused = await notRetained(form);
+  for (const id of form.getAll('ids').map(Number).filter(Number.isInteger)) if (!refused.includes(id)) await draftCourse(id, u.id);
   revalidatePath('/contenu', 'layout');
+  if (refused.length) redirect(`/contenu?${new URLSearchParams({ refus: refusal(refused.length) })}`);
 }
+// feu vert du propriétaire d'abord (RM-CRS-021) : les cours cochés qui ne sont pas retenus sont refusés, avec un message clair
+async function notRetained(form: FormData) {
+  const { gate } = await import('@/lib/quality');
+  const out: number[] = [];
+  for (const id of form.getAll('ids').map(Number).filter(Number.isInteger)) if (await gate(id)) out.push(id);
+  return out;
+}
+const refusal = (n: number) => `${n} cours refusé${n > 1 ? 's' : ''} : pas encore retenu${n > 1 ? 's' : ''} par le propriétaire (ou écarté${n > 1 ? 's' : ''}). Donne le feu vert dans Contenu › Programmes › Retenir.`;
 // Publier les brouillons des cours sélectionnés dans le catalogue (ids = identifiants de cours)
 export async function publishCoursesDraftsAction(form: FormData) {
   await requireUser('admin');
@@ -80,8 +90,10 @@ export async function reviewAction(courseId: number) {
 export async function reviewBulkAction(form: FormData) {
   await requireUser('admin');
   const { requestReview } = await import('@/lib/course-review');
-  for (const id of form.getAll('ids').map(Number).filter(Number.isInteger)) await requestReview(id);
+  const refused = await notRetained(form);
+  for (const id of form.getAll('ids').map(Number).filter(Number.isInteger)) if (!refused.includes(id)) await requestReview(id);
   revalidatePath('/contenu', 'layout');
+  if (refused.length) redirect(`/contenu?${new URLSearchParams({ refus: refusal(refused.length) })}`);
 }
 export async function fixAction(reviewId: string) {
   const u = await requireUser('admin');

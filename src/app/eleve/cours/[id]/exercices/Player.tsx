@@ -9,6 +9,7 @@ import { Stars, SupportTextView } from '@/components/CourseBlocks';
 import { AnswerProgress } from '@/components/AnswerProgress';
 import { submitExercises, validateExercises } from './actions';
 import { FigureView } from '@/components/Figure';
+import { ReportError } from '@/components/ReportError';
 
 export type Solved = { solution: string; auto: boolean | null; expected?: string };
 
@@ -165,6 +166,7 @@ export function ExercisesPlayer({ courseId, items, texts, initial, submitted, so
                 {sol && (
                   <div className="flex flex-col gap-2">
                     <div className="rounded-xl bg-brand-soft px-4 py-3 text-sm text-brand-ink"><strong>Corrigé : </strong><RichText text={sol.solution} /></div>
+                    <ReportError ctx="exercices" refId={courseId} q={q.id} />
                     {sol.auto !== null ? (
                       <span className={`pill self-start ${sol.auto ? 'bg-brand text-white' : 'bg-soft text-ink-2'}`}>{sol.auto ? 'Réussi' : 'Pas encore'} · corrigé automatiquement</span>
                     ) : (

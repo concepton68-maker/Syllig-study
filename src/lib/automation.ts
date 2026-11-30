@@ -136,6 +136,8 @@ export async function runCourseJob(courseId: number, userId: string | null, jobI
 }
 
 export async function draftCourse(courseId: number, userId: string | null) {
+  // feu vert du propriétaire d'abord (RM-CRS-021) : rien n'est rédigé sans lui
+  if (await (await import('./quality')).gate(courseId)) return null;
   // rédaction confiée à Claude (connecteur) : le cours entre dans le circuit automatique (rédaction → relecture → correction → publication)
   if ((await (await import('./ai')).connectorTasks()).includes('cours')) return (await import('./pipeline')).startPipeline(courseId, userId);
   return enqueue('cours', { courseId, userId }, `cours:${courseId}`);
@@ -169,6 +171,8 @@ export async function draftRemedialCourses(suggestionIds: string[], userId: stri
     }
     courseId = c.id;
   }
+  // leçon de rattrapage demandée par l'administrateur (ou par le réglage auto_cours) : c'est son feu vert (RM-CRS-021)
+  await sql`update courses set approval = 'retenu', approval_at = now() where id = ${courseId} and approval = 'a_decider'`;
   if (!withAi) {
     // simple ajout au catalogue : la consigne se prépare ensuite pour Claude (export / import)
     await sql`update lesson_suggestions set course_id = ${courseId}, updated_at = now() where id in ${sql(rows.map(r => r.id))}`;

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { ReportError } from '@/components/ReportError';
 import { z } from 'zod';
 import { loadCourse } from '../../data';
 import { getAttempt, expireIfNeeded, evalTimes } from '@/lib/evaluation';
@@ -130,6 +131,7 @@ export default async function Bilan({ params }: { params: Promise<{ id: string; 
             <div className="text-sm"><span className="lbl">Ta réponse</span><p className="m-0 mt-1 whitespace-pre-wrap">{r.q.type === 'qcm' && r.q.options ? <RichText text={r.q.options[Number(r.answer)] ?? '—'} /> : <MathText text={r.answer || '—'} />}</p></div>
             {r.comment && <div className="text-sm rounded-lg bg-soft px-3 py-2"><strong>Commentaire : </strong>{r.comment}</div>}
             <div className="text-sm rounded-lg bg-brand-soft px-3 py-2 text-brand-ink"><strong>Corrigé : </strong><RichText text={r.q.solution} /></div>
+            <ReportError ctx="copie" refId={attempt} q={r.q.id} />
           </div>
         ))}
         {a.feedback?.general && <p className="m-0 rounded-xl bg-soft px-4 py-3"><strong>Mot de ton parent : </strong>{a.feedback.general}</p>}

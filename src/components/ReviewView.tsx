@@ -7,6 +7,7 @@ import type { SupportText } from '@/lib/course-format';
 import { FigureView } from './Figure';
 import { MathText } from './MathText';
 import { ScratchView } from './Scratchpad';
+import { ReportError } from './ReportError';
 
 // « Revoir ensemble » : chaque question, sa réponse à côté du corrigé (maquette validée le 26/11/2026).
 const TONE: Record<Status | 'info', string> = {
@@ -15,7 +16,7 @@ const TONE: Record<Status | 'info', string> = {
 };
 const ANSWER_BG: Partial<Record<Status, string>> = { ko: 'bg-warm-soft', part: 'bg-[#FFF7E0]', self_ko: 'bg-warm-soft' };
 
-export function ReviewView({ r, name, back, all, base }: { r: Review; name: string; back: string; all: boolean; base: string }) {
+export function ReviewView({ r, name, back, all, base, report }: { r: Review; name: string; back: string; all: boolean; base: string; report?: { ctx: 'copie' | 'soumission'; ref: string } }) {
   const badge = (s: Status) => ({ ok: 'Juste', part: 'En partie', ko: 'Fausse', vide: 'Sans réponse', attente: 'À corriger',
     self_ok: `Réussie selon ${name}`, self_ko: `À revoir selon ${name}`, nc: 'Non vérifiée' })[s];
   const todo = r.questions.filter(q => q.status !== 'ok');
@@ -67,6 +68,7 @@ export function ReviewView({ r, name, back, all, base }: { r: Review; name: stri
               </div>
             </div>
             {q.comment && <p className="m-0 text-sm"><strong>Commentaire : </strong>{q.comment}</p>}
+            {report && <ReportError ctx={report.ctx} refId={report.ref} q={q.id} />}
           </article>
         ))}
       </div>

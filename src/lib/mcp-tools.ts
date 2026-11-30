@@ -4,6 +4,7 @@ import { promptContext, pickExample } from './prompt-context';
 import { buildPrompt, suggestOptions, FIGURE_RULE, MATH_RULE } from './prompt-builder';
 import { importCourse } from './import-course';
 import { appUrl } from './mailer';
+import { gate } from './quality';
 import { adoptAll, pendingTasks, mission, depositReview, onDeposit, onRefused, onReviewerCorrection, openPipelineFor, ROLE } from './pipeline';
 
 // Outils du connecteur Claude (MCP) : lire le catalogue et la consigne, lire un cours, déposer un cours (en entier ou en
@@ -14,7 +15,7 @@ const text = (t: string, isError = false): ToolResult => ({ content: [{ type: 't
 
 export const MCP_INSTRUCTIONS = `Syllig Study est une plateforme française de suivi scolaire (collège, lycée). Ce connecteur sert à rédiger, relire et corriger les cours, en circuit automatique.
 Si on te demande « fais le travail en attente » : appelle travail_en_attente et suis sa méthode. Chaque tâche (rédaction, relecture, correction) est confiée à un AGENT SÉPARÉ (sous-agent, contexte neuf) qui appelle mission(tache_id) et suit sa mission jusqu'au dépôt ; tu ne fais pas les tâches toi-même. Rappelle travail_en_attente après chaque agent : le circuit crée l'étape suivante (relecture après rédaction, correction après relecture…) ; arrête-toi quand il n'y a plus rien.
-Les cours arrivent publiés automatiquement quand un relecteur indépendant les juge publiables. Aucune donnée d'élève.`;
+Seuls les cours retenus par le propriétaire entrent dans le circuit. Ils sont publiés automatiquement quand deux relecteurs indépendants (toi et l'IA du serveur) ne relèvent aucun problème bloquant ni important et que les contrôles de la machine (calculs, cohérence) passent. Aucune donnée d'élève.`;
 
 const LIMIT = { type: 'integer', minimum: 1, maximum: 200 };
 export const TOOLS = [
@@ -22,7 +23,7 @@ export const TOOLS = [
     inputSchema: { type: 'object', properties: {} } },
   { name: 'mission', description: 'Mission complète d’un agent pour une tâche du circuit (rédaction, relecture ou correction) : son rôle, le cours, ce qu’il doit déposer.',
     inputSchema: { type: 'object', properties: { tache_id: { type: 'integer' } }, required: ['tache_id'] } },
-  { name: 'deposer_relecture', description: 'Rapport de l’agent relecteur. Le circuit avance tout seul : correction, publication ou blocage.',
+  { name: 'deposer_relecture', description: 'Rapport de l’agent relecteur. Le circuit avance tout seul : après la seconde relecture et les contrôles du serveur, correction, publication ou blocage.',
     inputSchema: { type: 'object', properties: { tache_id: { type: 'integer' }, verdict: { type: 'string', enum: ['publiable', 'a_corriger', 'a_reecrire'] }, synthese: { type: 'string' },
       problemes: { type: 'array', items: { type: 'object', properties: { gravite: { type: 'string', enum: ['bloquant', 'important', 'mineur'] }, ou: { type: 'string' }, constat: { type: 'string' }, correction: { type: 'string' } }, required: ['gravite', 'ou', 'constat', 'correction'] } },
       points_forts: { type: 'array', items: { type: 'string' } } }, required: ['tache_id', 'verdict', 'synthese', 'problemes', 'points_forts'] } },
@@ -77,6 +78,9 @@ const courseRow = async (id: number) => (await sql<{ id: number; code: string | 
 
 /** Vérifie et enregistre le document en brouillon ; le rattachement au catalogue vient toujours du cours choisi. */
 async function store(userId: string, tool: string, id: number, doc: Json): Promise<ToolResult> {
+  if (!Number.isInteger(id)) return text('« cours_id » attendu (nombre entier).', true);
+  const refused = await gate(id);
+  if (refused) { await log(userId, tool, id, false, refused); return text(`${refused} Dépôt refusé.`, true); }
   const c = await courseRow(id);
   if (!c) return text(`Cours ${id} introuvable.`, true);
   const open = await openPipelineFor(id);
@@ -149,21 +153,22 @@ Si l'outil mission n'existe pas chez toi (liste d'outils ancienne : reconnecter 
     }
     case 'liste_cours': {
       const st = String(a.statut ?? 'sans_contenu'), lim = Math.min(200, Math.max(1, Number(a.limite) || 50));
-      const rows = await sql<{ id: number; code: string | null; title: string; level: string; subject: string; chapter: string; priority: string; published: boolean; draft: boolean }[]>`
-        select c.id, c.code, c.title, s.level_code as level, s.name as subject, ch.name as chapter, c.priority,
+      const rows = await sql<{ id: number; code: string | null; title: string; level: string; subject: string; chapter: string; priority: string; published: boolean; draft: boolean; approval: string }[]>`
+        select c.id, c.code, c.title, s.level_code as level, s.name as subject, ch.name as chapter, c.priority, (select approval from course_approval where id = c.id) as approval,
           exists (select 1 from course_versions v where v.course_id = c.id and v.status = 'published') as published,
           exists (select 1 from course_versions v where v.course_id = c.id and v.status = 'draft') as draft
         from courses c join chapters ch on ch.id = c.chapter_id join subjects s on s.id = ch.subject_id
-        where c.removed_at is null and ch.removed_at is null and s.removed_at is null
+        where c.removed_at is null and ch.removed_at is null and s.removed_at is null and c.id in (select id from course_approval where approval <> 'ecarte')
           ${a.niveau ? sql`and s.level_code = ${String(a.niveau)}` : sql``} ${a.matiere ? sql`and s.name ilike ${'%' + String(a.matiere) + '%'}` : sql``}
         order by case c.priority when 'prioritaire' then 0 else 1 end, s.position, ch.position, c.position`;
       const f = rows.filter(r => st === 'tous' || (st === 'sans_contenu' ? !r.published && !r.draft : st === 'a_relire' ? r.draft : r.published)).slice(0, lim);
-      return text((await pendingNote()) + (f.length ? f.map(r => `#${r.id} · ${r.code ?? '—'} · ${r.title} · ${r.level} › ${r.subject} › ${r.chapter}${r.priority === 'prioritaire' ? ' · prioritaire' : ''} · ${r.published ? 'publié' : r.draft ? 'à relire' : 'sans contenu'}`).join('\n') : 'Aucun cours pour ces critères.'));
+      return text((await pendingNote()) + (f.length ? f.map(r => `#${r.id} · ${r.code ?? '—'} · ${r.title} · ${r.level} › ${r.subject} › ${r.chapter}${r.priority === 'prioritaire' ? ' · prioritaire' : ''}${r.approval === 'retenu' ? '' : ' · pas encore retenu (ne pas rédiger)'} · ${r.published ? 'publié' : r.draft ? 'à relire' : 'sans contenu'}`).join('\n') : 'Aucun cours pour ces critères.'));
     }
     case 'consigne_cours': {
       const ctx = Number.isInteger(id) ? await promptContext(id) : null;
       if (!ctx) return text(`Cours ${a.cours_id} introuvable.`, true);
-      if (!(await courseRow(id))) return text('Ce cours est écarté ou désactivé par l’administrateur : ne le rédige pas.', true);
+      const refused = await gate(id);
+      if (refused) { await log(userId, name, id, false, refused); return text(`${refused} Ne le rédige pas.`, true); }
       const ex = pickExample(ctx.level.code, ctx.subject);
       await log(userId, name, id, true, ctx.title);
       await markStarted(id, 'Claude rédige');
@@ -192,7 +197,8 @@ Si l'outil mission n'existe pas chez toi (liste d'outils ancienne : reconnecter 
     case 'deposer_partie': {
       const part = String(a.partie);
       if (!['lecon', 'exercices', 'evaluation'].includes(part) || !a.contenu || typeof a.contenu !== 'object') return text('« partie » (lecon, exercices, evaluation) et « contenu » attendus.', true);
-      if (!(await courseRow(id))) return text(`Cours ${a.cours_id} introuvable.`, true);
+      const refusedPart = Number.isInteger(id) ? await gate(id) : `Cours ${a.cours_id} introuvable.`;
+      if (refusedPart) return text(refusedPart, true);
       await sql`insert into mcp_parts (course_id, part, content, user_id) values (${id}, ${part}, ${sql.json(a.contenu as never)}, ${userId})
         on conflict (course_id, part) do update set content = excluded.content, user_id = excluded.user_id, updated_at = now()`;
       const have = (await sql<{ part: string }[]>`select part from mcp_parts where course_id = ${id}`).map(r => r.part);

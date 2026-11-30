@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { requireUser } from '@/lib/auth';
 import { proposeWithAi, proposeFromText, getProposal, applyProposal } from '@/lib/programme-proposal';
+import { setApproval } from '@/lib/quality';
 import { setActive, remove, addLevel, addSubject, addChapter, addCourse, rename, importProgramme, kindLabel, type Kind } from '@/lib/programmes';
 
 const KINDS: Kind[] = ['level', 'subject', 'chapter', 'course'];
@@ -103,3 +104,17 @@ export async function applyProposalAction(id: string, f: FormData) {
     return `Programme de ${r.name} ajouté : ${r.subjects} matière(s), ${r.chapters} chapitre(s) et ${r.courses} cours. Les cours sont dans le catalogue, à rédiger.`;
   });
 }
+
+// ——— Feu vert du propriétaire (RM-CRS-021) : retenir ou écarter des matières, chapitres et cours ———
+async function approve(f: FormData, value: 'retenu' | 'ecarte') {
+  await requireUser('admin'); const k = kindOf(f);
+  if (k === 'level') return back(f, 'Le feu vert se donne par matière, chapitre ou cours.', true);
+  const n = await setApproval(k, ids(f).map(Number).filter(Number.isInteger), value);
+  const w = kindLabel(k, n);
+  const fem = k === 'subject' ? 'e' : '';
+  back(f, value === 'retenu'
+    ? `${n} ${w} retenu${fem}${n > 1 ? 's' : ''} : ${k === 'course' ? 'le circuit peut les rédiger, relire et corriger' : 'ce qui y était à décider est retenu ; un élément peut encore être écarté à part'}.`
+    : `${n} ${w} écarté${fem}${n > 1 ? 's' : ''} : ni rédigé${n > 1 ? 's' : ''}, ni relu${n > 1 ? 's' : ''}, ni montré${n > 1 ? 's' : ''} aux élèves.`);
+}
+export async function retainAction(f: FormData) { await approve(f, 'retenu'); }
+export async function excludeAction(f: FormData) { await approve(f, 'ecarte'); }

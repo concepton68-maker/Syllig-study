@@ -369,6 +369,34 @@
       ],
       "couverture": "oui",
       "ecart": null
+    },
+    {
+      "id": "RM-DON-015",
+      "titre": "Signalements : jamais envoyés à une IA avec des données personnelles",
+      "enonce": "Un signalement garde qui l'a fait et son texte libre sur la plateforme seulement (dossier de preuve, administrateur). Aux relecteurs (agent Claude par le connecteur, IA du serveur) ne partent que la question (endroit et identifiant), la raison et le nombre de signalements, ainsi que les taux d'échec agrégés : ni nom, ni identifiant d'élève, ni texte libre. La seconde relecture ne reçoit que le cours et ces éléments (consignée dans ai_requests sans élève).",
+      "fondement": "loi",
+      "source": "RGPD art. 5, paragraphe 1, c) (minimisation) ; décision du propriétaire du 30/11/2026.",
+      "decidee": "30/11/2026, décision du propriétaire (qualité des cours, maquette validée)",
+      "reglage": null,
+      "code": [
+        "src/lib/quality.ts",
+        "src/lib/pipeline.ts",
+        "src/app/api/signalement/route.ts"
+      ],
+      "ecrans": [
+        "Contenu › Qualité › dossier (Usage)"
+      ],
+      "test": {
+        "fichier": "tests/e2e-qualite.mjs",
+        "verifie": "mission du relecteur et seconde relecture sans le texte libre ni le nom"
+      },
+      "liees": [
+        "RM-DON-003",
+        "RM-DON-008",
+        "RM-CRS-026"
+      ],
+      "couverture": "oui",
+      "ecart": null
     }
   ]
 }

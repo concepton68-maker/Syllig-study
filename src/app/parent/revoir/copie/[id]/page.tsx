@@ -18,5 +18,5 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   if (!r) notFound();
   const student = await assertParentOf(u.id, r.studentId);
   const back = `/parent/journal?${new URLSearchParams({ eleve: student.id, semaine: r.day })}`;
-  return <Screen><ReviewView r={r} name={student.first_name} back={back} all={tout === '1'} base={`/parent/revoir/copie/${id}`} /></Screen>;
+  return <Screen><ReviewView r={r} name={student.first_name} back={back} all={tout === '1'} report={{ ctx: 'copie', ref: id }} base={`/parent/revoir/copie/${id}`} /></Screen>;
 }

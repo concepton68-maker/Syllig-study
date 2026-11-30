@@ -177,6 +177,7 @@ export async function saveAssignments(_: TaskState, form: FormData): Promise<Tas
     if (!p) continue;
     if (p === CONNECTOR) {
       if (TASKS[t].studentData) return { error: `${TASKS[t].label} : le connecteur Claude ne traite pas les données d’élèves.` };
+      if (TASKS[t].serverOnly) return { error: `${TASKS[t].label} : doit être faite par une IA du serveur (ex. Mistral), indépendante de Claude.` };
       tasks[t] = { provider: CONNECTOR as never, model: 'claude.ai' }; continue;
     }
     if (!isProvider(p, s) || !s.providers[p]) return { error: `${TASKS[t].label} : pas de clé enregistrée pour ce fournisseur.` };

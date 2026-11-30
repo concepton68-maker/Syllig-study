@@ -8,15 +8,16 @@ import { PickList } from '@/components/PickList';
 import { RowMenu, MenuPanel, MenuAction } from '@/components/RowMenu';
 import { ChevronRight } from 'lucide-react';
 import { aiOverview } from '@/lib/ai';
-import { activateAction, proposeAiAction, proposeImportAction, deactivateAction, removeAction, addLevelAction, addSubjectAction, addChapterAction, addCourseAction, renameAction, importProgrammeAction } from './actions';
+import { retainAction, excludeAction, activateAction, proposeAiAction, proposeImportAction, deactivateAction, removeAction, addLevelAction, addSubjectAction, addChapterAction, addCourseAction, renameAction, importProgrammeAction } from './actions';
 
 export const metadata = { title: 'Programmes' };
 export const dynamic = 'force-dynamic';
 
 type Lvl = { code: string; name: string; cycle: string | null; active: boolean; subjects: number; courses: number; published: number; students: number };
-type Sub = { id: number; name: string; active: boolean; courses: number; published: number };
-type Chap = { id: number; subject_id: number; name: string; active: boolean };
-type Co = { id: number; chapter_id: number; title: string; code: string | null; published: boolean; draft: boolean };
+type Appr = 'retenu' | 'ecarte' | 'a_decider';
+type Sub = { id: number; name: string; active: boolean; courses: number; published: number; approval: Appr };
+type Chap = { id: number; subject_id: number; name: string; active: boolean; approval: Appr };
+type Co = { id: number; chapter_id: number; title: string; code: string | null; published: boolean; draft: boolean; approval: Appr; own: Appr };
 
 const DEACT = (f: boolean) => `Désactiver {n} ? ${f ? 'Elles' : 'Ils'} ne seront plus visibles pour les élèves ; rien n’est effacé.`;
 const REMOVE = 'Supprimer {n} ? Ce qui a déjà servi (cours rédigés, élèves inscrits ou qui ont commencé) sera seulement désactivé : les notes et le dossier scolaire restent.';
@@ -26,6 +27,15 @@ const BULK = (feminine = false) => [
   { label: 'Supprimer', action: removeAction, tone: 'danger' as const, confirm: REMOVE },
 ];
 const plural = (n: number, w: string) => `${n} ${w}${n > 1 ? 's' : ''}`;
+// feu vert du propriétaire (RM-CRS-021) : une pastille courte par ligne, Retenir / Écarter dans « ⋯ » et dans la barre groupée
+const EXCLUDE = 'Écarter {n} ? Ni rédigé, ni relu, ni corrigé, ni montré aux élèves (réversible : Retenir).';
+const APPROVE = [
+  { label: 'Retenir', action: retainAction, tone: 'primary' as const },
+  { label: 'Écarter', action: excludeAction, confirm: EXCLUDE },
+];
+const APPR: Record<Appr, [string, string]> = { retenu: ['retenu', 'bg-[#E7F8EE] text-[#1B5E3A]'], ecarte: ['écarté', 'bg-soft text-ink-2'], a_decider: ['à décider', 'bg-warm-soft text-warm-dark'] };
+const ApprPill = ({ a, inherited }: { a: Appr; inherited?: string }) =>
+  <span className={`pill-xs shrink-0 ${APPR[a][1]}`} data-approval={a} data-tip={`${a === 'retenu' ? 'Feu vert : le circuit peut le rédiger, le relire et le corriger' : a === 'ecarte' ? 'Écarté : ni rédigé, ni relu, ni montré aux élèves' : 'Pas encore de feu vert : rien n’est rédigé ni relu'}${inherited ? ` (${inherited})` : ''}`}>{APPR[a][0]}</span>;
 
 // Niveaux, matières, chapitres et cours (maquette validée le 28/11/2026) : ajouter, renommer, activer, désactiver, supprimer, importer
 export default async function Programmes({ searchParams }: { searchParams: Promise<{ niveau?: string; fait?: string; erreur?: string }> }) {
@@ -41,13 +51,13 @@ export default async function Programmes({ searchParams }: { searchParams: Promi
     from levels l where l.removed_at is null order by l.position, l.name`;
   const cur = levels.find(l => l.code === sp.niveau) ?? levels[0];
   const subs = cur ? await sql<Sub[]>`
-    select s.id, s.name, s.active,
+    select s.id, s.name, s.active, s.approval,
       (select count(*)::int from courses c join chapters ch on ch.id = c.chapter_id where ch.subject_id = s.id and c.removed_at is null and ch.removed_at is null) as courses,
       (select count(distinct c.id)::int from courses c join chapters ch on ch.id = c.chapter_id join course_versions v on v.course_id = c.id and v.status = 'published'
          where ch.subject_id = s.id and c.removed_at is null and ch.removed_at is null) as published
     from subjects s where s.level_code = ${cur.code} and s.removed_at is null order by s.position, s.name` : [];
-  const chaps = subs.length ? await sql<Chap[]>`select id, subject_id, name, active from chapters where subject_id in ${sql(subs.map(s => s.id))} and removed_at is null order by position, name` : [];
-  const cos = chaps.length ? await sql<Co[]>`select c.id, c.chapter_id, c.title, c.code,
+  const chaps = subs.length ? await sql<Chap[]>`select id, subject_id, name, active, approval from chapters where subject_id in ${sql(subs.map(s => s.id))} and removed_at is null order by position, name` : [];
+  const cos = chaps.length ? await sql<Co[]>`select c.id, c.chapter_id, c.title, c.code, (select approval from course_approval a where a.id = c.id) as approval, c.approval as own,
       exists (select 1 from course_versions v where v.course_id = c.id and v.status = 'published') as published,
       exists (select 1 from course_versions v where v.course_id = c.id and v.status = 'draft') as draft
     from courses c where c.chapter_id in ${sql(chaps.map(c => c.id))} and c.removed_at is null order by c.position` : [];
@@ -63,10 +73,12 @@ export default async function Programmes({ searchParams }: { searchParams: Promi
   const Check = ({ formId, value, label }: { formId: string; value: string | number; label: string }) =>
     <label className="row-check"><BulkCheck formId={formId} value={value} label={label} /></label>;
   // « ⋯ » d'un niveau, d'une matière ou d'un chapitre : Renommer, Activer ou Désactiver, Supprimer
-  const Menu = ({ kind, id, name, active, choices, feminine }: { kind: string; id: string | number; name: string; active: boolean; choices?: string[]; feminine?: boolean }) => {
+  const Menu = ({ kind, id, name, active, choices, feminine, approval }: { kind: string; id: string | number; name: string; active: boolean; choices?: string[]; feminine?: boolean; approval?: Appr }) => {
     const fields = { kind, niveau: niv, ids: id };
     return (
       <RowMenu>
+        {approval && approval !== 'retenu' && <MenuAction action={retainAction} fields={fields} label="Retenir" />}
+        {approval && approval !== 'ecarte' && <MenuAction action={excludeAction} fields={fields} label="Écarter" confirm={EXCLUDE.replace('{n}', `« ${name} »`)} />}
         <MenuPanel label="Renommer">
           <form action={renameAction} className="gap-1.5 items-center">
             <input type="hidden" name="kind" value={kind} /><input type="hidden" name="id" value={id} /><input type="hidden" name="niveau" value={niv} />
@@ -173,7 +185,7 @@ export default async function Programmes({ searchParams }: { searchParams: Promi
           {cur && <section className="card !p-0 flex flex-col" aria-label={`Matières de ${cur.name}`} data-subjects>
             <div className="flex flex-wrap items-center gap-2 px-3 py-2 border-b border-line">
               <strong className="mr-auto">{cur.name}</strong>
-              {subs.length > 0 && <BulkBar compact formId="bulk-subjects" noun="matière" feminine hidden={{ kind: 'subject', niveau: niv }} actions={BULK(true)} />}
+              {subs.length > 0 && <BulkBar compact formId="bulk-subjects" noun="matière" feminine hidden={{ kind: 'subject', niveau: niv }} actions={[...APPROVE, ...BULK(true)]} />}
             </div>
             {subs.length === 0 && <span className="muted text-sm p-4">Aucune matière : « + Ajouter ».</span>}
             {subs.map(s => {
@@ -182,8 +194,8 @@ export default async function Programmes({ searchParams }: { searchParams: Promi
               return (
                 <Fold key={s.id} group="subject" attrs={{ 'data-subject': s.name }}
                   check={<Check formId="bulk-subjects" value={s.id} label={s.name} />}
-                  menu={<Menu kind="subject" id={s.id} name={s.name} active={s.active} choices={freeSubjects} feminine />}
-                  line={<><span className={`flex-1 min-w-0 truncate font-semibold ${off(s.active)}`}>{s.name}</span>{offPill(s.active)}
+                  menu={<Menu kind="subject" id={s.id} name={s.name} active={s.active} choices={freeSubjects} feminine approval={s.approval} />}
+                  line={<><span className={`flex-1 min-w-0 truncate font-semibold ${off(s.active)}`}>{s.name}</span>{offPill(s.active)}<ApprPill a={s.approval} />
                     <span className="row-count" data-tip={`${s.published} cours publiés sur ${s.courses} · ${plural(sc.length, 'chapitre')}`}>{s.published}/{s.courses}</span></>}>
                   <div className="pl-[44px] pr-2 pb-2 flex flex-col">
                     {sc.map(ch => {
@@ -191,13 +203,20 @@ export default async function Programmes({ searchParams }: { searchParams: Promi
                       return (
                         <Fold key={ch.id} group="chapter" attrs={{ 'data-chapter': ch.name }}
                           check={<Check formId={`bulk-ch-${s.id}`} value={ch.id} label={ch.name} />}
-                          menu={<Menu kind="chapter" id={ch.id} name={ch.name} active={ch.active} />}
+                          menu={<Menu kind="chapter" id={ch.id} name={ch.name} active={ch.active} approval={ch.approval === 'a_decider' ? s.approval : ch.approval} />}
                           line={<><span className={`flex-1 min-w-0 truncate text-[13.5px] font-medium ${off(ch.active)}`}>{ch.name}</span>{offPill(ch.active)}
+                            <ApprPill a={ch.approval === 'a_decider' ? s.approval : ch.approval} inherited={ch.approval === 'a_decider' && s.approval !== 'a_decider' ? 'comme la matière' : undefined} />
                             <span className="row-count">{cc.filter(c => c.published).length}/{cc.length}</span></>}>
                           <ul className="list-none m-0 p-0 pl-[44px] flex flex-col">
                             {cc.map(c => <li key={c.id} className="flex items-center gap-2.5 min-h-[38px] border-t border-soft text-[13.5px]" data-course={c.title}>
                               <Check formId={`bulk-co-${s.id}`} value={c.id} label={c.title} />
-                              <span className="flex-1 min-w-0 truncate" data-tip={c.title.length > 50 ? c.title : undefined}>{c.title}</span>{STATUS(c)}</li>)}
+                              <span className="flex-1 min-w-0 truncate" data-tip={c.title.length > 24 ? c.title : undefined}>{c.title}</span>
+                              <ApprPill a={c.approval} inherited={c.own === 'a_decider' && c.approval !== 'a_decider' ? 'comme son chapitre ou sa matière' : undefined} />{STATUS(c)}
+                              <RowMenu>
+                                {c.approval !== 'retenu' && <MenuAction action={retainAction} fields={{ kind: 'course', niveau: niv, ids: c.id }} label="Retenir" />}
+                                {c.approval !== 'ecarte' && <MenuAction action={excludeAction} fields={{ kind: 'course', niveau: niv, ids: c.id }} label="Écarter" confirm={EXCLUDE.replace('{n}', `« ${c.title} »`)} />}
+                                <MenuAction action={removeAction} fields={{ kind: 'course', niveau: niv, ids: c.id }} label="Retirer du programme" danger confirm={`Retirer « ${c.title} » du programme ? Il ne sera plus proposé aux élèves ; l’historique de ceux qui l’ont fait est gardé.`} />
+                              </RowMenu></li>)}
                           </ul>
                           <div className="pl-[44px]"><AddInline label="+ cours" kind="course" action={addCourseAction} field="chapter" id={ch.id} aria={`Nouveau cours dans ${ch.name}`} placeholder="Titre du cours" /></div>
                         </Fold>
@@ -205,9 +224,9 @@ export default async function Programmes({ searchParams }: { searchParams: Promi
                     })}
                     <AddInline label="+ chapitre" kind="chapter" action={addChapterAction} field="subject" id={s.id} aria={`Nouveau chapitre en ${s.name}`} placeholder="Nom du chapitre" />
                     {sc.length > 0 && <div className="flex flex-col gap-1">
-                      <BulkBar compact formId={`bulk-ch-${s.id}`} noun="chapitre" allLabel="Tous les chapitres" hidden={{ kind: 'chapter', niveau: niv }} actions={BULK()} />
+                      <BulkBar compact formId={`bulk-ch-${s.id}`} noun="chapitre" allLabel="Tous les chapitres" hidden={{ kind: 'chapter', niveau: niv }} actions={[...APPROVE, ...BULK()]} />
                       {sco.length > 0 && <BulkBar compact formId={`bulk-co-${s.id}`} noun="cours" allLabel="Tous les cours" hidden={{ kind: 'course', niveau: niv }}
-                        actions={[{ label: 'Retirer', action: removeAction, tone: 'danger' as const, confirm: 'Retirer {n} du programme ? Ils ne seront plus proposés aux élèves ; l’historique de ceux qui les ont faits est gardé.' }]} />}
+                        actions={[...APPROVE, { label: 'Retirer', action: removeAction, tone: 'danger' as const, confirm: 'Retirer {n} du programme ? Ils ne seront plus proposés aux élèves ; l’historique de ceux qui les ont faits est gardé.' }]} />}
                     </div>}
                   </div>
                 </Fold>

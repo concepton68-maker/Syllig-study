@@ -5,6 +5,7 @@ import { RichText } from '@/components/RichText';
 import type { PublicQ, Answered, Summary } from '@/lib/revisions';
 import { answerReview } from './actions';
 import { FigureView } from '@/components/Figure';
+import { ReportError } from '@/components/ReportError';
 
 // Révision du jour (maquette validée le 26/11/2026) : une question à la fois, corrigée aussitôt, puis la suivante.
 // `training` : « M'entraîner » sur un cours (maquette validée le 27/11/2026) — même déroulé, fin différente, sans calendrier
@@ -104,6 +105,7 @@ export function ReviewRunner({ sessionId, questions, answered: initial, training
           {res.solution && <span className="text-sm text-ink"><RichText text={res.solution} /></span>}
         </div>
       )}
+      {res && <ReportError key={q.idx} ctx="seance" refId={sessionId} q={String(q.idx)} />}
       {res && <button type="button" className="btn btn-primary min-h-[52px]" onClick={next} data-review-next>{answered.length >= questions.length ? 'Voir le résultat' : 'Suivante'}</button>}
       {training && <span className="text-xs muted">{training.practice ? 'Corrigé tout de suite. Sans note.' : 'Corrigé tout de suite. Ça ne change pas ta note du cours.'}</span>}
     </section>

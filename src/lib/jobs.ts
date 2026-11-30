@@ -3,14 +3,14 @@ import { sql } from './db';
 
 // File de tâches en arrière-plan, dans le serveur de l'application (pas de service en plus) :
 // deux files (rapide / cours), reprise si le serveur redémarre, deux nouveaux essais en cas d'échec.
-export type JobKind = 'correction' | 'bilan' | 'cours' | 'relecture' | 'cours_corrige';
+export type JobKind = 'correction' | 'bilan' | 'cours' | 'relecture' | 'cours_corrige' | 'relecture_croisee';
 export type Job = { id: string; kind: JobKind; payload: Record<string, unknown>; attempts: number };
 
 const TICK = Number(process.env.JOBS_TICK_MS ?? 20_000);
 const AUTO_EVERY = Number(process.env.JOBS_AUTO_MS ?? 30 * 60_000);
 const MAX_ATTEMPTS = 3;
 // deux files : les tâches rapides (corrections, bilans) ne restent jamais bloquées derrière la rédaction d'un cours
-const LANES = { rapide: ['correction', 'bilan'], cours: ['cours', 'relecture', 'cours_corrige'] } as const;
+const LANES = { rapide: ['correction', 'bilan'], cours: ['relecture_croisee', 'cours', 'relecture', 'cours_corrige'] } as const;
 type Lane = keyof typeof LANES;
 const busy: Record<Lane, boolean> = { rapide: false, cours: false };
 let started = false;
@@ -27,6 +27,7 @@ export async function enqueue(kind: JobKind, payload: Record<string, unknown>, d
 export function kick() { setTimeout(() => { void tick(); }, 50); }
 
 // tâches laissées à Claude (connecteur) : le serveur ne les prend pas, Claude les traite depuis claude.ai
+// (la seconde relecture « relecture_croisee » n'y est jamais : toujours faite par le serveur)
 const JOB_TASK: Partial<Record<JobKind, string>> = { cours: 'cours', relecture: 'relecture', cours_corrige: 'relecture' };
 async function kindsFor(lane: Lane): Promise<string[]> {
   if (lane !== 'cours') return [...LANES[lane]];
@@ -60,6 +61,7 @@ async function run(j: Job): Promise<Record<string, unknown>> {
   const a = await import('./automation');
   if (j.kind === 'correction') return a.runCorrectionJob(String(j.payload.attemptId));
   if (j.kind === 'bilan') return a.runBilanJob(String(j.payload.studentId));
+  if (j.kind === 'relecture_croisee') return (await import('./quality')).runCrossReviewJob(String(j.payload.versionId), j.payload.pipelineId ? String(j.payload.pipelineId) : null);
   if (j.kind === 'relecture' || j.kind === 'cours_corrige') {
     const r = await import('./course-review');
     return j.kind === 'relecture' ? r.runReviewJob(String(j.payload.versionId), j.id) : r.runFixJob(String(j.payload.reviewId), j.payload.userId ? String(j.payload.userId) : null, j.id);
@@ -69,6 +71,7 @@ async function run(j: Job): Promise<Record<string, unknown>> {
 
 export async function tick() {
   void import('./weekly').then(w => w.weeklyTick()).catch(e => console.error('message hebdomadaire :', (e as Error).message));   // n'attend pas : les corrections passent avant
+  void import('./quality').then(q => q.retryCrossReviews()).catch(() => null);   // seconde relecture restée « non faite » : reprise dès qu'une IA est prête
   if (Date.now() - lastAuto > AUTO_EVERY) { lastAuto = Date.now(); await (await import('./automation')).scheduleAuto().catch(() => null); }
   await Promise.all([drain('rapide'), drain('cours')]);
 }

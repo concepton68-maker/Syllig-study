@@ -44,6 +44,8 @@ ${MATH_RULE}
 ${EXCLUSION_RULE}`;
 
 export async function requestReview(courseId: number) {
+  // feu vert du propriétaire d'abord (RM-CRS-021) : ce qui n'est pas retenu n'est ni relu ni corrigé
+  if (await (await import('./quality')).gate(courseId)) return null;
   // relecture confiée à Claude (connecteur) : circuit automatique (relecture → correction → relecture… → publication)
   if ((await (await import('./ai')).connectorTasks()).includes('relecture')) return (await import('./pipeline')).startPipeline(courseId, null);
   const [v] = await sql<{ id: string }[]>`select id from course_versions where course_id = ${courseId} and status in ('draft', 'published') order by status = 'draft' desc, version desc limit 1`;

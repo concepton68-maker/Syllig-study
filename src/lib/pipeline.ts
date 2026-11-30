@@ -5,17 +5,20 @@ import { publishVersion } from './import-course';
 import { promptContext, pickExample } from './prompt-context';
 import { buildPrompt, suggestOptions, FIGURE_RULE, MATH_RULE, EXCLUSION_RULE } from './prompt-builder';
 
-// Circuit automatique des cours par Claude (maquette validée le 29/11/2026) :
-// rédaction → relecture → correction → relecture… ; chaque étape par un agent séparé (contexte neuf, il ne voit que sa mission).
-// Le relecteur dépose un rapport structuré ; « publiable » = aucun problème bloquant ni important (calculé ici, pas déclaré).
+// Circuit automatique des cours par Claude (maquette validée le 29/11/2026, qualité des cours le 30/11/2026) :
+// feu vert du propriétaire d'abord (RM-CRS-021), puis rédaction → relecture → correction → relecture… ; chaque étape par un agent
+// séparé (contexte neuf, il ne voit que sa mission). À chaque version déposée : calculs refaits par la machine et cohérence
+// (src/lib/course-checks.ts), et seconde relecture indépendante par l'IA du serveur (file « relecture_croisee »), qui ne voit pas
+// la première. « Publiable » = les deux relectures sans problème bloquant ni important ET aucun échec des contrôles (calculé ici).
 // Fin : publication automatique (ou « prêt à publier ») ; au bout de max_rounds relectures sans succès : « bloqué ».
-// Aucune donnée d'élève : seulement le catalogue et les cours.
+// Aucune donnée d'élève : seulement le catalogue, les cours et les signalements (question et raison, sans nom).
 
-export type PipelineStatus = 'redaction' | 'relecture' | 'correction' | 'publie' | 'pret' | 'bloque' | 'arrete';
-export const OPEN: PipelineStatus[] = ['redaction', 'relecture', 'correction'];
+export type PipelineStatus = 'redaction' | 'relecture' | 'verification' | 'correction' | 'publie' | 'pret' | 'bloque' | 'arrete';
+export const OPEN: PipelineStatus[] = ['redaction', 'relecture', 'verification', 'correction'];
 export const STATUS_LABEL: Record<PipelineStatus, string> = {
-  redaction: 'Rédaction', relecture: 'Relecture', correction: 'Correction', publie: 'Publié', pret: 'Prêt à publier', bloque: 'Bloqué', arrete: 'Arrêté',
+  redaction: 'Rédaction', relecture: 'Relecture', verification: 'Vérification', correction: 'Correction', publie: 'Publié', pret: 'Prêt à publier', bloque: 'Bloqué', arrete: 'Arrêté',
 };
+const OPEN_SQL = () => sql`('redaction', 'relecture', 'verification', 'correction')`;
 export const ROLE: Record<'redaction' | 'relecture' | 'correction', string> = { redaction: 'RÉDACTEUR', relecture: 'RELECTEUR', correction: 'CORRECTEUR' };
 /** Une étape prise par un agent et restée sans dépôt plus longtemps que ça redevient libre (agent interrompu). */
 const CLAIM_MINUTES = 90;
@@ -40,27 +43,40 @@ async function step(pipelineId: string | number, kind: string, round: number, de
 
 /** Commande d'un cours : rédaction s'il n'a pas de contenu, sinon relecture de sa dernière version. Rien si un circuit est déjà ouvert. */
 export async function startPipeline(courseId: number, userId: string | null) {
-  // jamais rien pour un cours retiré, désactivé ou exclu par le propriétaire (RM-CRS-020)
-  if (!(await sql`select 1 from live_courses where id = ${courseId}`).length) return null;
+  // jamais rien sans le feu vert du propriétaire, ni pour un cours retiré, désactivé ou exclu (RM-CRS-020, RM-CRS-021)
+  if (await (await import('./quality')).gate(courseId)) return null;
   const s = await circuitSettings();
   const v = await latestVersion(courseId);
   const [p] = await sql<{ id: string }[]>`insert into course_pipelines (course_id, status, max_rounds, auto_publish, version_id, created_by)
     values (${courseId}, ${v ? 'relecture' : 'redaction'}, ${s.max_rounds}, ${s.auto_publish}, ${v?.id ?? null}, ${userId})
-    on conflict (course_id) where status in ('redaction', 'relecture', 'correction') do nothing returning id::text`;
+    on conflict (course_id) where status in ('redaction', 'relecture', 'verification', 'correction') do nothing returning id::text`;
+  if (p && v) await enterReview(p.id, 1, v.id);
   return p?.id ?? null;
+}
+
+/** Une version entre en relecture : contrôles de la machine aussitôt (preuves), seconde relecture du serveur en file. */
+async function enterReview(pipelineId: string | number, round: number, versionId: string) {
+  await sql`update course_pipelines set review_started_at = now() where id = ${Number(pipelineId)}`;
+  const q = await import('./quality');
+  const r = await q.runMachineChecks(versionId);
+  if (r) await step(pipelineId, 'controles', round, r.summary, { version: versionId });
+  await q.enqueueCrossReview(versionId, pipelineId);
 }
 
 /** Brouillons déjà écrits et pas encore publiés (plus récents que la version publiée) : le circuit les reprend à la relecture. */
 export async function adoptDrafts() {
+  // seulement ce que le propriétaire a retenu (RM-CRS-021)
   const rows = await sql<{ course_id: number }[]>`select distinct v.course_id from course_versions v join live_courses c on c.id = v.course_id
+    join course_approval a on a.id = v.course_id and a.approval = 'retenu'
     where v.status = 'draft' and v.version > coalesce((select max(version) from course_versions p where p.course_id = v.course_id and p.status = 'published'), 0)
-      and not exists (select 1 from course_pipelines q where q.course_id = v.course_id and (q.status in ('redaction', 'relecture', 'correction') or q.version_id = v.id))`;
+      and not exists (select 1 from course_pipelines q where q.course_id = v.course_id and (q.status in ${OPEN_SQL()} or q.version_id = v.id))`;
   for (const r of rows) await startPipeline(r.course_id, null);
   return rows.length;
 }
 
 /** Tout ce qui doit entrer dans le circuit, sans geste de l'administrateur : anciennes commandes et brouillons non publiés. */
 export async function adoptAll() {
+  await (await import('./quality')).retryCrossReviews().catch(() => 0);
   const { connectorTasks } = await import('./ai');
   const mine = await connectorTasks();
   if (!mine.includes('cours') && !mine.includes('relecture')) return;
@@ -77,9 +93,11 @@ export async function adoptConnectorJobs() {
   const rows = await sql<{ id: string; course_id: number; user_id: string | null }[]>`
     select id::text, (payload->>'courseId')::int as course_id, payload->>'userId' as user_id from jobs
     where kind in ${sql(kinds)} and status in ('en_attente', 'en_cours') and payload ? 'courseId'`;
+  const { gate } = await import('./quality');
   for (const r of rows) {
-    await startPipeline(r.course_id, r.user_id && /^[0-9a-f-]{36}$/i.test(r.user_id) ? r.user_id : null);
-    await sql`update jobs set status = 'echec', finished_at = now(), progress = null, error = 'Reprise dans le circuit automatique' where id = ${r.id}`;
+    const refused = await gate(r.course_id);
+    if (!refused) await startPipeline(r.course_id, r.user_id && /^[0-9a-f-]{36}$/i.test(r.user_id) ? r.user_id : null);
+    await sql`update jobs set status = 'echec', finished_at = now(), progress = null, error = ${refused ?? 'Reprise dans le circuit automatique'} where id = ${r.id}`;
   }
 }
 
@@ -89,16 +107,17 @@ export async function pendingTasks(): Promise<Task[]> {
   return sql<Task[]>`select p.id::text, p.course_id, c.title, c.code, p.status, p.round, p.max_rounds,
       (p.claimed_at is not null and p.claimed_at > now() - make_interval(mins => ${CLAIM_MINUTES})) as claimed
     from course_pipelines p join courses c on c.id = p.course_id
-    where p.status in ('redaction', 'relecture', 'correction') and p.course_id in (select id from live_courses) order by p.id`;
+    where p.status in ('redaction', 'relecture', 'correction') and p.course_id in (select id from live_courses)
+      and p.course_id in (select id from course_approval where approval = 'retenu') order by p.id`;
 }
 
 async function openPipeline(id: string | number) {
-  const [p] = await sql<{ id: string; course_id: number; status: PipelineStatus; round: number; max_rounds: number; auto_publish: boolean; version_id: string | null; review_id: string | null }[]>`
-    select id::text, course_id, status, round, max_rounds, auto_publish, version_id, review_id from course_pipelines where id = ${Number(id)} and status in ('redaction', 'relecture', 'correction')`;
+  const [p] = await sql<{ id: string; course_id: number; status: PipelineStatus; round: number; max_rounds: number; auto_publish: boolean; version_id: string | null; review_id: string | null; review_started_at: Date | null }[]>`
+    select id::text, course_id, status, round, max_rounds, auto_publish, version_id, review_id, review_started_at from course_pipelines where id = ${Number(id)} and status in ${OPEN_SQL()}`;
   return p ?? null;
 }
 export async function openPipelineFor(courseId: number) {
-  const [p] = await sql<{ id: string; status: PipelineStatus }[]>`select id::text, status from course_pipelines where course_id = ${courseId} and status in ('redaction', 'relecture', 'correction')`;
+  const [p] = await sql<{ id: string; status: PipelineStatus }[]>`select id::text, status from course_pipelines where course_id = ${courseId} and status in ${OPEN_SQL()}`;
   return p ?? null;
 }
 
@@ -108,6 +127,9 @@ const DEPOT = (id: number) => `Dépôt : deposer_cours (cours_id ${id}) avec le 
 export async function mission(taskId: number): Promise<{ text: string[] } | { error: string }> {
   const p = await openPipeline(taskId);
   if (!p) return { error: 'Tâche introuvable ou terminée : rappelle travail_en_attente.' };
+  if (p.status === 'verification') return { error: 'Cette tâche attend la seconde relecture et les contrôles du serveur : rien à faire pour un agent. Rappelle travail_en_attente.' };
+  const refused = await (await import('./quality')).gate(p.course_id);
+  if (refused) return { error: refused };
   const ctx = await promptContext(p.course_id);
   if (!ctx) return { error: 'Cours introuvable dans le catalogue.' };
   await sql`update course_pipelines set claimed_at = now(), updated_at = now() where id = ${p.id}`;
@@ -121,11 +143,12 @@ export async function mission(taskId: number): Promise<{ text: string[] } | { er
   const [v] = await sql<{ version: number; document: unknown }[]>`select version, document from course_versions where id = ${p.version_id}`;
   if (!v) return { error: 'Version à examiner introuvable.' };
   if (p.status === 'relecture') {
-    return { text: [`Tu es l'agent RELECTEUR de Syllig Study (tâche ${p.id}, relecture ${p.round}/${p.max_rounds}). Tu n'as pas écrit ce cours : relis-le d'un œil neuf et exigeant.\n\n${SYSTEM_REVIEW}\n\nDépose ton rapport avec deposer_relecture (tache_id ${p.id}) : verdict, synthese, problemes [{ gravite, ou, constat, correction }], points_forts. Ne modifie pas le cours toi-même. Seulement si l'outil deposer_relecture n'existe pas chez toi : s'il y a un problème bloquant ou important, dépose la version corrigée complète avec deposer_cours (cours_id ${p.course_id}) — un autre agent la relira ; sinon appelle terminer_tache (tache_id ${p.id}, resultat = ta synthèse).\n\nCours « ${ctx.title} », version ${v.version} (JSON) :\n${JSON.stringify(v.document)}`] };
+    const usage = await (await import('./quality')).usageForMission(p.course_id);
+    return { text: [`Tu es l'agent RELECTEUR de Syllig Study (tâche ${p.id}, relecture ${p.round}/${p.max_rounds}). Tu n'as pas écrit ce cours : relis-le d'un œil neuf et exigeant. Les calculs, la cohérence et une seconde relecture indépendante sont faits à part par le serveur.\n\n${SYSTEM_REVIEW}${usage}\n\nDépose ton rapport avec deposer_relecture (tache_id ${p.id}) : verdict, synthese, problemes [{ gravite, ou, constat, correction }], points_forts. Ne modifie pas le cours toi-même. Seulement si l'outil deposer_relecture n'existe pas chez toi : s'il y a un problème bloquant ou important, dépose la version corrigée complète avec deposer_cours (cours_id ${p.course_id}) — un autre agent la relira ; sinon appelle terminer_tache (tache_id ${p.id}, resultat = ta synthèse).\n\nCours « ${ctx.title} », version ${v.version} (JSON) :\n${JSON.stringify(v.document)}`] };
   }
-  const [r] = await sql<{ data: Review }[]>`select data from course_reviews where id = ${p.review_id}`;
-  const todo = (r?.data.problemes ?? []).filter(x => x.gravite !== 'mineur' || (r?.data.problemes.length ?? 0) <= 12);
-  return { text: [`Tu es l'agent CORRECTEUR de Syllig Study (tâche ${p.id}). Un relecteur a examiné le cours « ${ctx.title} » (cours_id ${p.course_id}) et a relevé les problèmes ci-dessous. Corrige-les tous, sans rien changer d'autre : même structure, même code, même niveau, même matière, même chapitre, même titre. Un schéma manquant s'ajoute en bloc « figure ».\n\n${FIGURE_RULE}\n${MATH_RULE}\n${EXCLUSION_RULE}\n\nProblèmes à corriger :\n${todo.map((x, i) => `${i + 1}. [${x.gravite}] ${x.ou} — ${x.constat} → ${x.correction}`).join('\n')}\n\n${DEPOT(p.course_id)}\n\nCours actuel, version ${v.version} (JSON) :\n${JSON.stringify(v.document)}`] };
+  // problèmes de toutes les sources, chacun avec la sienne : relecture de Claude, seconde relecture, calculs et cohérence de la machine
+  const todo = await (await import('./quality')).blockingProblems(p.version_id!, p.review_id, p.review_started_at);
+  return { text: [`Tu es l'agent CORRECTEUR de Syllig Study (tâche ${p.id}). Deux relecteurs indépendants et les contrôles de la machine ont examiné le cours « ${ctx.title} » (cours_id ${p.course_id}) et relevé les problèmes ci-dessous (la source de chacun est entre crochets). Corrige-les tous, sans rien changer d'autre : même structure, même code, même niveau, même matière, même chapitre, même titre. Un schéma manquant s'ajoute en bloc « figure ». Les calculs signalés par la machine ont été refaits exactement : corrige la réponse attendue (et les réponses acceptées) ou l'énoncé.\n\n${FIGURE_RULE}\n${MATH_RULE}\n${EXCLUSION_RULE}\n\nProblèmes à corriger :\n${todo.map((x, i) => `${i + 1}. [${x.source} · ${x.gravite}] ${x.ou} — ${x.constat} → ${x.correction}`).join('\n')}\n\n${DEPOT(p.course_id)}\n\nCours actuel, version ${v.version} (JSON) :\n${JSON.stringify(v.document)}`] };
 }
 
 /** Un cours vient d'être accepté par le validateur : la rédaction ou la correction est faite, la relecture suit. */
@@ -135,6 +158,7 @@ export async function onDeposit(courseId: number, versionId: string, version: nu
     where course_id = ${courseId} and status in ('redaction', 'correction') returning id::text, round`;
   if (!p) return null;
   await step(p.id, p.round === 1 ? 'redaction' : 'correction', p.round, `v${version}`, { version: versionId });
+  await enterReview(p.id, p.round, versionId);
   return p.id;
 }
 /** Le relecteur a déposé directement une version corrigée (client sans deposer_relecture) : un NOUVEL agent devra la relire. */
@@ -148,6 +172,7 @@ export async function onReviewerCorrection(courseId: number, versionId: string, 
     return { id: p.id, blocked: true };
   }
   await sql`update course_pipelines set version_id = ${versionId}, round = round + 1, claimed_at = null, error = null, updated_at = now() where id = ${p.id}`;
+  await enterReview(p.id, p.round + 1, versionId);
   return { id: p.id, blocked: false };
 }
 
@@ -159,7 +184,7 @@ export async function onRefused(courseId: number, errors: string) {
 
 const isPublishable = (r: Review) => !r.problemes.some(x => x.gravite === 'bloquant' || x.gravite === 'important');
 
-/** Rapport de l'agent relecteur : enregistré, puis le circuit avance tout seul (correction, publication ou blocage). */
+/** Rapport de l'agent relecteur : enregistré ; le circuit avance tout seul dès que la seconde relecture et les contrôles sont là. */
 export async function depositReview(taskId: number, raw: unknown, agent = 'agent relecteur (Claude)') {
   const p = await openPipeline(taskId);
   if (!p) return { error: 'Tâche introuvable ou terminée.' };
@@ -171,41 +196,66 @@ export async function depositReview(taskId: number, raw: unknown, agent = 'agent
   const data: Review = { ...parsed.data, verdict: ok ? 'publiable' : parsed.data.verdict === 'publiable' ? 'a_corriger' : parsed.data.verdict };
   const [rv] = await sql<{ id: string }[]>`insert into course_reviews (course_id, version_id, provider, model, data)
     values (${p.course_id}, ${p.version_id}, 'claude-connecteur', ${agent}, ${sql.json(data)}) returning id`;
-  const n = (g: string) => data.problemes.filter(x => x.gravite === g).length;
-  const summary = ok ? 'publiable' : ['bloquant', 'important', 'mineur'].filter(g => n(g)).map(g => `${n(g)} ${g}${n(g) > 1 ? 's' : ''}`).join(', ');
-  await step(p.id, 'relecture', p.round, summary, { version: p.version_id, review: rv.id });
+  await step(p.id, 'relecture', p.round, (await import('./quality')).reviewSummary(data), { version: p.version_id, review: rv.id });
+  await sql`update course_pipelines set status = 'verification', review_id = ${rv.id}, claimed_at = null, updated_at = now() where id = ${p.id}`;
+  const r = await advance(Number(p.id));
+  return { done: `Relecture enregistrée. ${r}` };
+}
+
+/** Décision du circuit (étape « vérification ») : il faut la relecture de Claude, la seconde relecture et les contrôles de la machine
+ *  sur la version examinée. Tout est vert → publication ; sinon correction (problèmes de toutes les sources) ou blocage. */
+export async function advance(pipelineId: number): Promise<string> {
+  const p = await openPipeline(pipelineId);
+  if (!p || p.status !== 'verification' || !p.version_id) return 'Tâche terminée.';
+  const q = await import('./quality');
+  const k = await q.latestChecks(p.version_id, p.review_started_at);
+  const cross = k.relecture_croisee;
+  if (!cross) return 'La seconde relecture (serveur) est en cours : le circuit avancera seul. Tâche terminée.';
+  if (cross.ok === null) {
+    const why = String(cross.detail.reason ?? 'non faite');
+    await sql`update course_pipelines set error = ${`Seconde relecture non faite : ${why}`.slice(0, 1000)}, updated_at = now() where id = ${p.id}`;
+    return `La seconde relecture n’a pas pu être faite (${why}) : le cours attend, il n’est pas publié. Tâche terminée.`;
+  }
+  const [rv] = await sql<{ data: Review }[]>`select data from course_reviews where id = ${p.review_id}`;
+  const claudeOk = !!rv && isPublishable(rv.data);
+  const machineOk = k.calculs?.ok !== false && k.coherence?.ok === true;
+  const ok = claudeOk && cross.ok === true && machineOk;
+  await sql`update course_pipelines set error = null where id = ${p.id}`;
   if (ok) {
     const [v] = await sql<{ status: string; version: number }[]>`select status, version from course_versions where id = ${p.version_id}`;
     if (p.auto_publish) {
       if (v?.status === 'draft') await publishVersion(p.version_id);
-      await sql`update course_pipelines set status = 'publie', review_id = ${rv.id}, claimed_at = null, finished_at = now(), updated_at = now() where id = ${p.id}`;
+      await sql`update course_pipelines set status = 'publie', claimed_at = null, finished_at = now(), updated_at = now() where id = ${p.id}`;
       await step(p.id, 'publication', p.round, v?.status === 'draft' ? `v${v.version} publiée` : `v${v?.version} déjà publiée`, { version: p.version_id });
-      return { done: `Relecture enregistrée : publiable. Cours publié (v${v?.version}). Tâche terminée.` };
+      // les signalements ouverts ont été donnés aux relecteurs : traités par cette version
+      await sql`update course_reports set status = 'traite', handled_at = now() where course_id = ${p.course_id} and status = 'ouvert'`;
+      return `Deux relectures et contrôles sans problème : cours publié (v${v?.version}). Tâche terminée.`;
     }
-    await sql`update course_pipelines set status = 'pret', review_id = ${rv.id}, claimed_at = null, finished_at = now(), updated_at = now() where id = ${p.id}`;
+    await sql`update course_pipelines set status = 'pret', claimed_at = null, finished_at = now(), updated_at = now() where id = ${p.id}`;
     await step(p.id, 'publication', p.round, `v${v?.version} prête`, { version: p.version_id });
-    return { done: 'Relecture enregistrée : publiable. Cours prêt à publier. Tâche terminée.' };
+    return 'Deux relectures et contrôles sans problème : cours prêt à publier. Tâche terminée.';
   }
+  const why = [!claudeOk && 'relecture', cross.ok !== true && 'seconde relecture', k.calculs?.ok === false && 'calculs', k.coherence?.ok !== true && 'cohérence'].filter(Boolean).join(', ');
   if (p.round >= p.max_rounds) {
-    await sql`update course_pipelines set status = 'bloque', review_id = ${rv.id}, claimed_at = null, finished_at = now(), updated_at = now() where id = ${p.id}`;
-    await step(p.id, 'bloque', p.round, `après ${p.max_rounds} tours : ${summary}`, { review: rv.id });
-    return { done: `Relecture enregistrée. Après ${p.max_rounds} tours, le cours reste bloqué : l’administrateur décidera. Tâche terminée.` };
+    await sql`update course_pipelines set status = 'bloque', claimed_at = null, finished_at = now(), updated_at = now() where id = ${p.id}`;
+    await step(p.id, 'bloque', p.round, `après ${p.max_rounds} tours : ${why}`, { review: p.review_id });
+    return `Après ${p.max_rounds} tours, le cours reste bloqué (${why}) : l’administrateur décidera. Tâche terminée.`;
   }
-  await sql`update course_pipelines set status = 'correction', round = round + 1, review_id = ${rv.id}, claimed_at = null, updated_at = now() where id = ${p.id}`;
-  return { done: `Relecture enregistrée (${summary}). Une correction (tâche ${p.id}) est maintenant à faire par un autre agent, le correcteur.` };
+  await sql`update course_pipelines set status = 'correction', round = round + 1, claimed_at = null, updated_at = now() where id = ${p.id}`;
+  return `Problèmes relevés (${why}) : une correction (tâche ${p.id}) est maintenant à faire par un autre agent, le correcteur.`;
 }
 
 /** Actions de l'administrateur sur des circuits cochés. */
 export async function stopPipelines(ids: number[]) {
   if (!ids.length) return;
   const rows = await sql<{ id: string; round: number }[]>`update course_pipelines set status = 'arrete', claimed_at = null, finished_at = now(), updated_at = now()
-    where id in ${sql(ids)} and status in ('redaction', 'relecture', 'correction') returning id::text, round`;
+    where id in ${sql(ids)} and status in ${OPEN_SQL()} returning id::text, round`;
   for (const r of rows) await step(r.id, 'refus', r.round, 'Arrêté par l’administrateur');
 }
 /** Un tour de plus pour un circuit terminé, bloqué ou arrêté : nouvelle relecture de la dernière version. */
 export async function relaunchPipelines(ids: number[], userId: string) {
   if (!ids.length) return 0;
-  const rows = await sql<{ course_id: number }[]>`select course_id from course_pipelines where id in ${sql(ids)} and status not in ('redaction', 'relecture', 'correction')`;
+  const rows = await sql<{ course_id: number }[]>`select course_id from course_pipelines where id in ${sql(ids)} and status not in ${OPEN_SQL()}`;
   let n = 0;
   for (const r of rows) if (await startPipeline(r.course_id, userId)) n++;
   return n;

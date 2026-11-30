@@ -33,7 +33,7 @@ export default async function AiPage({ searchParams }: { searchParams: Promise<{
   const TABS = [{ id: 'fonctions', label: 'Fonctions' }, { id: 'cles', label: `Clés (${providers.length})` },
     { id: 'taches', label: `Tâches (${running} en cours)` }, { id: 'reglages', label: 'Réglages' }];
   const tab = TABS.find(t => t.id === sp.onglet)?.id ?? 'fonctions';
-  const KIND: Record<string, string> = { correction: 'Correction', bilan: 'Bilan', cours: 'Rédaction', relecture: 'Relecture', cours_corrige: 'Correction du cours' };
+  const KIND: Record<string, string> = { correction: 'Correction', bilan: 'Bilan', cours: 'Rédaction', relecture: 'Relecture', cours_corrige: 'Correction du cours', relecture_croisee: 'Seconde relecture' };
   const STATUS: Record<string, [string, string]> = { en_attente: ['en attente', 'bg-soft text-ink-2'], en_cours: ['en cours', 'bg-brand-soft text-brand-dark'], fait: ['terminé', 'bg-brand-soft text-brand-dark'], echec: ['échec', 'bg-warm-soft text-warm-dark'] };
   const at = (d: Date) => d.toLocaleString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   const jobTip = (j: typeof jobs[number]) => [`Créée le ${at(j.created_at)}`,

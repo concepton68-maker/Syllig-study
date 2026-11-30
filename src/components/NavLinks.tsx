@@ -3,14 +3,14 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   Sun, Plug, BookOpen, Trophy, Sparkles, LayoutDashboard, Inbox, Activity, Users, FileCheck2, Library, Upload, UserCog, Circle, FolderOpen, GraduationCap, Bot, Compass, ClipboardList, Radio,
-  Mail, Scale, type LucideIcon,
+  Mail, Scale, ShieldCheck, type LucideIcon,
 } from 'lucide-react';
 
 // Les icônes sont désignées par un nom (les composants ne passent pas du serveur au navigateur)
 const ICONS: Record<string, LucideIcon> = {
   today: Sun, courses: BookOpen, results: Trophy, space: Sparkles,
   home: LayoutDashboard, todo: Inbox, activity: Activity, children: Users,
-  review: FileCheck2, catalogue: Library, import: Upload, accounts: UserCog, record: FolderOpen, programmes: GraduationCap, ai: Bot, connector: Plug, mail: Mail, report: Compass, tocreate: ClipboardList, live: Radio, rules: Scale,
+  review: FileCheck2, catalogue: Library, import: Upload, accounts: UserCog, record: FolderOpen, programmes: GraduationCap, ai: Bot, connector: Plug, mail: Mail, report: Compass, tocreate: ClipboardList, live: Radio, rules: Scale, quality: ShieldCheck,
 };
 export type NavItem = { href: string; label: string; short?: string; icon?: string; badge?: number; exact?: boolean };
 

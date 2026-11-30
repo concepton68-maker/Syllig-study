@@ -7,7 +7,7 @@ import { publishCoursesDraftsAction, draftWithAiAction, draftWithAiBulkAction, r
 import { Bot } from 'lucide-react';
 import { RowMenu } from '@/components/RowMenu';
 
-export type CatRow = { id: number; code: string | null; title: string; level: string; level_name: string; subject: string; chapter: string; priority: string; published: number | null; draft: number | null; draft_id: string | null; ai_job: string | null; ai_error: string | null; ai_progress: string | null; ai_kind: string | null; review_verdict: string | null; review_count: number | null; size: number | null; live: boolean; pipe_blocked?: string | null };
+export type CatRow = { id: number; code: string | null; title: string; level: string; level_name: string; subject: string; chapter: string; priority: string; published: number | null; draft: number | null; draft_id: string | null; ai_job: string | null; ai_error: string | null; ai_progress: string | null; ai_kind: string | null; review_verdict: string | null; review_count: number | null; size: number | null; live: boolean; pipe_blocked?: string | null; approval?: 'retenu' | 'ecarte' | 'a_decider' };
 
 // Catalogue filtrable : recherche, matière, statut
 export function CatalogueList({ rows, levels, aiReady, reviewReady, claude = [] }: { rows: CatRow[]; levels: { code: string; name: string; subjects: number }[]; aiReady: boolean; reviewReady: boolean; claude?: string[] }) {
@@ -109,12 +109,14 @@ function Row({ c, showLevel, aiReady, reviewReady, claude }: { c: CatRow; showLe
       </span>
       <span className="cat-actions flex items-center justify-end gap-1.5">
         {hasContent ? <Link href={`/contenu/cours/${c.id}`} className="btn btn-sm">Ouvrir</Link>
+          : c.approval && c.approval !== 'retenu' && !running ? <Link href={`/contenu/programmes?niveau=${c.level}`} className={`pill !py-0.5 text-xs no-underline ${c.approval === 'ecarte' ? 'bg-soft text-ink-2' : 'bg-warm-soft text-warm-dark'}`} data-approval={c.approval}
+              data-tip={c.approval === 'ecarte' ? 'Écarté par le propriétaire : ni rédigé, ni relu' : 'Pas encore de feu vert : le retenir dans Programmes avant de le commander'}>{c.approval === 'ecarte' ? 'écarté' : 'à décider'}</Link>
           : aiReady && !running ? <form action={draftWithAiAction.bind(null, c.id)}><button className="btn btn-sm whitespace-nowrap inline-flex items-center gap-1.5" type="submit" data-tip={claude.includes('cours') ? 'Commander ce cours à Claude (connecteur)' : 'Faire rédiger ce cours par l’IA'}><Bot size={14} aria-hidden="true" />{claude.includes('cours') ? 'Commander' : 'Rédiger'}</button></form>
           : running ? null
           : <Link href={`/contenu/generer/${c.id}`} className="btn btn-sm">Préparer la consigne</Link>}
         <RowMenu>
-          {hasContent && reviewReady && !running && <form action={reviewAction.bind(null, c.id)}><button role="menuitem" className="menu-item" type="submit">{claude.includes('relecture') ? 'Faire relire par Claude' : 'Relire avec l’IA'}</button></form>}
-          {hasContent && aiReady && !running && <form action={draftWithAiAction.bind(null, c.id)}><button role="menuitem" className="menu-item" type="submit">Nouvelle version par l’IA</button></form>}
+          {hasContent && reviewReady && !running && c.approval === 'retenu' && <form action={reviewAction.bind(null, c.id)}><button role="menuitem" className="menu-item" type="submit">{claude.includes('relecture') ? 'Faire relire par Claude' : 'Relire avec l’IA'}</button></form>}
+          {hasContent && aiReady && !running && c.approval === 'retenu' && <form action={draftWithAiAction.bind(null, c.id)}><button role="menuitem" className="menu-item" type="submit">Nouvelle version par l’IA</button></form>}
           {(hasContent || aiReady) && <Link role="menuitem" className="menu-item" href={`/contenu/generer/${c.id}`}>{hasContent ? 'Nouvelle consigne pour Claude' : 'Préparer la consigne pour Claude'}</Link>}
           {hasContent && <Link role="menuitem" className="menu-item" href={`/contenu/cours/${c.id}`}>Voir le cours et ses versions</Link>}
         </RowMenu>
