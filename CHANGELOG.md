@@ -781,5 +781,5 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 - Nouvelle page de connexion (design du propriétaire) : « Comprendre. S’entraîner. Progresser. », logo, quatre points, livres ; formulaire avec « Voir » et « Rester connecté sur cet appareil » (coché : 30 jours ; sinon jusqu’à la fermeture du navigateur, 12 h au plus). Mot de passe oublié et nouveau mot de passe dans le même cadre.
 
 ## 0.93 — 30/11/2026
-- Thèmes exclus par le propriétaire : enseignement moral et civique, arts plastiques et éducation musicale désactivés à tous les niveaux ; éducation sexuelle (SVT 4e) et théorie de l’évolution (SVT 3e et Seconde, débuts de l’humanité en 6e) retirés. Ils ne sont plus rédigés, relus ni montrés aux élèves, et ne peuvent plus être commandés.
+- Thèmes exclus par le propriétaire : enseignement moral et civique, arts plastiques et éducation musicale désactivés à tous les niveaux ; éducation sexuelle (SVT 4e) , théorie de l’évolution (SVT 3e et Seconde, débuts de l’humanité en 6e) et histoire des religions (6e, 5e, CM1, Seconde) retirés. Ils ne sont plus rédigés, relus ni montrés aux élèves, et ne peuvent plus être commandés.
 - Règle permanente pour tous les cours : aucune mention de ces thèmes ni de l’homosexualité, et pudeur des textes et exemples ; les relecteurs classent tout manquement « bloquant ».
