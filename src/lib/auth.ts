@@ -9,7 +9,8 @@ export type Role = 'parent' | 'student' | 'admin';
 export type User = { id: string; login: string; display_name: string; role: Role; roles: Role[] };
 
 const COOKIE = 'ss_session';
-const DAYS = 30;
+const DAYS = 30;          // « Rester connecté sur cet appareil » coché : cookie persistant de 30 jours
+const BROWSER_HOURS = 12; // case décochée : cookie de session (fermé avec le navigateur), borné à 12 h en base
 const sha = (s: string) => crypto.createHash('sha256').update(s).digest('hex');
 
 export async function verifyLogin(login: string, password: string): Promise<User | null> {
@@ -21,9 +22,11 @@ export async function verifyLogin(login: string, password: string): Promise<User
   return { id: u.id, login: u.login, display_name: u.display_name, role: u.role, roles: [u.role] };
 }
 
-export async function createSession(userId: string) {
+// remember = false : cookie sans date d'expiration (le navigateur l'oublie à sa fermeture) ; la session reste bornée à 12 h en base,
+// au cas où le navigateur restaure ses cookies de session.
+export async function createSession(userId: string, remember = true) {
   const token = crypto.randomBytes(32).toString('base64url');
-  const expires = new Date(Date.now() + DAYS * 864e5);
+  const expires = new Date(Date.now() + (remember ? DAYS * 864e5 : BROWSER_HOURS * 36e5));
   await sql`insert into auth_sessions (token_hash, user_id, expires_at) values (${sha(token)}, ${userId}, ${expires})`;
   await sql`update users set last_login_at = now() where id = ${userId}`;
   await sql`delete from auth_sessions where expires_at < now()`;
@@ -32,8 +35,17 @@ export async function createSession(userId: string) {
     sameSite: 'lax',
     secure: process.env.COOKIE_SECURE !== 'false' && process.env.NODE_ENV === 'production',
     path: '/',
-    expires,
+    ...(remember ? { expires } : {}),
   });
+}
+
+// La session en cours est-elle « Rester connecté » ? (pour la rouvrir de la même façon après un changement de mot de passe)
+export async function sessionRemembered(): Promise<boolean> {
+  const token = (await cookies()).get(COOKIE)?.value;
+  if (!token) return false;
+  const [s] = await sql<{ long: boolean }[]>`
+    select expires_at > now() + make_interval(hours => ${BROWSER_HOURS}) as long from auth_sessions where token_hash = ${sha(token)}`;
+  return !!s?.long;
 }
 
 export async function destroySession() {
