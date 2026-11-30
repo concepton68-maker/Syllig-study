@@ -769,3 +769,8 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 ## 0.90 — 30/11/2026
 - Pages parent simplifiées (règle « Minimalisme ») : une ligne par élément, le détail (dates, définitions, listes) en infobulle « ⓘ », les actions secondaires dans « ⋯ », des onglets au lieu de blocs empilés. Accueil, À faire, En direct, Activité et son détail, Bilan (Chiffres détaillés en sous-onglets : 28 jours, 12 semaines, par cours), Enfants (ajout dans son onglet), fiche de l’enfant (onglet Ordre), Messages, copies. Aucune information retirée.
 - Les infobulles s’ouvrent aussi d’un appui sur téléphone ; deux débordements sur téléphone corrigés (Accueil, Temps et révisions).
+
+## 0.91 — 30/11/2026
+- Élève sur téléphone : la touche espace marche dans les réponses de maths (« 3 cm » gardé tel quel, et à la relecture) ; le clavier du téléphone s’ouvre avec la barre de touches maths, jamais le grand clavier virtuel de MathLive.
+- En-tête de séance compact sur téléphone (deux lignes fines au lieu de quatre, plus rien ne dépasse) ; pendant la frappe, les barres du haut et du bas se cachent et la question reste visible au-dessus du clavier.
+- Rien ne peut élargir la page (formules, schémas, tableaux défilent dans leur cadre, sans réduire le texte).
