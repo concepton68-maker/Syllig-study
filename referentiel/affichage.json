@@ -347,6 +347,66 @@
       ],
       "couverture": "partiel",
       "ecart": "Clavier simulé en réduisant la hauteur de l'écran (comportement d'Android avec resizes-content) ; sur iPhone, le clavier recouvre la page sans la redimensionner : le champ est placé d'après la partie visible (visualViewport), non vérifiable en émulation."
+    },
+    {
+      "id": "RM-AFF-014",
+      "titre": "Pas de dégradé : couleurs pleines partout",
+      "enonce": "Aucun dégradé décoratif dans l'application, côté élève, parent et administrateur : ni linear-, radial- ou conic-gradient, ni classe Tailwind bg-gradient-*, ni texte en dégradé. Barre latérale, barre du haut, fonds de page, boutons, barres de progression, cartes et petits repères sont d'une couleur pleine prise dans la palette du thème (en général la teinte principale ou la plus foncée). Seule exception possible : un dégradé qui porte une donnée (échelle d'un graphique), listé dans le garde-fou ; il n'y en a aucun aujourd'hui.",
+      "fondement": "choix",
+      "source": "Demande du propriétaire : « pas de dégradé style IA, c'est pompeux de voir cela partout ».",
+      "decidee": "30/11/2026, décision du propriétaire",
+      "reglage": null,
+      "code": [
+        "src/app/globals.css",
+        "src/app/eleve/theme/page.tsx",
+        "tests/unit-sans-degrade.ts"
+      ],
+      "ecrans": [
+        "Toutes les pages (élève, parent, administrateur)",
+        "Connexion"
+      ],
+      "test": {
+        "fichier": "tests/unit-sans-degrade.ts",
+        "verifie": "aucun « gradient( », bg-gradient-*, <linearGradient> ni <radialGradient> dans src/, hors exceptions listées (aucune)"
+      },
+      "liees": [
+        "RM-AFF-015"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-AFF-015",
+      "titre": "Le prénom de l'élève écrit joliment, dans l'écriture qu'il choisit",
+      "enonce": "Côté élève, le prénom remplace le carré à l'initiale dans la barre du haut (et au pied de la barre latérale), et s'affiche en grand en tête de l'accueil « Aujourd'hui », sous un petit « Bonjour ». Il est écrit d'une seule couleur pleine du thème (--name-color sur fond clair, --name-color-dark sur la barre sombre ; contraste d'au moins 4,5:1), sans dégradé ni halo. Trois écritures au choix de l'élève dans « Mon espace », d'un appui, avec un aperçu de son propre prénom : Calligraphie (Great Vibes, par défaut), Élégant (Playfair Display italique gras et un point doré #C9A24B), Manuscrit (Dancing Script gras suivi d'un « ✦ » dans la deuxième couleur du thème). Choix enregistré dans students.settings.name_style. Un prénom trop long est coupé par « … » et reste entier en infobulle ; sur téléphone (390 px) rien ne dépasse de l'écran. Polices servies par l'application (téléchargées à la construction), chargées seulement dans l'espace élève. Parent et administrateur gardent leur pastille.",
+      "fondement": "choix",
+      "source": "Maquette validée par le propriétaire (prénom à la place de la lettre dans un carré).",
+      "decidee": "30/11/2026, maquette validée par le propriétaire",
+      "reglage": "students.settings.name_style : calligraphie (défaut), elegant ou manuscrit, choisi par l'élève",
+      "code": [
+        "src/components/StudentName.tsx",
+        "src/app/eleve/fonts.ts",
+        "src/components/Shell.tsx",
+        "src/app/eleve/page.tsx",
+        "src/app/eleve/theme/page.tsx",
+        "src/lib/settings.ts",
+        "src/app/globals.css"
+      ],
+      "ecrans": [
+        "Élève › barre du haut",
+        "Élève › Aujourd'hui",
+        "Élève › Mon espace"
+      ],
+      "test": {
+        "fichier": "tests/e2e-prenom.mjs",
+        "verifie": "prénom dans la barre et en grand sur l'accueil (écriture par défaut), choix « Élégant » qui change la police aux deux endroits et tient après rechargement, pas de débordement à 390 px, prénom long coupé avec le prénom entier en infobulle"
+      },
+      "liees": [
+        "RM-AFF-014",
+        "RM-AFF-012"
+      ],
+      "couverture": "oui",
+      "ecart": null
     }
   ]
 }

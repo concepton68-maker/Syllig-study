@@ -4,6 +4,8 @@ import { Logo } from './Logo';
 import { PhoneKeyboard } from './PhoneKeyboard';
 import { NavLinks, TabBar, type NavItem } from './NavLinks';
 import { logoutAction } from '@/app/actions';
+import { StudentName } from './StudentName';
+import type { NameStyle } from '@/lib/settings';
 
 export type { NavItem };
 export type Space = { href: string; label: string; current: boolean };
@@ -11,8 +13,10 @@ export type Space = { href: string; label: string; current: boolean };
 // Coquille de l'application : barre latérale (grand écran) ou barre du haut + onglets en bas (téléphone).
 // Seule la zone de contenu défile.
 // Le numéro de version n'est montré qu'à l'administrateur (le développeur), jamais aux familles (décision du propriétaire, 26/11/2026).
-export function Shell({ role, nav, theme, spaces, user, showVersion = false, children }: {
-  role: string; nav: NavItem[]; theme?: string; spaces?: Space[]; user: { name: string; sub?: string }; right?: React.ReactNode; showVersion?: boolean; children: React.ReactNode;
+// Côté élève (nameStyle donné), le prénom écrit dans le style choisi remplace le carré à l'initiale (RM-AFF-015).
+export function Shell({ role, nav, theme, spaces, user, showVersion = false, nameStyle, fontClass, children }: {
+  role: string; nav: NavItem[]; theme?: string; spaces?: Space[]; user: { name: string; sub?: string }; right?: React.ReactNode; showVersion?: boolean;
+  nameStyle?: NameStyle; fontClass?: string; children: React.ReactNode;
 }) {
   const initials = user.name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
   const release = process.env.APP_RELEASE ?? 'dev';
@@ -28,7 +32,7 @@ export function Shell({ role, nav, theme, spaces, user, showVersion = false, chi
     </form>
   );
   return (
-    <div className="app h-full flex" data-theme={theme && theme !== 'classique' ? theme : undefined}>
+    <div className={`app h-full flex ${fontClass ?? ''}`} data-theme={theme && theme !== 'classique' ? theme : undefined}>
       {/* barre latérale */}
       <aside className="sidebar hidden lg:flex">
         <div className="px-5 pt-6 pb-5 flex items-start justify-between gap-2">
@@ -38,11 +42,18 @@ export function Shell({ role, nav, theme, spaces, user, showVersion = false, chi
         {switcher && <div className="px-4 pb-4">{switcher}</div>}
         <div className="px-3 flex-1 min-h-0 overflow-y-auto"><NavLinks items={nav} /></div>
         <div className="side-foot">
-          <span className="avatar">{initials}</span>
-          <span className="flex-1 min-w-0 leading-tight">
-            <span className="block font-semibold truncate" style={{ color: 'var(--side-ink)' }}>{user.name}</span>
-            {user.sub && <span className="block text-xs truncate" style={{ color: 'var(--side-ink-2)' }}>{user.sub}</span>}
-          </span>
+          {nameStyle ? (
+            <span className="flex-1 min-w-0 leading-tight flex flex-col">
+              <StudentName name={user.name} style={nameStyle} size="bar" tip />
+              {user.sub && <span className="block text-xs truncate" style={{ color: 'var(--side-ink-2)' }}>{user.sub}</span>}
+            </span>
+          ) : <>
+            <span className="avatar">{initials}</span>
+            <span className="flex-1 min-w-0 leading-tight">
+              <span className="block font-semibold truncate" style={{ color: 'var(--side-ink)' }}>{user.name}</span>
+              {user.sub && <span className="block text-xs truncate" style={{ color: 'var(--side-ink-2)' }}>{user.sub}</span>}
+            </span>
+          </>}
           {logout}
         </div>
         <div className="pb-4" />
@@ -55,7 +66,8 @@ export function Shell({ role, nav, theme, spaces, user, showVersion = false, chi
           {showVersion && <span className="pill version-pill">v{release}</span>}
           <span className="flex-1" />
           {switcher}
-          <span className="avatar !w-8 !h-8 !text-xs" data-tip-pos="bottom" data-tip={user.name}>{initials}</span>
+          {nameStyle ? <StudentName name={user.name} style={nameStyle} size="bar" tip />
+            : <span className="avatar !w-8 !h-8 !text-xs" data-tip-pos="bottom" data-tip={user.name}>{initials}</span>}
           {logout}
         </header>
         <main className="flex-1 min-h-0 overflow-y-auto pane px-4 sm:px-6 lg:px-10 pt-6 lg:pt-8 lg:pb-8">

@@ -11,7 +11,7 @@ import { practiceLaterAction } from './practice-actions';
 import { weekStats, streak, hm } from '@/lib/stats';
 import { stepHref } from '@/lib/links';
 import { sql } from '@/lib/db';
-import { PageTitle } from '@/components/Shell';
+import { StudentName } from '@/components/StudentName';
 import { MasteryPill } from '@/components/Mastery';
 import { PaneScreen, Panes, Pane } from '@/components/Layout';
 import { EmptyState, PriorityPill } from '@/components/EmptyState';
@@ -59,8 +59,12 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
   return (
     <PaneScreen top={
       <div className="flex flex-wrap justify-between items-center gap-x-6 gap-y-4">
-        <PageTitle spark title={`Salut ${student.first_name}${step?.minutes ? `, on y va pour ${step.minutes} minutes ?` : ' !'}`}
-          sub="Ton parcours est calculé pour toi : les priorités d’abord, puis les révisions." />
+        {/* le prénom en grand, dans l'écriture choisie (RM-AFF-015) */}
+        <div className="flex flex-col min-w-0 max-w-full" data-home-hello>
+          <span className="muted text-sm sm:text-base font-semibold">Bonjour</span>
+          <h1 className="m-0 min-w-0 leading-none"><StudentName name={student.first_name} style={student.settings.name_style} size="hero" tip={student.first_name.length > 14} /></h1>
+          <span className="muted text-[15px]">{step?.minutes ? `On y va pour ${step.minutes} minutes ?` : 'Ton parcours est calculé pour toi : les priorités d’abord, puis les révisions.'}</span>
+        </div>
         <div className="grid grid-cols-2 gap-3 w-full sm:w-auto">
           <div className="card !p-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 sm:min-w-[170px]"><span className="kpi-icon tone-warm"><Flame size={20} aria-hidden="true" /></span>
             <div>{s > 0 ? <><strong className="num text-base">{s} jour{s > 1 ? 's' : ''}</strong><div className="muted text-xs">de suite</div></>

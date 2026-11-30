@@ -9,6 +9,7 @@ export type StudentSettings = {
   eval_pause: boolean;           // pause demandée possible pendant une évaluation (chrono arrêté)
   idle_seconds: number;          // sans aucun geste, page au premier plan : pause du temps compté (10 min par défaut : brouillon, réflexion…)
   theme: ThemeId;                // thème d'affichage de l'espace élève
+  name_style: NameStyle;         // écriture du prénom (barre du haut, accueil) choisie par l'élève — RM-AFF-015
   ai_correction: boolean;        // consentement du parent (RGPD) : copies corrigées par l'IA
   ai_bilan: boolean;             // consentement du parent (RGPD) : bilan pédagogique et test de positionnement par l'IA
   auto_correction: boolean;      // automatisme : copie corrigée par l'IA dès sa remise
@@ -34,6 +35,14 @@ export const THEME_KINDS = [
 ] as const;
 export type ThemeId = (typeof THEMES)[number]['id'];
 export const isTheme = (t: unknown): t is ThemeId => THEMES.some(x => x.id === t);
+// Écriture du prénom de l'élève (maquette validée le 30/11/2026) : une couleur pleine du thème, jamais de dégradé.
+export const NAME_STYLES = [
+  { id: 'calligraphie', name: 'Calligraphie' },
+  { id: 'elegant', name: 'Élégant' },
+  { id: 'manuscrit', name: 'Manuscrit' },
+] as const;
+export type NameStyle = (typeof NAME_STYLES)[number]['id'];
+export const isNameStyle = (t: unknown): t is NameStyle => NAME_STYLES.some(x => x.id === t);
 export const DEFAULT_SETTINGS: StudentSettings = {
   weekly_goal_minutes: 300,
   goal_mode: 'semaine',
@@ -44,6 +53,7 @@ export const DEFAULT_SETTINGS: StudentSettings = {
   eval_pause: true,
   idle_seconds: 600,
   theme: 'classique',
+  name_style: 'calligraphie',
   ai_correction: false,
   ai_bilan: false,
   auto_correction: false,
@@ -58,7 +68,7 @@ export const evalMinutes = (base: number, s: Pick<StudentSettings, 'extra_time'>
 export const settingsOf = (raw: unknown): StudentSettings => {
   const s = { ...DEFAULT_SETTINGS, ...((raw as object) ?? {}) } as StudentSettings;
   const days = Array.isArray(s.goal_days) ? [...new Set(s.goal_days.map(Number).filter(d => d >= 1 && d <= 7))].sort() : [1, 2, 3, 4, 5];
-  return { ...s, goal_mode: s.goal_mode === 'jour' ? 'jour' : 'semaine', goal_days: days, retry_delay_days: Math.max(1, s.retry_delay_days), idle_seconds: [300, 600, 900].includes(Number(s.idle_seconds)) ? Number(s.idle_seconds) : 600 };   // au moins 1 jour entre deux tentatives
+  return { ...s, name_style: isNameStyle(s.name_style) ? s.name_style : 'calligraphie', goal_mode: s.goal_mode === 'jour' ? 'jour' : 'semaine', goal_days: days, retry_delay_days: Math.max(1, s.retry_delay_days), idle_seconds: [300, 600, 900].includes(Number(s.idle_seconds)) ? Number(s.idle_seconds) : 600 };   // au moins 1 jour entre deux tentatives
 };
 
 // Seuils de maîtrise (section 5 du cadrage) — réglages, pas du code métier dispersé.

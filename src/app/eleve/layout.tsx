@@ -1,10 +1,11 @@
 import { requireStudent } from '@/lib/access';
 import { Shell } from '@/components/Shell';
+import { nameFonts } from './fonts';
 
 export default async function StudentLayout({ children }: { children: React.ReactNode }) {
   const { student } = await requireStudent();
   return (
-    <Shell role="Élève" theme={student.settings.theme} nav={[
+    <Shell role="Élève" theme={student.settings.theme} nameStyle={student.settings.name_style} fontClass={nameFonts} nav={[
       { href: '/eleve', label: 'Aujourd’hui', icon: 'today', exact: true },
       { href: '/eleve/parcours', label: 'Mes cours', short: 'Cours', icon: 'courses' },
       { href: '/eleve/resultats', label: 'Mes résultats', short: 'Résultats', icon: 'results' },
