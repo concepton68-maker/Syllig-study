@@ -411,7 +411,7 @@
     {
       "id": "RM-AFF-016",
       "titre": "Écran Qualité et dossier de preuve",
-      "enonce": "Contenu › Qualité : onglets À examiner, Cautionnés, Signalés, Retirés (avec leur nombre) et recherche ; une ligne par cours ayant du contenu, avec sa case, son titre, une colonne courte par contrôle (Prog. « — » en attendant le programme officiel ; Calc. ✓, n ✗ ou s.o. ; Cohér. ✓ ou n ✗ ; Relec. n/2 ; Usage), le détail en infobulle, une pastille d'état et un menu « ⋯ » (Voir le dossier, Refaire les contrôles, Faire corriger (circuit), Retirer avec une raison) ; les mêmes actions en barre groupée. « Cautionné » = publié, retenu, sans signalement, calculs justes ou sans objet, cohérent, deux relectures sans problème sur la version publiée. Dossier de preuve d'un cours : un onglet par contrôle (Programme officiel, Calculs, Cohérence, Relectures côte à côte, Usage, Historique des versions avec chaque contrôle daté), une ligne par élément. Rien ne dépasse à 390 px.",
+      "enonce": "Contenu › Qualité : onglets À examiner, Cautionnés, Signalés, Retirés (avec leur nombre) et recherche ; une ligne par cours ayant du contenu, avec sa case, son titre, une colonne courte par contrôle (Prog. « — » en attendant le programme officiel ; Calc. ✓, n ✗ ou s.o. ; Cohér. ✓ ou n ✗ ; Relec. n/2 ; Usage), le détail en infobulle, une pastille d'état et un menu « ⋯ » (Voir le dossier, Refaire les contrôles, Faire corriger (circuit), Retirer avec une raison) ; les mêmes actions en barre groupée. « Cautionné » = publié, retenu, sans signalement, calculs justes ou sans objet, cohérent, deux relectures sans problème sur la version publiée. Dossier de preuve d'un cours : un onglet par contrôle (Programme officiel, Calculs, Cohérence, Relectures côte à côte, Usage, Historique des versions avec chaque contrôle daté), une ligne par élément. Rien ne dépasse à 390 px. Couverture du programme (/contenu/qualite/couverture) : niveau en pastilles, matière en onglets, une ligne par attendu officiel (texte, cours qui le traitent, état), puis les cours hors programme ; comptes en pastilles, source officielle en lien.",
       "fondement": "choix",
       "source": "Décision du propriétaire du 30/11/2026 : « on prétend à des cours de qualité, il faut s’en assurer : un système imparable anti-erreur, d’une précision chirurgicale, prouvé qu’il cadre le programme, avec possibilité de dégager les cours qu’on ne cautionne pas » ; « c’est moi qui donne le feu vert dès le départ ; ce que je ne retiens pas, on ne l’étudie ni ne le corrige : économie ».",
       "decidee": "30/11/2026, décision du propriétaire (qualité des cours, maquette validée)",
@@ -433,7 +433,8 @@
       "liees": [
         "RM-AFF-003",
         "RM-AFF-006",
-        "RM-CRS-025"
+        "RM-CRS-025",
+        "RM-CRS-028"
       ],
       "couverture": "oui",
       "ecart": null

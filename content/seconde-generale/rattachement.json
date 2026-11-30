@@ -1,0 +1,771 @@
+{
+  "niveau": "seconde-generale",
+  "methode": "Rattachement proposé d'après le titre, la note officielle et, s'il est rédigé, le contenu de chaque cours ; les relecteurs vérifient qu'un cours rédigé traite bien les attendus déclarés.",
+  "cours": {
+    "C001": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Le narrateur et les points de vue": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Personnages, cadre et chronologie": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Le réalisme et le naturalisme": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Le parcours d'un personnage": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Vers, strophes et formes poétiques": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Rimes, rythmes et sonorités": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Images et figures de style": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Poésie lyrique et expression des sentiments": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Poésie engagée": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Texte théâtral et double énonciation": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Actes, scènes et didascalies": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Comédie et tragédie": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Conflit, quiproquo et dramaturgie": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Mise en scène et représentation": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Thèse, arguments et exemples": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Convaincre, persuader et délibérer": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Satire, apologue et argumentation": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Registres et procédés argumentatifs": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:La presse et l'information : genres et enjeux (XIXe-XXIe)": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Classes grammaticales et fonctions": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Phrase simple et phrase complexe": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Propositions subordonnées": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Valeurs des temps et modes": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Figures de style essentielles": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Méthode du commentaire": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Méthode de la dissertation": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Méthode de l'explication linéaire": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Préparer un oral et citer un texte": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Ensembles de nombres": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Intervalles et représentation sur une droite": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Valeur absolue et distance": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Calcul numérique et priorités": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Puissances et racines carrées": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Arithmétique : multiples, diviseurs et nombres premiers": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Développer et réduire": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Factoriser": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Identités remarquables": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Équations et inéquations": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Résoudre un problème par le calcul": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Notion de fonction et vocabulaire": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Images et antécédents": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Courbe représentative": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Fonctions de référence": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Variations et extrema": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Résolution graphique": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Ensemble de définition d'une fonction": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Fonctions cube, racine carrée et valeur absolue": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Équations du premier degré": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Équations produit nul": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Équations du second degré : méthodes de résolution": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Signe d'une expression factorisée": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Équations quotients et comparaison de deux expressions": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Vecteurs et coordonnées": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Repérage dans le plan": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Droites et équations réduites": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Configurations et démonstrations": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Translations, somme de vecteurs et relation de Chasles": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Systèmes de deux équations et intersection de droites": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Indicateurs : moyenne, médiane, étendue": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Tableaux et représentations": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Probabilités et événements": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Expériences aléatoires": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Quartiles et boîtes à moustaches": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Échantillonnage et simulation": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Algorithmique et programmation en Python": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:La périodisation historique": {
+      "attendus": [],
+      "motif": "hors programme : notion de méthode, aucun chapitre officiel correspondant"
+    },
+    "titre:Le monde méditerranéen antique": {
+      "attendus": [
+        "2nde-HG-H1-01",
+        "2nde-HG-H1-02"
+      ]
+    },
+    "titre:La Méditerranée médiévale": {
+      "attendus": [
+        "2nde-HG-H1-01",
+        "2nde-HG-H1-03"
+      ]
+    },
+    "titre:L'État et les transformations politiques en Europe": {
+      "attendus": [
+        "2nde-HG-H3-01"
+      ]
+    },
+    "titre:Renaissance, humanisme et réformes religieuses": {
+      "ecarte": true
+    },
+    "titre:L'affirmation de l'État à l'époque moderne": {
+      "attendus": [
+        "2nde-HG-H3-01",
+        "2nde-HG-H3-02"
+      ]
+    },
+    "titre:L'ouverture atlantique : le « Nouveau Monde »": {
+      "attendus": [
+        "2nde-HG-H2-01",
+        "2nde-HG-H2-02"
+      ]
+    },
+    "titre:Le modèle britannique et son influence": {
+      "attendus": [
+        "2nde-HG-H3-01",
+        "2nde-HG-H3-03"
+      ]
+    },
+    "titre:Les Lumières et le développement des sciences": {
+      "attendus": [
+        "2nde-HG-H4-01",
+        "2nde-HG-H4-02"
+      ]
+    },
+    "titre:Tensions, mutations et crispations de la société d'ordres": {
+      "attendus": [
+        "2nde-HG-H4-01",
+        "2nde-HG-H4-03"
+      ]
+    },
+    "titre:Sociétés et environnements : des équilibres fragiles": {
+      "attendus": [
+        "2nde-HG-G1-01"
+      ]
+    },
+    "titre:Territoires, ressources et risques": {
+      "attendus": [
+        "2nde-HG-G1-02",
+        "2nde-HG-G1-03"
+      ]
+    },
+    "titre:Des mobilités généralisées": {
+      "attendus": [
+        "2nde-HG-G3-01",
+        "2nde-HG-G3-02",
+        "2nde-HG-G3-03"
+      ]
+    },
+    "titre:L'Afrique australe : contrastes de developpement": {
+      "attendus": [
+        "2nde-HG-G4-01",
+        "2nde-HG-G4-02",
+        "2nde-HG-G4-03",
+        "2nde-HG-G4-04"
+      ]
+    },
+    "titre:Cartes, échelles et changement d'échelle": {
+      "attendus": [],
+      "motif": "hors programme : méthode cartographique, aucun thème officiel correspondant"
+    },
+    "titre:Trajectoires démographiques : le nombre et le vieillissement": {
+      "attendus": [
+        "2nde-HG-G2-01",
+        "2nde-HG-G2-02"
+      ]
+    },
+    "titre:Développement et inégalités": {
+      "attendus": [
+        "2nde-HG-G2-01",
+        "2nde-HG-G2-03"
+      ]
+    },
+    "titre:La France : milieux, démographie, inégalités et mobilités": {
+      "attendus": [
+        "2nde-HG-G1-04",
+        "2nde-HG-G2-04",
+        "2nde-HG-G3-04"
+      ]
+    },
+    "titre:Se présenter et parler de son quotidien": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Raconter un événement passé": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Décrire une personne, un lieu ou une expérience": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Exprimer une opinion et la justifier": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Comparer et nuancer": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Compréhension de documents écrits et audio": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Prendre la parole en continu": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Interagir dans une conversation": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Présent et temps du passé": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Futur et expression du projet": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Questions et négation": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Modaux et expression de l'obligation": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Connecteurs logiques": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Prononciation et accentuation": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Vocabulaire thématique et faux amis": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Repères culturels : les axes du programme": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Se présenter et présenter quelqu'un": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Décrire son environnement": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Raconter au passé": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Exprimer goûts, avis et préférences": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Parler de projets": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Comprendre un document court": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Dialoguer dans des situations courantes": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Présent et verbes fréquents": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Temps du passé": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Futur et modalité": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Genre, nombre et accords": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Construction de la phrase": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Vocabulaire et prononciation": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Comment les marchés fonctionnent-ils ?": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Offre, demande et prix d'équilibre": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Concurrence et imperfections du marché": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Comment crée-t-on des richesses ?": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Production marchande et non marchande": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Mesurer la richesse : PIB et limites": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Comment devenons-nous des acteurs sociaux ?": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Socialisation primaire et secondaire": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Liens entre diplôme, emploi et salaire": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Comment s'organise la vie politique ?": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Opinion publique et comportements électoraux": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Rôle de l'assurance et de la protection sociale": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Organisation et fonctionnement des entreprises": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Comment les économistes, sociologues et politistes raisonnent-ils ?": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Corps purs et mélanges": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Espèces chimiques et identification": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Solutions et concentrations": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Modèle de l'atome et éléments chimiques": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Transformations physiques et chimiques": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Décrire un mouvement": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Référentiel et trajectoire": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Vitesse et variation de vitesse": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Interactions et forces": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Principe d'inertie : première approche": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Émission et propagation de la lumière": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Réflexion et réfraction": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Spectres lumineux": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Son : fréquence et période": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Signaux et capteurs": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Formes et conversions d'énergie": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Transferts thermiques": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Puissance et énergie électrique": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Organisation du vivant : cellules et tissus": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Information génétique et ADN": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Biodiversité et évolution": {
+      "ecarte": true
+    },
+    "titre:Parenté entre les êtres vivants": {
+      "ecarte": true
+    },
+    "titre:Écosystèmes et interactions": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Flux de matière et d'énergie": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Agrosystèmes et gestion durable": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Ressources et impacts des activités humaines": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Organisation du corps et santé": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Micro-organismes et santé": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Défenses immunitaires : bases": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Activité physique et fonctionnement de l'organisme": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Réseaux et circulation de l'information": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Adresses IP et routage : principes": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Web, URL, navigateur et moteur de recherche": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Données personnelles et identité numérique": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Fonctionnement des réseaux sociaux": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Traces numériques et e-réputation": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Désinformation et vérification des sources": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Données structurées et formats": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Tableur et traitement de données": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Initiation à Python : variables et instructions": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Conditions, boucles et fonctions": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Pixels, résolution et formats d'image": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Photographie numérique": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:GPS et données de localisation": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Capteurs et actionneurs": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Objets connectés et usages": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Sécurité et impacts environnementaux": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "titre:Libertés et droits fondamentaux": {
+      "ecarte": true
+    },
+    "titre:Égalité et lutte contre les discriminations": {
+      "ecarte": true
+    },
+    "titre:Citoyenneté et engagement": {
+      "ecarte": true
+    },
+    "titre:Institutions et principes de la République": {
+      "ecarte": true
+    },
+    "titre:Débat argumenté et esprit critique": {
+      "ecarte": true
+    },
+    "titre:Axe 1 : l'État de droit garantit les droits et libertés et un pluralisme démocratique": {
+      "ecarte": true
+    },
+    "titre:Axe 2 : liberté et responsabilité, l'exemple de l'information": {
+      "ecarte": true
+    },
+    "titre:Axe 3 : droits et responsabilité, l'exemple de l'environnement et de la biodiversité": {
+      "ecarte": true
+    },
+    "titre:Développer ses capacités physiques en sécurité": {
+      "ecarte": true
+    },
+    "titre:Construire un projet d'entraînement adapté": {
+      "ecarte": true
+    },
+    "titre:Coopérer, respecter les règles et arbitrer": {
+      "ecarte": true
+    },
+    "titre:Analyser sa pratique et progresser": {
+      "ecarte": true
+    },
+    "titre:Santé, récupération et prévention": {
+      "ecarte": true
+    }
+  },
+  "attendus_ecartes": {}
+}

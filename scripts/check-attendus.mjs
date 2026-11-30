@@ -15,7 +15,7 @@ const NIVEAU_ID = { sixieme: '6', cinquieme: '5', quatrieme: '4', 'troisieme-gen
 const erreurs = [];
 const err = (f, m) => erreurs.push(`${f}: ${m}`);
 const str = (v) => typeof v === 'string' && v.trim().length > 0;
-let fichiers = 0, total = 0;
+let fichiers = 0, total = 0, rattachements = 0, cours = 0;
 
 for (const niveau of readdirSync(contentDir).sort()) {
   const f = join(contentDir, niveau, 'attendus.json');
@@ -73,6 +73,33 @@ for (const niveau of readdirSync(contentDir).sort()) {
       total++;
     }
   }
+
+  // rattachement des cours (RM-CRS-028) : chaque cours du programme une fois, ids existants du niveau
+  const rp = join(contentDir, niveau, 'rattachement.json');
+  if (existsSync(rp)) {
+    const rrel = `content/${niveau}/rattachement.json`;
+    let r;
+    try { r = JSON.parse(readFileSync(rp, 'utf8')); } catch (e) { err(rrel, `JSON illisible (${e.message})`); r = null; }
+    if (r) {
+      rattachements++;
+      if (r.niveau !== niveau) err(rrel, `niveau « ${r.niveau} » ≠ dossier`);
+      const prog = JSON.parse(readFileSync(progPath, 'utf8'));
+      const keys = new Set();
+      for (const sj of prog.subjects) for (const ch of sj.chapters) for (const c of ch.courses) keys.add(c.code ?? `titre:${c.title}`);
+      const ecartes = r.attendus_ecartes ?? {};
+      for (const id of Object.keys(ecartes)) if (!ids.has(id)) err(rrel, `attendu écarté inconnu « ${id} »`);
+      for (const k of keys) if (!r.cours?.[k]) err(rrel, `cours absent « ${k} »`);
+      for (const [k, v] of Object.entries(r.cours ?? {})) {
+        if (!keys.has(k)) err(rrel, `cours inconnu du programme « ${k} »`);
+        if (v.ecarte === true) continue;
+        if (!Array.isArray(v.attendus)) { err(rrel, `${k} : attendus doit être un tableau`); continue; }
+        if (!v.attendus.length && !str(v.motif)) err(rrel, `${k} : ni attendu ni motif`);
+        if (new Set(v.attendus).size !== v.attendus.length) err(rrel, `${k} : attendu en double`);
+        for (const id of v.attendus) { if (!ids.has(id)) err(rrel, `${k} : attendu inconnu « ${id} »`); else if (ecartes[id]) err(rrel, `${k} : attendu écarté « ${id} »`); }
+        if (v.attendus.length) cours++;
+      }
+    }
+  }
 }
 
 if (fichiers === 0) err('content', 'aucun fichier attendus.json trouvé');
@@ -81,4 +108,4 @@ if (erreurs.length) {
   for (const e of erreurs) console.error(' - ' + e);
   process.exit(1);
 }
-console.log(`check-attendus : ${fichiers} fichier(s), ${total} attendus, aucune erreur.`);
+console.log(`check-attendus : ${fichiers} fichier(s), ${total} attendus, ${rattachements} rattachement(s), ${cours} cours rattachés, aucune erreur.`);

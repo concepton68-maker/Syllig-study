@@ -88,6 +88,8 @@ export const CourseDocument = z.object({
   chapter: text,
   title: text,
   skills: z.array(z.object({ id: z.string().min(1), label: text })).default([]),
+  // attendus du programme officiel traités (ids de content/<niveau>/attendus.json, vérifiés par la machine : RM-CRS-028)
+  attendus: z.array(z.string().regex(/^(6|5|4|3|2nde|CM1|CM2|1re|Tle)-[A-Z0-9]+-[A-Z0-9]+-\d{2,}$/, 'id d’attendu du type 4-MA-NC-01')).max(15).optional(),
   lesson: z.object({
     duration_min: z.number().int().positive(),
     objectives: z.array(text).default([]),

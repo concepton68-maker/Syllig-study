@@ -783,3 +783,11 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 ## 0.93 — 30/11/2026
 - Thèmes exclus par le propriétaire : enseignement moral et civique, arts plastiques et éducation musicale désactivés à tous les niveaux ; éducation sexuelle (SVT 4e) , théorie de l’évolution (SVT 3e et Seconde, débuts de l’humanité en 6e) et histoire des religions (6e, 5e, CM1, Seconde) retirés. Ils ne sont plus rédigés, relus ni montrés aux élèves, et ne peuvent plus être commandés.
 - Règle permanente pour tous les cours : aucune mention de ces thèmes ni de l’homosexualité, et pudeur des textes et exemples ; les relecteurs classent tout manquement « bloquant ».
+
+## 0.94 — 30/11/2026
+- Feu vert du propriétaire avant tout travail : chaque matière, chapitre et cours est « retenu », « écarté » ou « à décider » (Contenu › Programmes, menu « ⋯ » et actions groupées). Rien n’est rédigé, relu ni corrigé sans « retenu » ; un cours écarté disparaît pour les élèves, l’historique est gardé.
+- Contrôles automatiques à chaque version déposée, avec preuve datée : calculs refaits par la machine (arithmétique exacte, sans IA), cohérence (QCM, barèmes, sujets équivalents, compétences, doublons), seconde relecture indépendante par l’IA du serveur (Mistral), qui ne voit pas la première. Publication automatique seulement si tout est vert.
+- Programme officiel : 1 582 attendus recopiés des textes officiels (6e à 3e, histoire-géographie de seconde), chaque cours du programme rattaché à ses attendus ; la consigne du rédacteur donne les attendus à traiter, les relecteurs vérifient qu’ils sont traités, la machine refuse un attendu inconnu.
+- Nouvel écran Contenu › Qualité (À examiner, Cautionnés, Signalés, Retirés ; une colonne courte par contrôle), dossier de preuve de chaque cours, et « Couverture du programme » : ce qui est couvert, ce qui manque, ce qui est hors programme.
+- « Signaler une erreur » pour l’élève et le parent ; une question ratée par plus de 80 % des élèves (au moins 10 réponses) est signalée ; « Faire corriger » relance le circuit.
+- Trois cours de 6e retirés au titre des thèmes exclus (puberté et reproduction humaine, arbre de parenté, biodiversité passée).

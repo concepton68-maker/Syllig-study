@@ -7,7 +7,7 @@ import { PageTitle } from '@/components/Shell';
 import { Tabs } from '@/components/Tabs';
 import { RowMenu, MenuPanel } from '@/components/RowMenu';
 import { ConfirmButton } from '@/components/ConfirmButton';
-import { questionFlags, REASON, FLAG_DAYS, FLAG_MIN_ANSWERS, programmeCheck, APPROVAL_LABEL, type Approval } from '@/lib/quality';
+import { questionFlags, REASON, FLAG_DAYS, FLAG_MIN_ANSWERS, courseProgramme, APPROVAL_LABEL, type Approval } from '@/lib/quality';
 import type { CheckItem, CheckResult } from '@/lib/course-checks';
 import type { Review } from '@/lib/course-review';
 import { relaunchAction, retireAction, recheckAction } from '../actions';
@@ -47,6 +47,8 @@ export default async function Dossier({ params, searchParams }: { params: Promis
   const checks = await sql<Check[]>`select kind, ok, detail, at, version_id from course_checks where course_id = ${id} order by at desc`;
   const last = (kind: string) => cur ? checks.find(k => k.version_id === cur.id && k.kind === kind) : undefined;
   const calc = last('calculs'), coh = last('coherence'), cross = last('relecture_croisee');
+  const [curDoc] = cur ? await sql<{ attendus: unknown }[]>`select document->'attendus' as attendus from course_versions where id = ${cur.id}` : [];
+  const prog = await courseProgramme(id, curDoc ? { attendus: curDoc.attendus } : null);
   const reviews = cur ? await sql<{ id: string; kind: string; provider: string; model: string; data: Review; created_at: Date }[]>`
     select id, kind, provider, model, data, created_at from course_reviews where version_id = ${cur.id} order by created_at desc` : [];
   const claude = reviews.find(r => r.kind === 'relecture');
@@ -97,7 +99,13 @@ export default async function Dossier({ params, searchParams }: { params: Promis
     </div>}>
       <div className="max-w-[1000px] w-full flex flex-col gap-3" data-dossier={tab}>
         {tab === 'programme' && <section className="card !p-3 text-sm" data-programme>
-          <Line><Verdict ok={programmeCheck().ok} none="à venir" /><span className="muted">Rattachement aux attendus du programme officiel : à venir.</span></Line>
+          {prog && <Line tip={prog.detail}><Verdict ok={prog.ok} none={prog.motif === 'source non lue' ? 'texte non lu' : 'non rattaché'} />
+            <span className="truncate">{prog.ok === true ? `${prog.attendus.length} attendu${prog.attendus.length > 1 ? 's' : ''} du programme officiel` : prog.detail}</span>
+            <span className="muted ml-auto shrink-0 text-xs" data-tip={prog.origin === 'cours' ? 'Déclarés dans le cours (champ « attendus »), vérifiés par la machine' : 'Rattachement prévu au programme (content/<niveau>/rattachement.json) ; les relecteurs vérifient que le cours les traite'}>{prog.origin === 'cours' ? 'déclarés par le cours' : prog.origin ? 'rattachement prévu' : ''}</span></Line>}
+          {prog?.attendus.map(a => <Line key={a.id} tip={`${a.texte} — ${a.ou}${a.source ? ` · ${a.source.reference} (lu le ${a.source.lu_le.split('-').reverse().join('/')})` : ''}`} attrs={{ 'data-attendu': a.id }}>
+            <span className="shrink-0 muted w-32 tabular-nums">{a.id}</span><span className="truncate">{a.texte}</span>
+            {a.source && <a className="ml-auto shrink-0 text-xs" href={a.source.url} target="_blank" rel="noreferrer">texte officiel</a>}</Line>)}
+          {prog?.unknown.map(u => <Line key={u} attrs={{ 'data-attendu-inconnu': u }}><span className="shrink-0 w-32 text-[#B42318] font-semibold">{u}</span><span className="truncate">introuvable dans le texte officiel du niveau</span></Line>)}
         </section>}
         {tab === 'calculs' && <section className="card !p-3 flex flex-col" data-calculs>
           {!calc ? <span className="text-sm muted">Pas encore contrôlé : « Refaire les contrôles ».</span> : <>

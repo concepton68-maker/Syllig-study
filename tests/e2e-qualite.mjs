@@ -224,7 +224,7 @@ ok(await ad.locator('[data-review-col]').count() === 2, 'dossier › Relectures 
 await ad.goto(`${BASE}/contenu/qualite/${X.id}?onglet=historique`);
 ok(await ad.locator('[data-version]').count() === 3 && await ad.locator('[data-check="calculs"]').count() >= 3, 'dossier › Historique : chaque version et ses contrôles datés');
 await ad.goto(`${BASE}/contenu/qualite/${X.id}?onglet=programme`);
-ok((await ad.locator('[data-programme]').innerText()).includes('à venir'), 'dossier › Programme officiel : à venir');
+ok(await ad.locator('[data-programme]').count() === 1 && (await ad.locator('[data-attendu], [data-programme] .pill-xs').count()) >= 1, 'dossier › Programme officiel : rattachement affiché');
 // Retirer, avec une raison
 await ad.goto(`${BASE}/contenu/qualite/${X.id}`);
 await ad.click('[data-retire] button:has-text("Retirer")');
@@ -236,9 +236,29 @@ const [xr] = await sql`select approval, approval_note from courses where id = ${
 ok(xr.approval === 'ecarte' && xr.approval_note === 'Hors programme (test)', 'Retirer : écarté, raison gardée');
 await ad.goto(`${BASE}/contenu/qualite?onglet=retire`);
 ok(await ad.locator(`[data-quality-row="${X.id}"]`).count() === 1, 'onglet « Retirés »');
+console.log('5. Programme officiel : rattachement et couverture');
+for (const t of ['examiner', 'cautionne', 'signale']) { await ad.goto(`${BASE}/contenu/qualite?onglet=${t}&q=TG034`); if (await ad.locator('[data-quality-row]').count()) break; }
+const progCell = ad.locator('[data-quality-row] [data-col="prog"] [data-l]').first();
+ok((await progCell.textContent())?.trim() === '✓', 'colonne Prog. : TG034 rattaché au programme');
+const [tg34] = await sql`select id from courses where code = 'TG034'`;
+await ad.goto(`${BASE}/contenu/qualite/${tg34.id}?onglet=programme`);
+ok(await ad.locator('[data-attendu]').count() >= 1, 'dossier : attendus officiels listés avec leur id');
+await ad.goto(`${BASE}/contenu/qualite`);
+await ad.click('[data-couverture-link]');
+await ad.waitForSelector('[data-couverture]');
+await ad.goto(`${BASE}/contenu/qualite/couverture?niveau=troisieme-generale&matiere=Math%C3%A9matiques`);
+const rows = await ad.locator('[data-cov-row]').count();
+const sum = (await Promise.all(['cautionne', 'controle', 'a_rediger', 'a_couvrir'].map(async k => Number(((await ad.locator(`[data-count="${k}"]`).textContent()) ?? '').replace(/\D/g, ''))))).reduce((a, b) => a + b, 0);
+ok(rows > 30 && sum === rows, `couverture 3e maths : ${rows} attendus, comptes cohérents`);
+const [tg45] = await sql`select id from courses where code = 'TG045'`;
+ok(await ad.locator(`[data-cov-hors-row="${tg45.id}"]`).count() === 1, 'TG045 listé hors programme');
+ok(await ad.locator('[data-cov-row][data-state="controle"], [data-cov-row][data-state="cautionne"]').count() >= 1, 'au moins un attendu couvert par un cours rédigé');
+const [mcp] = await sql`select id from courses where code = 'TG001'`;
+const cons = await call('consigne_cours', { cours_id: mcp.id });
+ok(JSON.stringify(cons).includes('3-FR-LANG-04'), 'consigne : attendus officiels à traiter (ids)');
 // téléphone : rien ne dépasse
 const ph = await page('admin@test.local', 'admin-test-1234', true);
-for (const u of ['/contenu/qualite', `/contenu/qualite/${tg.id}?onglet=relectures`, '/contenu/programmes?niveau=troisieme-generale']) {
+for (const u of ['/contenu/qualite', '/contenu/qualite/couverture?niveau=troisieme-generale', `/contenu/qualite/${tg.id}?onglet=relectures`, '/contenu/programmes?niveau=troisieme-generale']) {
   await ph.goto(BASE + u);
   const w = await ph.evaluate(() => document.documentElement.scrollWidth);
   ok(w <= 390, `téléphone : ${u} tient dans 390 px (${w})`);

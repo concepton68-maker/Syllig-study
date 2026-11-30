@@ -1,0 +1,1019 @@
+{
+  "niveau": "quatrieme",
+  "methode": "Rattachement proposé d'après le titre, la note officielle et, s'il est rédigé, le contenu de chaque cours ; les relecteurs vérifient qu'un cours rédigé traite bien les attendus déclarés.",
+  "cours": {
+    "QG001": {
+      "attendus": [
+        "4-FR-LANG-07",
+        "4-FR-LANG-04",
+        "4-FR-LANG-06"
+      ]
+    },
+    "QG002": {
+      "attendus": [
+        "4-FR-LANG-07",
+        "4-FR-LANG-36"
+      ]
+    },
+    "QG003": {
+      "attendus": [
+        "4-FR-LANG-05",
+        "4-FR-LANG-06"
+      ]
+    },
+    "QG004": {
+      "attendus": [
+        "4-FR-LANG-10",
+        "4-FR-LANG-11",
+        "4-FR-LANG-07"
+      ]
+    },
+    "QG005": {
+      "attendus": [
+        "4-FR-LANG-09",
+        "4-FR-LANG-11",
+        "4-FR-LANG-12"
+      ]
+    },
+    "QG006": {
+      "attendus": [
+        "4-FR-LANG-12",
+        "4-FR-LANG-09",
+        "4-FR-LANG-08"
+      ]
+    },
+    "QG007": {
+      "attendus": [
+        "4-FR-LANG-22",
+        "4-FR-LANG-17",
+        "4-FR-LANG-23"
+      ]
+    },
+    "QG008": {
+      "attendus": [
+        "4-FR-LANG-19",
+        "4-FR-LANG-23",
+        "4-FR-LANG-24",
+        "4-FR-LANG-41"
+      ]
+    },
+    "QG009": {
+      "attendus": [
+        "4-FR-LANG-25",
+        "4-FR-LANG-17"
+      ]
+    },
+    "QG010": {
+      "attendus": [
+        "4-FR-LANG-25",
+        "4-FR-LANG-17"
+      ]
+    },
+    "QG011": {
+      "attendus": [
+        "4-FR-LANG-14",
+        "4-FR-LANG-16"
+      ]
+    },
+    "QG012": {
+      "attendus": [
+        "4-FR-LANG-15",
+        "4-FR-LANG-19"
+      ]
+    },
+    "QG013": {
+      "attendus": [
+        "4-FR-LANG-29",
+        "4-FR-LANG-07"
+      ]
+    },
+    "QG014": {
+      "attendus": [
+        "4-FR-LEC-09",
+        "4-FR-LEC-10",
+        "4-FR-LEC-11",
+        "4-FR-LEC-02"
+      ]
+    },
+    "QG015": {
+      "attendus": [
+        "4-FR-LEC-11",
+        "4-FR-LEC-02"
+      ]
+    },
+    "QG016": {
+      "attendus": [
+        "4-FR-ECR-07",
+        "4-FR-LEC-11",
+        "4-FR-LANG-35"
+      ]
+    },
+    "QG017": {
+      "attendus": [
+        "4-FR-LANG-05",
+        "4-FR-LANG-11",
+        "4-FR-LANG-12"
+      ]
+    },
+    "QG018": {
+      "attendus": [
+        "4-FR-ECR-04",
+        "4-FR-ECR-05",
+        "4-FR-ECR-06",
+        "4-FR-ECR-07"
+      ]
+    },
+    "QG019": {
+      "attendus": [
+        "4-FR-LEC-09",
+        "4-FR-LEC-08"
+      ]
+    },
+    "QG020": {
+      "attendus": [
+        "4-FR-LEC-09",
+        "4-FR-LEC-10",
+        "4-FR-LEC-02"
+      ]
+    },
+    "QG021": {
+      "attendus": [
+        "4-FR-LEC-09",
+        "4-FR-LEC-10",
+        "4-FR-LEC-11"
+      ]
+    },
+    "QG022": {
+      "attendus": [
+        "4-FR-LANG-02",
+        "4-FR-LANG-40",
+        "4-FR-LANG-08"
+      ]
+    },
+    "QG023": {
+      "attendus": [
+        "4-FR-LEC-09",
+        "4-FR-LEC-11",
+        "4-FR-ORAL-04"
+      ]
+    },
+    "QG024": {
+      "attendus": [
+        "4-FR-LEC-09",
+        "4-FR-LEC-11"
+      ]
+    },
+    "QG025": {
+      "attendus": [
+        "4-FR-LEC-11",
+        "4-FR-LANG-36"
+      ]
+    },
+    "QG026": {
+      "attendus": [
+        "4-FR-LEC-04",
+        "4-FR-LEC-01"
+      ]
+    },
+    "QG027": {
+      "attendus": [
+        "4-FR-LEC-04",
+        "4-FR-LEC-01"
+      ]
+    },
+    "QG028": {
+      "attendus": [
+        "4-FR-LANG-20",
+        "4-FR-LANG-43"
+      ]
+    },
+    "QG029": {
+      "attendus": [
+        "4-FR-LEC-09",
+        "4-FR-LEC-10",
+        "4-FR-LEC-11",
+        "4-FR-LEC-08"
+      ]
+    },
+    "QG030": {
+      "attendus": [
+        "4-FR-LANG-26",
+        "4-FR-LANG-27",
+        "4-FR-LANG-33",
+        "4-FR-LANG-34"
+      ]
+    },
+    "QG031": {
+      "attendus": [
+        "4-FR-LANG-35",
+        "4-FR-LANG-36",
+        "4-FR-LANG-37"
+      ]
+    },
+    "QG032": {
+      "attendus": [
+        "4-FR-LANG-41",
+        "4-FR-LANG-42",
+        "4-FR-ECR-09"
+      ]
+    },
+    "QG033": {
+      "attendus": [
+        "4-FR-ECR-08",
+        "4-FR-ECR-09"
+      ]
+    },
+    "QG034": {
+      "attendus": [
+        "4-MATH-NC-12",
+        "4-MATH-NC-08"
+      ]
+    },
+    "QG035": {
+      "attendus": [
+        "4-MATH-NC-11",
+        "4-MATH-NC-12"
+      ]
+    },
+    "QG036": {
+      "attendus": [
+        "4-MATH-NC-11",
+        "4-MATH-NC-12"
+      ]
+    },
+    "QG037": {
+      "attendus": [
+        "4-MATH-NC-20",
+        "4-MATH-NC-08"
+      ]
+    },
+    "QG038": {
+      "attendus": [
+        "4-MATH-NC-12",
+        "4-MATH-NC-14",
+        "4-MATH-NC-20"
+      ]
+    },
+    "QG039": {
+      "attendus": [
+        "4-MATH-NC-12",
+        "4-MATH-NC-14"
+      ]
+    },
+    "QG040": {
+      "attendus": [
+        "4-MATH-NC-13",
+        "4-MATH-NC-12"
+      ]
+    },
+    "QG041": {
+      "attendus": [
+        "4-MATH-NC-06"
+      ]
+    },
+    "QG042": {
+      "attendus": [
+        "4-MATH-NC-01",
+        "4-MATH-NC-02",
+        "4-MATH-NC-03",
+        "4-MATH-NC-07"
+      ]
+    },
+    "QG043": {
+      "attendus": [
+        "4-MATH-NC-18",
+        "4-MATH-NC-19",
+        "4-MATH-NC-21",
+        "4-MATH-NC-20"
+      ]
+    },
+    "QG044": {
+      "attendus": [
+        "4-MATH-NC-22",
+        "4-MATH-FCT-05"
+      ]
+    },
+    "QG045": {
+      "attendus": [
+        "4-MATH-NC-23",
+        "4-MATH-NC-22"
+      ]
+    },
+    "QG046": {
+      "attendus": [
+        "4-MATH-NC-23",
+        "4-MATH-NC-22"
+      ]
+    },
+    "QG047": {
+      "attendus": [
+        "4-MATH-NC-23"
+      ]
+    },
+    "QG048": {
+      "attendus": [
+        "4-MATH-NC-26",
+        "4-MATH-NC-27"
+      ]
+    },
+    "QG049": {
+      "attendus": [
+        "4-MATH-NC-25",
+        "4-MATH-NC-27"
+      ]
+    },
+    "QG050": {
+      "attendus": [
+        "4-MATH-NC-24"
+      ]
+    },
+    "QG051": {
+      "attendus": [
+        "4-MATH-EG-07",
+        "4-MATH-NC-16",
+        "4-MATH-NC-15",
+        "4-MATH-NC-05"
+      ]
+    },
+    "QG052": {
+      "attendus": [
+        "4-MATH-EG-07",
+        "4-MATH-EG-11"
+      ]
+    },
+    "QG053": {
+      "attendus": [
+        "4-MATH-EG-07",
+        "4-MATH-EG-10",
+        "4-MATH-FCT-04"
+      ]
+    },
+    "QG054": {
+      "attendus": [
+        "4-MATH-EG-07",
+        "4-MATH-EG-10"
+      ]
+    },
+    "QG055": {
+      "attendus": [
+        "4-MATH-EG-03",
+        "4-MATH-EG-08",
+        "4-MATH-EG-09"
+      ]
+    },
+    "QG056": {
+      "attendus": [],
+      "motif": "hors programme : la rotation est un repère de 3e, les attendus de 4e ne portent que sur la translation"
+    },
+    "QG057": {
+      "attendus": [
+        "4-MATH-EG-11",
+        "4-MATH-EG-07",
+        "4-MATH-EG-10"
+      ]
+    },
+    "QG058": {
+      "attendus": [
+        "4-MATH-FCT-02",
+        "4-MATH-FCT-03"
+      ]
+    },
+    "QG059": {
+      "attendus": [
+        "4-MATH-FCT-01",
+        "4-MATH-FCT-06"
+      ]
+    },
+    "QG060": {
+      "attendus": [
+        "4-MATH-FCT-02",
+        "4-MATH-FCT-04"
+      ]
+    },
+    "QG061": {
+      "attendus": [
+        "4-MATH-GM-02",
+        "4-MATH-FCT-03"
+      ]
+    },
+    "QG062": {
+      "attendus": [
+        "4-MATH-FCT-05",
+        "4-MATH-FCT-06",
+        "4-MATH-FCT-07"
+      ]
+    },
+    "QG063": {
+      "attendus": [
+        "4-MATH-OGD-02"
+      ]
+    },
+    "QG064": {
+      "attendus": [
+        "4-MATH-OGD-03",
+        "4-MATH-OGD-04",
+        "4-MATH-OGD-05",
+        "4-MATH-OGD-06",
+        "4-MATH-OGD-07"
+      ]
+    },
+    "QG065": {
+      "attendus": [
+        "4-MATH-OGD-05",
+        "4-MATH-OGD-07"
+      ]
+    },
+    "QG066": {
+      "attendus": [
+        "4-MATH-EG-06"
+      ]
+    },
+    "QG067": {
+      "attendus": [
+        "4-MATH-GM-01"
+      ]
+    },
+    "QG068": {
+      "attendus": [
+        "4-MATH-EG-04",
+        "4-MATH-EG-05"
+      ]
+    },
+    "QG069": {
+      "attendus": [
+        "4-MATH-ALGO-02",
+        "4-MATH-ALGO-03",
+        "4-MATH-ALGO-04",
+        "4-MATH-ALGO-05",
+        "4-MATH-ALGO-06"
+      ]
+    },
+    "QG070": {
+      "attendus": [
+        "4-MATH-ALGO-02",
+        "4-MATH-ALGO-06",
+        "4-MATH-NC-24"
+      ]
+    },
+    "QG071": {
+      "attendus": [
+        "4-HG-H1-02"
+      ]
+    },
+    "QG072": {
+      "attendus": [
+        "4-HG-H1-03"
+      ]
+    },
+    "QG073": {
+      "attendus": [
+        "4-HG-H1-04"
+      ]
+    },
+    "QG074": {
+      "attendus": [
+        "4-HG-H1-04"
+      ]
+    },
+    "QG075": {
+      "attendus": [
+        "4-HG-G1-02"
+      ]
+    },
+    "QG076": {
+      "attendus": [
+        "4-HG-G1-03"
+      ]
+    },
+    "QG077": {
+      "attendus": [
+        "4-HG-H2-02"
+      ]
+    },
+    "QG078": {
+      "attendus": [
+        "4-HG-H2-03"
+      ]
+    },
+    "QG079": {
+      "attendus": [
+        "4-HG-G2-02"
+      ]
+    },
+    "QG080": {
+      "attendus": [
+        "4-HG-G2-03"
+      ]
+    },
+    "QG081": {
+      "attendus": [
+        "4-HG-H3-02"
+      ]
+    },
+    "QG082": {
+      "attendus": [
+        "4-HG-H3-03"
+      ]
+    },
+    "QG083": {
+      "attendus": [
+        "4-HG-H3-04"
+      ]
+    },
+    "QG084": {
+      "attendus": [
+        "4-HG-G3-02"
+      ]
+    },
+    "QG085": {
+      "attendus": [
+        "4-HG-G3-03"
+      ]
+    },
+    "QG086": {
+      "attendus": [
+        "4-HG-G3-04"
+      ]
+    },
+    "QG087": {
+      "attendus": [],
+      "motif": "hors programme : méthode d’analyse de document, les attendus relevés en histoire-géographie ne sont que des thèmes"
+    },
+    "QG088": {
+      "attendus": [],
+      "motif": "hors programme : méthode du développement construit, les attendus relevés en histoire-géographie ne sont que des thèmes"
+    },
+    "QG089": {
+      "attendus": [
+        "4-HG-H1-01",
+        "4-HG-H2-01",
+        "4-HG-H3-01",
+        "4-HG-G1-01",
+        "4-HG-G2-01",
+        "4-HG-G3-01"
+      ]
+    },
+    "QG090": {
+      "ecarte": true
+    },
+    "QG091": {
+      "ecarte": true
+    },
+    "QG092": {
+      "ecarte": true
+    },
+    "QG093": {
+      "ecarte": true
+    },
+    "QG094": {
+      "ecarte": true
+    },
+    "QG095": {
+      "ecarte": true
+    },
+    "QG096": {
+      "attendus": [
+        "4-PC-MAT-11",
+        "4-PC-MAT-14",
+        "4-PC-MAT-08",
+        "4-PC-MAT-09",
+        "4-PC-MAT-10"
+      ]
+    },
+    "QG097": {
+      "attendus": [
+        "4-PC-MAT-25",
+        "4-PC-MAT-28",
+        "4-PC-MAT-27",
+        "4-PC-MAT-07",
+        "4-PC-MAT-29"
+      ]
+    },
+    "QG098": {
+      "attendus": [
+        "4-PC-MAT-22",
+        "4-PC-MAT-21",
+        "4-PC-MAT-23"
+      ]
+    },
+    "QG099": {
+      "attendus": [
+        "4-PC-MAT-35",
+        "4-PC-MAT-24",
+        "4-PC-MAT-23",
+        "4-PC-MAT-32"
+      ]
+    },
+    "QG100": {
+      "attendus": [
+        "4-PC-MAT-26",
+        "4-PC-MAT-23"
+      ]
+    },
+    "QG101": {
+      "attendus": [
+        "4-PC-MAT-17",
+        "4-PC-MAT-18",
+        "4-PC-MAT-16",
+        "4-PC-MAT-15"
+      ]
+    },
+    "QG102": {
+      "attendus": [
+        "4-PC-MVT-03",
+        "4-PC-MVT-05",
+        "4-PC-MVT-06",
+        "4-PC-MVT-07",
+        "4-PC-MVT-08"
+      ]
+    },
+    "QG103": {
+      "attendus": [
+        "4-PC-MVT-04"
+      ]
+    },
+    "QG104": {
+      "attendus": [
+        "4-PC-MVT-02",
+        "4-PC-MVT-09",
+        "4-PC-MVT-11",
+        "4-PC-MVT-12"
+      ]
+    },
+    "QG105": {
+      "attendus": [
+        "4-PC-NRJ-23",
+        "4-PC-NRJ-03",
+        "4-PC-NRJ-21"
+      ]
+    },
+    "QG106": {
+      "attendus": [
+        "4-PC-NRJ-24",
+        "4-PC-NRJ-26",
+        "4-PC-NRJ-22"
+      ]
+    },
+    "QG107": {
+      "attendus": [
+        "4-PC-NRJ-25",
+        "4-PC-NRJ-22"
+      ]
+    },
+    "QG108": {
+      "attendus": [
+        "4-PC-NRJ-27"
+      ]
+    },
+    "QG109": {
+      "attendus": [
+        "4-PC-NRJ-01",
+        "4-PC-NRJ-04",
+        "4-PC-NRJ-08",
+        "4-PC-NRJ-10",
+        "4-PC-NRJ-11"
+      ]
+    },
+    "QG110": {
+      "attendus": [
+        "4-PC-SIG-04",
+        "4-PC-SIG-05",
+        "4-PC-SIG-06",
+        "4-PC-SIG-07",
+        "4-PC-SIG-03",
+        "4-PC-MAT-39"
+      ]
+    },
+    "QG111": {
+      "attendus": [],
+      "motif": "hors programme : couleurs et synthèse des lumières absentes du programme de physique-chimie du cycle 4"
+    },
+    "QG112": {
+      "attendus": [
+        "4-PC-SIG-08",
+        "4-PC-SIG-09",
+        "4-PC-SIG-10",
+        "4-PC-SIG-11"
+      ]
+    },
+    "QG113": {
+      "ecarte": true
+    },
+    "QG114": {
+      "ecarte": true
+    },
+    "QG115": {
+      "ecarte": true
+    },
+    "QG116": {
+      "attendus": [
+        "4-SVT-CORPS-04",
+        "4-SVT-CORPS-05",
+        "4-SVT-CORPS-06",
+        "4-SVT-CORPS-07"
+      ]
+    },
+    "QG117": {
+      "attendus": [
+        "4-SVT-CORPS-02",
+        "4-SVT-CORPS-03",
+        "4-SVT-VIV-02"
+      ]
+    },
+    "QG118": {
+      "attendus": [
+        "4-SVT-VIV-07",
+        "4-SVT-VIV-08",
+        "4-SVT-VIV-06"
+      ]
+    },
+    "QG119": {
+      "attendus": [
+        "4-SVT-VIV-11",
+        "4-SVT-VIV-06",
+        "4-SVT-TERRE-18"
+      ]
+    },
+    "QG120": {
+      "attendus": [
+        "4-SVT-VIV-11",
+        "4-SVT-TERRE-20"
+      ]
+    },
+    "QG121": {
+      "attendus": [
+        "4-SVT-TERRE-06",
+        "4-PC-MAT-38"
+      ]
+    },
+    "QG122": {
+      "attendus": [
+        "4-SVT-TERRE-06",
+        "4-SVT-TERRE-05",
+        "4-SVT-TERRE-01"
+      ]
+    },
+    "QG123": {
+      "attendus": [
+        "4-SVT-TERRE-12",
+        "4-SVT-TERRE-13",
+        "4-SVT-TERRE-14"
+      ]
+    },
+    "QG124": {
+      "attendus": [
+        "4-SVT-TERRE-15",
+        "4-SVT-TERRE-16",
+        "4-SVT-TERRE-17",
+        "4-SVT-TERRE-04"
+      ]
+    },
+    "QG125": {
+      "attendus": [
+        "4-TECH-DES-03",
+        "4-TECH-DES-04",
+        "4-TECH-DES-05"
+      ]
+    },
+    "QG126": {
+      "attendus": [
+        "4-TECH-OBJ-01",
+        "4-TECH-OBJ-04",
+        "4-TECH-OBJ-05",
+        "4-TECH-OBJ-09",
+        "4-TECH-OBJ-10"
+      ]
+    },
+    "QG127": {
+      "attendus": [
+        "4-TECH-MOD-14",
+        "4-TECH-MOD-13"
+      ]
+    },
+    "QG128": {
+      "attendus": [
+        "4-TECH-MOD-11",
+        "4-TECH-MOD-12",
+        "4-TECH-MOD-13",
+        "4-TECH-MOD-08"
+      ]
+    },
+    "QG129": {
+      "attendus": [
+        "4-TECH-OBJ-15",
+        "4-TECH-OBJ-16",
+        "4-TECH-OBJ-19",
+        "4-TECH-OBJ-20"
+      ]
+    },
+    "QG130": {
+      "attendus": [
+        "4-TECH-INFO-10",
+        "4-TECH-INFO-11",
+        "4-TECH-INFO-12",
+        "4-TECH-INFO-02",
+        "4-TECH-INFO-09"
+      ]
+    },
+    "QG131": {
+      "attendus": [
+        "4-TECH-INFO-15",
+        "4-TECH-INFO-07",
+        "4-TECH-INFO-08",
+        "4-TECH-INFO-13",
+        "4-TECH-MOD-22"
+      ]
+    },
+    "QG132": {
+      "attendus": [
+        "4-TECH-INFO-01",
+        "4-TECH-INFO-03",
+        "4-TECH-INFO-04",
+        "4-TECH-INFO-05",
+        "4-TECH-INFO-06"
+      ]
+    },
+    "QG133": {
+      "attendus": [
+        "4-TECH-DES-01",
+        "4-TECH-DES-11",
+        "4-TECH-DES-13",
+        "4-TECH-DES-15",
+        "4-TECH-DES-23"
+      ]
+    },
+    "QG134": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG135": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG136": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG137": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG138": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG139": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG140": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG141": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG142": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG143": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG144": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG145": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG146": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG147": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG148": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG149": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG150": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG151": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG152": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG153": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG154": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG155": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG156": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG157": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG158": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG159": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG160": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG161": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG162": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG163": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG164": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG165": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG166": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG167": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG168": {
+      "attendus": [],
+      "motif": "source non lue"
+    },
+    "QG169": {
+      "ecarte": true
+    },
+    "QG170": {
+      "ecarte": true
+    },
+    "QG171": {
+      "ecarte": true
+    },
+    "QG172": {
+      "ecarte": true
+    },
+    "QG173": {
+      "ecarte": true
+    },
+    "QG174": {
+      "ecarte": true
+    },
+    "QG175": {
+      "ecarte": true
+    },
+    "QG176": {
+      "ecarte": true
+    },
+    "QG177": {
+      "ecarte": true
+    },
+    "QG178": {
+      "ecarte": true
+    }
+  },
+  "attendus_ecartes": {
+    "4-SVT-VIV-10": "thème exclu par le propriétaire (théorie de l'évolution : lien entre diversité génétique et biodiversité)"
+  }
+}

@@ -3,6 +3,7 @@ import { sql } from './db';
 import { checkCalculations, checkCoherence, type CheckResult, type CheckItem } from './course-checks';
 import { Review, SYSTEM_REVIEW } from './course-review';
 import type { CourseDocument } from './course-format';
+import { programmeCheck, type CourseRef, type ProgrammeCheck } from './attendus';
 import { flagsFrom, FLAG_DAYS, type Flag, type FirstTry } from './usage-flags';
 export { FLAG_RATE, FLAG_MIN_ANSWERS, FLAG_DAYS, type Flag } from './usage-flags';
 
@@ -11,7 +12,7 @@ export { FLAG_RATE, FLAG_MIN_ANSWERS, FLAG_DAYS, type Flag } from './usage-flags
 // 1–3. contrôles automatiques à chaque dépôt du circuit, enregistrés comme preuves (table course_checks) : calculs refaits par la
 //      machine (RM-CRS-022), cohérence (RM-CRS-023), seconde relecture indépendante par l'IA du serveur (RM-CRS-024) ;
 // 6. surveillance après publication : signalements (RM-CRS-026) et questions au taux d'échec anormal (RM-CRS-027).
-// Rattachement au programme officiel : à venir (content/<niveau>/attendus.json) ; le crochet est `programmeCheck`.
+// Programme officiel (RM-CRS-028) : attendus recopiés et rattachement des cours, contrôle pur `programmeCheck` (src/lib/attendus.ts).
 
 export type Approval = 'retenu' | 'ecarte' | 'a_decider';
 export const APPROVAL_LABEL: Record<Approval, string> = { retenu: 'retenu', ecarte: 'écarté', a_decider: 'à décider' };
@@ -70,13 +71,27 @@ export async function runMachineChecks(versionId: string) {
   return { calc, coh, summary: `${fmtCalc(calc)} · ${fmtCoh(coh)}` };
 }
 
-/** Rattachement au programme officiel (content/<niveau>/attendus.json) : à venir. Toujours « non fait » pour l'instant. */
-export function programmeCheck(): { ok: null; detail: string } { return { ok: null, detail: 'rattachement aux attendus : à venir' }; }
+/** Référence d'un cours pour le contrôle « Programme officiel » (niveau, code, titre, matière d'origine, attendus déclarés). */
+export async function courseRef(courseId: number, doc?: { attendus?: unknown } | null): Promise<CourseRef | null> {
+  const [c] = await sql<{ level: string; code: string | null; title: string; subject: string }[]>`select s.level_code as level, c.code, coalesce(c.source_title, c.title) as title,
+    coalesce(s.source_name, s.name) as subject from courses c join chapters ch on ch.id = c.chapter_id join subjects s on s.id = ch.subject_id where c.id = ${courseId}`;
+  return c ? { ...c, declared: doc?.attendus } : null;
+}
+export async function courseProgramme(courseId: number, doc?: { attendus?: unknown } | null): Promise<ProgrammeCheck | null> {
+  const ref = await courseRef(courseId, doc);
+  return ref ? programmeCheck(ref) : null;
+}
 
 // ───────── 3. Seconde relecture, par l'IA du serveur, sans voir la première ─────────
 export async function enqueueCrossReview(versionId: string, pipelineId: string | number | null) {
   const { enqueue } = await import('./jobs');
   return enqueue('relecture_croisee', { versionId, pipelineId: pipelineId === null ? null : String(pipelineId) }, `croisee:${pipelineId ?? 'qualite'}:${versionId}`);
+}
+
+/** Contrôle « Programme officiel » d'une version (champ « attendus » du document, sinon rattachement du cours). */
+export async function versionProgramme(versionId: string) {
+  const [v] = await sql<{ course_id: number; document: CourseDocument }[]>`select course_id, document from course_versions where id = ${versionId}`;
+  return v ? courseProgramme(v.course_id, v.document) : null;
 }
 
 /** Problèmes signalés par les élèves et les parents (ouverts) et questions au taux d'échec anormal : jamais de nom ni de texte libre. */
@@ -113,7 +128,9 @@ export async function runCrossReviewJob(versionId: string, pipelineId: string | 
     await record(null, { status: 'non_faite', reason }, `non faite : ${reason}`);
     return { non_faite: reason };
   }
-  const payload = `Cours à relire (JSON) :\n${JSON.stringify(v.document)}${await usageForMission(v.course_id)}`;
+  const ref = await courseRef(v.course_id, v.document);
+  const { attendusForReview } = await import('./attendus');
+  const payload = `Cours à relire (JSON) :\n${JSON.stringify(v.document)}${await usageForMission(v.course_id)}${ref ? attendusForReview(ref) : ''}`;
   let data: Review;
   try { data = await askJson(conf.cfg, Review, SYSTEM_REVIEW, payload, 'high'); }
   catch (e) {
@@ -151,7 +168,7 @@ export async function retryCrossReviews(force = false) {
 }
 
 // ───────── Problèmes à corriger, de toutes les sources (mission du correcteur, dossier) ─────────
-export type SourcedProblem = { source: 'Relecture (Claude)' | 'Seconde relecture' | 'Calculs (machine)' | 'Cohérence (machine)'; gravite: string; ou: string; constat: string; correction: string };
+export type SourcedProblem = { source: 'Relecture (Claude)' | 'Seconde relecture' | 'Calculs (machine)' | 'Cohérence (machine)' | 'Programme (machine)'; gravite: string; ou: string; constat: string; correction: string };
 export async function latestChecks(versionId: string, since?: Date | null) {
   const rows = await sql<StoredCheck[]>`select distinct on (kind) kind, ok, detail, at from course_checks where version_id = ${versionId}
     ${since ? sql`and at >= ${since}` : sql``} order by kind, at desc`;
@@ -172,6 +189,8 @@ export async function blockingProblems(versionId: string, claudeReviewId: string
   }
   for (const f of ((k.calculs?.detail.failures ?? []) as CheckItem[])) out.push({ source: 'Calculs (machine)', gravite: 'bloquant', ou: f.ou, constat: f.constat, correction: 'Refaire le calcul et corriger la réponse attendue (et les réponses acceptées).' });
   for (const f of ((k.coherence?.detail.failures ?? []) as CheckItem[])) out.push({ source: 'Cohérence (machine)', gravite: 'bloquant', ou: f.ou, constat: f.constat, correction: 'Rendre le cours cohérent sur ce point.' });
+  const prog = await versionProgramme(versionId);
+  if (prog?.unknown.length) out.push({ source: 'Programme (machine)', gravite: 'bloquant', ou: 'attendus', constat: `Attendu(s) introuvable(s) dans le texte officiel du niveau : ${prog.unknown.join(', ')}`, correction: 'Ne garder dans « attendus » que des ids de la liste fournie dans la mission.' });
   return out;
 }
 
@@ -216,12 +235,14 @@ export type QualityRow = {
   coh_ok: boolean | null; coh_ran: boolean; coh_detail: { failures?: CheckItem[] } | null;
   claude_ok: boolean | null; cross_ok: boolean | null; cross_ran: boolean; cross_detail: { status?: string; reason?: string } | null;
   reports: number; pipe_id: string | null; pipe_status: string | null;
-  flags: Flag[]; status: QualityStatus;
+  level_code: string; subject_src: string; title_src: string; declared: unknown;
+  prog: ProgrammeCheck; flags: Flag[]; status: QualityStatus;
 };
 export async function qualityRows(): Promise<QualityRow[]> {
   // cours qui ont du contenu (version publiée, sinon dernier brouillon) ; la ligne parle de cette version
-  const rows = await sql<Omit<QualityRow, 'flags' | 'status'>[]>`
-    select c.id, c.title, c.code, l.name as level, s.name as subject, a.approval, c.approval_note, v.id as version_id, v.version, v.status = 'published' as published,
+  const rows = await sql<Omit<QualityRow, 'flags' | 'status' | 'prog'>[]>`
+    select c.id, c.title, c.code, l.name as level, s.name as subject, s.level_code, coalesce(s.source_name, s.name) as subject_src, coalesce(c.source_title, c.title) as title_src,
+      (select document->'attendus' from course_versions where id = v.id) as declared, a.approval, c.approval_note, v.id as version_id, v.version, v.status = 'published' as published,
       kc.ok as calc_ok, kc.kind is not null as calc_ran, kc.detail as calc_detail,
       kh.ok as coh_ok, kh.kind is not null as coh_ran, kh.detail as coh_detail,
       case when rv.data is null then null else not exists (select 1 from jsonb_array_elements(rv.data->'problemes') x where x->>'gravite' in ('bloquant', 'important')) end as claude_ok,
@@ -240,9 +261,10 @@ export async function qualityRows(): Promise<QualityRow[]> {
   const flags = await questionFlags(rows.map(r => r.id));
   return rows.map(r => {
     const f = flags.get(r.id) ?? [];
-    const proven = r.calc_ok !== false && r.calc_ran && r.coh_ok === true && r.claude_ok === true && r.cross_ok === true;
+    const prog = programmeCheck({ level: r.level_code, code: r.code, title: r.title_src, subject: r.subject_src, declared: r.declared });
+    const proven = r.calc_ok !== false && r.calc_ran && r.coh_ok === true && r.claude_ok === true && r.cross_ok === true && !prog.unknown.length;
     const status: QualityStatus = r.approval === 'ecarte' ? 'retire' : r.reports || f.length ? 'signale' : proven && r.published ? 'cautionne' : 'examiner';
-    return { ...r, flags: f, status };
+    return { ...r, prog, flags: f, status };
   });
 }
 

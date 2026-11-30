@@ -61,6 +61,7 @@ export default async function Qualite({ searchParams }: { searchParams: Promise<
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <h1 className="m-0 text-[22px] font-bold">Qualité</h1>
         <span className="row-count" data-tip="Cours qui ont du contenu, de tous les niveaux">{all.length}</span>
+        <Link href="/contenu/qualite/couverture" className="btn btn-sm" data-couverture-link data-tip="Attendus du programme officiel : ce qui est couvert, ce qui manque, ce qui est hors programme">Couverture du programme</Link>
         <span className="flex-1" />
         <form method="get" action="/contenu/qualite" className="flex gap-1.5 w-full sm:w-auto" role="search">
           <input type="hidden" name="onglet" value={tab} />
@@ -88,7 +89,7 @@ export default async function Qualite({ searchParams }: { searchParams: Promise<
                 <BulkCheck formId="bulk-qualite" value={r.id} label={r.title} />
                 <Link href={`/contenu/qualite/${r.id}`} className="q-title min-w-0 truncate no-underline text-ink font-medium" data-tip={`${r.level} · ${r.subject}${r.code ? ` · ${r.code}` : ''}${r.version ? ` · v${r.version}${r.published ? '' : ' (brouillon)'}` : ''}`} data-tip-pos="bottom">{r.title}</Link>
                 <span className="q-cells">
-                  <C l="Prog." v={['—', 'Rattachement aux attendus du programme officiel : à venir']} />
+                  <span data-col="prog" className="contents"><C l="Prog." v={[r.prog.ok === true ? '✓' : r.prog.short, r.prog.detail]} bad={r.prog.ok === false} /></span>
                   <span data-col="calc" className="contents"><C l="Calc." v={c.calc} bad={c.bad.calc} /></span>
                   <span data-col="coh" className="contents"><C l="Cohér." v={c.coh} bad={c.bad.coh} /></span>
                   <span data-col="rel" className="contents"><C l="Relec." v={c.rel} bad={c.bad.rel} /></span>

@@ -2,12 +2,13 @@ import 'server-only';
 import fs from 'node:fs';
 import path from 'node:path';
 import { sql } from './db';
+import { attendusForWriter } from './attendus';
 import { SKILL_PREFIX, type PromptContext, type OfficialSource } from './prompt-builder';
 
 export async function promptContext(courseId: number): Promise<PromptContext | null> {
   const [c] = await sql<{ id: number; code: string | null; title: string; priority: string; official_note: string | null; chapter_id: number;
-    chapter: string; subject_id: number; subject: string; sources: OfficialSource[]; level_code: string; level_name: string; general: OfficialSource[]; published: boolean }[]>`
-    select c.id, c.code, c.title, c.priority, c.official_note, c.chapter_id, ch.name as chapter, s.id as subject_id, s.name as subject,
+    chapter: string; subject_id: number; subject: string; title_src: string; subject_src: string; sources: OfficialSource[]; level_code: string; level_name: string; general: OfficialSource[]; published: boolean }[]>`
+    select c.id, c.code, coalesce(c.source_title, c.title) as title_src, coalesce(s.source_name, s.name) as subject_src, c.title, c.priority, c.official_note, c.chapter_id, ch.name as chapter, s.id as subject_id, s.name as subject,
       s.official_sources as sources, l.code as level_code, l.name as level_name, l.general_sources as general,
       exists (select 1 from course_versions v where v.course_id = c.id and v.status = 'published') as published
     from courses c join chapters ch on ch.id = c.chapter_id join subjects s on s.id = ch.subject_id join levels l on l.code = s.level_code
@@ -33,10 +34,11 @@ export async function promptContext(courseId: number): Promise<PromptContext | n
   const ex = pickExample(c.level_code, c.subject);
   const example = ex.text;
   const sourcesChecked = programmeCheckedDate(c.level_code);
+  const programme = attendusForWriter({ level: c.level_code, code: c.code, title: c.title_src, subject: c.subject_src }) || undefined;
 
   return {
     code, isNewVersion: c.published, level: { code: c.level_code, name: c.level_name }, subject: c.subject, chapter: c.chapter, title: c.title,
-    priority: c.priority, officialNote: c.official_note, sources: [...(c.sources ?? []), ...(c.general ?? [])].slice(0, 6), sourcesChecked,
+    priority: c.priority, officialNote: c.official_note, programme, sources: [...(c.sources ?? []), ...(c.general ?? [])].slice(0, 6), sourcesChecked,
     siblings: siblings.map(s => ({ title: s.title, code: s.code, hasContent: s.has_content })),
     knownSkills: skillRows, skillPrefix: SKILL_PREFIX[c.subject] ?? 'cours', example, exampleCode: ex.code,
   };

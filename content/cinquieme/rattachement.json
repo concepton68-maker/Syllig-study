@@ -1,0 +1,1100 @@
+{
+  "niveau": "cinquieme",
+  "methode": "Rattachement proposé d'après le titre, la note officielle et, s'il est rédigé, le contenu de chaque cours ; les relecteurs vérifient qu'un cours rédigé traite bien les attendus déclarés.",
+  "cours": {
+    "CQ001": {
+      "attendus": [
+        "5-FR-GRAM-11",
+        "5-FR-GRAM-12",
+        "5-FR-GRAM-13",
+        "5-FR-GRAM-14"
+      ]
+    },
+    "CQ002": {
+      "attendus": [
+        "5-FR-GRAM-02",
+        "5-FR-GRAM-03",
+        "5-FR-GRAM-01"
+      ]
+    },
+    "CQ003": {
+      "attendus": [
+        "5-FR-GRAM-04",
+        "5-FR-GRAM-05"
+      ]
+    },
+    "CQ004": {
+      "attendus": [
+        "5-FR-GRAM-06",
+        "5-FR-GRAM-14",
+        "5-FR-GRAM-05"
+      ]
+    },
+    "CQ005": {
+      "attendus": [
+        "5-FR-GRAM-26",
+        "5-FR-GRAM-08",
+        "5-FR-GRAM-09"
+      ]
+    },
+    "CQ006": {
+      "attendus": [
+        "5-FR-GRAM-09",
+        "5-FR-GRAM-08"
+      ]
+    },
+    "CQ007": {
+      "attendus": [
+        "5-FR-GRAM-28",
+        "5-FR-GRAM-25",
+        "5-FR-GRAM-09"
+      ]
+    },
+    "CQ008": {
+      "attendus": [
+        "5-FR-GRAM-09",
+        "5-FR-GRAM-08"
+      ]
+    },
+    "CQ009": {
+      "attendus": [
+        "5-FR-GRAM-10",
+        "5-FR-GRAM-24",
+        "5-FR-GRAM-12"
+      ]
+    },
+    "CQ010": {
+      "attendus": [
+        "5-FR-GRAM-18",
+        "5-FR-GRAM-19",
+        "5-FR-GRAM-21"
+      ]
+    },
+    "CQ011": {
+      "attendus": [
+        "5-FR-GRAM-19",
+        "5-FR-GRAM-21",
+        "5-FR-GRAM-22"
+      ]
+    },
+    "CQ012": {
+      "attendus": [
+        "5-FR-GRAM-19",
+        "5-FR-GRAM-21"
+      ]
+    },
+    "CQ013": {
+      "attendus": [
+        "5-FR-GRAM-19",
+        "5-FR-GRAM-23"
+      ]
+    },
+    "CQ014": {
+      "attendus": [
+        "5-FR-GRAM-19",
+        "5-FR-GRAM-22"
+      ]
+    },
+    "CQ015": {
+      "attendus": [
+        "5-FR-GRAM-22",
+        "5-FR-GRAM-07"
+      ]
+    },
+    "CQ016": {
+      "attendus": [
+        "5-FR-GRAM-27"
+      ]
+    },
+    "CQ017": {
+      "attendus": [
+        "5-FR-CLA-02",
+        "5-FR-LEC-12",
+        "5-FR-LEC-06"
+      ]
+    },
+    "CQ018": {
+      "attendus": [
+        "5-FR-CLA-02",
+        "5-FR-LEC-06",
+        "5-FR-LEC-02"
+      ]
+    },
+    "CQ019": {
+      "attendus": [
+        "5-FR-CLA-02",
+        "5-FR-ECR-06",
+        "5-FR-ECR-04",
+        "5-FR-ECR-08"
+      ]
+    },
+    "CQ020": {
+      "attendus": [
+        "5-FR-CLA-05",
+        "5-FR-LEC-06",
+        "5-FR-LEC-04"
+      ]
+    },
+    "CQ021": {
+      "attendus": [
+        "5-FR-CLA-05",
+        "5-FR-LEC-04",
+        "5-FR-LEC-18"
+      ]
+    },
+    "CQ022": {
+      "attendus": [
+        "5-FR-ECR-07",
+        "5-FR-LEC-05",
+        "5-FR-ORAL-04",
+        "5-FR-LEC-04"
+      ]
+    },
+    "CQ023": {
+      "attendus": [
+        "5-FR-CLA-04",
+        "5-FR-LEC-06"
+      ]
+    },
+    "CQ024": {
+      "attendus": [
+        "5-FR-CLA-04",
+        "5-FR-LEC-04",
+        "5-FR-LEC-06"
+      ]
+    },
+    "CQ025": {
+      "attendus": [
+        "5-FR-CLA-04",
+        "5-FR-ORAL-09",
+        "5-FR-ORAL-08",
+        "5-FR-LEC-08"
+      ]
+    },
+    "CQ026": {
+      "attendus": [
+        "5-FR-CLA-03",
+        "5-FR-LEC-06"
+      ]
+    },
+    "CQ027": {
+      "attendus": [
+        "5-FR-CLA-03",
+        "5-FR-VOC-08",
+        "5-FR-LEC-06"
+      ]
+    },
+    "CQ028": {
+      "attendus": [
+        "5-FR-CLA-03",
+        "5-FR-LEC-09",
+        "5-FR-LEC-07",
+        "5-FR-LEC-08",
+        "5-FR-ORAL-07"
+      ]
+    },
+    "CQ029": {
+      "attendus": [
+        "5-FR-GRAM-12",
+        "5-FR-VOC-18"
+      ]
+    },
+    "CQ030": {
+      "attendus": [
+        "5-FR-VOC-06",
+        "5-FR-VOC-07",
+        "5-FR-VOC-12",
+        "5-FR-VOC-13",
+        "5-FR-VOC-14",
+        "5-FR-VOC-15"
+      ]
+    },
+    "CQ031": {
+      "attendus": [
+        "5-FR-VOC-05",
+        "5-FR-VOC-09",
+        "5-FR-VOC-08"
+      ]
+    },
+    "CQ032": {
+      "attendus": [
+        "5-FR-GRAM-16",
+        "5-FR-GRAM-17"
+      ]
+    },
+    "CQ033": {
+      "attendus": [
+        "5-FR-ECR-09",
+        "5-FR-ECR-08",
+        "5-FR-VOC-16",
+        "5-FR-VOC-18",
+        "5-FR-GRAM-24"
+      ]
+    },
+    "CQ034": {
+      "attendus": [
+        "5-MATH-NC-07",
+        "5-MATH-NC-04",
+        "5-MATH-NC-05",
+        "5-MATH-NC-21",
+        "5-MATH-NC-06"
+      ]
+    },
+    "CQ035": {
+      "attendus": [
+        "5-MATH-NC-08",
+        "5-MATH-NC-04"
+      ]
+    },
+    "CQ036": {
+      "attendus": [
+        "5-MATH-NC-09",
+        "5-MATH-NC-10"
+      ]
+    },
+    "CQ037": {
+      "attendus": [
+        "5-MATH-NC-09",
+        "5-MATH-NC-02"
+      ]
+    },
+    "CQ038": {
+      "attendus": [],
+      "motif": "hors programme : nombres premiers, prolongement possible mais non attendu en 5e (programme 2026)"
+    },
+    "CQ039": {
+      "attendus": [
+        "5-MATH-NC-12",
+        "5-MATH-NC-13",
+        "5-MATH-NC-14",
+        "5-MATH-NC-15"
+      ]
+    },
+    "CQ040": {
+      "attendus": [
+        "5-MATH-NC-16",
+        "5-MATH-NC-17",
+        "5-MATH-EG-01"
+      ]
+    },
+    "CQ041": {
+      "attendus": [
+        "5-MATH-NC-18",
+        "5-MATH-NC-19",
+        "5-MATH-NC-24"
+      ]
+    },
+    "CQ042": {
+      "attendus": [
+        "5-MATH-NC-20",
+        "5-MATH-NC-22",
+        "5-MATH-NC-23",
+        "5-MATH-NC-24"
+      ]
+    },
+    "CQ043": {
+      "attendus": [
+        "5-MATH-EG-02",
+        "5-MATH-PF-11"
+      ]
+    },
+    "CQ044": {
+      "attendus": [
+        "5-MATH-NC-25",
+        "5-MATH-NC-26"
+      ]
+    },
+    "CQ045": {
+      "attendus": [
+        "5-MATH-NC-25"
+      ]
+    },
+    "CQ046": {
+      "attendus": [
+        "5-MATH-NC-26",
+        "5-MATH-NC-27"
+      ]
+    },
+    "CQ047": {
+      "attendus": [
+        "5-MATH-PF-01",
+        "5-MATH-PF-02"
+      ]
+    },
+    "CQ048": {
+      "attendus": [
+        "5-MATH-NC-28",
+        "5-MATH-NC-29",
+        "5-MATH-NC-30",
+        "5-MATH-NC-31",
+        "5-MATH-NC-32",
+        "5-MATH-NC-33"
+      ]
+    },
+    "CQ049": {
+      "attendus": [
+        "5-MATH-NC-34",
+        "5-MATH-NC-35",
+        "5-MATH-NC-37",
+        "5-MATH-NC-38",
+        "5-MATH-NC-39"
+      ]
+    },
+    "CQ050": {
+      "attendus": [
+        "5-MATH-NC-36",
+        "5-MATH-NC-43",
+        "5-MATH-NC-44",
+        "5-MATH-NC-45"
+      ]
+    },
+    "CQ051": {
+      "attendus": [
+        "5-MATH-PF-03",
+        "5-MATH-PF-06",
+        "5-MATH-PF-07",
+        "5-MATH-PF-15"
+      ]
+    },
+    "CQ052": {
+      "attendus": [
+        "5-MATH-PF-04",
+        "5-MATH-PF-05",
+        "5-MATH-PF-03"
+      ]
+    },
+    "CQ053": {
+      "attendus": [
+        "5-MATH-PF-01",
+        "5-MATH-PF-02"
+      ]
+    },
+    "CQ054": {
+      "attendus": [
+        "5-MATH-PF-03",
+        "5-MATH-PF-04"
+      ]
+    },
+    "CQ055": {
+      "attendus": [
+        "5-MATH-PF-08",
+        "5-MATH-PF-09",
+        "5-MATH-PF-10",
+        "5-MATH-PF-12",
+        "5-MATH-PF-13",
+        "5-MATH-PF-14"
+      ]
+    },
+    "CQ056": {
+      "attendus": [
+        "5-MATH-EG-10"
+      ]
+    },
+    "CQ057": {
+      "attendus": [
+        "5-MATH-EG-11",
+        "5-MATH-EG-12"
+      ]
+    },
+    "CQ058": {
+      "attendus": [
+        "5-MATH-EG-15",
+        "5-MATH-EG-16",
+        "5-MATH-EG-13",
+        "5-MATH-EG-19"
+      ]
+    },
+    "CQ059": {
+      "attendus": [
+        "5-MATH-EG-08",
+        "5-MATH-EG-09"
+      ]
+    },
+    "CQ060": {
+      "attendus": [
+        "5-MATH-EG-20",
+        "5-MATH-EG-21",
+        "5-MATH-EG-22",
+        "5-MATH-EG-23",
+        "5-MATH-EG-24",
+        "5-MATH-EG-25"
+      ]
+    },
+    "CQ061": {
+      "attendus": [
+        "5-MATH-EG-14",
+        "5-MATH-EG-26",
+        "5-MATH-EG-07"
+      ]
+    },
+    "CQ062": {
+      "attendus": [
+        "5-MATH-EG-27",
+        "5-MATH-EG-06"
+      ]
+    },
+    "CQ063": {
+      "attendus": [
+        "5-MATH-EG-03",
+        "5-MATH-EG-04"
+      ]
+    },
+    "CQ064": {
+      "attendus": [
+        "5-MATH-EG-05",
+        "5-MATH-EG-07",
+        "5-MATH-EG-06"
+      ]
+    },
+    "CQ065": {
+      "attendus": [
+        "5-MATH-OGD-01",
+        "5-MATH-OGD-02",
+        "5-MATH-OGD-03",
+        "5-MATH-OGD-04",
+        "5-MATH-OGD-05"
+      ]
+    },
+    "CQ066": {
+      "attendus": [
+        "5-MATH-OGD-06"
+      ]
+    },
+    "CQ067": {
+      "attendus": [
+        "5-MATH-OGD-07",
+        "5-MATH-OGD-08",
+        "5-MATH-OGD-09",
+        "5-MATH-OGD-10"
+      ]
+    },
+    "CQ068": {
+      "attendus": [
+        "5-MATH-INFO-01",
+        "5-MATH-INFO-02",
+        "5-MATH-INFO-03",
+        "5-MATH-INFO-04",
+        "5-MATH-INFO-05",
+        "5-MATH-INFO-06"
+      ]
+    },
+    "CQ069": {
+      "attendus": [
+        "5-MATH-INFO-07",
+        "5-MATH-INFO-06"
+      ]
+    },
+    "CQ070": {
+      "attendus": [
+        "5-HG-H1-02",
+        "5-HG-H1-01"
+      ]
+    },
+    "CQ071": {
+      "ecarte": true
+    },
+    "CQ072": {
+      "ecarte": true
+    },
+    "CQ073": {
+      "attendus": [
+        "5-HG-G1-02",
+        "5-HG-G1-01"
+      ]
+    },
+    "CQ074": {
+      "attendus": [
+        "5-HG-G1-03",
+        "5-HG-G1-01"
+      ]
+    },
+    "CQ075": {
+      "attendus": [
+        "5-HG-H2-02",
+        "5-HG-H2-01"
+      ]
+    },
+    "CQ076": {
+      "ecarte": true
+    },
+    "CQ077": {
+      "attendus": [
+        "5-HG-H2-03",
+        "5-HG-H2-01"
+      ]
+    },
+    "CQ078": {
+      "attendus": [
+        "5-HG-H2-04",
+        "5-HG-H2-01"
+      ]
+    },
+    "CQ079": {
+      "attendus": [
+        "5-HG-G2-02",
+        "5-HG-G2-01"
+      ]
+    },
+    "CQ080": {
+      "attendus": [
+        "5-HG-G2-03",
+        "5-HG-G2-01"
+      ]
+    },
+    "CQ081": {
+      "attendus": [
+        "5-HG-H3-02",
+        "5-HG-H3-01"
+      ]
+    },
+    "CQ082": {
+      "ecarte": true
+    },
+    "CQ083": {
+      "attendus": [
+        "5-HG-H3-03",
+        "5-HG-H3-01"
+      ]
+    },
+    "CQ084": {
+      "attendus": [
+        "5-HG-G3-02",
+        "5-HG-G3-01"
+      ]
+    },
+    "CQ085": {
+      "attendus": [
+        "5-HG-G3-03",
+        "5-HG-G3-01"
+      ]
+    },
+    "CQ086": {
+      "attendus": [
+        "5-HG-H2-01",
+        "5-HG-H3-01",
+        "5-HG-G1-01",
+        "5-HG-G2-01"
+      ]
+    },
+    "CQ087": {
+      "attendus": [
+        "5-HG-H2-01",
+        "5-HG-H3-01",
+        "5-HG-G3-01"
+      ]
+    },
+    "CQ088": {
+      "attendus": [
+        "5-HG-H1-01",
+        "5-HG-H2-01",
+        "5-HG-H3-01",
+        "5-HG-G1-01"
+      ]
+    },
+    "CQ089": {
+      "ecarte": true
+    },
+    "CQ090": {
+      "ecarte": true
+    },
+    "CQ091": {
+      "ecarte": true
+    },
+    "CQ092": {
+      "ecarte": true
+    },
+    "CQ093": {
+      "ecarte": true
+    },
+    "CQ094": {
+      "attendus": [
+        "5-PC-MAT-01",
+        "5-PC-MAT-04"
+      ]
+    },
+    "CQ095": {
+      "attendus": [
+        "5-PC-MAT-05",
+        "5-PC-MAT-06",
+        "5-PC-MAT-12",
+        "5-PC-MAT-13",
+        "5-PC-MAT-07"
+      ]
+    },
+    "CQ096": {
+      "attendus": [
+        "5-PC-MAT-11",
+        "5-PC-MAT-15",
+        "5-PC-MAT-16",
+        "5-PC-MAT-17",
+        "5-PC-MAT-18"
+      ]
+    },
+    "CQ097": {
+      "attendus": [
+        "5-PC-MAT-11",
+        "5-PC-MAT-15",
+        "5-PC-MAT-18"
+      ]
+    },
+    "CQ098": {
+      "attendus": [
+        "5-PC-MAT-01",
+        "5-PC-MAT-14",
+        "5-PC-MAT-08"
+      ]
+    },
+    "CQ099": {
+      "attendus": [
+        "5-PC-NRJ-03",
+        "5-PC-NRJ-21",
+        "5-PC-NRJ-28"
+      ]
+    },
+    "CQ100": {
+      "attendus": [
+        "5-PC-NRJ-23",
+        "5-PC-NRJ-24",
+        "5-PC-NRJ-25",
+        "5-PC-NRJ-26",
+        "5-PC-NRJ-03"
+      ]
+    },
+    "CQ101": {
+      "attendus": [
+        "5-PC-NRJ-01",
+        "5-PC-NRJ-04",
+        "5-PC-NRJ-08",
+        "5-PC-NRJ-10"
+      ]
+    },
+    "CQ102": {
+      "attendus": [
+        "5-PC-MVT-01",
+        "5-PC-MVT-03",
+        "5-PC-MVT-04",
+        "5-PC-MVT-06",
+        "5-PC-MVT-07",
+        "5-PC-MVT-08"
+      ]
+    },
+    "CQ103": {
+      "attendus": [
+        "5-PC-SIG-01",
+        "5-PC-SIG-03",
+        "5-PC-SIG-04",
+        "5-PC-SIG-06",
+        "5-PC-SIG-07"
+      ]
+    },
+    "CQ104": {
+      "attendus": [
+        "5-PC-SIG-08",
+        "5-PC-SIG-09",
+        "5-PC-SIG-10",
+        "5-PC-SIG-11",
+        "5-PC-SIG-01"
+      ]
+    },
+    "CQ105": {
+      "attendus": [
+        "5-SVT-VIV-02",
+        "5-SVT-VIV-03"
+      ]
+    },
+    "CQ106": {
+      "attendus": [
+        "5-SVT-CORPS-02",
+        "5-SVT-CORPS-03",
+        "5-SVT-CORPS-01"
+      ]
+    },
+    "CQ107": {
+      "attendus": [
+        "5-SVT-CORPS-08",
+        "5-SVT-CORPS-09",
+        "5-SVT-VIV-03"
+      ]
+    },
+    "CQ108": {
+      "attendus": [
+        "5-SVT-CORPS-10",
+        "5-SVT-CORPS-11",
+        "5-SVT-CORPS-01"
+      ]
+    },
+    "CQ109": {
+      "attendus": [
+        "5-SVT-VIV-03",
+        "5-SVT-VIV-11",
+        "5-SVT-VIV-01"
+      ]
+    },
+    "CQ110": {
+      "attendus": [
+        "5-SVT-VIV-05"
+      ]
+    },
+    "CQ111": {
+      "attendus": [
+        "5-SVT-VIV-06",
+        "5-SVT-VIV-11",
+        "5-SVT-TERRE-10"
+      ]
+    },
+    "CQ112": {
+      "attendus": [
+        "5-SVT-TERRE-01",
+        "5-SVT-TERRE-05"
+      ]
+    },
+    "CQ113": {
+      "attendus": [
+        "5-SVT-TERRE-02",
+        "5-SVT-TERRE-08",
+        "5-SVT-TERRE-09",
+        "5-SVT-TERRE-10",
+        "5-SVT-TERRE-11"
+      ]
+    },
+    "CQ114": {
+      "attendus": [
+        "5-SVT-TERRE-03",
+        "5-SVT-TERRE-04",
+        "5-SVT-TERRE-18",
+        "5-SVT-TERRE-19",
+        "5-SVT-TERRE-20"
+      ]
+    },
+    "CQ115": {
+      "attendus": [
+        "5-TECH-DES-03",
+        "5-TECH-DES-04",
+        "5-TECH-DES-05",
+        "5-TECH-MOD-06",
+        "5-TECH-MOD-07"
+      ]
+    },
+    "CQ116": {
+      "attendus": [
+        "5-TECH-OBJ-01",
+        "5-TECH-OBJ-04",
+        "5-TECH-OBJ-05",
+        "5-TECH-OBJ-09",
+        "5-TECH-OBJ-10",
+        "5-TECH-OBJ-06"
+      ]
+    },
+    "CQ117": {
+      "attendus": [
+        "5-TECH-MOD-14",
+        "5-TECH-MOD-13",
+        "5-TECH-OBJ-07",
+        "5-TECH-OBJ-06"
+      ]
+    },
+    "CQ118": {
+      "attendus": [
+        "5-TECH-OBJ-14",
+        "5-TECH-OBJ-15",
+        "5-TECH-OBJ-16",
+        "5-TECH-OBJ-19",
+        "5-TECH-OBJ-20",
+        "5-TECH-MOD-18"
+      ]
+    },
+    "CQ119": {
+      "attendus": [
+        "5-TECH-MOD-11",
+        "5-TECH-MOD-12",
+        "5-TECH-MOD-13",
+        "5-TECH-MOD-08",
+        "5-TECH-MOD-22"
+      ]
+    },
+    "CQ120": {
+      "attendus": [
+        "5-TECH-INFO-02",
+        "5-TECH-INFO-10",
+        "5-TECH-INFO-12",
+        "5-TECH-INFO-08",
+        "5-TECH-OBJ-18"
+      ]
+    },
+    "CQ121": {
+      "attendus": [
+        "5-TECH-INFO-01",
+        "5-TECH-INFO-03",
+        "5-TECH-INFO-04",
+        "5-TECH-INFO-05",
+        "5-TECH-INFO-06"
+      ]
+    },
+    "CQ122": {
+      "attendus": [
+        "5-TECH-DES-01",
+        "5-TECH-DES-09",
+        "5-TECH-DES-10",
+        "5-TECH-DES-11",
+        "5-TECH-DES-13",
+        "5-TECH-DES-23"
+      ]
+    },
+    "CQ123": {
+      "attendus": [
+        "5-LVEN-EXPR-01",
+        "5-LVEN-COMP-01"
+      ]
+    },
+    "CQ124": {
+      "attendus": [
+        "5-LVEN-EXPR-01",
+        "5-LVEN-CULT-02"
+      ]
+    },
+    "CQ125": {
+      "attendus": [
+        "5-LVEN-EXPR-01",
+        "5-LVEN-COMP-01"
+      ]
+    },
+    "CQ126": {
+      "attendus": [
+        "5-LVEN-EXPR-01",
+        "5-LVEN-COMP-01"
+      ]
+    },
+    "CQ127": {
+      "attendus": [
+        "5-LVEN-EXPR-01"
+      ]
+    },
+    "CQ128": {
+      "attendus": [
+        "5-LVEN-EXPR-01",
+        "5-LVEN-INTER-01"
+      ]
+    },
+    "CQ129": {
+      "attendus": [
+        "5-LVEN-EXPR-01",
+        "5-LVEN-CULT-01"
+      ]
+    },
+    "CQ130": {
+      "attendus": [
+        "5-LVEN-EXPR-01",
+        "5-LVEN-INTER-01"
+      ]
+    },
+    "CQ131": {
+      "attendus": [
+        "5-LVEN-COMP-01"
+      ]
+    },
+    "CQ132": {
+      "attendus": [
+        "5-LVEN-COMP-01"
+      ]
+    },
+    "CQ133": {
+      "attendus": [
+        "5-LVEN-EXPR-01",
+        "5-LVEN-INTER-01",
+        "5-LVEN-CULT-02"
+      ]
+    },
+    "CQ134": {
+      "attendus": [
+        "5-LVEN-EXPR-01",
+        "5-LVEN-INTER-01",
+        "5-LVEN-CULT-01"
+      ]
+    },
+    "CQ135": {
+      "attendus": [
+        "5-LVEN-CULT-01",
+        "5-LVEN-EXPR-01"
+      ]
+    },
+    "CQ136": {
+      "attendus": [
+        "5-LVEN-CULT-04",
+        "5-LVEN-CULT-06"
+      ]
+    },
+    "CQ137": {
+      "attendus": [
+        "5-LVEN-CULT-03",
+        "5-LVEN-COMP-01"
+      ]
+    },
+    "CQ138": {
+      "attendus": [
+        "5-LVES-INTER-01",
+        "5-LVES-EXPR-01",
+        "5-LVES-CULT-01"
+      ]
+    },
+    "CQ139": {
+      "attendus": [
+        "5-LVES-EXPR-01",
+        "5-LVES-COMP-01"
+      ]
+    },
+    "CQ140": {
+      "attendus": [
+        "5-LVES-EXPR-01"
+      ]
+    },
+    "CQ141": {
+      "attendus": [
+        "5-LVES-EXPR-01",
+        "5-LVES-COMP-01"
+      ]
+    },
+    "CQ142": {
+      "attendus": [
+        "5-LVES-EXPR-01",
+        "5-LVES-INTER-01"
+      ]
+    },
+    "CQ143": {
+      "attendus": [
+        "5-LVES-EXPR-01"
+      ]
+    },
+    "CQ144": {
+      "attendus": [
+        "5-LVES-COMP-01"
+      ]
+    },
+    "CQ145": {
+      "attendus": [
+        "5-LVES-COMP-01"
+      ]
+    },
+    "CQ146": {
+      "attendus": [
+        "5-LVES-EXPR-01",
+        "5-LVES-INTER-01",
+        "5-LVES-CULT-01",
+        "5-LVES-CULT-02"
+      ]
+    },
+    "CQ147": {
+      "attendus": [
+        "5-LVES-CULT-03",
+        "5-LVES-COMP-01"
+      ]
+    },
+    "CQ148": {
+      "attendus": [
+        "5-LVES-CULT-02",
+        "5-LVES-COMP-01"
+      ]
+    },
+    "CQ149": {
+      "attendus": [
+        "5-LVDE-INTER-01",
+        "5-LVDE-EXPR-01",
+        "5-LVDE-CULT-01"
+      ]
+    },
+    "CQ150": {
+      "attendus": [
+        "5-LVDE-EXPR-01",
+        "5-LVDE-COMP-01"
+      ]
+    },
+    "CQ151": {
+      "attendus": [
+        "5-LVDE-EXPR-01"
+      ]
+    },
+    "CQ152": {
+      "attendus": [
+        "5-LVDE-EXPR-01",
+        "5-LVDE-COMP-01"
+      ]
+    },
+    "CQ153": {
+      "attendus": [
+        "5-LVDE-EXPR-01"
+      ]
+    },
+    "CQ154": {
+      "attendus": [
+        "5-LVDE-EXPR-01",
+        "5-LVDE-INTER-01"
+      ]
+    },
+    "CQ155": {
+      "attendus": [
+        "5-LVDE-EXPR-01",
+        "5-LVDE-INTER-01"
+      ]
+    },
+    "CQ156": {
+      "attendus": [
+        "5-LVDE-COMP-01"
+      ]
+    },
+    "CQ157": {
+      "attendus": [
+        "5-LVDE-COMP-01"
+      ]
+    },
+    "CQ158": {
+      "attendus": [
+        "5-LVDE-EXPR-01",
+        "5-LVDE-INTER-01",
+        "5-LVDE-CULT-01",
+        "5-LVDE-CULT-02"
+      ]
+    },
+    "CQ159": {
+      "attendus": [
+        "5-LVDE-CULT-03",
+        "5-LVDE-CULT-06",
+        "5-LVDE-COMP-01"
+      ]
+    },
+    "CQ160": {
+      "attendus": [
+        "5-LVDE-CULT-02",
+        "5-LVDE-COMP-01"
+      ]
+    },
+    "CQ161": {
+      "ecarte": true
+    },
+    "CQ162": {
+      "ecarte": true
+    },
+    "CQ163": {
+      "ecarte": true
+    },
+    "CQ164": {
+      "ecarte": true
+    },
+    "CQ165": {
+      "ecarte": true
+    },
+    "CQ166": {
+      "ecarte": true
+    },
+    "CQ167": {
+      "ecarte": true
+    },
+    "CQ168": {
+      "ecarte": true
+    },
+    "CQ169": {
+      "ecarte": true
+    }
+  },
+  "attendus_ecartes": {
+    "5-SVT-VIV-10": "thème exclu par le propriétaire (évolution : diversité génétique et dynamique de la biodiversité)"
+  }
+}

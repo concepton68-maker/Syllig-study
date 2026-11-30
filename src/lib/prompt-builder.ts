@@ -12,6 +12,7 @@ export type PromptContext = {
   title: string;
   priority: string;
   officialNote: string | null;
+  programme?: string;          // attendus officiels à traiter et champ « attendus » (src/lib/attendus.ts, RM-CRS-028)
   sources: OfficialSource[];
   sourcesChecked: string | null;
   siblings: { title: string; code: string | null; hasContent: boolean }[];
@@ -77,6 +78,7 @@ export function buildPrompt(c: PromptContext, o: PromptOptions): string {
   p(`- title : ${c.title}`);
   p(`- priorité dans le parcours : ${PRIORITY[c.priority] ?? c.priority}`);
   if (c.officialNote) p(`- remarque sur le programme : ${c.officialNote}`);
+  if (c.programme) { p(); p(c.programme); p(); }
   p();
 
   if (c.sources.length) {

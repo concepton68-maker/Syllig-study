@@ -133,6 +133,10 @@ export async function mission(taskId: number): Promise<{ text: string[] } | { er
   const ctx = await promptContext(p.course_id);
   if (!ctx) return { error: 'Cours introuvable dans le catalogue.' };
   await sql`update course_pipelines set claimed_at = now(), updated_at = now() where id = ${p.id}`;
+  const q = await import('./quality');
+  const [vdoc] = p.version_id ? await sql<{ document: { attendus?: unknown } }[]>`select document from course_versions where id = ${p.version_id}` : [];
+  const ref = await q.courseRef(p.course_id, vdoc?.document);
+  const { attendusForWriter, attendusForReview } = await import('./attendus');
   if (p.status === 'redaction') {
     const ex = pickExample(ctx.level.code, ctx.subject);
     return { text: [
@@ -143,12 +147,12 @@ export async function mission(taskId: number): Promise<{ text: string[] } | { er
   const [v] = await sql<{ version: number; document: unknown }[]>`select version, document from course_versions where id = ${p.version_id}`;
   if (!v) return { error: 'Version à examiner introuvable.' };
   if (p.status === 'relecture') {
-    const usage = await (await import('./quality')).usageForMission(p.course_id);
+    const usage = await q.usageForMission(p.course_id) + (ref ? attendusForReview(ref) : '');
     return { text: [`Tu es l'agent RELECTEUR de Syllig Study (tâche ${p.id}, relecture ${p.round}/${p.max_rounds}). Tu n'as pas écrit ce cours : relis-le d'un œil neuf et exigeant. Les calculs, la cohérence et une seconde relecture indépendante sont faits à part par le serveur.\n\n${SYSTEM_REVIEW}${usage}\n\nDépose ton rapport avec deposer_relecture (tache_id ${p.id}) : verdict, synthese, problemes [{ gravite, ou, constat, correction }], points_forts. Ne modifie pas le cours toi-même. Seulement si l'outil deposer_relecture n'existe pas chez toi : s'il y a un problème bloquant ou important, dépose la version corrigée complète avec deposer_cours (cours_id ${p.course_id}) — un autre agent la relira ; sinon appelle terminer_tache (tache_id ${p.id}, resultat = ta synthèse).\n\nCours « ${ctx.title} », version ${v.version} (JSON) :\n${JSON.stringify(v.document)}`] };
   }
   // problèmes de toutes les sources, chacun avec la sienne : relecture de Claude, seconde relecture, calculs et cohérence de la machine
-  const todo = await (await import('./quality')).blockingProblems(p.version_id!, p.review_id, p.review_started_at);
-  return { text: [`Tu es l'agent CORRECTEUR de Syllig Study (tâche ${p.id}). Deux relecteurs indépendants et les contrôles de la machine ont examiné le cours « ${ctx.title} » (cours_id ${p.course_id}) et relevé les problèmes ci-dessous (la source de chacun est entre crochets). Corrige-les tous, sans rien changer d'autre : même structure, même code, même niveau, même matière, même chapitre, même titre. Un schéma manquant s'ajoute en bloc « figure ». Les calculs signalés par la machine ont été refaits exactement : corrige la réponse attendue (et les réponses acceptées) ou l'énoncé.\n\n${FIGURE_RULE}\n${MATH_RULE}\n${EXCLUSION_RULE}\n\nProblèmes à corriger :\n${todo.map((x, i) => `${i + 1}. [${x.source} · ${x.gravite}] ${x.ou} — ${x.constat} → ${x.correction}`).join('\n')}\n\n${DEPOT(p.course_id)}\n\nCours actuel, version ${v.version} (JSON) :\n${JSON.stringify(v.document)}`] };
+  const todo = await q.blockingProblems(p.version_id!, p.review_id, p.review_started_at);
+  return { text: [`Tu es l'agent CORRECTEUR de Syllig Study (tâche ${p.id}). Deux relecteurs indépendants et les contrôles de la machine ont examiné le cours « ${ctx.title} » (cours_id ${p.course_id}) et relevé les problèmes ci-dessous (la source de chacun est entre crochets). Corrige-les tous, sans rien changer d'autre : même structure, même code, même niveau, même matière, même chapitre, même titre. Un schéma manquant s'ajoute en bloc « figure ». Les calculs signalés par la machine ont été refaits exactement : corrige la réponse attendue (et les réponses acceptées) ou l'énoncé.\n\n${FIGURE_RULE}\n${MATH_RULE}\n${EXCLUSION_RULE}${ref ? `\n\n${attendusForWriter(ref)}` : ''}\n\nProblèmes à corriger :\n${todo.map((x, i) => `${i + 1}. [${x.source} · ${x.gravite}] ${x.ou} — ${x.constat} → ${x.correction}`).join('\n')}\n\n${DEPOT(p.course_id)}\n\nCours actuel, version ${v.version} (JSON) :\n${JSON.stringify(v.document)}`] };
 }
 
 /** Un cours vient d'être accepté par le validateur : la rédaction ou la correction est faite, la relecture suit. */
@@ -218,7 +222,9 @@ export async function advance(pipelineId: number): Promise<string> {
   }
   const [rv] = await sql<{ data: Review }[]>`select data from course_reviews where id = ${p.review_id}`;
   const claudeOk = !!rv && isPublishable(rv.data);
-  const machineOk = k.calculs?.ok !== false && k.coherence?.ok === true;
+  const prog = await q.versionProgramme(p.version_id);
+  const progOk = !prog?.unknown.length;
+  const machineOk = k.calculs?.ok !== false && k.coherence?.ok === true && progOk;
   const ok = claudeOk && cross.ok === true && machineOk;
   await sql`update course_pipelines set error = null where id = ${p.id}`;
   if (ok) {
@@ -235,7 +241,7 @@ export async function advance(pipelineId: number): Promise<string> {
     await step(p.id, 'publication', p.round, `v${v?.version} prête`, { version: p.version_id });
     return 'Deux relectures et contrôles sans problème : cours prêt à publier. Tâche terminée.';
   }
-  const why = [!claudeOk && 'relecture', cross.ok !== true && 'seconde relecture', k.calculs?.ok === false && 'calculs', k.coherence?.ok !== true && 'cohérence'].filter(Boolean).join(', ');
+  const why = [!claudeOk && 'relecture', cross.ok !== true && 'seconde relecture', k.calculs?.ok === false && 'calculs', k.coherence?.ok !== true && 'cohérence', !progOk && 'programme'].filter(Boolean).join(', ');
   if (p.round >= p.max_rounds) {
     await sql`update course_pipelines set status = 'bloque', claimed_at = null, finished_at = now(), updated_at = now() where id = ${p.id}`;
     await step(p.id, 'bloque', p.round, `après ${p.max_rounds} tours : ${why}`, { review: p.review_id });

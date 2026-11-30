@@ -520,17 +520,18 @@
     {
       "id": "RM-CRS-020",
       "titre": "Thèmes exclus par le propriétaire et pudeur des contenus",
-      "enonce": "Ne sont ni rédigés, ni relus, ni montrés aux élèves : l'enseignement moral et civique (matière désactivée à tous les niveaux), les arts plastiques et l'éducation musicale (matières désactivées), l'éducation sexuelle (SVT 4e : puberté et organes reproducteurs, reproduction humaine, sexualité et contraception), la théorie de l'évolution et ce qui s'y rattache (SVT 3e : parenté et classification, sélection naturelle ; Seconde : biodiversité et évolution, parenté ; 6e : les débuts de l'humanité), l'histoire des religions (6e : naissance du monothéisme juif, chrétiens dans l'Empire ; 5e : naissance de l'islam, mondes en contact et croisades, l'Église médiévale, humanisme et réformes religieuses ; CM1 : le christianisme en Gaule ; Seconde : Renaissance, humanisme et réformes religieuses). Dans tous les autres cours, la consigne de rédaction, de correction et de relecture interdit toute mention de ces thèmes (ni pour ni contre), ainsi que l'homosexualité et les orientations sexuelles, et impose la pudeur des textes et exemples ; un relecteur qui en trouve une la classe « bloquant ». Un cours écarté ne peut pas être commandé ni déposé, et ses circuits ouverts sont arrêtés. Ces cours et matières sont « écartés » au sens du feu vert (RM-CRS-021).",
+      "enonce": "Ne sont ni rédigés, ni relus, ni montrés aux élèves : l'enseignement moral et civique (matière désactivée à tous les niveaux), les arts plastiques et l'éducation musicale (matières désactivées), l'éducation sexuelle (SVT 4e : puberté et organes reproducteurs, reproduction humaine, sexualité et contraception ; 6e : puberté et reproduction humaine), la théorie de l'évolution et ce qui s'y rattache (SVT 3e : parenté et classification, sélection naturelle ; Seconde : biodiversité et évolution, parenté ; 6e : les débuts de l'humanité, classer les êtres vivants et arbre de parenté, biodiversité actuelle et passée), l'histoire des religions (6e : naissance du monothéisme juif, chrétiens dans l'Empire ; 5e : naissance de l'islam, mondes en contact et croisades, l'Église médiévale, humanisme et réformes religieuses ; CM1 : le christianisme en Gaule ; Seconde : Renaissance, humanisme et réformes religieuses). Dans tous les autres cours, la consigne de rédaction, de correction et de relecture interdit toute mention de ces thèmes (ni pour ni contre), ainsi que l'homosexualité et les orientations sexuelles, et impose la pudeur des textes et exemples ; un relecteur qui en trouve une la classe « bloquant ». Un cours écarté ne peut pas être commandé ni déposé, et ses circuits ouverts sont arrêtés. Ces cours et matières sont « écartés » au sens du feu vert (RM-CRS-021).",
       "fondement": "choix",
       "source": "Décision du propriétaire (convictions familiales), 30/11/2026 ; les matières et cours écartés sont réactivables dans Contenu › Programmes.",
       "decidee": "30/11/2026, à la demande du propriétaire",
-      "reglage": "liste des thèmes : constante EXCLUSION_RULE (src/lib/prompt-builder.ts) ; matières et cours : Contenu › Programmes (migration 033 pour l'état initial)",
+      "reglage": "liste des thèmes : constante EXCLUSION_RULE (src/lib/prompt-builder.ts) ; matières et cours : Contenu › Programmes (migrations 033 et 035 pour l'état initial)",
       "code": [
         "src/lib/prompt-builder.ts",
         "src/lib/course-review.ts",
         "src/lib/pipeline.ts",
         "src/lib/mcp-tools.ts",
-        "db/migrations/033_themes_exclus.sql"
+        "db/migrations/033_themes_exclus.sql",
+        "db/migrations/035_exclusions_sixieme.sql"
       ],
       "ecrans": [
         "Contenu › Programmes",
@@ -674,14 +675,15 @@
     {
       "id": "RM-CRS-025",
       "titre": "Publication seulement si tout est vert",
-      "enonce": "Dans le circuit, une version n'est publiable que si (1) la relecture de Claude et (2) la seconde relecture n'ont aucun problème bloquant ni important, (3) aucun calcul n'est faux (« sans objet » accepté quand le cours n'a pas de calcul pur) et (4) la cohérence n'a aucun échec. Sinon, les problèmes des quatre sources sont réunis dans la mission du correcteur, chacun avec sa source. La publication reste automatique quand tout est vert : le propriétaire a donné son feu vert en amont (RM-CRS-021). Rattachement au programme officiel : à venir (content/<niveau>/attendus.json).",
+      "enonce": "Dans le circuit, une version n'est publiable que si (1) la relecture de Claude et (2) la seconde relecture n'ont aucun problème bloquant ni important, (3) aucun calcul n'est faux (« sans objet » accepté quand le cours n'a pas de calcul pur) et (4) la cohérence n'a aucun échec et (5) chaque attendu déclaré existe dans le texte officiel du niveau (RM-CRS-028). Sinon, les problèmes de toutes les sources sont réunis dans la mission du correcteur, chacun avec sa source. La publication reste automatique quand tout est vert : le propriétaire a donné son feu vert en amont (RM-CRS-021).",
       "fondement": "choix",
       "source": "Décision du propriétaire du 30/11/2026 : « on prétend à des cours de qualité, il faut s’en assurer : un système imparable anti-erreur, d’une précision chirurgicale, prouvé qu’il cadre le programme, avec possibilité de dégager les cours qu’on ne cautionne pas » ; « c’est moi qui donne le feu vert dès le départ ; ce que je ne retiens pas, on ne l’étudie ni ne le corrige : économie ».",
       "decidee": "30/11/2026, décision du propriétaire (qualité des cours, maquette validée)",
       "reglage": "Contenu › Connecteur Claude › Circuit (à la fin : publier seul / prêt à publier)",
       "code": [
         "src/lib/pipeline.ts",
-        "src/lib/quality.ts"
+        "src/lib/quality.ts",
+        "src/lib/attendus.ts"
       ],
       "ecrans": [
         "Contenu › Connecteur Claude › un circuit",
@@ -695,7 +697,8 @@
         "RM-CRS-012",
         "RM-CRS-022",
         "RM-CRS-023",
-        "RM-CRS-024"
+        "RM-CRS-024",
+        "RM-CRS-028"
       ],
       "couverture": "oui",
       "ecart": null
@@ -759,6 +762,40 @@
       ],
       "couverture": "oui",
       "ecart": null
+    },
+    {
+      "id": "RM-CRS-028",
+      "titre": "Rattachement au programme officiel, vérifié par la machine",
+      "enonce": "Les attendus du programme officiel sont recopiés mot pour mot, une fois, depuis les textes officiels (Bulletin officiel, repères annuels Éduscol), avec la référence du texte et la date de lecture (content/<niveau>/attendus.json ; statut par matière : lu, partiel ou « source non lue »). Chaque cours du programme est rattaché à 1 à 6 attendus de son niveau, ou porte un motif « hors programme » ou « source non lue » (content/<niveau>/rattachement.json) ; un cours rédigé peut déclarer lui-même ses attendus (champ « attendus » du document), qui l'emportent. La consigne du rédacteur et du correcteur donne les attendus à traiter et la liste des ids possibles ; les deux relecteurs reçoivent le texte des attendus déclarés et classent « important » un attendu déclaré mais non traité. La machine vérifie que chaque attendu déclaré existe dans le texte officiel du niveau : un id inconnu est un problème bloquant et empêche la publication (RM-CRS-025). Les attendus qui ne relèvent que d'un thème exclu (RM-CRS-020) sont marqués écartés et ne sont pas comptés « à couvrir ». L'écran Couverture du programme montre, par niveau et matière, chaque attendu, les cours qui le traitent et son état (cautionné, en contrôle, prévu, à couvrir, écarté), puis les cours hors programme.",
+      "fondement": "loi",
+      "source": "Programmes officiels (arrêtés publiés au Bulletin officiel ; repères annuels de progression, Éduscol), recopiés le 30/11/2026 ; demande du propriétaire : « prouvé qu'il cadre bien le programme », 30/11/2026.",
+      "decidee": "30/11/2026, à la demande du propriétaire (maquette validée)",
+      "reglage": "textes : content/<niveau>/attendus.json ; rattachement : content/<niveau>/rattachement.json ; contrôle : scripts/check-attendus.mjs",
+      "code": [
+        "src/lib/attendus.ts",
+        "src/lib/quality.ts",
+        "src/lib/pipeline.ts",
+        "src/lib/prompt-context.ts",
+        "src/lib/course-format.ts",
+        "scripts/check-attendus.mjs"
+      ],
+      "ecrans": [
+        "Contenu › Qualité (colonne Prog.)",
+        "Contenu › Qualité › dossier, onglet Programme officiel",
+        "Contenu › Qualité › Couverture du programme"
+      ],
+      "test": {
+        "fichier": "tests/unit-attendus.ts",
+        "verifie": "fichiers valides, cours rattaché avec sa source, id inconnu bloquant, hors programme, écarté, texte non lu, consignes, couverture"
+      },
+      "liees": [
+        "RM-CRS-020",
+        "RM-CRS-024",
+        "RM-CRS-025",
+        "RM-AFF-016"
+      ],
+      "couverture": "partiel",
+      "ecart": "Textes non encore recopiés : seconde (sauf histoire-géographie, accès refusé par le site officiel), langues vivantes de 4e et 3e ; sciences du cycle 4 recopiées au niveau du cycle seulement. Le rattachement des cours non rédigés est fait d'après leur titre et sa note officielle ; il est revérifié par les relecteurs quand le cours est rédigé."
     }
   ]
 }
