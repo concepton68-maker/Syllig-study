@@ -1,0 +1,260 @@
+{
+ "niveau": "seconde-generale",
+ "annee_scolaire": "2026-2027",
+ "note": "Seconde : aucun texte officiel de mathématiques ni de français n’a pu être ouvert (erreurs 403) ; seule l’histoire-géographie est relevée ; les autres matières ne le sont pas encore.",
+ "sources": [
+  {
+   "id": "BOS1-2019-2NDE-HG",
+   "titre": "Annexe 1 — Programme d’histoire-géographie de seconde générale et technologique",
+   "reference": "BOEN spécial n°1 du 22 janvier 2019, arrêté du 17-1-2019 ; version corrigée publiée sur Éduscol (« spe577annexe1corr »)",
+   "url": "https://eduscol.education.gouv.fr/sites/default/files/document/spe577annexe1corr1063699pdf-83007.pdf",
+   "lu_le": "2026-11-30"
+  }
+ ],
+ "matieres": [
+  {
+   "matiere": "Français",
+   "statut": "source non lue",
+   "note": "Programme en vigueur : programme de français de seconde générale et technologique, arrêté du 17-1-2019 (BOEN spécial n°1 du 22 janvier 2019, NOR MENE1901575A), modifié en 2020. Texte officiel non lu : eduscol.education.fr/media/5792/download, education.gouv.fr/media/11225/download et la page du BO renvoient une erreur 403 (protection anti-robots) ; seules des copies non officielles (SNES) ont été trouvées, non utilisées.",
+   "attendus": []
+  },
+  {
+   "matiere": "Mathématiques",
+   "statut": "source non lue",
+   "note": "Version en vigueur en 2026-2027 : nouveau programme de mathématiques de seconde générale et technologique, arrêté du 26-2-2026 publié au BOEN n°14 du 2 avril 2026 (NOR MENE2602914A), applicable à la rentrée 2026-2027 (il remplace l’annexe de l’arrêté du 17 janvier 2019) — information relevée par recherche, page du BO non ouverte. Texte officiel non lu : la page du BO (education.gouv.fr/bo/2026/Hebdo14/MENE2602914A), le PDF officiel (education.gouv.fr/media/23669/download) et la page Éduscol (eduscol.education.gouv.fr/5817) renvoient tous une erreur 403 (protection anti-robots). Seule une copie annotée de l’académie de Bordeaux a pu être ouverte (ent2d.ac-bordeaux.fr, « 1-Programme-denseignement-de-mathematiques-de-la-classe-de-seconde-generale-et-technologique.pdf ») : elle mêle en couleur les suppressions de 2019 et les nouveautés de 2026, et ses symboles mathématiques ne s’extraient pas fidèlement ; elle n’a donc pas été utilisée. À reprendre à partir du PDF officiel.",
+   "attendus": []
+  },
+  {
+   "matiere": "Histoire-Géographie",
+   "statut": "lu",
+   "note": "Programme de 2019 donné comme toujours en vigueur en 2026-2027 par programme.json (aucune refonte trouvée ; non revérifié ici). Repris : intitulés des thèmes, chapitres (histoire) et questions (géographie). Un chapitre d’histoire non repris car relevant des thèmes exclus par le propriétaire (RM-CRS-020, migration 033 : histoire des religions). L’introduction « la périodisation » n’est pas reprise.",
+   "attendus": [
+    {
+     "id": "2nde-HG-H1-01",
+     "theme": "Histoire – Thème 1 : Le monde méditerranéen : empreintes de l’Antiquité et du Moyen Âge",
+     "texte": "Le monde méditerranéen : empreintes de l’Antiquité et du Moyen Âge",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Histoire › Classe de seconde › Thème 1 (intitulé du thème)"
+    },
+    {
+     "id": "2nde-HG-H1-02",
+     "theme": "Histoire – Thème 1 : Le monde méditerranéen : empreintes de l’Antiquité et du Moyen Âge",
+     "texte": "Chapitre 1. La Méditerranée antique : les empreintes grecques et romaines",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Histoire › Classe de seconde › Thème 1 › chapitre"
+    },
+    {
+     "id": "2nde-HG-H1-03",
+     "theme": "Histoire – Thème 1 : Le monde méditerranéen : empreintes de l’Antiquité et du Moyen Âge",
+     "texte": "Chapitre 2. La Méditerranée médiévale : espace d’échanges et de conflits à la croisée de trois civilisations",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Histoire › Classe de seconde › Thème 1 › chapitre"
+    },
+    {
+     "id": "2nde-HG-H2-01",
+     "theme": "Histoire – Thème 2 : XVe-XVIe siècles : un nouveau rapport au monde, un temps de mutation intellectuelle",
+     "texte": "XVe-XVIe siècles : un nouveau rapport au monde, un temps de mutation intellectuelle",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Histoire › Classe de seconde › Thème 2 (intitulé du thème)"
+    },
+    {
+     "id": "2nde-HG-H2-02",
+     "theme": "Histoire – Thème 2 : XVe-XVIe siècles : un nouveau rapport au monde, un temps de mutation intellectuelle",
+     "texte": "Chapitre 1. L’ouverture atlantique : les conséquences de la découverte du « Nouveau Monde »",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Histoire › Classe de seconde › Thème 2 › chapitre"
+    },
+    {
+     "id": "2nde-HG-H3-01",
+     "theme": "Histoire – Thème 3 : L’État à l’époque moderne : France et Angleterre",
+     "texte": "L’État à l’époque moderne : France et Angleterre",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Histoire › Classe de seconde › Thème 3 (intitulé du thème)"
+    },
+    {
+     "id": "2nde-HG-H3-02",
+     "theme": "Histoire – Thème 3 : L’État à l’époque moderne : France et Angleterre",
+     "texte": "Chapitre 1. L’affirmation de l’État dans le royaume de France",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Histoire › Classe de seconde › Thème 3 › chapitre"
+    },
+    {
+     "id": "2nde-HG-H3-03",
+     "theme": "Histoire – Thème 3 : L’État à l’époque moderne : France et Angleterre",
+     "texte": "Chapitre 2. Le modèle britannique et son influence",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Histoire › Classe de seconde › Thème 3 › chapitre"
+    },
+    {
+     "id": "2nde-HG-H4-01",
+     "theme": "Histoire – Thème 4 : Dynamiques et ruptures dans les sociétés des XVIIe et XVIIIe siècles",
+     "texte": "Dynamiques et ruptures dans les sociétés des XVIIe et XVIIIe siècles",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Histoire › Classe de seconde › Thème 4 (intitulé du thème)"
+    },
+    {
+     "id": "2nde-HG-H4-02",
+     "theme": "Histoire – Thème 4 : Dynamiques et ruptures dans les sociétés des XVIIe et XVIIIe siècles",
+     "texte": "Chapitre 1. Les Lumières et le développement des sciences",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Histoire › Classe de seconde › Thème 4 › chapitre"
+    },
+    {
+     "id": "2nde-HG-H4-03",
+     "theme": "Histoire – Thème 4 : Dynamiques et ruptures dans les sociétés des XVIIe et XVIIIe siècles",
+     "texte": "Chapitre 2. Tensions, mutations et crispations de la société d’ordres",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Histoire › Classe de seconde › Thème 4 › chapitre"
+    },
+    {
+     "id": "2nde-HG-G1-01",
+     "theme": "Géographie – Thème 1 : Sociétés et environnements : des équilibres fragiles",
+     "texte": "Sociétés et environnements : des équilibres fragiles",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Géographie › Classe de seconde › Thème 1 (intitulé du thème)"
+    },
+    {
+     "id": "2nde-HG-G1-02",
+     "theme": "Géographie – Thème 1 : Sociétés et environnements : des équilibres fragiles",
+     "texte": "Les sociétés face aux risques.",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Géographie › Classe de seconde › Thème 1 › question"
+    },
+    {
+     "id": "2nde-HG-G1-03",
+     "theme": "Géographie – Thème 1 : Sociétés et environnements : des équilibres fragiles",
+     "texte": "Des ressources majeures sous pression : tensions, gestion.",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Géographie › Classe de seconde › Thème 1 › question"
+    },
+    {
+     "id": "2nde-HG-G1-04",
+     "theme": "Géographie – Thème 1 : Sociétés et environnements : des équilibres fragiles",
+     "texte": "La France : des milieux métropolitains et ultramarins entre valorisation et protection.",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Géographie › Classe de seconde › Thème 1 › question spécifique sur la France"
+    },
+    {
+     "id": "2nde-HG-G2-01",
+     "theme": "Géographie – Thème 2 : Territoires, populations et développement : quels défis ?",
+     "texte": "Territoires, populations et développement : quels défis ?",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Géographie › Classe de seconde › Thème 2 (intitulé du thème)"
+    },
+    {
+     "id": "2nde-HG-G2-02",
+     "theme": "Géographie – Thème 2 : Territoires, populations et développement : quels défis ?",
+     "texte": "Des trajectoires démographiques différenciées : les défis du nombre et du vieillissement.",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Géographie › Classe de seconde › Thème 2 › question"
+    },
+    {
+     "id": "2nde-HG-G2-03",
+     "theme": "Géographie – Thème 2 : Territoires, populations et développement : quels défis ?",
+     "texte": "Développement et inégalités.",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Géographie › Classe de seconde › Thème 2 › question"
+    },
+    {
+     "id": "2nde-HG-G2-04",
+     "theme": "Géographie – Thème 2 : Territoires, populations et développement : quels défis ?",
+     "texte": "La France : dynamiques démographiques, inégalités socio-économiques.",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Géographie › Classe de seconde › Thème 2 › question spécifique sur la France"
+    },
+    {
+     "id": "2nde-HG-G3-01",
+     "theme": "Géographie – Thème 3 : Des mobilités généralisées",
+     "texte": "Des mobilités généralisées",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Géographie › Classe de seconde › Thème 3 (intitulé du thème)"
+    },
+    {
+     "id": "2nde-HG-G3-02",
+     "theme": "Géographie – Thème 3 : Des mobilités généralisées",
+     "texte": "Les migrations internationales.",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Géographie › Classe de seconde › Thème 3 › question"
+    },
+    {
+     "id": "2nde-HG-G3-03",
+     "theme": "Géographie – Thème 3 : Des mobilités généralisées",
+     "texte": "Les mobilités touristiques internationales.",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Géographie › Classe de seconde › Thème 3 › question"
+    },
+    {
+     "id": "2nde-HG-G3-04",
+     "theme": "Géographie – Thème 3 : Des mobilités généralisées",
+     "texte": "La France : mobilités, transports et enjeux d’aménagement.",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Géographie › Classe de seconde › Thème 3 › question spécifique sur la France"
+    },
+    {
+     "id": "2nde-HG-G4-01",
+     "theme": "Géographie – Thème 4 : L’Afrique australe : un espace en profonde mutation",
+     "texte": "L’Afrique australe : un espace en profonde mutation",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Géographie › Classe de seconde › Thème 4 (intitulé du thème)"
+    },
+    {
+     "id": "2nde-HG-G4-02",
+     "theme": "Géographie – Thème 4 : L’Afrique australe : un espace en profonde mutation",
+     "texte": "Des milieux à valoriser et à ménager.",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Géographie › Classe de seconde › Thème 4 › question"
+    },
+    {
+     "id": "2nde-HG-G4-03",
+     "theme": "Géographie – Thème 4 : L’Afrique australe : un espace en profonde mutation",
+     "texte": "Les défis de la transition et du développement pour des pays inégalement développés.",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Géographie › Classe de seconde › Thème 4 › question"
+    },
+    {
+     "id": "2nde-HG-G4-04",
+     "theme": "Géographie – Thème 4 : L’Afrique australe : un espace en profonde mutation",
+     "texte": "Des territoires traversés et remodelés par des mobilités complexes.",
+     "source": "BOS1-2019-2NDE-HG",
+     "ou": "Géographie › Classe de seconde › Thème 4 › question"
+    }
+   ]
+  },
+  {
+   "matiere": "LVA",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français). La langue n’est pas précisée par la matière ; les programmes de lycée de 2025 (BOEN n°22 du 29 mai 2025, une annexe par langue) sont accessibles sur education.gouv.fr.",
+   "attendus": []
+  },
+  {
+   "matiere": "LVB",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français). La langue n’est pas précisée par la matière ; les programmes de lycée de 2025 (BOEN n°22 du 29 mai 2025, une annexe par langue) sont accessibles sur education.gouv.fr.",
+   "attendus": []
+  },
+  {
+   "matiere": "SES",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français). Source accessible pour la suite : https://eduscol.education.gouv.fr/sites/default/files/document/spe638annexe1063053pdf-82749.pdf",
+   "attendus": []
+  },
+  {
+   "matiere": "Physique-Chimie",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "SVT",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  },
+  {
+   "matiere": "SNT",
+   "statut": "source non lue",
+   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
+   "attendus": []
+  }
+ ]
+}

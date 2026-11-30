@@ -1,0 +1,2256 @@
+{
+ "niveau": "sixieme",
+ "annee_scolaire": "2026-2027",
+ "note": "Versions en vigueur en 2026-2027 : mathématiques et français = programmes du cycle 3 de 2025 (BOEN n°16 du 17 avril 2025 ; article 3 de l’arrêté du 10-4-2025 : application en sixième dès la rentrée 2025-2026), qui donnent des objectifs d’apprentissage propres à la classe de sixième.",
+ "sources": [
+  {
+   "id": "BO16-2025-C3-MATH",
+   "titre": "Programme de mathématiques pour le cycle 3 (annexe 2 de l’arrêté du 10 avril 2025 fixant les programmes de français et de mathématiques du cycle de consolidation)",
+   "reference": "BOEN n°16 du 17 avril 2025, arrêté du 10-4-2025 (NOR MENE2504620A)",
+   "url": "https://www.education.gouv.fr/sites/default/files/ensel620_annexe2-v2.pdf",
+   "page_bo": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+   "lu_le": "2026-11-30"
+  },
+  {
+   "id": "BO16-2025-C3-FR",
+   "titre": "Programme de français pour le cycle 3 (annexe 1 de l’arrêté du 10 avril 2025 fixant les programmes de français et de mathématiques du cycle de consolidation)",
+   "reference": "BOEN n°16 du 17 avril 2025, arrêté du 10-4-2025 (NOR MENE2504620A)",
+   "url": "https://www.education.gouv.fr/sites/default/files/ensel620_annexe1.pdf",
+   "page_bo": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+   "lu_le": "2026-11-30"
+  },
+  {
+   "id": "BO-C3-2023",
+   "titre": "Programme du cycle 3 — En vigueur à la rentrée 2023 (version incluant le nouveau programme de sciences et technologie)",
+   "reference": "D’après le BOEN n°31 du 30 juillet 2020 (arrêté du 17-7-2020, NOR MENE2018714A) et le BOEN n°25 du 22 juin 2023 (NOR MENE2314101A) ; document publié par la DGESCO (eduscol)",
+   "url": "https://eduscol.education.gouv.fr/sites/default/files/document/programme-d-enseignement-du-cycle-3-2023-100806.pdf",
+   "lu_le": "2026-11-30"
+  },
+  {
+   "id": "BO22-2025-LV-EN",
+   "titre": "Programme d’anglais pour les classes de collège (annexe 3)",
+   "reference": "BOEN n°22 du 29 mai 2025, arrêté du 5-5-2025 fixant les programmes de langues vivantes étrangères et régionales (NOR MENE2504621A) ; application en 6e à la rentrée 2025, en 5e à la rentrée 2026 (calendrier relevé dans programme.json, non relu dans l’arrêté)",
+   "url": "https://www.education.gouv.fr/sites/default/files/annexe-3-programme-d-anglais-pour-les-classes-de-coll-ge-440358.pdf",
+   "page_bo": "https://www.education.gouv.fr/bo/2025/Hebdo22/MENE2504621A",
+   "lu_le": "2026-11-30"
+  }
+ ],
+ "matieres": [
+  {
+   "matiere": "Français",
+   "statut": "lu",
+   "attendus": [
+    {
+     "id": "6-FR-LEC-01",
+     "theme": "Lecture",
+     "texte": "Poursuivre l’entraînement à la lecture silencieuse et à la lecture à voix haute en renforçant l’acquisition d’un phrasé et d’une prosodie adaptés au texte",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire avec fluidité › Objectifs d’apprentissage (p. 5)"
+    },
+    {
+     "id": "6-FR-LEC-02",
+     "theme": "Lecture",
+     "texte": "Prendre en compte les groupes syntaxiques (groupes de mots avec unité de sens), les marques de ponctuation, les liaisons dans sa lecture",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire avec fluidité › Objectifs d’apprentissage (p. 5)"
+    },
+    {
+     "id": "6-FR-LEC-03",
+     "theme": "Lecture",
+     "texte": "Parvenir à lire correctement en ciblant 130 mots par minute en moyenne",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire avec fluidité › Objectifs d’apprentissage (p. 5)"
+    },
+    {
+     "id": "6-FR-LEC-04",
+     "theme": "Lecture",
+     "texte": "Lire à voix haute, avec aisance et expressivité, un texte de 10 à 20 lignes en regardant l’auditoire",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire à voix haute avec expressivité › Objectifs d’apprentissage (p. 5)"
+    },
+    {
+     "id": "6-FR-LEC-05",
+     "theme": "Lecture",
+     "texte": "Poursuivre le travail de mise en voix du texte",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire à voix haute avec expressivité › Objectifs d’apprentissage (p. 5)"
+    },
+    {
+     "id": "6-FR-LEC-06",
+     "theme": "Lecture",
+     "texte": "Rendre compte des émotions et sentiments des personnages, et des intentions de l’auteur",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire à voix haute avec expressivité › Objectifs d’apprentissage (p. 5)"
+    },
+    {
+     "id": "6-FR-LEC-07",
+     "theme": "Lecture",
+     "texte": "Parvenir à rendre l’intonation, le rythme et la caractérisation des personnages dans le dialogue de récit",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire à voix haute avec expressivité › Objectifs d’apprentissage (p. 5)"
+    },
+    {
+     "id": "6-FR-LEC-08",
+     "theme": "Lecture",
+     "texte": "Prendre du plaisir à lire et à partager sa lecture",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire à voix haute avec expressivité › Objectifs d’apprentissage (p. 5)"
+    },
+    {
+     "id": "6-FR-LEC-09",
+     "theme": "Lecture",
+     "texte": "Dégager le sens global d’un texte, affiner sa compréhension et devenir un lecteur autonome",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire et comprendre seul des textes, des documents et des images › Objectifs d’apprentissage (p. 5)"
+    },
+    {
+     "id": "6-FR-LEC-10",
+     "theme": "Lecture",
+     "texte": "Dégager les principales caractéristiques d’un texte et le rattacher à un genre",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire et comprendre seul des textes, des documents et des images › Objectifs d’apprentissage (p. 5)"
+    },
+    {
+     "id": "6-FR-LEC-11",
+     "theme": "Lecture",
+     "texte": "Dégager le sens global de textes de genres différents, savoir repérer une information plus ou moins saillante, effectuer des inférences sur de larges extraits",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire et comprendre seul des textes, des documents et des images › Objectifs d’apprentissage (p. 5)"
+    },
+    {
+     "id": "6-FR-LEC-12",
+     "theme": "Lecture",
+     "texte": "Repérer les informations explicites et implicites, les liens logiques, les reprises nominales",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire et comprendre seul des textes, des documents et des images › Objectifs d’apprentissage (p. 5)"
+    },
+    {
+     "id": "6-FR-LEC-13",
+     "theme": "Lecture",
+     "texte": "Justifier ses interprétations ou ses réponses en prenant appui sur le texte ou sur ses connaissances",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire et comprendre seul des textes, des documents et des images › Objectifs d’apprentissage (p. 5)"
+    },
+    {
+     "id": "6-FR-LEC-14",
+     "theme": "Lecture",
+     "texte": "Identifier la nature et la source des documents",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire et comprendre des textes, des documents et des images pour apprendre dans toutes les disciplines › Objectifs d’apprentissage (p. 5)"
+    },
+    {
+     "id": "6-FR-LEC-15",
+     "theme": "Lecture",
+     "texte": "Rencontrer des textes, des œuvres et des documents variés (image, tableau, schéma, articles de presse, etc.)",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire et comprendre des textes, des documents et des images pour apprendre dans toutes les disciplines › Objectifs d’apprentissage (p. 5)"
+    },
+    {
+     "id": "6-FR-LEC-16",
+     "theme": "Lecture",
+     "texte": "Comparer des documents de genres différents et repérer ce qui les rapproche et ce qui les différencie",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire et comprendre des textes, des documents et des images pour apprendre dans toutes les disciplines › Objectifs d’apprentissage (p. 6)"
+    },
+    {
+     "id": "6-FR-LEC-17",
+     "theme": "Lecture",
+     "texte": "Apprendre à mettre en relation des informations dans le cas de documents composites",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire et comprendre des textes, des documents et des images pour apprendre dans toutes les disciplines › Objectifs d’apprentissage (p. 6)"
+    },
+    {
+     "id": "6-FR-LEC-18",
+     "theme": "Lecture",
+     "texte": "Prendre appui sur les éléments essentiels d’une image fixe et les interpréter",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire et comprendre des textes, des documents et des images pour apprendre dans toutes les disciplines › Objectifs d’apprentissage (p. 6)"
+    },
+    {
+     "id": "6-FR-LEC-19",
+     "theme": "Lecture",
+     "texte": "Lire et étudier en classe trois œuvres du patrimoine en lecture intégrale et trois œuvres complètes en lecture cursive",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire une œuvre et se l’approprier › Objectifs d’apprentissage (p. 6)"
+    },
+    {
+     "id": "6-FR-LEC-20",
+     "theme": "Lecture",
+     "texte": "Développer sa culture littéraire et artistique",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire une œuvre et se l’approprier › Objectifs d’apprentissage (p. 6)"
+    },
+    {
+     "id": "6-FR-LEC-21",
+     "theme": "Lecture",
+     "texte": "Mettre en relation le texte lu avec d’autres références : expérience vécue, connaissances culturelles, enjeux contemporains, etc.",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire une œuvre et se l’approprier › Objectifs d’apprentissage (p. 6)"
+    },
+    {
+     "id": "6-FR-LEC-22",
+     "theme": "Lecture",
+     "texte": "Pouvoir proposer une évocation spontanée de sa lecture",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire une œuvre et se l’approprier › Objectifs d’apprentissage (p. 6)"
+    },
+    {
+     "id": "6-FR-LEC-23",
+     "theme": "Lecture",
+     "texte": "Prendre appui sur des éléments précis pour fonder sa compréhension fine d’une œuvre et engager son interprétation",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire une œuvre et se l’approprier › Objectifs d’apprentissage (p. 6)"
+    },
+    {
+     "id": "6-FR-LEC-24",
+     "theme": "Lecture",
+     "texte": "Partager ses impressions de lecture et en débattre, confronter ses jugements",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire une œuvre et se l’approprier › Objectifs d’apprentissage (p. 6)"
+    },
+    {
+     "id": "6-FR-LEC-25",
+     "theme": "Lecture",
+     "texte": "Développer le plaisir de lire et de partager ses lectures",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire une œuvre et se l’approprier › Objectifs d’apprentissage (p. 6)"
+    },
+    {
+     "id": "6-FR-LEC-26",
+     "theme": "Lecture",
+     "texte": "S’engager, persévérer dans sa lecture",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Lire une œuvre et se l’approprier › Objectifs d’apprentissage (p. 6)"
+    },
+    {
+     "id": "6-FR-ECR-01",
+     "theme": "Écriture",
+     "texte": "Copier des textes de façon lisible, régulière, soignée et sans erreur d’orthographe ou de ponctuation",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Écrire à la main de manière fluide et efficace › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "6-FR-ECR-02",
+     "theme": "Écriture",
+     "texte": "Produire des textes en veillant à leur lisibilité et à leur mise en forme",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Écrire à la main de manière fluide et efficace › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "6-FR-ECR-03",
+     "theme": "Écriture",
+     "texte": "Écrire pour résumer et/ou synthétiser",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Écrire pour réfléchir, apprendre et mémoriser › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "6-FR-ECR-04",
+     "theme": "Écriture",
+     "texte": "Produire des écrits réflexifs courts pour argumenter et justifier ses choix",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Écrire pour réfléchir, apprendre et mémoriser › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "6-FR-ECR-05",
+     "theme": "Écriture",
+     "texte": "S’approprier individuellement l’essentiel d’une leçon, avec l’aide ponctuelle du professeur et de ses pairs",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Écrire pour réfléchir, apprendre et mémoriser › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "6-FR-ECR-06",
+     "theme": "Écriture",
+     "texte": "Hiérarchiser des idées",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Écrire pour réfléchir, apprendre et mémoriser › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "6-FR-ECR-07",
+     "theme": "Écriture",
+     "texte": "Produire des écrits courts pour appliquer une règle de grammaire ou employer et mémoriser le lexique appris",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Écrire pour réfléchir, apprendre et mémoriser › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "6-FR-ECR-08",
+     "theme": "Écriture",
+     "texte": "Découvrir et expérimenter des situations variées d’écriture : résumer, synthétiser",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Produire des écrits variés › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "6-FR-ECR-09",
+     "theme": "Écriture",
+     "texte": "Écrire très fréquemment des textes personnels (donner un avis personnel en le justifiant, produire un écrit narratif, expliquer une démarche, etc.)",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Produire des écrits variés › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "6-FR-ECR-10",
+     "theme": "Écriture",
+     "texte": "Utiliser le brouillon pour préparer son texte",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Produire des écrits variés › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "6-FR-ECR-11",
+     "theme": "Écriture",
+     "texte": "Respecter les codes de l’écrit",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Produire des écrits variés › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "6-FR-ECR-12",
+     "theme": "Écriture",
+     "texte": "Veiller à la cohérence textuelle",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Produire des écrits variés › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "6-FR-ECR-13",
+     "theme": "Écriture",
+     "texte": "Améliorer tout ou partie de son texte à partir de son autoévaluation et/ou de pistes données par l’enseignant et ses pairs",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Produire des écrits variés › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "6-FR-ECR-14",
+     "theme": "Écriture",
+     "texte": "Prendre en compte les normes de l’écrit pour réviser un texte",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Produire des écrits variés › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "6-FR-ORAL-01",
+     "theme": "Oral",
+     "texte": "Construire sa posture d’auditeur en maintenant une écoute active orientée en fonction du but",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Écouter pour comprendre › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "6-FR-ORAL-02",
+     "theme": "Oral",
+     "texte": "Comprendre un message oral provenant d’un tiers ou d’un média (interview, reportage)",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Écouter pour comprendre › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "6-FR-ORAL-03",
+     "theme": "Oral",
+     "texte": "Montrer sa compréhension notamment en reformulant avec ses mots des informations explicites et implicites d’un texte entendu",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Écouter pour comprendre › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "6-FR-ORAL-04",
+     "theme": "Oral",
+     "texte": "Identifier les caractéristiques des différents genres de discours",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Écouter pour comprendre › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "6-FR-ORAL-05",
+     "theme": "Oral",
+     "texte": "Exprimer son ressenti à l’écoute d’un texte",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Écouter pour comprendre › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "6-FR-ORAL-06",
+     "theme": "Oral",
+     "texte": "Réaliser une production orale, individuelle ou collective, claire et organisée pour raconter, expliquer, argumenter, justifier ou partager des connaissances",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Dire pour être compris dans toutes les disciplines › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "6-FR-ORAL-07",
+     "theme": "Oral",
+     "texte": "Lire, devant un public, de manière claire et expressive, un texte littéraire ou documentaire",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Dire pour être compris dans toutes les disciplines › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "6-FR-ORAL-08",
+     "theme": "Oral",
+     "texte": "Utiliser l’oral comme outil réflexif",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Dire pour être compris dans toutes les disciplines › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "6-FR-ORAL-09",
+     "theme": "Oral",
+     "texte": "Prendre la parole en respectant les codes de la communication",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Participer à des échanges verbaux › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "6-FR-ORAL-10",
+     "theme": "Oral",
+     "texte": "Construire et ajuster son propos pour présenter de façon claire et ordonnée des explications, des informations, un point de vue, une réponse à une question",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Participer à des échanges verbaux › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "6-FR-ORAL-11",
+     "theme": "Oral",
+     "texte": "Adapter son discours en fonction de la situation de communication",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Participer à des échanges verbaux › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "6-FR-ORAL-12",
+     "theme": "Oral",
+     "texte": "Porter un regard critique sur l’oral produit",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Participer à des échanges verbaux › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "6-FR-ORAL-13",
+     "theme": "Oral",
+     "texte": "Intervenir en tenant compte de ce qui a précédemment été dit par autrui",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Participer à des échanges verbaux › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "6-FR-VOC-01",
+     "theme": "Vocabulaire",
+     "texte": "Développer un vocabulaire spécifique dans différents univers de référence",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Enrichir son vocabulaire dans toutes les disciplines › Objectifs d’apprentissage (p. 15)"
+    },
+    {
+     "id": "6-FR-VOC-02",
+     "theme": "Vocabulaire",
+     "texte": "Choisir, de manière autonome, les stratégies les plus efficaces pour comprendre un mot inconnu en prenant l’initiative de déduire, de vérifier ou de rechercher le sens d’un mot",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Enrichir son vocabulaire dans toutes les disciplines › Objectifs d’apprentissage (p. 15)"
+    },
+    {
+     "id": "6-FR-VOC-03",
+     "theme": "Vocabulaire",
+     "texte": "Composer et décomposer des mots pour les analyser et en créer de nouveaux en s’appuyant sur les relations morphologiques et sémantiques",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Établir des relations entre les mots › Objectifs d’apprentissage (p. 15)"
+    },
+    {
+     "id": "6-FR-VOC-04",
+     "theme": "Vocabulaire",
+     "texte": "Différencier les mots simples, dérivés et composés",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Établir des relations entre les mots › Objectifs d’apprentissage (p. 15)"
+    },
+    {
+     "id": "6-FR-VOC-05",
+     "theme": "Vocabulaire",
+     "texte": "Donner des exemples de synonymes et d’antonymes qui respectent la classe grammaticale du mot cible",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Établir des relations entre les mots › Objectifs d’apprentissage (p. 15)"
+    },
+    {
+     "id": "6-FR-VOC-06",
+     "theme": "Vocabulaire",
+     "texte": "Se sensibiliser à l’étymologie et à l’évolution du sens des mots",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Établir des relations entre les mots › Objectifs d’apprentissage (p. 15)"
+    },
+    {
+     "id": "6-FR-VOC-07",
+     "theme": "Vocabulaire",
+     "texte": "À l’oral et à l’écrit, utiliser à bon escient le vocabulaire spécifique issus de différents univers de référence et se l’approprier durablement, en respectant le registre de langue",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Réemployer le vocabulaire étudié › Objectifs d’apprentissage (p. 15)"
+    },
+    {
+     "id": "6-FR-VOC-08",
+     "theme": "Vocabulaire",
+     "texte": "À l’oral et à l’écrit, utiliser à bon escient les mots polysémiques dans différents contextes disciplinaires et se les approprier durablement",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Réemployer le vocabulaire étudié › Objectifs d’apprentissage (p. 15)"
+    },
+    {
+     "id": "6-FR-VOC-09",
+     "theme": "Vocabulaire",
+     "texte": "Écrire correctement les mots fréquents en situation autonome",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Mémoriser l’orthographe des mots › Objectifs d’apprentissage (p. 15)"
+    },
+    {
+     "id": "6-FR-GRAM-01",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Consolider les compétences antérieures dans des phrases se complexifiant",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Analyser une phrase simple › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "6-FR-GRAM-02",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier tous les constituants syntaxiques de la phrase simple étudiés précédemment",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Analyser une phrase simple › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "6-FR-GRAM-03",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Opposer et distinguer attribut du sujet et complément d’objet direct (COD)",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Analyser une phrase simple › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "6-FR-GRAM-04",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Utiliser les manipulations syntaxiques et étudier la construction du verbe au service de la reconnaissance des constituants d’une phrase",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Analyser une phrase simple › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "6-FR-GRAM-05",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier aisément les pronoms personnels et préciser leur fonction",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Identifier les mots, un groupe de mots selon leur nature › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "6-FR-GRAM-06",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Mettre en relation un pronom personnel avec son antécédent",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Identifier les mots, un groupe de mots selon leur nature › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "6-FR-GRAM-07",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier le groupe nominal, quelle que soit sa fonction dans la phrase",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Identifier les mots, un groupe de mots selon leur nature › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "6-FR-GRAM-08",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier et différencier sans ambigüité adjectif/groupe adjectival de fonction épithète et groupe nominal prépositionnel de fonction complément du nom",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Analyser le groupe nominal › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "6-FR-GRAM-09",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Comprendre la notion de proposition",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Différencier phrase simple et phrase complexe à partir de la notion de proposition › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "6-FR-GRAM-10",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Distinguer phrase simple et phrase complexe à partir du repérage des propositions",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Différencier phrase simple et phrase complexe à partir de la notion de proposition › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "6-FR-GRAM-11",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Approfondir les notions de juxtaposition, de coordination, de subordination",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Repérer les différents modes d’articulation des propositions au sein de la phrase complexe › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "6-FR-GRAM-12",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Distinguer le rôle de la conjonction de coordination et celui de la conjonction de subordination",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Repérer les différents modes d’articulation des propositions au sein de la phrase complexe › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "6-FR-GRAM-13",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Améliorer son orthographe grammaticale dans le cadre de la production d’écrits ou d’exercices d’entraînement",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Identifier les classes de mots subissant des variations › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "6-FR-GRAM-14",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Maîtriser la chaîne d’accords dans le groupe nominal, en lien avec l’analyse grammaticale",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Réaliser la chaîne d’accords au sein du groupe nominal › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "6-FR-GRAM-15",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier le groupe sujet et raisonner sur l’accord sujet/verbe",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Accorder le sujet et le verbe › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "6-FR-GRAM-16",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Consolider la maîtrise de la conjugaison des temps composés (passé composé et plus-que-parfait). Connaître leur composition en deux parties (auxiliaire + participe passé)",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Approfondir sa maîtrise de la conjugaison › Objectifs d’apprentissage (p. 21)"
+    },
+    {
+     "id": "6-FR-GRAM-17",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Conjugaisons à mémoriser et à maîtriser : impératif présent, conditionnel présent des verbes être et avoir, des verbes des premier et deuxième groupes, des verbes irréguliers du troisième groupe : faire, aller, dire, venir, pouvoir, voir, vouloir, prendre",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Approfondir sa maîtrise de la conjugaison › Objectifs d’apprentissage (p. 21)"
+    },
+    {
+     "id": "6-FR-GRAM-18",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Maîtriser l’accord du participe passé employé avec l’auxiliaire être",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Approfondir sa maîtrise de la conjugaison › Objectifs d’apprentissage (p. 21)"
+    },
+    {
+     "id": "6-FR-GRAM-19",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Accorder le participe passé avec le complément d’objet direct (COD) pour les verbes étudiés et conjugués avec l’auxiliaire avoir (pronom personnel antéposé)",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Approfondir sa maîtrise de la conjugaison › Objectifs d’apprentissage (p. 21)"
+    },
+    {
+     "id": "6-FR-GRAM-20",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Connaître les marques des temps étudiés au CM1 et CM2",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Approfondir sa maîtrise de la conjugaison › Objectifs d’apprentissage (p. 21)"
+    },
+    {
+     "id": "6-FR-GRAM-21",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier les marques de temps pour le conditionnel présent et l’impératif présent",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Approfondir sa maîtrise de la conjugaison › Objectifs d’apprentissage (p. 21)"
+    },
+    {
+     "id": "6-FR-GRAM-22",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Maîtriser les variations du radical pour certains verbes du 1er groupe",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Approfondir sa maîtrise de la conjugaison › Objectifs d’apprentissage (p. 21)"
+    },
+    {
+     "id": "6-FR-GRAM-23",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Initier à la notion de valeurs des temps par observation, comparaison, opposition de phrases et textes rencontrés : des temps du discours, puis des temps du récit. Quelques valeurs temporelles des temps seront identifiées",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Sixième › Approfondir sa maîtrise de la conjugaison › Objectifs d’apprentissage (p. 21)"
+    },
+    {
+     "id": "6-FR-CLA-01",
+     "theme": "Culture littéraire et artistique",
+     "texte": "Créer, recréer le monde : récits des origines (récit, fiction)",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Culture littéraire et artistique › Sixième : intitulé d’une des entrées du programme (p. 7)"
+    },
+    {
+     "id": "6-FR-CLA-02",
+     "theme": "Culture littéraire et artistique",
+     "texte": "Chanter et enchanter le monde : mots et merveilles (poésie)",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Culture littéraire et artistique › Sixième : intitulé d’une des entrées du programme (p. 7)"
+    },
+    {
+     "id": "6-FR-CLA-03",
+     "theme": "Culture littéraire et artistique",
+     "texte": "Se masquer, jouer, déjouer : ruses en action (théâtre)",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Culture littéraire et artistique › Sixième : intitulé d’une des entrées du programme (p. 7)"
+    },
+    {
+     "id": "6-FR-CLA-04",
+     "theme": "Culture littéraire et artistique",
+     "texte": "Partir à l’aventure ! (récit, fiction)",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Culture littéraire et artistique › Sixième : intitulé d’une des entrées du programme (p. 7)"
+    },
+    {
+     "id": "6-FR-CLA-05",
+     "theme": "Culture littéraire et artistique",
+     "texte": "Rencontrer des monstres : expérience de l’autre, expérience de soi (récit, fiction)",
+     "source": "BO16-2025-C3-FR",
+     "ou": "Culture littéraire et artistique › Sixième : intitulé d’une des entrées du programme (p. 7)"
+    }
+   ]
+  },
+  {
+   "matiere": "Mathématiques",
+   "statut": "lu",
+   "attendus": [
+    {
+     "id": "6-MATH-NC-01",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Connaître et utiliser la valeur des chiffres selon leur rang dans l’écriture d’un nombre",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-02",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Connaître les liens entre les unités de numération unité, dizaine, centaine, millier, dixième, centième, millième",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-03",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Connaître des grands nombres entiers",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-04",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Reconnaître un nombre décimal",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-05",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Connaître la définition d’un pourcentage",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-06",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Associer et utiliser différentes écritures d’un nombre décimal : écriture à virgule, fraction, nombre mixte, pourcentage",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-07",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Placer sur une demi-droite graduée un point dont l’abscisse est un nombre décimal",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-08",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Repérer un nombre décimal sur une demi-droite graduée",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-09",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Comparer deux nombres décimaux",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-10",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Ordonner une liste de nombres décimaux",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-11",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Donner la valeur arrondie à l’unité, au dixième ou au centième, d’un nombre décimal",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-12",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Déterminer ou connaître la valeur arrondie de certains nombres non décimaux",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-13",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Encadrer un nombre décimal par deux nombres décimaux, intercaler un nombre décimal entre deux nombres décimaux",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-14",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Additionner et soustraire des nombres décimaux",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-15",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Multiplier un nombre entier ou un nombre décimal par 0,1, par 0,01, et par 0,001",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-16",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Connaître le lien avec la division par 10, 100 et par 1 000",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-17",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Comprendre le sens de la multiplication de deux nombres décimaux",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-18",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Calculer le produit de deux nombres décimaux",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-19",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Contrôler les résultats à l’aide d’ordres de grandeur",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-20",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Résoudre des problèmes mettant en jeu des multiplications entre des nombres décimaux",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-21",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Diviser un nombre décimal par un nombre entier non nul inférieur à 10",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-22",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Résoudre des problèmes mettant en jeu des divisions décimales",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-23",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Effectuer la division euclidienne d’un nombre entier par un nombre entier inférieur à 100",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-24",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Résoudre des problèmes mettant en jeu des divisions euclidiennes",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les nombres entiers et décimaux › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "6-MATH-NC-25",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Relier une fraction au résultat exact de la division de son numérateur par son dénominateur",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les fractions › Le sens quotient d’une fraction › Objectifs d’apprentissage (p. 15)"
+    },
+    {
+     "id": "6-MATH-NC-26",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Comprendre et connaître la définition du quotient d’un entier a par un entier b non nul",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les fractions › Le sens quotient d’une fraction › Objectifs d’apprentissage (p. 15)"
+    },
+    {
+     "id": "6-MATH-NC-27",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Compléter des égalités à trous multiplicatives",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les fractions › Le sens quotient d’une fraction › Objectifs d’apprentissage (p. 15)"
+    },
+    {
+     "id": "6-MATH-NC-28",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Placer une fraction sur une demi-droite graduée dans des cas simples",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les fractions › Le sens quotient d’une fraction › Objectifs d’apprentissage (p. 15)"
+    },
+    {
+     "id": "6-MATH-NC-29",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Graduer un segment de longueur donnée",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les fractions › Le sens quotient d’une fraction › Objectifs d’apprentissage (p. 15)"
+    },
+    {
+     "id": "6-MATH-NC-30",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Savoir que la fraction a/b peut représenter un nombre entier, un nombre décimal non entier ou un nombre non décimal",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les fractions › Le sens quotient d’une fraction › Objectifs d’apprentissage (p. 15)",
+     "note": "Dans le texte officiel, « a/b » est composé en écriture fractionnaire (a au-dessus de b) ; transcrit ici en ligne."
+    },
+    {
+     "id": "6-MATH-NC-31",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Utiliser une multiplication pour appliquer une fraction à un nombre entier",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les fractions › La fraction comme opérateur multiplicatif › Objectifs d’apprentissage (p. 15)"
+    },
+    {
+     "id": "6-MATH-NC-32",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Établir des égalités de fractions",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les fractions › Comparer des fractions › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "6-MATH-NC-33",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Comparer et encadrer des fractions",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les fractions › Comparer des fractions › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "6-MATH-NC-34",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Ordonner une liste de nombres écrits sous forme de fractions ou de nombres mixtes",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les fractions › Comparer des fractions › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "6-MATH-NC-35",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Additionner et soustraire des fractions",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les fractions › Effectuer des opérations sur les fractions › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "6-MATH-NC-36",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Multiplier une fraction par un nombre entier",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les fractions › Effectuer des opérations sur les fractions › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "6-MATH-NC-37",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Résoudre des problèmes mettant en jeu des fractions",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les fractions › Effectuer des opérations sur les fractions › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "6-MATH-NC-38",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Inventer des problèmes mettant en jeu des fractions",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les fractions › Effectuer des opérations sur les fractions › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "6-MATH-NC-39",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Comprendre le sens d’un pourcentage",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les fractions › Pourcentages › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "6-MATH-NC-40",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Calculer une proportion (rapport entre une partie et le tout) et l’exprimer sous forme de pourcentage dans des cas simples",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les fractions › Pourcentages › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "6-MATH-NC-41",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Appliquer un pourcentage à une grandeur ou à un nombre",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les fractions › Pourcentages › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "6-MATH-NC-42",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Utiliser des modèles pré-algébriques pour résoudre des problèmes algébriques",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Algèbre › Résoudre des problèmes mettant en jeu des nombres inconnus › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "6-MATH-NC-43",
+     "theme": "Nombres, calcul et résolution de problèmes",
+     "texte": "Identifier la structure d’un motif évolutif en repérant une régularité et en identifiant une structure",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Algèbre › Résoudre des problèmes mettant en jeu des nombres inconnus › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "6-MATH-GM-01",
+     "theme": "Grandeurs et mesures",
+     "texte": "Savoir que le périmètre du disque est proportionnel à son diamètre",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les longueurs › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "6-MATH-GM-02",
+     "theme": "Grandeurs et mesures",
+     "texte": "Connaître la formule du périmètre d’un disque",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les longueurs › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "6-MATH-GM-03",
+     "theme": "Grandeurs et mesures",
+     "texte": "Calculer le périmètre d’un disque",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les longueurs › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "6-MATH-GM-04",
+     "theme": "Grandeurs et mesures",
+     "texte": "Calculer des périmètres de figures composées",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les longueurs › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "6-MATH-GM-05",
+     "theme": "Grandeurs et mesures",
+     "texte": "Résoudre des problèmes impliquant des longueurs",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les longueurs › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "6-MATH-GM-06",
+     "theme": "Grandeurs et mesures",
+     "texte": "Effectuer des conversions d’aire",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les aires › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "6-MATH-GM-07",
+     "theme": "Grandeurs et mesures",
+     "texte": "Connaître la formule de l’aire d’un carré ou d’un rectangle",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les aires › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "6-MATH-GM-08",
+     "theme": "Grandeurs et mesures",
+     "texte": "Calculer l’aire d’un carré ou d’un rectangle",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les aires › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "6-MATH-GM-09",
+     "theme": "Grandeurs et mesures",
+     "texte": "Connaître l’unité centimètre cube",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les volumes › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "6-MATH-GM-10",
+     "theme": "Grandeurs et mesures",
+     "texte": "Comparer des volumes",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les volumes › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "6-MATH-GM-11",
+     "theme": "Grandeurs et mesures",
+     "texte": "Déterminer un volume",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les volumes › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "6-MATH-GM-12",
+     "theme": "Grandeurs et mesures",
+     "texte": "Effectuer des calculs sur des horaires et des durées",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Le repérage dans le temps et les durées › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "6-MATH-GM-13",
+     "theme": "Grandeurs et mesures",
+     "texte": "Résoudre des problèmes impliquant des horaires et des durées",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Le repérage dans le temps et les durées › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "6-MATH-GM-14",
+     "theme": "Grandeurs et mesures",
+     "texte": "Convertir des durées",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Le repérage dans le temps et les durées › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "6-MATH-EG-01",
+     "theme": "Espace et géométrie",
+     "texte": "Connaître et utiliser la définition de la distance entre deux points",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Étude de configurations planes › Distances › Objectifs d’apprentissage (p. 23)"
+    },
+    {
+     "id": "6-MATH-EG-02",
+     "theme": "Espace et géométrie",
+     "texte": "Connaître et utiliser la définition du milieu d’un segment",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Étude de configurations planes › Distances › Objectifs d’apprentissage (p. 23)"
+    },
+    {
+     "id": "6-MATH-EG-03",
+     "theme": "Espace et géométrie",
+     "texte": "Connaître les définitions d’un cercle, d’un disque, d’un rayon, d’un diamètre, d’une corde",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Étude de configurations planes › Cercles et disques › Objectifs d’apprentissage (p. 23)"
+    },
+    {
+     "id": "6-MATH-EG-04",
+     "theme": "Espace et géométrie",
+     "texte": "Comprendre la définition d’un cercle et celle d’un disque sous la forme d’ensembles de points",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Étude de configurations planes › Cercles et disques › Objectifs d’apprentissage (p. 23)"
+    },
+    {
+     "id": "6-MATH-EG-05",
+     "theme": "Espace et géométrie",
+     "texte": "Résoudre des problèmes mettant en jeu des distances à un point",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Étude de configurations planes › Cercles et disques › Objectifs d’apprentissage (p. 23)"
+    },
+    {
+     "id": "6-MATH-EG-06",
+     "theme": "Espace et géométrie",
+     "texte": "Connaître la définition de la médiatrice d’un segment",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Étude de configurations planes › Médiatrice d’un segment › Objectifs d’apprentissage (p. 23)"
+    },
+    {
+     "id": "6-MATH-EG-07",
+     "theme": "Espace et géométrie",
+     "texte": "Comprendre et utiliser la propriété caractéristique de la médiatrice d’un segment",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Étude de configurations planes › Médiatrice d’un segment › Objectifs d’apprentissage (p. 23)"
+    },
+    {
+     "id": "6-MATH-EG-08",
+     "theme": "Espace et géométrie",
+     "texte": "Résoudre des problèmes en s’appuyant sur la propriété caractéristique de la médiatrice",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Étude de configurations planes › Médiatrice d’un segment › Objectifs d’apprentissage (p. 23)"
+    },
+    {
+     "id": "6-MATH-EG-09",
+     "theme": "Espace et géométrie",
+     "texte": "Connaître et utiliser les angles ainsi que le lexique et les notations qui s’y rapportent : angle droit, angle plat, angle plein, angle nul, angle aigu, angle obtus, angles opposés par le sommet, angles adjacents, angles supplémentaires",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Étude de configurations planes › Angles › Objectifs d’apprentissage (p. 23)"
+    },
+    {
+     "id": "6-MATH-EG-10",
+     "theme": "Espace et géométrie",
+     "texte": "Mesurer un angle",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Étude de configurations planes › Angles › Objectifs d’apprentissage (p. 23)"
+    },
+    {
+     "id": "6-MATH-EG-11",
+     "theme": "Espace et géométrie",
+     "texte": "Construire un angle de mesure donnée",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Étude de configurations planes › Angles › Objectifs d’apprentissage (p. 23)"
+    },
+    {
+     "id": "6-MATH-EG-12",
+     "theme": "Espace et géométrie",
+     "texte": "Connaître la définition de la bissectrice d’un angle saillant",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Étude de configurations planes › Bissectrice d’un angle saillant › Objectifs d’apprentissage (p. 23)"
+    },
+    {
+     "id": "6-MATH-EG-13",
+     "theme": "Espace et géométrie",
+     "texte": "Utiliser la définition de la bissectrice d’un angle pour effectuer des constructions et résoudre des problèmes",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Étude de configurations planes › Bissectrice d’un angle saillant › Objectifs d’apprentissage (p. 23)"
+    },
+    {
+     "id": "6-MATH-EG-14",
+     "theme": "Espace et géométrie",
+     "texte": "Construire des triangles",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Étude de configurations planes › Triangles › Objectifs d’apprentissage (p. 23)"
+    },
+    {
+     "id": "6-MATH-EG-15",
+     "theme": "Espace et géométrie",
+     "texte": "Connaître et utiliser les propriétés angulaires des triangles particuliers : triangle rectangle, triangle isocèle, triangle équilatéral",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Étude de configurations planes › Triangles › Objectifs d’apprentissage (p. 23)"
+    },
+    {
+     "id": "6-MATH-EG-16",
+     "theme": "Espace et géométrie",
+     "texte": "Connaître la valeur de la somme des mesures des angles d’un triangle",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Étude de configurations planes › Triangles › Objectifs d’apprentissage (p. 23)"
+    },
+    {
+     "id": "6-MATH-EG-17",
+     "theme": "Espace et géométrie",
+     "texte": "L’utiliser pour calculer des angles, effectuer des constructions et résoudre des problèmes",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Étude de configurations planes › Triangles › Objectifs d’apprentissage (p. 23)"
+    },
+    {
+     "id": "6-MATH-EG-18",
+     "theme": "Espace et géométrie",
+     "texte": "Savoir que les médiatrices d’un triangle sont concourantes",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Étude de configurations planes › Triangles › Objectifs d’apprentissage (p. 23)"
+    },
+    {
+     "id": "6-MATH-EG-19",
+     "theme": "Espace et géométrie",
+     "texte": "Connaître et construire le cercle circonscrit à un triangle",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Étude de configurations planes › Triangles › Objectifs d’apprentissage (p. 23)"
+    },
+    {
+     "id": "6-MATH-EG-20",
+     "theme": "Espace et géométrie",
+     "texte": "Connaître la définition du symétrique d’un point par rapport à une droite",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Étude de configurations planes › Symétrie axiale › Objectifs d’apprentissage (p. 23)"
+    },
+    {
+     "id": "6-MATH-EG-21",
+     "theme": "Espace et géométrie",
+     "texte": "Connaître et utiliser les propriétés de la symétrie axiale pour effectuer des constructions",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Étude de configurations planes › Symétrie axiale › Objectifs d’apprentissage (p. 23)"
+    },
+    {
+     "id": "6-MATH-EG-22",
+     "theme": "Espace et géométrie",
+     "texte": "Voir dans l’espace des assemblages de cubes",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › La vision dans l’espace › Objectifs d’apprentissage (p. 24)"
+    },
+    {
+     "id": "6-MATH-OGD-01",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Planifier une enquête et recueillir des données",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Organisation et gestion de données › Objectifs d’apprentissage (p. 26)"
+    },
+    {
+     "id": "6-MATH-OGD-02",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Réaliser des mesures et les consigner dans un tableau",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Organisation et gestion de données › Objectifs d’apprentissage (p. 26)"
+    },
+    {
+     "id": "6-MATH-OGD-03",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Construire un tableau simple pour présenter des données (observations, caractères)",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Organisation et gestion de données › Objectifs d’apprentissage (p. 26)"
+    },
+    {
+     "id": "6-MATH-OGD-04",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Faire un choix en filtrant les données d’un tableau selon un critère",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Organisation et gestion de données › Objectifs d’apprentissage (p. 26)"
+    },
+    {
+     "id": "6-MATH-OGD-05",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Savoir que la probabilité d’un évènement est un nombre compris entre 0 et 1",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les probabilités › Objectifs d’apprentissage (p. 26)"
+    },
+    {
+     "id": "6-MATH-OGD-06",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Calculer des probabilités dans des situations simples d’équiprobabilité",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les probabilités › Objectifs d’apprentissage (p. 26)"
+    },
+    {
+     "id": "6-MATH-OGD-07",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Comparer des résultats d’une expérience aléatoire répétée à une probabilité calculée",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième › Les probabilités › Objectifs d’apprentissage (p. 26)"
+    },
+    {
+     "id": "6-MATH-PROP-01",
+     "theme": "La proportionnalité",
+     "texte": "Connaître la définition de la proportionnalité entre deux grandeurs et la mettre en lien avec des expressions de la vie courante",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième ›  › Objectifs d’apprentissage (p. 27)"
+    },
+    {
+     "id": "6-MATH-PROP-02",
+     "theme": "La proportionnalité",
+     "texte": "Identifier si une situation relève du « modèle » de la proportionnalité",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième ›  › Objectifs d’apprentissage (p. 27)"
+    },
+    {
+     "id": "6-MATH-PROP-03",
+     "theme": "La proportionnalité",
+     "texte": "Résoudre un problème de proportionnalité en choisissant une procédure adaptée : propriété de linéarité pour la multiplication ou l’addition, retour à l’unité",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième ›  › Objectifs d’apprentissage (p. 27)"
+    },
+    {
+     "id": "6-MATH-PROP-04",
+     "theme": "La proportionnalité",
+     "texte": "Représenter une situation de proportionnalité à l’aide d’un tableau ou de notations symboliques",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième ›  › Objectifs d’apprentissage (p. 27)"
+    },
+    {
+     "id": "6-MATH-PROP-05",
+     "theme": "La proportionnalité",
+     "texte": "S’initier à la résolution de problèmes d’échelles",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième ›  › Objectifs d’apprentissage (p. 27)"
+    },
+    {
+     "id": "6-MATH-INFO-01",
+     "theme": "Initiation à la pensée informatique",
+     "texte": "Identifier une instruction ou une séquence d’instructions",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième ›  › Objectifs d’apprentissage (p. 28)"
+    },
+    {
+     "id": "6-MATH-INFO-02",
+     "theme": "Initiation à la pensée informatique",
+     "texte": "Produire et exécuter une séquence d’instructions",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième ›  › Objectifs d’apprentissage (p. 28)"
+    },
+    {
+     "id": "6-MATH-INFO-03",
+     "theme": "Initiation à la pensée informatique",
+     "texte": "Répéter à la main une séquence d’instructions pour accomplir une tâche imposée",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième ›  › Objectifs d’apprentissage (p. 28)"
+    },
+    {
+     "id": "6-MATH-INFO-04",
+     "theme": "Initiation à la pensée informatique",
+     "texte": "Programmer la construction d’un chemin simple",
+     "source": "BO16-2025-C3-MATH",
+     "ou": "Sixième ›  › Objectifs d’apprentissage (p. 28)"
+    }
+   ]
+  },
+  {
+   "matiere": "Histoire-Géographie",
+   "statut": "lu",
+   "note": "Programme d’histoire et géographie du cycle 3 de 2020, en vigueur en 6e en 2026-2027 (le programme de 2026 n’y arrive qu’en 2027, selon programme.json). 3 sous-thèmes d’histoire non repris car relevant des thèmes exclus par le propriétaire (RM-CRS-020, migration 033 : débuts de l’humanité, histoire des religions).",
+   "attendus": [
+    {
+     "id": "6-HG-H1-01",
+     "theme": "Histoire – Thème 1 - La longue histoire de l’humanité et des migrations",
+     "texte": "La longue histoire de l’humanité et des migrations",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Histoire › Classe de sixième › Repères annuels de programmation › Thème 1 (intitulé du thème) (p. 71)"
+    },
+    {
+     "id": "6-HG-H1-02",
+     "theme": "Histoire – Thème 1 - La longue histoire de l’humanité et des migrations",
+     "texte": "La « révolution » néolithique.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Histoire › Classe de sixième › Repères annuels de programmation › Thème 1 (p. 71)"
+    },
+    {
+     "id": "6-HG-H1-03",
+     "theme": "Histoire – Thème 1 - La longue histoire de l’humanité et des migrations",
+     "texte": "Premiers États, premières écritures.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Histoire › Classe de sixième › Repères annuels de programmation › Thème 1 (p. 71)"
+    },
+    {
+     "id": "6-HG-H2-01",
+     "theme": "Histoire – Thème 2 - Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique au Ier millénaire avant J-C",
+     "texte": "Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique au Ier millénaire avant J-C",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Histoire › Classe de sixième › Repères annuels de programmation › Thème 2 (intitulé du thème) (p. 72)"
+    },
+    {
+     "id": "6-HG-H2-02",
+     "theme": "Histoire – Thème 2 - Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique au Ier millénaire avant J-C",
+     "texte": "Le monde des cités grecques.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Histoire › Classe de sixième › Repères annuels de programmation › Thème 2 (p. 72)"
+    },
+    {
+     "id": "6-HG-H2-03",
+     "theme": "Histoire – Thème 2 - Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique au Ier millénaire avant J-C",
+     "texte": "Rome du mythe à l’histoire.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Histoire › Classe de sixième › Repères annuels de programmation › Thème 2 (p. 72)"
+    },
+    {
+     "id": "6-HG-H3-01",
+     "theme": "Histoire – Thème 3 - L’empire romain dans le monde antique",
+     "texte": "L’empire romain dans le monde antique",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Histoire › Classe de sixième › Repères annuels de programmation › Thème 3 (intitulé du thème) (p. 72)"
+    },
+    {
+     "id": "6-HG-H3-02",
+     "theme": "Histoire – Thème 3 - L’empire romain dans le monde antique",
+     "texte": "Conquêtes, paix romaine et romanisation.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Histoire › Classe de sixième › Repères annuels de programmation › Thème 3 (p. 72)"
+    },
+    {
+     "id": "6-HG-H3-03",
+     "theme": "Histoire – Thème 3 - L’empire romain dans le monde antique",
+     "texte": "Les relations de l’empire romain avec les autres mondes anciens : l’ancienne route de la soie et la Chine des Han.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Histoire › Classe de sixième › Repères annuels de programmation › Thème 3 (p. 72)"
+    },
+    {
+     "id": "6-HG-G1-01",
+     "theme": "Géographie – Thème 1 - Habiter une métropole",
+     "texte": "Habiter une métropole",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 1 (intitulé du thème) (p. 76)"
+    },
+    {
+     "id": "6-HG-G1-02",
+     "theme": "Géographie – Thème 1 - Habiter une métropole",
+     "texte": "Les métropoles et leurs habitants.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 1 (p. 76)"
+    },
+    {
+     "id": "6-HG-G1-03",
+     "theme": "Géographie – Thème 1 - Habiter une métropole",
+     "texte": "La ville de demain.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 1 (p. 76)"
+    },
+    {
+     "id": "6-HG-G2-01",
+     "theme": "Géographie – Thème 2 - Habiter un espace de faible densité",
+     "texte": "Habiter un espace de faible densité",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 2 (intitulé du thème) (p. 77)"
+    },
+    {
+     "id": "6-HG-G2-02",
+     "theme": "Géographie – Thème 2 - Habiter un espace de faible densité",
+     "texte": "Habiter un espace à forte(s) contrainte(s) naturelle(s) ou/et de grande biodiversité.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 2 (p. 77)"
+    },
+    {
+     "id": "6-HG-G2-03",
+     "theme": "Géographie – Thème 2 - Habiter un espace de faible densité",
+     "texte": "Habiter un espace de faible densité à vocation agricole.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 2 (p. 77)"
+    },
+    {
+     "id": "6-HG-G3-01",
+     "theme": "Géographie – Thème 3 - Habiter les littoraux",
+     "texte": "Habiter les littoraux",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 3 (intitulé du thème) (p. 77)"
+    },
+    {
+     "id": "6-HG-G3-02",
+     "theme": "Géographie – Thème 3 - Habiter les littoraux",
+     "texte": "Littoral industrialo-portuaire, littoral touristique.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 3 (p. 77)"
+    },
+    {
+     "id": "6-HG-G4-01",
+     "theme": "Géographie – Thème 4 - Le monde habité",
+     "texte": "Le monde habité",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 4 (intitulé du thème) (p. 77)"
+    },
+    {
+     "id": "6-HG-G4-02",
+     "theme": "Géographie – Thème 4 - Le monde habité",
+     "texte": "La répartition de la population mondiale et ses dynamiques.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 4 (p. 77)"
+    },
+    {
+     "id": "6-HG-G4-03",
+     "theme": "Géographie – Thème 4 - Le monde habité",
+     "texte": "La variété des formes d’occupation spatiale dans le monde.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 4 (p. 77)"
+    }
+   ]
+  },
+  {
+   "matiere": "Sciences et technologie",
+   "statut": "partiel",
+   "note": "Programme de sciences et technologie du cycle 3 modifié à la rentrée 2023 (BOEN n°25 du 22 juin 2023), toujours en vigueur en 6e en 2026-2027 (les programmes de 2026 n’y arrivent qu’en 2027, selon programme.json). Repris : les « attendus de fin de cycle » (portée cycle 3) et la colonne « Connaissances et compétences attendues en fin de sixième ». Pour la partie « Les objets techniques au cœur de la société », la colonne de sixième ne donne que des liens avec les autres thèmes : seuls les attendus de fin de cycle sont repris. 4 ligne(s) sur la puberté et la sexualité humaines non reprises (thème exclu par le propriétaire, RM-CRS-020). La partie « Cycle de vie » (colonnes mal découpées à l’extraction) n’est que partiellement reprise.",
+   "attendus": [
+    {
+     "id": "6-ST-MAT-01",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Décrire un échantillon de matière à l’aide du vocabulaire scientifique et des grandeurs physiques : masse, volume.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Attendus de fin de cycle (p. 82)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-MAT-02",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Caractériser la diversité de la matière et de ses transformations à l’échelle macroscopique.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Attendus de fin de cycle (p. 82)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-MAT-03",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Utiliser les propriétés physiques des matériaux pour les classer, notamment à des fins de tri.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Attendus de fin de cycle (p. 82)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-MAT-04",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Rechercher des informations relatives à la durée de décomposition dans la nature de quelques matériaux usuels (objets métalliques, papiers et cartons, plastiques, verres) pour connaître leurs conséquences éventuelles sur l’environnement.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Propriétés de la matière › Connaissances et compétences attendues en fin de sixième (p. 82)"
+    },
+    {
+     "id": "6-ST-MAT-05",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Réaliser des expériences ou exploiter des documents pour comparer et trier différents matériaux sur la base de leurs propriétés physiques (conductivité thermique ou électrique, capacité à interagir avec un aimant).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Propriétés de la matière › Connaissances et compétences attendues en fin de sixième (p. 82)"
+    },
+    {
+     "id": "6-ST-MAT-06",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Mesurer des températures de changement d’état.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Propriétés de la matière › Connaissances et compétences attendues en fin de sixième (p. 82)"
+    },
+    {
+     "id": "6-ST-MAT-07",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Relever l’évolution de la température au cours du temps lors du refroidissement ou de l’échauffement d’un corps et identifier les éventuels paliers de température lors des changements d’état.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Propriétés de la matière › Connaissances et compétences attendues en fin de sixième (p. 82)"
+    },
+    {
+     "id": "6-ST-MAT-08",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Mesurer un volume de gaz par déplacement de liquide.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Masse et volume › Connaissances et compétences attendues en fin de sixième (p. 82)"
+    },
+    {
+     "id": "6-ST-MAT-09",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Effectuer des conversions d’unités de masse et de volume.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Masse et volume › Connaissances et compétences attendues en fin de sixième (p. 82)"
+    },
+    {
+     "id": "6-ST-MAT-10",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Comparer et mesurer les masses de corps différents, mais de même volume et réciproquement.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Masse et volume › Connaissances et compétences attendues en fin de sixième (p. 82)"
+    },
+    {
+     "id": "6-ST-MAT-11",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Exploiter la relation de proportionnalité entre masse et volume d’un corps homogène.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Masse et volume › Connaissances et compétences attendues en fin de sixième (p. 82)"
+    },
+    {
+     "id": "6-ST-MAT-12",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Mettre en évidence expérimentalement un critère pour prévoir la position respective de deux couches liquides non miscibles superposées (comparaison de leurs masses pour un même volume).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Masse et volume › Connaissances et compétences attendues en fin de sixième (p. 82)"
+    },
+    {
+     "id": "6-ST-MAT-13",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Mettre en œuvre une technique de séparation de liquides non miscibles.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Mélanges › Connaissances et compétences attendues en fin de sixième (p. 83)"
+    },
+    {
+     "id": "6-ST-MAT-14",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Observer le phénomène de saturation lors du mélange d’un solide dans l’eau et en rendre compte quantitativement.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Mélanges › Connaissances et compétences attendues en fin de sixième (p. 83)"
+    },
+    {
+     "id": "6-ST-MAT-15",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Rechercher et exploiter des informations relatives à la composition de l’air et citer des gaz qui contribuent à l’effet de serre.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Mélanges › Connaissances et compétences attendues en fin de sixième (p. 83)"
+    },
+    {
+     "id": "6-ST-MAT-16",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Réaliser un mélange pour lequel les changements observés peuvent être interprétés par une transformation chimique (changement de couleur, production d’un gaz, etc.).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Mélanges › Connaissances et compétences attendues en fin de sixième (p. 83)"
+    },
+    {
+     "id": "6-ST-MAT-17",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Rechercher et exploiter des informations sur les contraintes de sécurité relatives à la manipulation des produits ménagers et sur les conséquences de ces produits sur l’environnement.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Mélanges › Connaissances et compétences attendues en fin de sixième (p. 83)"
+    },
+    {
+     "id": "6-ST-MAT-18",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Associer les pictogrammes de sécurité visibles dans le laboratoire de chimie aux dangers et aux risques qui leur correspondent.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Mélanges › Connaissances et compétences attendues en fin de sixième (p. 83)"
+    },
+    {
+     "id": "6-ST-MVT-01",
+     "theme": "Matière, mouvement, énergie, information › Différents types de mouvement",
+     "texte": "Décrire un mouvement en précisant le point de vue.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Différents types de mouvement › Attendus de fin de cycle (p. 84)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-MVT-02",
+     "theme": "Matière, mouvement, énergie, information › Différents types de mouvement",
+     "texte": "Caractériser un mouvement par des mesures.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Différents types de mouvement › Attendus de fin de cycle (p. 84)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-MVT-03",
+     "theme": "Matière, mouvement, énergie, information › Différents types de mouvement",
+     "texte": "Calculer la valeur de la vitesse à partir de la distance parcourue et de la durée de déplacement dans le cas du mouvement uniforme d’un objet par rapport à un observateur.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Différents types de mouvement › Mouvements › Connaissances et compétences attendues en fin de sixième (p. 84)"
+    },
+    {
+     "id": "6-ST-MVT-04",
+     "theme": "Matière, mouvement, énergie, information › Différents types de mouvement",
+     "texte": "Observer et identifier des situations où la vitesse d’un objet en mouvement par rapport à un observateur a une valeur constante ou variable.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Différents types de mouvement › Mouvements › Connaissances et compétences attendues en fin de sixième (p. 84)"
+    },
+    {
+     "id": "6-ST-MVT-05",
+     "theme": "Matière, mouvement, énergie, information › Différents types de mouvement",
+     "texte": "Effectuer des conversions d’unités de distance et de temps, en particulier dans le contexte du mouvement de révolution des planètes autour du Soleil.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Différents types de mouvement › Mouvements › Connaissances et compétences attendues en fin de sixième (p. 84)"
+    },
+    {
+     "id": "6-ST-MVT-06",
+     "theme": "Matière, mouvement, énergie, information › Différents types de mouvement",
+     "texte": "Associer la durée d’une année au mouvement de révolution de la Terre autour du Soleil, du point de vue héliocentrique, et associer la durée d’un jour au mouvement de rotation de la Terre autour de l’axe des pôles.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Différents types de mouvement › Mouvements › Connaissances et compétences attendues en fin de sixième (p. 84)"
+    },
+    {
+     "id": "6-ST-NRJ-01",
+     "theme": "Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie",
+     "texte": "Identifier les formes d’énergie mises en jeu dans un dispositif de conversion d’énergie.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie › Attendus de fin de cycle (p. 85)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-NRJ-02",
+     "theme": "Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie",
+     "texte": "Rechercher et exploiter des informations relatives aux ressources en énergie et à leur utilisation en exerçant son esprit critique.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie › Attendus de fin de cycle (p. 85)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-NRJ-03",
+     "theme": "Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie",
+     "texte": "Identifier différentes formes d’énergie (énergies de pesanteur, cinétique, chimique, thermique, électrique, nucléaire et lumineuse) dans des situations variées.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie › Conversions d’énergie › Connaissances et compétences attendues en fin de sixième (p. 85)"
+    },
+    {
+     "id": "6-ST-NRJ-04",
+     "theme": "Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie",
+     "texte": "Réaliser expérimentalement un dispositif de conversion d’énergie et en rendre compte par la représentation d’une chaîne énergétique.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie › Conversions d’énergie › Connaissances et compétences attendues en fin de sixième (p. 85)"
+    },
+    {
+     "id": "6-ST-NRJ-05",
+     "theme": "Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie",
+     "texte": "Rechercher des informations relatives à différentes ressources en énergie (Soleil, eau, vent, pétrole, bois, charbon, dihydrogène, combustible nucléaire (uranium), etc.) et les différencier selon leur caractère renouvelable ou non à l’échelle temporelle de la vie humaine.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie › Conversions d’énergie › Connaissances et compétences attendues en fin de sixième (p. 85)"
+    },
+    {
+     "id": "6-ST-NRJ-06",
+     "theme": "Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie",
+     "texte": "Rechercher des informations relatives à l’utilisation de différentes ressources en énergie pour caractériser leurs conséquences sur l’environnement (émission de gaz à effet de serre, production de déchets, etc.).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie › Conversions d’énergie › Connaissances et compétences attendues en fin de sixième (p. 85)"
+    },
+    {
+     "id": "6-ST-SIG-01",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Interpréter la formation d’ombres, en particulier dans le contexte du système Soleil-Terre- Lune.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Attendus de fin de cycle (p. 86)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-SIG-02",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Mettre en œuvre des circuits électriques à une boucle en respectant des consignes de sécurité.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Attendus de fin de cycle (p. 86)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-SIG-03",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Identifier des signaux de natures différentes et citer des applications dans lesquelles un signal permet de transmettre une information.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Attendus de fin de cycle (p. 86)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-SIG-04",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Interpréter l’alternance du jour et de la nuit du point de vue d’un observateur sur Terre, en s’appuyant sur une modélisation du phénomène.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Lumière › Connaissances et compétences attendues en fin de sixième (p. 86)"
+    },
+    {
+     "id": "6-ST-SIG-05",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Associer l’alternance des saisons à l’inclinaison du Soleil et à la durée du jour pour un observateur sur la Terre.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Lumière › Connaissances et compétences attendues en fin de sixième (p. 86)"
+    },
+    {
+     "id": "6-ST-SIG-06",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Mettre en évidence expérimentalement la possibilité d’intervertir les positions des composants d’un circuit à une boucle.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Électricité › Connaissances et compétences attendues en fin de sixième (p. 87)"
+    },
+    {
+     "id": "6-ST-SIG-07",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Mettre en œuvre un circuit électrique à une boucle avec un convertisseur d’énergie (moteur, élément photovoltaïque, etc.).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Électricité › Connaissances et compétences attendues en fin de sixième (p. 87)"
+    },
+    {
+     "id": "6-ST-SIG-08",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Mettre en œuvre un circuit électrique à une boucle avec un capteur (de température, d’éclairement, de mouvement, etc.).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Électricité › Connaissances et compétences attendues en fin de sixième (p. 87)"
+    },
+    {
+     "id": "6-ST-SIG-09",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Donner une représentation schématique normalisée du circuit électrique réalisé.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Électricité › Connaissances et compétences attendues en fin de sixième (p. 87)"
+    },
+    {
+     "id": "6-ST-SIG-10",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Rechercher des informations sur les règles de sécurité électrique et les prendre en compte dans son activité.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Électricité › Connaissances et compétences attendues en fin de sixième (p. 87)"
+    },
+    {
+     "id": "6-ST-SIG-11",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Identifier différents signaux pour transmettre de l’information (signal sonore, lumineux, électrique, etc.).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Transmission de l’information › Connaissances et compétences attendues en fin de sixième (p. 87)"
+    },
+    {
+     "id": "6-ST-SIG-12",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Citer quelques applications des signaux pour transmettre de l’information.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Transmission de l’information › Connaissances et compétences attendues en fin de sixième (p. 87)"
+    },
+    {
+     "id": "6-ST-VIV-01",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Caractériser la richesse, l’unité et la diversité actuelle et passée du vivant.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › Attendus de fin de cycle (p. 88)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-VIV-02",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Classer les organismes et établir les liens de parenté.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › Attendus de fin de cycle (p. 88)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-VIV-03",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Réaliser et représenter des observations microscopiques de cellules (issues de tissus animaux et végétaux, et d’organismes unicellulaires).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › en fin de sixième Organisation des êtres vivants › Connaissances et compétences attendues en fin de sixième (p. 88)"
+    },
+    {
+     "id": "6-ST-VIV-04",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Identifier la cellule comme l’unité structurale commune à tous les êtres vivants.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › en fin de sixième Organisation des êtres vivants › Connaissances et compétences attendues en fin de sixième (p. 88)"
+    },
+    {
+     "id": "6-ST-VIV-05",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Mettre en relation différents types de classification des êtres vivants (utilitaire, écologique, phylogénétique, etc.) et les objectifs de chacun.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › Classification du vivant › Connaissances et compétences attendues en fin de sixième (p. 88)"
+    },
+    {
+     "id": "6-ST-VIV-06",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Classer et établir des parentés à partir de collections d’espèces appartenant à différentes branches de l’arbre du vivant, en utilisant notamment des bases de données numériques.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › Classification du vivant › Connaissances et compétences attendues en fin de sixième (p. 88)"
+    },
+    {
+     "id": "6-ST-VIV-07",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Lire et interpréter des arbres de parenté simples.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › Classification du vivant › Connaissances et compétences attendues en fin de sixième (p. 88)"
+    },
+    {
+     "id": "6-ST-VIV-08",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Caractériser la diversité intraspécifique et discuter des attributs utilisés pour regrouper les individus au sein d’une espèce.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › Biodiversité actuelle et passée › Connaissances et compétences attendues en fin de sixième (p. 88)"
+    },
+    {
+     "id": "6-ST-VIV-09",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Déterminer des espèces biologiques actuelles ou fossiles, en utilisant une clé de détermination.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › Biodiversité actuelle et passée › Connaissances et compétences attendues en fin de sixième (p. 88)"
+    },
+    {
+     "id": "6-ST-VIV-10",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Exploiter la reconstitution d’un paléoenvironnement en un lieu donné afin de comparer la biodiversité actuelle et passée.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › Biodiversité actuelle et passée › Connaissances et compétences attendues en fin de sixième (p. 88)"
+    },
+    {
+     "id": "6-ST-VIV-11",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Exploiter des documents pour mettre en évidence l’existence de grandes crises biologiques à placer sur une échelle des temps.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › Biodiversité actuelle et passée › Connaissances et compétences attendues en fin de sixième (p. 88)"
+    },
+    {
+     "id": "6-ST-ALIM-01",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine",
+     "texte": "Expliquer le rôle des aliments pour le fonctionnement de l’organisme.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine › Attendus de fin de cycle (p. 89)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-ALIM-02",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine",
+     "texte": "Identifier les principes des technologies mises en œuvre pour transformer et conserver les aliments.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine › Attendus de fin de cycle (p. 89)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-ALIM-03",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine",
+     "texte": "Rechercher et exploiter des informations sur l’alimentation humaine pour identifier des comportements favorables à la santé (composition d’aliments, adéquation entre les apports et les besoins, etc.).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine › en fin de sixième Besoins alimentaires et nutrition humaine › Connaissances et compétences attendues en fin de sixième (p. 89)"
+    },
+    {
+     "id": "6-ST-ALIM-04",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine",
+     "texte": "Relier la diversité des aliments avec les cultures et les sociétés humaines, et leur mode de production.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine › en fin de sixième Besoins alimentaires et nutrition humaine › Connaissances et compétences attendues en fin de sixième (p. 89)"
+    },
+    {
+     "id": "6-ST-ALIM-05",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine",
+     "texte": "Relier les processus de conservation des aliments et la limitation des risques sanitaires (salaison, conservation au froid, stérilisation, etc.).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine › Production et conservation des aliments › Connaissances et compétences attendues en fin de sixième (p. 89)"
+    },
+    {
+     "id": "6-ST-ALIM-06",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine",
+     "texte": "Réaliser une transformation alimentaire impliquant des microorganismes effectuant une fermentation et identifier certains paramètres d’influence.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine › Production et conservation des aliments › Connaissances et compétences attendues en fin de sixième (p. 89)"
+    },
+    {
+     "id": "6-ST-CYCLE-01",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Cycle de vie et reproduction des êtres vivants",
+     "texte": "Décrire le cycle de vie d’une plante à fleurs et celui d’un animal.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Cycle de vie et reproduction des êtres vivants › Attendus de fin de cycle (p. 90)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-01",
+     "theme": "Les objets techniques au cœur de la société › Les objets techniques au cœur de la société",
+     "texte": "Identifier un besoin exprimé par la société et lui associer des objets techniques permettant d’y répondre.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Les objets techniques au cœur de la société › Attendus de fin de cycle (p. 91)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-02",
+     "theme": "Les objets techniques au cœur de la société › Les objets techniques au cœur de la société",
+     "texte": "Distinguer un objet technique d’un objet naturel.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Les objets techniques au cœur de la société › Attendus de fin de cycle (p. 91)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-03",
+     "theme": "Les objets techniques au cœur de la société › Les objets techniques au cœur de la société",
+     "texte": "Repérer les évolutions des objets techniques en fonction de leur contexte d’utilisation.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Les objets techniques au cœur de la société › Attendus de fin de cycle (p. 91)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-04",
+     "theme": "Les objets techniques au cœur de la société › Les objets techniques au cœur de la société",
+     "texte": "Citer quelques exemples d’objets techniques conçus pour répondre à un besoin spécifique et ayant été détournés de leur usage initial.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Les objets techniques au cœur de la société › Attendus de fin de cycle (p. 91)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-05",
+     "theme": "Les objets techniques au cœur de la société › Description du fonctionnement et de la constitution d’objets techniques",
+     "texte": "Distinguer besoins, fonctions techniques et solutions technologiques.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Description du fonctionnement et de la constitution d’objets techniques › Attendus de fin de cycle (p. 92)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-06",
+     "theme": "Les objets techniques au cœur de la société › Description du fonctionnement et de la constitution d’objets techniques",
+     "texte": "Décrire un objet technique par un schéma (représentation du fonctionnement de l’objet) et un croquis (ce que l’on observe).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Description du fonctionnement et de la constitution d’objets techniques › Attendus de fin de cycle (p. 92)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-07",
+     "theme": "Les objets techniques au cœur de la société › Démarche de conception et de réalisation d’un objet technique",
+     "texte": "Décrire et pratiquer la démarche technologique dans le cadre d’un projet.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Démarche de conception et de réalisation d’un objet technique › Attendus de fin de cycle (p. 93)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-08",
+     "theme": "Les objets techniques au cœur de la société › Démarche de conception et de réalisation d’un objet technique",
+     "texte": "Participer à un travail collectif.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Démarche de conception et de réalisation d’un objet technique › Attendus de fin de cycle (p. 93)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-09",
+     "theme": "Les objets techniques au cœur de la société › Démarche de conception et de réalisation d’un objet technique",
+     "texte": "Identifier les liens entre des choix de conception et leurs effets sur les étapes du cycle de vie d’un objet technique.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Démarche de conception et de réalisation d’un objet technique › Attendus de fin de cycle (p. 93)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-10",
+     "theme": "Les objets techniques au cœur de la société › Programmation d’objets techniques",
+     "texte": "Repérer la chaîne d’information et la chaîne d’action d’un objet programmable.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Programmation d’objets techniques › Attendus de fin de cycle (p. 95)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-11",
+     "theme": "Les objets techniques au cœur de la société › Programmation d’objets techniques",
+     "texte": "Programmer un objet technique pour obtenir un comportement attendu.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Programmation d’objets techniques › Attendus de fin de cycle (p. 95)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-TERRE-01",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active",
+     "texte": "Identifier l’activité de la planète Terre et ses conséquences.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active › Attendus de fin de cycle (p. 96)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-TERRE-02",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active",
+     "texte": "Décrire les conditions de la vie terrestre.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active › Attendus de fin de cycle (p. 96)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-TERRE-03",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active",
+     "texte": "Différencier la météorologie du climat.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active › Attendus de fin de cycle (p. 96)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-TERRE-04",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active",
+     "texte": "Construire une argumentation scientifique pour expliquer le réchauffement climatique actuel.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active › Attendus de fin de cycle (p. 96)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-TERRE-05",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active",
+     "texte": "Décrire les conditions qui permettent la présence de la vie sur Terre (atmosphère et température compatibles avec la vie, présence d’eau liquide) en lien avec la place de la Terre dans le système solaire.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active › La Terre, une planète active qui abrite la vie › Connaissances et compétences attendues en fin de sixième (p. 96)"
+    },
+    {
+     "id": "6-ST-TERRE-06",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active",
+     "texte": "Construire une argumentation relative au réchauffement climatique récent, à partir de données (évolution de la température moyenne depuis la période préindustrielle, fonte de glaciers, etc.) ; relier le réchauffement climatique à l’évolution de la teneur en gaz à effet de serre, conséquence des activités humaines.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active › La Terre, une planète active qui abrite la vie › Connaissances et compétences attendues en fin de sixième (p. 96)"
+    },
+    {
+     "id": "6-ST-TERRE-07",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active",
+     "texte": "Décrire quelques conséquences du réchauffement climatique récent sur le peuplement des milieux.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active › La Terre, une planète active qui abrite la vie › Connaissances et compétences attendues en fin de sixième (p. 96)"
+    },
+    {
+     "id": "6-ST-TERRE-08",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active",
+     "texte": "Citer des stratégies d’atténuation ou d’adaptation au réchauffement climatique.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active › La Terre, une planète active qui abrite la vie › Connaissances et compétences attendues en fin de sixième (p. 96)"
+    },
+    {
+     "id": "6-ST-ECO-01",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Décrire un écosystème et caractériser les interactions qui s’y déroulent.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Attendus de fin de cycle (p. 97)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-ECO-02",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Mettre en évidence la place et l’interdépendance de différents êtres vivants dans un réseau trophique.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Attendus de fin de cycle (p. 97)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-ECO-03",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Caractériser les conséquences d’une action humaine sur un écosystème.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Attendus de fin de cycle (p. 97)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-ECO-04",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Décrire et interpréter les composantes biologiques, géologiques et anthropiques d’un paysage local à partir d’une sortie.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Écosystème › Connaissances et compétences attendues en fin de sixième (p. 97)"
+    },
+    {
+     "id": "6-ST-ECO-05",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Comparer deux écosystèmes, à l’aide de données recueillies lors de sorties et/ou de recherches documentaires, pour établir un lien entre le milieu et son peuplement (écosystèmes aquatique et terrestre).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Écosystème › Connaissances et compétences attendues en fin de sixième (p. 97)"
+    },
+    {
+     "id": "6-ST-ECO-06",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Suivre les changements de peuplement au cours des saisons pour un même écosystème et les relier aux changements des paramètres physiques et biologiques (température, ensoleillement, précipitations, présence de nourriture, etc.).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Écosystème › Connaissances et compétences attendues en fin de sixième (p. 97)"
+    },
+    {
+     "id": "6-ST-ECO-07",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Présenter différentes adaptations au passage de la « mauvaise » saison.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Écosystème › Connaissances et compétences attendues en fin de sixième (p. 97)"
+    },
+    {
+     "id": "6-ST-ECO-08",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Décrire les effets d’une perturbation naturelle sur un écosystème (chablis, incendie, etc.) et son évolution au cours du temps.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Écosystème › Connaissances et compétences attendues en fin de sixième (p. 97)"
+    },
+    {
+     "id": "6-ST-ECO-09",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Concevoir et mettre en œuvre des expériences pour relier la production de matière par les végétaux et leurs besoins (lumière, eau, sels minéraux, dioxyde de carbone).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Place des êtres vivants dans les chaînes alimentaires › Connaissances et compétences attendues en fin de sixième (p. 97)"
+    },
+    {
+     "id": "6-ST-ECO-10",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Justifier la place des végétaux dans les chaînes alimentaires par leur propriété de production primaire.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Place des êtres vivants dans les chaînes alimentaires › Connaissances et compétences attendues en fin de sixième (p. 97)"
+    },
+    {
+     "id": "6-ST-ECO-11",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Mettre en évidence que la matière organique des êtres vivants est décomposée après leur mort (exemple du sol).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Place des êtres vivants dans les chaînes alimentaires › Connaissances et compétences attendues en fin de sixième (p. 97)"
+    },
+    {
+     "id": "6-ST-ECO-12",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Dégager le rôle clé des êtres vivants, en particulier des microorganismes, dans la décomposition de la matière organique, contribuant au cycle de la matière.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Place des êtres vivants dans les chaînes alimentaires › Connaissances et compétences attendues en fin de sixième (p. 97)"
+    },
+    {
+     "id": "6-ST-ECO-13",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Justifier la nécessité d’une exploitation raisonnée des ressources dans une perspective de développement durable.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Conséquences des actions humaines sur l’environnement › Connaissances et compétences attendues en fin de sixième (p. 98)"
+    },
+    {
+     "id": "6-ST-ECO-14",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Identifier les conditions favorables à la vie et à la reproduction d’êtres vivants d’un milieu pour concevoir et fabriquer en conséquence des objets techniques favorisant la biodiversité (nichoir, mangeoire, hôtel à insectes, etc.).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Conséquences des actions humaines sur l’environnement › Connaissances et compétences attendues en fin de sixième (p. 98)"
+    },
+    {
+     "id": "6-ST-ECO-15",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "S’impliquer dans des actions et des projets relatifs à l’éducation au développement durable sur un thème au choix (alimentation responsable, santé, biodiversité, eau, énergie, gestion et recyclage des déchets, bio-inspiration).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Conséquences des actions humaines sur l’environnement › Connaissances et compétences attendues en fin de sixième (p. 98)"
+    }
+   ]
+  },
+  {
+   "matiere": "Anglais (LV1)",
+   "statut": "lu",
+   "note": "Niveau visé en fin de sixième pour une LVA (LV1, langue apprise dès le primaire) : A1+ (tableau « Niveaux de maitrise linguistique visés à la fin de l’année » du programme) ; seuls les descripteurs de ce niveau sont repris, avec les axes culturels de la classe.",
+   "attendus": [
+    {
+     "id": "6-LVEN-CULT-01",
+     "theme": "Repères culturels",
+     "texte": "Axe 1. Personnes et personnages",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de sixième › Repères culturels (p. 6)"
+    },
+    {
+     "id": "6-LVEN-CULT-02",
+     "theme": "Repères culturels",
+     "texte": "Axe 2. Le quotidien : vivre, jouer, apprendre",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de sixième › Repères culturels (p. 6)"
+    },
+    {
+     "id": "6-LVEN-CULT-03",
+     "theme": "Repères culturels",
+     "texte": "Axe 3. Pays et paysages",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de sixième › Repères culturels (p. 6)"
+    },
+    {
+     "id": "6-LVEN-CULT-04",
+     "theme": "Repères culturels",
+     "texte": "Axe 4. Imaginaire, contes et légendes",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de sixième › Repères culturels (p. 6)"
+    },
+    {
+     "id": "6-LVEN-CULT-05",
+     "theme": "Repères culturels",
+     "texte": "Axe 5. Arts et expression des sentiments",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de sixième › Repères culturels (p. 6)"
+    },
+    {
+     "id": "6-LVEN-COMP-01",
+     "theme": "Repères linguistiques › Compréhension de l’oral et de l’écrit",
+     "texte": "Il peut comprendre et relier à un titre ou à un thème des expressions isolées dans des énoncés très simples, courts et concrets à propos de sujets familiers et quotidiens, ainsi que suivre des consignes et des instructions en situation prévisible à condition, en compréhension de l’oral, que le débit soit lent.",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de sixième › Repères linguistiques › Activités langagières › Compréhension de l’oral et de l’écrit › Ce que sait faire l’élève › niveau A1+ (p. 7)"
+    },
+    {
+     "id": "6-LVEN-EXPR-01",
+     "theme": "Repères linguistiques › Expression orale et écrite",
+     "texte": "Il peut décrire brièvement des personnes ou des personnages, des lieux et des objets de son environnement familier en coordonnant des éléments simples ou en commençant à les organiser en suivant un modèle ou une trame connus. Il peut exprimer ses gouts ou ses souhaits de manière simple, raconter brièvement des évènements ou des expériences grâce à un répertoire mémorisé ainsi que paraphraser, imiter et reprendre à son compte des phrases simples avec une aide éventuelle.",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de sixième › Repères linguistiques › Activités langagières › Expression orale et écrite › Ce que sait faire l’élève › niveau A1+ (p. 8)"
+    },
+    {
+     "id": "6-LVEN-INTER-01",
+     "theme": "Repères linguistiques › Interaction orale et écrite, médiation",
+     "texte": "Il peut interagir de façon stéréotypée dans des situations répétées. Il peut répondre à des questions simples et en poser, s’appuyer sur les réactions de son interlocuteur pour faire part de ses sentiments sur des sujets très concrets, familiers et prévisibles. Il peut engager et clore une conversation de manière adaptée à son interlocuteur. Il peut identifier une difficulté de compréhension d’ordre culturel et la signaler, faciliter la coopération en vérifiant si la compréhension est effective, demander de l’aide ou signaler le besoin d’aide d’autrui.",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de sixième › Repères linguistiques › Activités langagières › Interaction orale et écrite, médiation › Ce que sait faire l’élève › niveau A1+ (p. 9)"
+    }
+   ]
+  }
+ ]
+}

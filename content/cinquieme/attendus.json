@@ -1,0 +1,3684 @@
+{
+ "niveau": "cinquieme",
+ "annee_scolaire": "2026-2027",
+ "note": "Versions en vigueur en 2026-2027 : mathématiques et français = nouveaux programmes du cycle 4 (BOEN n°10 du 5 mars 2026), applicables en cinquième à la rentrée 2026-2027 (article 3 de l’arrêté du 18-2-2026, lu dans le BO), écrits classe par classe.",
+ "sources": [
+  {
+   "id": "BO10-2026-C4-MATH",
+   "titre": "Annexe 2 – Programme de mathématiques pour le cycle 4",
+   "reference": "BOEN n°10 du 5 mars 2026, arrêté du 18-2-2026 (NOR MENE2602912A), article 3 : applicable en classe de cinquième à la rentrée 2026-2027",
+   "url": "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf",
+   "page_bo": "https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A",
+   "lu_le": "2026-11-30"
+  },
+  {
+   "id": "BO10-2026-C4-FR",
+   "titre": "Annexe 1 – Programme de français pour le cycle 4",
+   "reference": "BOEN n°10 du 5 mars 2026, arrêté du 18-2-2026 (NOR MENE2602912A), article 3 : applicable en classe de cinquième à la rentrée 2026-2027",
+   "url": "https://www.education.gouv.fr/sites/default/files/document/Annexe%201%20%E2%80%93%20Programme%20de%20fran%C3%A7ais%20pour%20le%20cycle%204-480713.pdf",
+   "page_bo": "https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A",
+   "lu_le": "2026-11-30"
+  },
+  {
+   "id": "BO10-2026",
+   "titre": "Bulletin officiel n°10 du 5 mars 2026 (numéro complet, PDF) — arrêté du 18-2-2026 fixant les programmes de français et de mathématiques du cycle 4",
+   "reference": "BOEN n°10 du 5 mars 2026 (NOR MENE2602912A)",
+   "url": "https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2010%20du%205%20mars%202026-480719.pdf",
+   "lu_le": "2026-11-30",
+   "usage": "Article 3 lu : « Les dispositions du présent arrêté entrent en application à la rentrée de l’année scolaire 2026-2027 en tant qu’elles s’appliquent à la classe de cinquième, à la rentrée de l’année scolaire 2027-2028 en tant qu’elles s’appliquent à la classe de quatrième et à la rentrée de l’année scolaire 2028-2029 en tant qu’elles s’appliquent à la classe de troisième. »"
+  },
+  {
+   "id": "BO31-2020-C4",
+   "titre": "Programme du cycle 4 — En vigueur à la rentrée 2020 (annexe 3 « Programme d’enseignement du cycle des approfondissements (cycle 4) », version Éduscol mettant en évidence les modifications de 2020)",
+   "reference": "D’après le BOEN n°31 du 30 juillet 2020, arrêté du 17-7-2020 (NOR MENE2018714A) ; document publié par la DGESCO (eduscol)",
+   "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/college/cycle-4/12749-programme2020-cycle-4-comparatif-1313377.pdf",
+   "page_bo": "https://www.education.gouv.fr/bo/20/Hebdo31/MENE2018714A.htm",
+   "lu_le": "2026-11-30",
+   "usage": "Les passages barrés en rouge (supprimés en 2020) ont été écartés ; seul le texte en vigueur est repris."
+  },
+  {
+   "id": "BO22-2025-LV-EN",
+   "titre": "Programme d’anglais pour les classes de collège (annexe 3)",
+   "reference": "BOEN n°22 du 29 mai 2025, arrêté du 5-5-2025 fixant les programmes de langues vivantes étrangères et régionales (NOR MENE2504621A) ; application en 6e à la rentrée 2025, en 5e à la rentrée 2026 (calendrier relevé dans programme.json, non relu dans l’arrêté)",
+   "url": "https://www.education.gouv.fr/sites/default/files/annexe-3-programme-d-anglais-pour-les-classes-de-coll-ge-440358.pdf",
+   "page_bo": "https://www.education.gouv.fr/bo/2025/Hebdo22/MENE2504621A",
+   "lu_le": "2026-11-30"
+  },
+  {
+   "id": "BO22-2025-LV-ES",
+   "titre": "Programme d’espagnol pour les classes de collège (annexe 9)",
+   "reference": "BOEN n°22 du 29 mai 2025, arrêté du 5-5-2025 fixant les programmes de langues vivantes étrangères et régionales (NOR MENE2504621A) ; application en 6e à la rentrée 2025, en 5e à la rentrée 2026 (calendrier relevé dans programme.json, non relu dans l’arrêté)",
+   "url": "https://www.education.gouv.fr/sites/default/files/annexe-9-programme-d-espagnol-pour-les-classes-de-coll-ge-440373.pdf",
+   "page_bo": "https://www.education.gouv.fr/bo/2025/Hebdo22/MENE2504621A",
+   "lu_le": "2026-11-30"
+  },
+  {
+   "id": "BO22-2025-LV-DE",
+   "titre": "Programme d’allemand pour les classes de collège (annexe 1)",
+   "reference": "BOEN n°22 du 29 mai 2025, arrêté du 5-5-2025 fixant les programmes de langues vivantes étrangères et régionales (NOR MENE2504621A) ; application en 6e à la rentrée 2025, en 5e à la rentrée 2026 (calendrier relevé dans programme.json, non relu dans l’arrêté)",
+   "url": "https://www.education.gouv.fr/sites/default/files/annexe-1-programme-d-allemand-pour-les-classes-de-coll-ge-440355.pdf",
+   "page_bo": "https://www.education.gouv.fr/bo/2025/Hebdo22/MENE2504621A",
+   "lu_le": "2026-11-30"
+  }
+ ],
+ "matieres": [
+  {
+   "matiere": "Français",
+   "statut": "lu",
+   "attendus": [
+    {
+     "id": "5-FR-LEC-01",
+     "theme": "Lecture",
+     "texte": "Rédiger un texte personnel pour rendre compte de sa réception et s’approprier sa lecture.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre, interpréter, apprécier › Objectifs d’apprentissage (p. 3)"
+    },
+    {
+     "id": "5-FR-LEC-02",
+     "theme": "Lecture",
+     "texte": "Travailler la lecture silencieuse et développer les différentes stratégies de compréhension.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre, interpréter, apprécier › Objectifs d’apprentissage (p. 3)"
+    },
+    {
+     "id": "5-FR-LEC-03",
+     "theme": "Lecture",
+     "texte": "Poursuivre son apprentissage de lecteur autonome, contrôler sa compréhension.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre, interpréter, apprécier › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-04",
+     "theme": "Lecture",
+     "texte": "Formuler un jugement fondé sur des émotions, sur des critères esthétiques, sur des idées et des valeurs.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre, interpréter, apprécier › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-05",
+     "theme": "Lecture",
+     "texte": "Justifier son point de vue de lecteur.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre, interpréter, apprécier › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-06",
+     "theme": "Lecture",
+     "texte": "Apprendre à recourir à quelques outils d’analyse pertinents pour lire les textes rencontrés.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre, interpréter, apprécier › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-07",
+     "theme": "Lecture",
+     "texte": "Lire un texte d’une vingtaine de lignes avec aisance devant un auditoire.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Lire à voix haute, seul ou à plusieurs › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-08",
+     "theme": "Lecture",
+     "texte": "Lire un texte de manière expressive en utilisant les ressources de la voix, du rythme, du regard et éventuellement de la gestuelle.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Lire à voix haute, seul ou à plusieurs › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-09",
+     "theme": "Lecture",
+     "texte": "Réciter un court texte en vers ou en prose.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Lire à voix haute, seul ou à plusieurs › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-10",
+     "theme": "Lecture",
+     "texte": "Repérer des éléments à améliorer dans sa lecture oralisée ou celle des autres.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Lire à voix haute, seul ou à plusieurs › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-11",
+     "theme": "Lecture",
+     "texte": "Rendre compte de sa lecture personnelle d’une œuvre.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Appréhender une œuvre dans des contextes artistiques variés › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-12",
+     "theme": "Lecture",
+     "texte": "Comprendre et interpréter le parcours d’un ou de plusieurs personnages afin d’appréhender les enjeux de l’œuvre et la situer dans son contexte.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Appréhender une œuvre dans des contextes artistiques variés › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-13",
+     "theme": "Lecture",
+     "texte": "Comparer les langages différents d’une œuvre littéraire et d’une œuvre artistique.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Appréhender une œuvre dans des contextes artistiques variés › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-14",
+     "theme": "Lecture",
+     "texte": "Tirer parti des informations sur le contexte de production d’une œuvre pour la comprendre et l’interpréter.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Appréhender une œuvre dans des contextes artistiques variés › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-15",
+     "theme": "Lecture",
+     "texte": "S’approprier les mots importants de l’univers de l’œuvre étudiée.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Acquérir, structurer et mobiliser des connaissances littéraires et culturelles › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-16",
+     "theme": "Lecture",
+     "texte": "Mémoriser pour une œuvre intégrale étudiée un passage choisi d’une dizaine de lignes ou vers.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Acquérir, structurer et mobiliser des connaissances littéraires et culturelles › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-17",
+     "theme": "Lecture",
+     "texte": "Se constituer des repères dans l’histoire littéraire.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Acquérir, structurer et mobiliser des connaissances littéraires et culturelles › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-LEC-18",
+     "theme": "Lecture",
+     "texte": "Mettre en relation les textes nouveaux avec ceux de lus ou étudiés précédemment.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Acquérir, structurer et mobiliser des connaissances littéraires et culturelles › Objectifs d’apprentissage (p. 4)"
+    },
+    {
+     "id": "5-FR-ECR-01",
+     "theme": "Écriture",
+     "texte": "Utiliser différents supports pour écrire, apprendre et mémoriser.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écrire pour réfléchir, apprendre et mémoriser › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-FR-ECR-02",
+     "theme": "Écriture",
+     "texte": "Repérer l’idée principale d’un message écrit ou oral.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écrire pour réfléchir, apprendre et mémoriser › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-FR-ECR-03",
+     "theme": "Écriture",
+     "texte": "Produire des écrits de travail : listes, synthèses, brouillons d’oral, etc.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écrire pour réfléchir, apprendre et mémoriser › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-FR-ECR-04",
+     "theme": "Écriture",
+     "texte": "Planifier un écrit en étant accompagné dans sa démarche.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écrire des textes d’invention et de réflexion pour soi et pour autrui › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-FR-ECR-05",
+     "theme": "Écriture",
+     "texte": "S’initier à une pratique artistique et créative de l’écriture, seul ou avec ses pairs.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écrire des textes d’invention et de réflexion pour soi et pour autrui › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-FR-ECR-06",
+     "theme": "Écriture",
+     "texte": "Écrire des textes narratifs et descriptifs.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écrire des textes d’invention et de réflexion pour soi et pour autrui › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "5-FR-ECR-07",
+     "theme": "Écriture",
+     "texte": "Écrire un texte à visée argumentative à partir de consignes simples et explicitées.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écrire des textes d’invention et de réflexion pour soi et pour autrui › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "5-FR-ECR-08",
+     "theme": "Écriture",
+     "texte": "Savoir utiliser le brouillon comme un écrit pour retravailler son texte.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Évaluer son écrit et savoir le faire évoluer › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "5-FR-ECR-09",
+     "theme": "Écriture",
+     "texte": "Réviser un écrit en suivant les consignes des professeurs.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Évaluer son écrit et savoir le faire évoluer › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "5-FR-ECR-10",
+     "theme": "Écriture",
+     "texte": "Faire évoluer un écrit en fonction de nouvelles consignes.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Évaluer son écrit et savoir le faire évoluer › Objectifs d’apprentissage (p. 10)"
+    },
+    {
+     "id": "5-FR-ORAL-01",
+     "theme": "Oral",
+     "texte": "Pratiquer un oral adapté à la situation de communication.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Prendre la parole, communiquer et interagir › Objectifs d’apprentissage (p. 11)"
+    },
+    {
+     "id": "5-FR-ORAL-02",
+     "theme": "Oral",
+     "texte": "Prendre la parole seul et s’exprimer de façon fluide.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Prendre la parole, communiquer et interagir › Objectifs d’apprentissage (p. 11)"
+    },
+    {
+     "id": "5-FR-ORAL-03",
+     "theme": "Oral",
+     "texte": "Entrer dans un dialogue.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Prendre la parole, communiquer et interagir › Objectifs d’apprentissage (p. 11)"
+    },
+    {
+     "id": "5-FR-ORAL-04",
+     "theme": "Oral",
+     "texte": "Intervenir dans un débat en respectant les règles d’un échange argumentatif.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Prendre la parole, communiquer et interagir › Objectifs d’apprentissage (p. 11)"
+    },
+    {
+     "id": "5-FR-ORAL-05",
+     "theme": "Oral",
+     "texte": "Écouter une production orale et en mémoriser les principaux éléments.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écouter, comprendre et interpréter › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-FR-ORAL-06",
+     "theme": "Oral",
+     "texte": "Comprendre les visées d’une production orale spécifique.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écouter, comprendre et interpréter › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-FR-ORAL-07",
+     "theme": "Oral",
+     "texte": "Lire et réciter avec fluidité.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Dire, lire, jouer un texte › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-FR-ORAL-08",
+     "theme": "Oral",
+     "texte": "Utiliser les ressources de la voix et du corps pour faire vivre un texte.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Dire, lire, jouer un texte › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-FR-ORAL-09",
+     "theme": "Oral",
+     "texte": "S’exercer à la pratique théâtrale.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Dire, lire, jouer un texte › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-FR-VOC-01",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Savoir déduire, vérifier ou rechercher le sens d’un mot.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Enrichir son vocabulaire › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-FR-VOC-02",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Mobiliser le vocabulaire nouveau pour améliorer ses productions écrites et orales.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Enrichir son vocabulaire › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-FR-VOC-03",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Organiser les savoirs lexicaux (collections, familles de mots, portfolios, etc.).",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Enrichir son vocabulaire › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-FR-VOC-04",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Maitriser l’usage du dictionnaire de langue en version papier et numérique.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Enrichir son vocabulaire › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-FR-VOC-05",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Reconnaitre et savoir nommer les relations de sens entre les mots.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Identifier les types de relations entre les mots › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-FR-VOC-06",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Reconnaitre et savoir nommer les relations de forme (morphologie) entre les mots.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Identifier les types de relations entre les mots › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-FR-VOC-07",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "S’appuyer sur la composition d’un mot (préfixe, radical, suffixe) pour en déduire le sens.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Identifier les types de relations entre les mots › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-FR-VOC-08",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Utiliser les mots en exploitant les variations de sens.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Réemployer son lexique et jouer avec les mots › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-VOC-09",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Distinguer les registres de langue et les utiliser en s’ajustant au contexte, à l’écrit comme à l’oral.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Réemployer son lexique et jouer avec les mots › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-VOC-10",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Comprendre le fonctionnement du néologisme (de forme et de sens).",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Réemployer son lexique et jouer avec les mots › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-VOC-11",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Jouer avec les mots comme matériau sonore.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Réemployer son lexique et jouer avec les mots › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-VOC-12",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Consolider la connaissance de la formation des mots, repérer les analogies, les régularités entre eux.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre la formation des mots › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-VOC-13",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Connaitre le sens des préfixes et suffixes les plus fréquents.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre la formation des mots › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-VOC-14",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Appréhender la dimension historique des mots (étymologie) en maitrisant quelques éléments latins, grecs ou empruntés aux langues étrangères.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre la formation des mots › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-VOC-15",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Comprendre le principe de la dérivation des mots et son incidence sur l’orthographe.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre la formation des mots › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-VOC-16",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Mémoriser l’orthographe du vocabulaire rencontré.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écrire avec justesse (orthographe) › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-VOC-17",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Utiliser sa connaissance de l’étymologie pour orthographier des mots ayant le même radical.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écrire avec justesse (orthographe) › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-VOC-18",
+     "theme": "Vocabulaire et orthographe lexicale",
+     "texte": "Construire des réflexes d’écriture en s’appuyant sur les régularités orthographiques.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Écrire avec justesse (orthographe) › Objectifs d’apprentissage (p. 14)"
+    },
+    {
+     "id": "5-FR-GRAM-01",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier et réinvestir le rôle des différents signes de ponctuation en lien avec les constituants de la phrase.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre ce qu’est une phrase pour mieux lire et mieux écrire › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-FR-GRAM-02",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier trois types de phrases et analyser leurs effets dans un texte.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre ce qu’est une phrase pour mieux lire et mieux écrire › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-FR-GRAM-03",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Reconnaitre trois formes de phrases et leurs caractéristiques (exclamative et négative).",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre ce qu’est une phrase pour mieux lire et mieux écrire › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-FR-GRAM-04",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Comprendre et expliciter la différence entre phrase simple, phrase complexe, phrase non verbale.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre ce qu’est une phrase pour mieux lire et mieux écrire › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-FR-GRAM-05",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Comprendre, identifier et employer les relations entre les propositions.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre ce qu’est une phrase pour mieux lire et mieux écrire › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-FR-GRAM-06",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Comprendre les effets de sens produits par les relations de juxtaposition et coordination.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre ce qu’est une phrase pour mieux lire et mieux écrire › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-FR-GRAM-07",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Organiser la progression d’un texte et assurer sa cohérence par l’enchainement des phrases.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Comprendre ce qu’est une phrase pour mieux lire et mieux écrire › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-FR-GRAM-08",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Analyser les constituants du groupe sujet, du groupe verbal et du groupe circonstanciel.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Connaitre les différents constituants d’une phrase › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-FR-GRAM-09",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier le sujet, les compléments d’objet direct et indirect, l’attribut du sujet, les compléments circonstanciels de lieu, de cause, de temps et de manière, en utilisant des manipulations syntaxiques et en verbalisant son raisonnement pour s’assurer de sa compréhension.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Connaitre les différents constituants d’une phrase › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-FR-GRAM-10",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Comprendre la structure du groupe nominal minimal et du groupe nominal étendu ; les identifier dans une phrase ou un court passage.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Connaitre les différents constituants d’une phrase › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-11",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier les prépositions, les adverbes et les mots subordonnants.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Connaitre les différents constituants d’une phrase › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-12",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Distinguer les déterminants et les pronoms.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Connaitre les différents constituants d’une phrase › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-13",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier les pronoms personnels, démonstratifs et indéfinis, sans chercher l’exhaustivité.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Connaitre les différents constituants d’une phrase › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-14",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier les mots coordonnants et comprendre leurs rôles syntaxique et sémantique dans la phrase.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Connaitre les différents constituants d’une phrase › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-15",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Découvrir et comprendre les différences entre grammaire de l’écrit et grammaire de l’oral (registre de langue, syntaxe, langue écrite ou parlée plus ou moins normée, contexte d’énonciation).",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Connaitre les différents constituants d’une phrase › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-16",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier des paroles rapportées aux discours direct et indirect.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Analyser et employer des paroles rapportées › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-17",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Insérer des paroles au discours direct dans un texte.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Analyser et employer des paroles rapportées › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-18",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Découvrir, comprendre et mémoriser les éléments qui constituent une forme verbale : radical verbal et terminaison (marques de temps et de personne).",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Maitriser la composition des formes verbales pour identifier un temps et le conjuguer › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-19",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Comprendre la morphologie des temps simples (présent, futur simple, imparfait, passé simple de l’indicatif, conditionnel et présent de l’impératif) et des temps composés (passé composé et plus-que-parfait de l’indicatif).",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Maitriser la composition des formes verbales pour identifier un temps et le conjuguer › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-20",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Conjuguer un verbe par imitation, au passé antérieur et au futur antérieur de l’indicatif.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Maitriser la composition des formes verbales pour identifier un temps et le conjuguer › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-21",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Consolider la conjugaison des verbes réguliers et des principaux verbes irréguliers en fonction de la variation de leur radical.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Maitriser la composition des formes verbales pour identifier un temps et le conjuguer › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-22",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Approfondir sa maitrise des valeurs temporelles et aspectuelles des temps simples et composés.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Maitriser l’emploi des temps et des modes › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-23",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Approfondir sa maitrise des modes indicatif et impératif.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Maitriser l’emploi des temps et des modes › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-24",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Maitriser les chaines d’accord du groupe nominal en développant son raisonnement.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Savoir accorder les mots dans la phrase et expliquer ses choix › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-25",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Maitriser les chaines d’accord de l’attribut du sujet en développant son raisonnement.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Savoir accorder les mots dans la phrase et expliquer ses choix › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-26",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Maitriser les cas complexes de l’accord sujet-verbe (sujet séparé du verbe par un complément, sujet comportant plusieurs noms).",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Savoir accorder les mots dans la phrase et expliquer ses choix › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-27",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Justifier à l'oral ou à l'écrit l'accord du participe passé employé avec l'auxiliaire être et avec l'auxiliaire avoir (COD antéposé dont pronom personnel COD, à distinguer du COI). Identifier les verbes attributifs en repérant l’emploi occasionnellement attributif de certains verbes.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Savoir accorder les mots dans la phrase et expliquer ses choix › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-GRAM-28",
+     "theme": "Grammaire et orthographe grammaticale",
+     "texte": "Identifier et comprendre les caractéristiques spécifiques de l’attribut du sujet.",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Cinquième › Savoir accorder les mots dans la phrase et expliquer ses choix › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-FR-CLA-01",
+     "theme": "Culture littéraire et artistique",
+     "texte": "Perspective annuelle – Éprouver, expérimenter : la découverte de soi, d’autrui et du monde",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Culture littéraire et artistique › Cinquième : intitulé de la perspective annuelle ou d’une entrée du programme (sommaire et section correspondante)"
+    },
+    {
+     "id": "5-FR-CLA-02",
+     "theme": "Culture littéraire et artistique",
+     "texte": "Devenir héroïne/héros : destins romanesques (récit, fiction)",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Culture littéraire et artistique › Cinquième : intitulé de la perspective annuelle ou d’une entrée du programme (sommaire et section correspondante)"
+    },
+    {
+     "id": "5-FR-CLA-03",
+     "theme": "Culture littéraire et artistique",
+     "texte": "Voyager en poésie : « Du monde entier au cœur du monde » (poésie)",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Culture littéraire et artistique › Cinquième : intitulé de la perspective annuelle ou d’une entrée du programme (sommaire et section correspondante)"
+    },
+    {
+     "id": "5-FR-CLA-04",
+     "theme": "Culture littéraire et artistique",
+     "texte": "Expérimenter et jouer au théâtre : la société sens dessus dessous (théâtre)",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Culture littéraire et artistique › Cinquième : intitulé de la perspective annuelle ou d’une entrée du programme (sommaire et section correspondante)"
+    },
+    {
+     "id": "5-FR-CLA-05",
+     "theme": "Culture littéraire et artistique",
+     "texte": "Imaginer, sentir, raisonner : des histoires pour plaire et instruire (récit, fiction)",
+     "source": "BO10-2026-C4-FR",
+     "ou": "Culture littéraire et artistique › Cinquième : intitulé de la perspective annuelle ou d’une entrée du programme (sommaire et section correspondante)"
+    }
+   ]
+  },
+  {
+   "matiere": "Mathématiques",
+   "statut": "lu",
+   "attendus": [
+    {
+     "id": "5-MATH-NC-01",
+     "theme": "Nombres et calculs",
+     "texte": "Additionner, soustraire, multiplier et diviser pour résoudre des problèmes et contrôler la vraisemblance de son résultat.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-02",
+     "theme": "Nombres et calculs",
+     "texte": "Connaitre le sens et les situations d’emploi de ces opérations.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-03",
+     "theme": "Nombres et calculs",
+     "texte": "Diviser par un nombre décimal.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-04",
+     "theme": "Nombres et calculs",
+     "texte": "Enchainer des opérations.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-05",
+     "theme": "Nombres et calculs",
+     "texte": "Traduire un problème, une succession donnée d’opérations, un programme de calcul, en une seule expression, en faisant appel ou non à des parenthèses.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-06",
+     "theme": "Nombres et calculs",
+     "texte": "Nommer un calcul, distinguer sommes et produits, termes et facteurs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-07",
+     "theme": "Nombres et calculs",
+     "texte": "Connaitre et utiliser les priorités opératoires.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-08",
+     "theme": "Nombres et calculs",
+     "texte": "Connaitre et utiliser la distributivité simple sur des exemples numériques.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-09",
+     "theme": "Nombres et calculs",
+     "texte": "Utiliser les notions de multiples et diviseurs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-10",
+     "theme": "Nombres et calculs",
+     "texte": "Connaitre les critères de divisibilité par 3 et par 9.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-11",
+     "theme": "Nombres et calculs",
+     "texte": "Mobiliser un algorithme dans le cadre du calcul numérique.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Opérations › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-12",
+     "theme": "Nombres et calculs",
+     "texte": "Définir les nombres relatifs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-13",
+     "theme": "Nombres et calculs",
+     "texte": "Définir l’opposé et la valeur absolue d’un nombre.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-14",
+     "theme": "Nombres et calculs",
+     "texte": "Définir la notion de nombre positif, strictement positif, négatif, strictement négatif.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-15",
+     "theme": "Nombres et calculs",
+     "texte": "Utiliser les nombres relatifs pour représenter des grandeurs observables qui peuvent prendre des valeurs inférieures à zéro (température, temps, altitude, etc.), en particulier dans le cadre de la résolution de problèmes.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 7)"
+    },
+    {
+     "id": "5-MATH-NC-16",
+     "theme": "Nombres et calculs",
+     "texte": "Lire l’abscisse d’un nombre relatif sur une droite graduée et placer un nombre relatif d’abscisse donnée.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-17",
+     "theme": "Nombres et calculs",
+     "texte": "Comparer et ranger dans l’ordre croissant et décroissant des nombres décimaux relatifs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-18",
+     "theme": "Nombres et calculs",
+     "texte": "Additionner deux nombres décimaux relatifs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-19",
+     "theme": "Nombres et calculs",
+     "texte": "Additionner plusieurs nombres décimaux relatifs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-20",
+     "theme": "Nombres et calculs",
+     "texte": "Soustraire deux nombres décimaux relatifs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-21",
+     "theme": "Nombres et calculs",
+     "texte": "Connaitre et justifier les situations dans lesquelles des parenthèses sont indispensables au sens des écritures.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-22",
+     "theme": "Nombres et calculs",
+     "texte": "Simplifier l’écriture de sommes comportant des parenthèses.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-23",
+     "theme": "Nombres et calculs",
+     "texte": "Enchainer additions et soustractions de décimaux relatifs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-24",
+     "theme": "Nombres et calculs",
+     "texte": "Résoudre des problèmes mobilisant addition et soustraction de nombres décimaux relatifs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres relatifs › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-25",
+     "theme": "Nombres et calculs",
+     "texte": "Comparer des fractions.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres rationnels › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-26",
+     "theme": "Nombres et calculs",
+     "texte": "Additionner et soustraire des fractions de dénominateurs quelconques.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres rationnels › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-27",
+     "theme": "Nombres et calculs",
+     "texte": "Résoudre des problèmes avec des additions et soustractions de fractions.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Nombres rationnels › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-28",
+     "theme": "Nombres et calculs",
+     "texte": "Découvrir la notion de puissance d’un nombre et sa notation dans le cas du carré et du cube.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Puissances › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-29",
+     "theme": "Nombres et calculs",
+     "texte": "Connaitre les carrés des entiers de 0 à 12.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Puissances › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-30",
+     "theme": "Nombres et calculs",
+     "texte": "Connaitre le cube de 10.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Puissances › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-31",
+     "theme": "Nombres et calculs",
+     "texte": "Savoir écrire un nombre sous la forme d’une puissance 2 ou 3.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Puissances › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-32",
+     "theme": "Nombres et calculs",
+     "texte": "Calculer la valeur numérique d’expressions contenant des puissances simples, additions, soustractions et produits.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Puissances › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-33",
+     "theme": "Nombres et calculs",
+     "texte": "Calculer la valeur d’une expression littérale contenant une puissance simple.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Puissances › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-34",
+     "theme": "Nombres et calculs",
+     "texte": "Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.).",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-35",
+     "theme": "Nombres et calculs",
+     "texte": "Calculer la valeur d’une expression littérale par substitution.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 8)"
+    },
+    {
+     "id": "5-MATH-NC-36",
+     "theme": "Nombres et calculs",
+     "texte": "Tester si une égalité entre expressions algébriques comportant une variable est vraie ou fausse.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-MATH-NC-37",
+     "theme": "Nombres et calculs",
+     "texte": "Déterminer si une expression littérale est une somme ou un produit.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-MATH-NC-38",
+     "theme": "Nombres et calculs",
+     "texte": "Exploiter les relations k(a + b) = ka + kb ou k(a – b) = ka – kb pour factoriser, ou développer une expression littérale.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-MATH-NC-39",
+     "theme": "Nombres et calculs",
+     "texte": "Réduire une expression littérale de la forme a𝑥 + b, où a et b sont des nombres décimaux.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-MATH-NC-40",
+     "theme": "Nombres et calculs",
+     "texte": "Démontrer une propriété générale par le calcul littéral.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-MATH-NC-41",
+     "theme": "Nombres et calculs",
+     "texte": "Utiliser un contre-exemple pour démontrer qu’une assertion est fausse.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-MATH-NC-42",
+     "theme": "Nombres et calculs",
+     "texte": "Formuler des conjectures en s’appuyant sur un langage algorithmique ou un tableur.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-MATH-NC-43",
+     "theme": "Nombres et calculs",
+     "texte": "Donner à la lettre le statut d’inconnue.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-MATH-NC-44",
+     "theme": "Nombres et calculs",
+     "texte": "Modéliser des problèmes relevant des opérations à trous par des équations du type a𝑥 = c ou 𝑥 + b = c .",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-MATH-NC-45",
+     "theme": "Nombres et calculs",
+     "texte": "Résoudre des équations du type a𝑥 = c ou 𝑥 + b = c par des méthodes arithmétiques s'appuyant sur les opérations inverses.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Calcul littéral et algébrique › Objectifs d’apprentissage (p. 9)"
+    },
+    {
+     "id": "5-MATH-EG-01",
+     "theme": "Espace et géométrie",
+     "texte": "Sur une droite graduée : - lire l’abscisse d’un point donné ; - placer un point d’abscisse donnée.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Repérage sur une droite et dans le plan › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-MATH-EG-02",
+     "theme": "Espace et géométrie",
+     "texte": "Dans le plan muni d’un repère orthogonal : - lire les coordonnées d’un point donné ; - placer un point de coordonnées données.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Repérage sur une droite et dans le plan › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-MATH-EG-03",
+     "theme": "Espace et géométrie",
+     "texte": "Construire et mettre en relation différentes représentations en perspectives cavalières des solides suivants : pavé droit, cube, cylindre de révolution, prisme droit.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Représentation de l’espace › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-MATH-EG-04",
+     "theme": "Espace et géométrie",
+     "texte": "Savoir mettre en relation une représentation en perspective cavalière et un patron d’un pavé, d’un prisme droit ou d’un cylindre de révolution.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Représentation de l’espace › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-MATH-EG-05",
+     "theme": "Espace et géométrie",
+     "texte": "Calculer le volume du cube, du pavé droit, du prisme droit.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Représentation de l’espace › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-MATH-EG-06",
+     "theme": "Espace et géométrie",
+     "texte": "Connaitre et convertir des unités usuelles (volume et capacité).",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Représentation de l’espace › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-MATH-EG-07",
+     "theme": "Espace et géométrie",
+     "texte": "Calculer l’aire du disque, le volume du cylindre de révolution.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Représentation de l’espace › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-MATH-EG-08",
+     "theme": "Espace et géométrie",
+     "texte": "Définir le demi-tour, ou symétrie centrale.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Transformations › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-MATH-EG-09",
+     "theme": "Espace et géométrie",
+     "texte": "Connaitre les propriétés du demi-tour.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Transformations › Objectifs d’apprentissage (p. 12)"
+    },
+    {
+     "id": "5-MATH-EG-10",
+     "theme": "Espace et géométrie",
+     "texte": "Caractériser le parallélisme par les angles : angles alternes internes, angles correspondants.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Angles › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-11",
+     "theme": "Espace et géométrie",
+     "texte": "Connaitre la somme des angles d’un triangle et savoir la démontrer.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Triangles › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-12",
+     "theme": "Espace et géométrie",
+     "texte": "Construire des triangles à partir de données partielles.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Triangles › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-13",
+     "theme": "Espace et géométrie",
+     "texte": "Connaitre les propriétés des médiatrices et du cercle circonscrit dans le cas de triangles particuliers.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Triangles › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-14",
+     "theme": "Espace et géométrie",
+     "texte": "Calculer l’aire d’un triangle.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Triangles › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-15",
+     "theme": "Espace et géométrie",
+     "texte": "Définir et tracer les hauteurs dans un triangle.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Triangles › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-16",
+     "theme": "Espace et géométrie",
+     "texte": "Savoir que les hauteurs d’un triangle sont concourantes.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Triangles › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-17",
+     "theme": "Espace et géométrie",
+     "texte": "Définir et tracer les médianes dans un triangle.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Triangles › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-18",
+     "theme": "Espace et géométrie",
+     "texte": "Démontrer qu’une médiane partage un triangle en deux triangles d’aires égales.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Triangles › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-19",
+     "theme": "Espace et géométrie",
+     "texte": "Utiliser ces propriétés dans le cas de triangles particuliers.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Triangles › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-20",
+     "theme": "Espace et géométrie",
+     "texte": "Définir le parallélogramme.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Parallélogrammes › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-21",
+     "theme": "Espace et géométrie",
+     "texte": "Construire des parallélogrammes.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Parallélogrammes › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-22",
+     "theme": "Espace et géométrie",
+     "texte": "Connaitre les propriétés caractéristiques des côtés opposés et des diagonales.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Parallélogrammes › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-23",
+     "theme": "Espace et géométrie",
+     "texte": "Utiliser une propriété caractéristique sur les diagonales ou les côtés pour les construire ou donner la nature du quadrilatère.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Parallélogrammes › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-24",
+     "theme": "Espace et géométrie",
+     "texte": "Définir les parallélogrammes particuliers (rectangle, losange, carré).",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Parallélogrammes › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-25",
+     "theme": "Espace et géométrie",
+     "texte": "Connaitre les propriétés caractéristiques.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Parallélogrammes › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-26",
+     "theme": "Espace et géométrie",
+     "texte": "Savoir calculer l’aire d’un parallélogramme et de figures complexes.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Parallélogrammes › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-EG-27",
+     "theme": "Espace et géométrie",
+     "texte": "Résoudre des problèmes faisant appel à des conversions d’unités de longueur et d’unités d’aires.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Parallélogrammes › Objectifs d’apprentissage (p. 13)"
+    },
+    {
+     "id": "5-MATH-OGD-01",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Recueillir et organiser des données.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Statistiques › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-MATH-OGD-02",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage).",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Statistiques › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-MATH-OGD-03",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Lire et interpréter des informations présentées sous forme de tableaux, de diagrammes et de graphiques.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Statistiques › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-MATH-OGD-04",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Représenter, sur papier ou à l’aide d’un tableur-grapheur, des données sous la forme d’un tableau, d’un diagramme (diagramme en barres, diagramme circulaire) ou d’un graphique cartésien.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Statistiques › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-MATH-OGD-05",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Choisir une représentation adaptée à ce qu’il convient de mettre en avant.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Statistiques › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-MATH-OGD-06",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Calculer et interpréter la moyenne simple d’une série de données.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Statistiques › Objectifs d’apprentissage (p. 16)"
+    },
+    {
+     "id": "5-MATH-OGD-07",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Aborder les questions relatives au hasard à partir de problèmes simples.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Probabilités › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-MATH-OGD-08",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Utiliser le vocabulaire des probabilités dans des contextes concrets : expérience aléatoire, issue, évènement.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Probabilités › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-MATH-OGD-09",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Attribuer des probabilités dans des cas simples (équiprobabilité).",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Probabilités › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-MATH-OGD-10",
+     "theme": "Organisation et gestion de données et probabilités",
+     "texte": "Répéter matériellement une expérience aléatoire simple. Enregistrer les résultats observés dans un tableau d’effectifs et de fréquences.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Probabilités › Objectifs d’apprentissage (p. 17)"
+    },
+    {
+     "id": "5-MATH-PF-01",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Utiliser des proportions, des pourcentages.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Proportionnalité › Objectifs d’apprentissage (p. 18)"
+    },
+    {
+     "id": "5-MATH-PF-02",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Calculer, appliquer des proportions, des pourcentages.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Proportionnalité › Objectifs d’apprentissage (p. 18)"
+    },
+    {
+     "id": "5-MATH-PF-03",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Identifier des situations de proportionnalité dans des contextes concrets (prix, recettes, distances, échelles).",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Proportionnalité › Objectifs d’apprentissage (p. 18)"
+    },
+    {
+     "id": "5-MATH-PF-04",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.).",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Proportionnalité › Objectifs d’apprentissage (p. 18)"
+    },
+    {
+     "id": "5-MATH-PF-05",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Représenter une situation de proportionnalité par un tableau ou un graphique.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Proportionnalité › Objectifs d’apprentissage (p. 18)"
+    },
+    {
+     "id": "5-MATH-PF-06",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Reconnaitre une situation de proportionnalité à partir d’un tableau ou d’un graphique.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Proportionnalité › Objectifs d’apprentissage (p. 18)"
+    },
+    {
+     "id": "5-MATH-PF-07",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Reconnaitre graphiquement qu’un nuage de points est ou n’est pas associé à une situation de proportionnalité entre données discrètes.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Proportionnalité › Objectifs d’apprentissage (p. 18)"
+    },
+    {
+     "id": "5-MATH-PF-08",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Introduire l’expression : « en fonction de » dans des contextes concrets ou mathématiques.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Fonctions › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "5-MATH-PF-09",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Produire un tableau de valeurs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Fonctions › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "5-MATH-PF-10",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Lire et interpréter un tableau de valeurs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Fonctions › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "5-MATH-PF-11",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Placer dans un repère orthogonal donné des points correspondant à un tableau de valeurs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Fonctions › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "5-MATH-PF-12",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Lire et interpréter un graphique cartésien donné par une courbe ou un nuage de points.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Fonctions › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "5-MATH-PF-13",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Traduire la relation de dépendance entre deux grandeurs par un tableau de valeurs à partir d’une formule.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Fonctions › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "5-MATH-PF-14",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Produire une formule simple représentant la dépendance de deux grandeurs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Fonctions › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "5-MATH-PF-15",
+     "theme": "Proportionnalité, fonctions",
+     "texte": "Caractériser graphiquement la proportionnalité.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Fonctions › Objectifs d’apprentissage (p. 19)"
+    },
+    {
+     "id": "5-MATH-INFO-01",
+     "theme": "La pensée informatique",
+     "texte": "Manipuler des instructions simples et les séquencer.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "5-MATH-INFO-02",
+     "theme": "La pensée informatique",
+     "texte": "Identifier les entrées et sorties d’un programme.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "5-MATH-INFO-03",
+     "theme": "La pensée informatique",
+     "texte": "Représenter des formules sous la forme d’une expression informatique dans un langage de programmation par blocs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "5-MATH-INFO-04",
+     "theme": "La pensée informatique",
+     "texte": "Calculer la valeur de formules à l’aide d’une suite d’instruction dans un langage de programmation par blocs.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "5-MATH-INFO-05",
+     "theme": "La pensée informatique",
+     "texte": "Prévoir la valeur d’une expression informatique avant son exécution.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "5-MATH-INFO-06",
+     "theme": "La pensée informatique",
+     "texte": "Analyser un programme simple donné et modifier ses paramètres.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Objectifs d’apprentissage (p. 20)"
+    },
+    {
+     "id": "5-MATH-INFO-07",
+     "theme": "La pensée informatique",
+     "texte": "Effectuer une boucle inconditionnelle simple permettant de répéter une séquence linéaire d’instructions un nombre précis de fois.",
+     "source": "BO10-2026-C4-MATH",
+     "ou": "Cinquième › Objectifs d’apprentissage (p. 20)"
+    }
+   ]
+  },
+  {
+   "matiere": "Histoire-Géographie",
+   "statut": "lu",
+   "note": "Programme d’histoire et géographie du cycle 4 de 2020, qui fixe lui-même les thèmes de chaque classe (« Repères annuels de programmation »). 2 sous-thème(s) du programme non repris car relevant des thèmes exclus par le propriétaire (RM-CRS-020, migration 033 : histoire des religions).",
+   "attendus": [
+    {
+     "id": "5-HG-H1-01",
+     "theme": "Histoire – Thème 1 : Chrétientés et islam (VIe-XIIIe siècles), des mondes en contact",
+     "texte": "Chrétientés et islam (VIe-XIIIe siècles), des mondes en contact",
+     "source": "BO31-2020-C4",
+     "ou": "Histoire et géographie › Classe de 5e › Histoire › Repères annuels de programmation › Thème 1 (intitulé du thème) (p. 82)"
+    },
+    {
+     "id": "5-HG-H1-02",
+     "theme": "Histoire – Thème 1 : Chrétientés et islam (VIe-XIIIe siècles), des mondes en contact",
+     "texte": "Byzance et l'Europe carolingienne.",
+     "source": "BO31-2020-C4",
+     "ou": "Histoire et géographie › Classe de 5e › Histoire › Repères annuels de programmation › Thème 1 (p. 82)"
+    },
+    {
+     "id": "5-HG-H2-01",
+     "theme": "Histoire – Thème 2 : Société, Église et pouvoir politique dans l’occident féodal (XIe-XVe siècles)",
+     "texte": "Société, Église et pouvoir politique dans l’occident féodal (XIe-XVe siècles)",
+     "source": "BO31-2020-C4",
+     "ou": "Histoire et géographie › Classe de 5e › Histoire › Repères annuels de programmation › Thème 2 (intitulé du thème) (p. 82)"
+    },
+    {
+     "id": "5-HG-H2-02",
+     "theme": "Histoire – Thème 2 : Société, Église et pouvoir politique dans l’occident féodal (XIe-XVe siècles)",
+     "texte": "L’ordre seigneurial : la formation et la domination des campagnes.",
+     "source": "BO31-2020-C4",
+     "ou": "Histoire et géographie › Classe de 5e › Histoire › Repères annuels de programmation › Thème 2 (p. 82)"
+    },
+    {
+     "id": "5-HG-H2-03",
+     "theme": "Histoire – Thème 2 : Société, Église et pouvoir politique dans l’occident féodal (XIe-XVe siècles)",
+     "texte": "L’émergence d’une nouvelle société urbaine.",
+     "source": "BO31-2020-C4",
+     "ou": "Histoire et géographie › Classe de 5e › Histoire › Repères annuels de programmation › Thème 2 (p. 82)"
+    },
+    {
+     "id": "5-HG-H2-04",
+     "theme": "Histoire – Thème 2 : Société, Église et pouvoir politique dans l’occident féodal (XIe-XVe siècles)",
+     "texte": "L’affirmation de l’État monarchique dans le Royaume des Capétiens et des Valois.",
+     "source": "BO31-2020-C4",
+     "ou": "Histoire et géographie › Classe de 5e › Histoire › Repères annuels de programmation › Thème 2 (p. 82)"
+    },
+    {
+     "id": "5-HG-H3-01",
+     "theme": "Histoire – Thème 3 : Transformations de l’Europe et ouverture sur le monde aux XVIe et XVIIe siècles",
+     "texte": "Transformations de l’Europe et ouverture sur le monde aux XVIe et XVIIe siècles",
+     "source": "BO31-2020-C4",
+     "ou": "Histoire et géographie › Classe de 5e › Histoire › Repères annuels de programmation › Thème 3 (intitulé du thème) (p. 83)"
+    },
+    {
+     "id": "5-HG-H3-02",
+     "theme": "Histoire – Thème 3 : Transformations de l’Europe et ouverture sur le monde aux XVIe et XVIIe siècles",
+     "texte": "Le monde au temps de Charles Quint et Soliman le Magnifique.",
+     "source": "BO31-2020-C4",
+     "ou": "Histoire et géographie › Classe de 5e › Histoire › Repères annuels de programmation › Thème 3 (p. 83)"
+    },
+    {
+     "id": "5-HG-H3-03",
+     "theme": "Histoire – Thème 3 : Transformations de l’Europe et ouverture sur le monde aux XVIe et XVIIe siècles",
+     "texte": "Du Prince de la Renaissance au roi absolu. (François Ier, Henri IV, Louis XIV)",
+     "source": "BO31-2020-C4",
+     "ou": "Histoire et géographie › Classe de 5e › Histoire › Repères annuels de programmation › Thème 3 (p. 83)"
+    },
+    {
+     "id": "5-HG-G1-01",
+     "theme": "Géographie – Thème 1 : La question démographique et l’inégal développement",
+     "texte": "La question démographique et l’inégal développement",
+     "source": "BO31-2020-C4",
+     "ou": "Histoire et géographie › Classe de 5e › Géographie › Repères annuels de programmation › Thème 1 (intitulé du thème) (p. 87)"
+    },
+    {
+     "id": "5-HG-G1-02",
+     "theme": "Géographie – Thème 1 : La question démographique et l’inégal développement",
+     "texte": "La croissance démographique et ses effets.",
+     "source": "BO31-2020-C4",
+     "ou": "Histoire et géographie › Classe de 5e › Géographie › Repères annuels de programmation › Thème 1 (p. 87)"
+    },
+    {
+     "id": "5-HG-G1-03",
+     "theme": "Géographie – Thème 1 : La question démographique et l’inégal développement",
+     "texte": "Répartition de la richesse et de la pauvreté dans le monde.",
+     "source": "BO31-2020-C4",
+     "ou": "Histoire et géographie › Classe de 5e › Géographie › Repères annuels de programmation › Thème 1 (p. 87)"
+    },
+    {
+     "id": "5-HG-G2-01",
+     "theme": "Géographie – Thème 2 : Des ressources limitées, à gérer et à renouveler",
+     "texte": "Des ressources limitées, à gérer et à renouveler",
+     "source": "BO31-2020-C4",
+     "ou": "Histoire et géographie › Classe de 5e › Géographie › Repères annuels de programmation › Thème 2 (intitulé du thème) (p. 87)"
+    },
+    {
+     "id": "5-HG-G2-02",
+     "theme": "Géographie – Thème 2 : Des ressources limitées, à gérer et à renouveler",
+     "texte": "L’énergie, l’eau : des ressources à ménager et à mieux utiliser.",
+     "source": "BO31-2020-C4",
+     "ou": "Histoire et géographie › Classe de 5e › Géographie › Repères annuels de programmation › Thème 2 (p. 87)"
+    },
+    {
+     "id": "5-HG-G2-03",
+     "theme": "Géographie – Thème 2 : Des ressources limitées, à gérer et à renouveler",
+     "texte": "L’alimentation : comment nourrir une humanité en croissance démographique et aux besoins alimentaires accrus ?",
+     "source": "BO31-2020-C4",
+     "ou": "Histoire et géographie › Classe de 5e › Géographie › Repères annuels de programmation › Thème 2 (p. 87)"
+    },
+    {
+     "id": "5-HG-G3-01",
+     "theme": "Géographie – Thème 3 : L’environnement, du local au planétaire.",
+     "texte": "L’environnement, du local au planétaire.",
+     "source": "BO31-2020-C4",
+     "ou": "Histoire et géographie › Classe de 5e › Géographie › Repères annuels de programmation › Thème 3 (intitulé du thème) (p. 88)"
+    },
+    {
+     "id": "5-HG-G3-02",
+     "theme": "Géographie – Thème 3 : L’environnement, du local au planétaire.",
+     "texte": "Le changement climatique et ses principaux effets géographiques régionaux",
+     "source": "BO31-2020-C4",
+     "ou": "Histoire et géographie › Classe de 5e › Géographie › Repères annuels de programmation › Thème 3 (p. 88)"
+    },
+    {
+     "id": "5-HG-G3-03",
+     "theme": "Géographie – Thème 3 : L’environnement, du local au planétaire.",
+     "texte": "Prévenir et s’adapter aux risques (industriels, technologiques et sanitaires ou liés au changement climatique)",
+     "source": "BO31-2020-C4",
+     "ou": "Histoire et géographie › Classe de 5e › Géographie › Repères annuels de programmation › Thème 3 (p. 88)"
+    }
+   ]
+  },
+  {
+   "matiere": "Physique-Chimie",
+   "statut": "partiel",
+   "note": "Programme écrit pour le cycle 4 (5e, 4e, 3e) sans répartition officielle par année : aucun document Éduscol de repères annuels n’a été trouvé pour cette discipline (les repères annuels du cycle 4 publiés en 2019 portent sur le français, les mathématiques et l’EMC). Les attendus du cycle sont donc repris à l’identique en 5e, 4e et 3e (champ « portee »).",
+   "attendus": [
+    {
+     "id": "5-PC-MAT-01",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Décrire la constitution et les états de la matière",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Attendus de fin de cycle (p. 98)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-02",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Décrire et expliquer des transformations chimiques",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Attendus de fin de cycle (p. 98)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-03",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Décrire l’organisation de la matière dans l’Univers",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Attendus de fin de cycle (p. 98)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-04",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Caractériser les différents états de la matière (solide, liquide et gaz).",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire la constitution et les états de la matière › Connaissances et compétences associées (compétence) (p. 98)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-05",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Proposer et mettre en œuvre un protocole expérimental pour étudier les propriétés des changements d’état.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire la constitution et les états de la matière › Connaissances et compétences associées (compétence) (p. 98)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-06",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Caractériser les différents changements d’état d’un corps pur.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire la constitution et les états de la matière › Connaissances et compétences associées (compétence) (p. 98)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-07",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Interpréter les changements d’état au niveau microscopique.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire la constitution et les états de la matière › Connaissances et compétences associées (compétence) (p. 98)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-08",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Proposer et mettre en œuvre un protocole expérimental pour déterminer une masse volumique d’un liquide ou d’un solide.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire la constitution et les états de la matière › Connaissances et compétences associées (compétence) (p. 98)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-09",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Exploiter des mesures de masse volumique pour différencier des espèces chimiques.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire la constitution et les états de la matière › Connaissances et compétences associées (compétence) (p. 98)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-10",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Espèce chimique.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire la constitution et les états de la matière › Connaissances et compétences associées (connaissance) (p. 98)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-11",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Corps pur et mélange.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire la constitution et les états de la matière › Connaissances et compétences associées (connaissance) (p. 98)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-12",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Changements d’états de la matière.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire la constitution et les états de la matière › Connaissances et compétences associées (connaissance) (p. 98)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-13",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Conservation de la masse, variation du volume, température de changement d’état.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire la constitution et les états de la matière › Connaissances et compétences associées (connaissance) (p. 98)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-14",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Masse volumique : relation m = .V, influence de la température.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire la constitution et les états de la matière › Connaissances et compétences associées (connaissance) (p. 98)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-15",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Concevoir et réaliser des expériences pour caractériser des mélanges.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire la constitution et les états de la matière › Connaissances et compétences associées (compétence) (p. 99)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-16",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Estimer expérimentalement une valeur de solubilité dans l’eau.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire la constitution et les états de la matière › Connaissances et compétences associées (compétence) (p. 99)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-17",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Solubilité.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire la constitution et les états de la matière › Connaissances et compétences associées (connaissance) (p. 99)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-18",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Miscibilité.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire la constitution et les états de la matière › Connaissances et compétences associées (connaissance) (p. 99)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-19",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Composition de l’air.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire la constitution et les états de la matière › Connaissances et compétences associées (connaissance) (p. 99)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-20",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Mettre en œuvre des tests caractéristiques d’espèces chimiques à partir d’une banque fournie.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire et expliquer des transformations chimiques › Connaissances et compétences associées (compétence) (p. 99)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-21",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Identifier expérimentalement une transformation chimique.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire et expliquer des transformations chimiques › Connaissances et compétences associées (compétence) (p. 99)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-22",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Distinguer transformation chimique et mélange, transformation chimique et transformation physique.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire et expliquer des transformations chimiques › Connaissances et compétences associées (compétence) (p. 99)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-23",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Interpréter une transformation chimique comme une redistribution des atomes.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire et expliquer des transformations chimiques › Connaissances et compétences associées (compétence) (p. 99)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-24",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Utiliser une équation de réaction chimique fournie pour décrire une transformation chimique observée.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire et expliquer des transformations chimiques › Connaissances et compétences associées (compétence) (p. 99)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-25",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Notions de molécules, atomes, ions.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire et expliquer des transformations chimiques › Connaissances et compétences associées (connaissance) (p. 99)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-26",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Conservation de la masse lors d’une transformation chimique.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire et expliquer des transformations chimiques › Connaissances et compétences associées (connaissance) (p. 99)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-27",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Associer leurs symboles aux éléments à l’aide de la classification périodique.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire et expliquer des transformations chimiques › Connaissances et compétences associées (compétence) (p. 99)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-28",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Interpréter une formule chimique en termes atomiques.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire et expliquer des transformations chimiques › Connaissances et compétences associées (compétence) (p. 99)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-29",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Dioxygène, dihydrogène, diazote, eau, dioxyde de carbone, méthane, protoxyde d’azote.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire et expliquer des transformations chimiques › Connaissances et compétences associées (connaissance) (p. 99)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-30",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Identifier le caractère acide ou basique d’une solution par mesure de pH.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Propriétés de quelques transformations chimiques › Connaissances et compétences associées (compétence) (p. 99)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-31",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Associer le caractère acide ou basique à la présence d’ions H+ et OH-.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Propriétés de quelques transformations chimiques › Connaissances et compétences associées (compétence) (p. 100)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-32",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Identifier les gaz à effet de serre produits lors de transformations chimiques.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Propriétés de quelques transformations chimiques › Connaissances et compétences associées (compétence) (p. 100)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-33",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Ions H+ et OH-.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Propriétés de quelques transformations chimiques › Connaissances et compétences associées (connaissance) (p. 100)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-34",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Mesure du pH.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Propriétés de quelques transformations chimiques › Connaissances et compétences associées (connaissance) (p. 100)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-35",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Combustions dans l’air.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Propriétés de quelques transformations chimiques › Connaissances et compétences associées (connaissance) (p. 100)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-36",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Réactions de corrosion d’un métal.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Propriétés de quelques transformations chimiques › Connaissances et compétences associées (connaissance) (p. 100)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-37",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Gaz à effet de serre.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Propriétés de quelques transformations chimiques › Connaissances et compétences associées (connaissance) (p. 100)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-38",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Décrire la structure de l’Univers et du système solaire.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire l’organisation de la matière dans l’Univers › Connaissances et compétences associées (compétence) (p. 100)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-39",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Aborder les différentes unités de distance et savoir les convertir : du kilomètre à l’année-lumière.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire l’organisation de la matière dans l’Univers › Connaissances et compétences associées (compétence) (p. 100)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-40",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Galaxies, évolution de l’Univers, formation du système solaire, âges géologiques.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire l’organisation de la matière dans l’Univers › Connaissances et compétences associées (connaissance) (p. 100)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-41",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Ordres de grandeur de quelques distances astronomiques.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire l’organisation de la matière dans l’Univers › Connaissances et compétences associées (connaissance) (p. 100)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-42",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Comparer les ressources terrestres de certains éléments.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire l’organisation de la matière dans l’Univers › Connaissances et compétences associées (compétence) (p. 100)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-43",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Les éléments sur Terre et dans l’Univers (hydrogène, hélium, éléments lourds : oxygène, carbone, fer, silicium, terres rares…).",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire l’organisation de la matière dans l’Univers › Connaissances et compétences associées (connaissance) (p. 100)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MAT-44",
+     "theme": "Organisation et transformations de la matière",
+     "texte": "Constituants de l’atome, structure interne d’un noyau atomique (nucléons : protons, neutrons), électrons.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Organisation et transformations de la matière › Décrire l’organisation de la matière dans l’Univers › Connaissances et compétences associées (connaissance) (p. 100)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MVT-01",
+     "theme": "Mouvement et interactions",
+     "texte": "Caractériser un mouvement.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Mouvement et interactions › Attendus de fin de cycle (p. 101)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MVT-02",
+     "theme": "Mouvement et interactions",
+     "texte": "Modéliser une action exercée sur un objet par une force caractérisée par une direction, un sens et une valeur.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Mouvement et interactions › Attendus de fin de cycle (p. 101)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MVT-03",
+     "theme": "Mouvement et interactions",
+     "texte": "Caractériser le mouvement d’un objet.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Mouvement et interactions › Caractériser un mouvement › Connaissances et compétences associées (compétence) (p. 101)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MVT-04",
+     "theme": "Mouvement et interactions",
+     "texte": "Utiliser la relation liant vitesse, distance et durée dans le cas d’un mouvement uniforme.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Mouvement et interactions › Caractériser un mouvement › Connaissances et compétences associées (compétence) (p. 101)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MVT-05",
+     "theme": "Mouvement et interactions",
+     "texte": "Vitesse : direction, sens et valeur.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Mouvement et interactions › Caractériser un mouvement › Connaissances et compétences associées (connaissance) (p. 101)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MVT-06",
+     "theme": "Mouvement et interactions",
+     "texte": "Mouvements rectilignes et circulaires.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Mouvement et interactions › Caractériser un mouvement › Connaissances et compétences associées (connaissance) (p. 101)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MVT-07",
+     "theme": "Mouvement et interactions",
+     "texte": "Mouvements uniformes et mouvements dont la vitesse varie au cours du temps en direction ou en valeur.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Mouvement et interactions › Caractériser un mouvement › Connaissances et compétences associées (connaissance) (p. 101)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MVT-08",
+     "theme": "Mouvement et interactions",
+     "texte": "Relativité du mouvement dans des cas simples.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Mouvement et interactions › Caractériser un mouvement › Connaissances et compétences associées (connaissance) (p. 101)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MVT-09",
+     "theme": "Mouvement et interactions",
+     "texte": "Identifier les actions mises en jeu (de contact ou à distance) et les modéliser par des forces.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Mouvement et interactions › Modéliser une action exercée sur un objet par une force caractérisée par une direction, un sens et une valeur › Connaissances et compétences associées (compétence) (p. 101)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MVT-10",
+     "theme": "Mouvement et interactions",
+     "texte": "Exploiter l’expression littérale scalaire de la loi de gravitation universelle, la loi étant fournie.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Mouvement et interactions › Modéliser une action exercée sur un objet par une force caractérisée par une direction, un sens et une valeur › Connaissances et compétences associées (compétence) (p. 101)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MVT-11",
+     "theme": "Mouvement et interactions",
+     "texte": "Action de contact et action à distance.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Mouvement et interactions › Modéliser une action exercée sur un objet par une force caractérisée par une direction, un sens et une valeur › Connaissances et compétences associées (connaissance) (p. 102)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MVT-12",
+     "theme": "Mouvement et interactions",
+     "texte": "Force : direction, sens et valeur.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Mouvement et interactions › Modéliser une action exercée sur un objet par une force caractérisée par une direction, un sens et une valeur › Connaissances et compétences associées (connaissance) (p. 102)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-MVT-13",
+     "theme": "Mouvement et interactions",
+     "texte": "Force de pesanteur et son expression P=mg.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Mouvement et interactions › Modéliser une action exercée sur un objet par une force caractérisée par une direction, un sens et une valeur › Connaissances et compétences associées (connaissance) (p. 102)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-01",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Identifier les sources, les transferts, les conversions et les formes d’énergie.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Attendus de fin de cycle (p. 102)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-02",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Utiliser la conservation de l’énergie.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Attendus de fin de cycle (p. 102)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-03",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Réaliser des circuits électriques simples et exploiter les lois de l’électricité.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Attendus de fin de cycle (p. 102)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-04",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Identifier les différentes formes d’énergie.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Identifier les sources, les transferts, les conversions et les formes d’énergie Utiliser la conservation de l’énergie › Connaissances et compétences associées (compétence) (p. 102)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-05",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Identifier un dispositif de conversion d’énergie dont le fonctionnement s’accompagne d’une émission de dioxyde de carbone.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Identifier les sources, les transferts, les conversions et les formes d’énergie Utiliser la conservation de l’énergie › Connaissances et compétences associées (compétence) (p. 102)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-06",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Énergies cinétique (relation Ec = ½ mv²), potentielle (dépendant de la position), thermique, électrique, chimique, nucléaire, lumineuse.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Identifier les sources, les transferts, les conversions et les formes d’énergie Utiliser la conservation de l’énergie › Connaissances et compétences associées (connaissance) (p. 102)",
+     "note": "Exposant « ² » composé en exposant dans le document ; transcrit ici en ligne.",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-07",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Établir un bilan énergétique pour un système simple.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Identifier les sources, les transferts, les conversions et les formes d’énergie Utiliser la conservation de l’énergie › Connaissances et compétences associées (compétence) (p. 102)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-08",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Sources.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Identifier les sources, les transferts, les conversions et les formes d’énergie Utiliser la conservation de l’énergie › Connaissances et compétences associées (connaissance) (p. 102)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-09",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Transferts.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Identifier les sources, les transferts, les conversions et les formes d’énergie Utiliser la conservation de l’énergie › Connaissances et compétences associées (connaissance) (p. 102)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-10",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Conversion d’une forme d’énergie en une autre.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Identifier les sources, les transferts, les conversions et les formes d’énergie Utiliser la conservation de l’énergie › Connaissances et compétences associées (connaissance) (p. 102)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-11",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Conservation de l’énergie.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Identifier les sources, les transferts, les conversions et les formes d’énergie Utiliser la conservation de l’énergie › Connaissances et compétences associées (connaissance) (p. 103)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-12",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Unités d’énergie.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Identifier les sources, les transferts, les conversions et les formes d’énergie Utiliser la conservation de l’énergie › Connaissances et compétences associées (connaissance) (p. 103)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-13",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Analyser une situation où, pour un système donné, les valeurs des transferts d’énergie entrant et sortant sont différentes.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Identifier les sources, les transferts, les conversions et les formes d’énergie Utiliser la conservation de l’énergie › Connaissances et compétences associées (compétence) (p. 103)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-14",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Utiliser la relation liant puissance, énergie et durée.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Identifier les sources, les transferts, les conversions et les formes d’énergie Utiliser la conservation de l’énergie › Connaissances et compétences associées (compétence) (p. 103)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-15",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Notion de puissance.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Identifier les sources, les transferts, les conversions et les formes d’énergie Utiliser la conservation de l’énergie › Connaissances et compétences associées (connaissance) (p. 103)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-16",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Associer l’émission et l’absorption d’un rayonnement à un transfert d’énergie.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Identifier les sources, les transferts, les conversions et les formes d’énergie Utiliser la conservation de l’énergie › Connaissances et compétences associées (compétence) (p. 103)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-17",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Rayonnement émis par un objet.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Identifier les sources, les transferts, les conversions et les formes d’énergie Utiliser la conservation de l’énergie › Connaissances et compétences associées (connaissance) (p. 103)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-18",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Absorption d’un rayonnement par un objet.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Identifier les sources, les transferts, les conversions et les formes d’énergie Utiliser la conservation de l’énergie › Connaissances et compétences associées (connaissance) (p. 103)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-19",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Transfert d’énergie par rayonnement.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Identifier les sources, les transferts, les conversions et les formes d’énergie Utiliser la conservation de l’énergie › Connaissances et compétences associées (connaissance) (p. 103)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-20",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Absorption du rayonnement terrestre par les gaz à effet de serre.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Identifier les sources, les transferts, les conversions et les formes d’énergie Utiliser la conservation de l’énergie › Connaissances et compétences associées (connaissance) (p. 103)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-21",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Élaborer et mettre en œuvre un protocole expérimental simple visant à réaliser un circuit électrique répondant à un cahier des charges ou à vérifier une loi de l’électricité.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Réaliser des circuits électriques simples et exploiter les lois de l’électricité › Connaissances et compétences associées (compétence) (p. 103)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-22",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Exploiter les lois de l’électricité.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Réaliser des circuits électriques simples et exploiter les lois de l’électricité › Connaissances et compétences associées (compétence) (p. 103)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-23",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Dipôles en série, dipôles en dérivation.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Réaliser des circuits électriques simples et exploiter les lois de l’électricité › Connaissances et compétences associées (connaissance) (p. 103)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-24",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "L’intensité du courant électrique est la même en tout point d’un circuit qui ne compte que des dipôles en série.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Réaliser des circuits électriques simples et exploiter les lois de l’électricité › Connaissances et compétences associées (connaissance) (p. 103)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-25",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Loi d’additivité des tensions (circuit à une seule maille).",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Réaliser des circuits électriques simples et exploiter les lois de l’électricité › Connaissances et compétences associées (connaissance) (p. 103)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-26",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Loi d’additivité des intensités (circuit à deux mailles).",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Réaliser des circuits électriques simples et exploiter les lois de l’électricité › Connaissances et compétences associées (connaissance) (p. 103)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-27",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Relation tension-courant : loi d’Ohm.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Réaliser des circuits électriques simples et exploiter les lois de l’électricité › Connaissances et compétences associées (connaissance) (p. 103)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-28",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Mettre en relation les lois de l’électricité et les règles de sécurité dans ce domaine.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Réaliser des circuits électriques simples et exploiter les lois de l’électricité › Connaissances et compétences associées (compétence) (p. 103)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-29",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Conduire un calcul de consommation d’énergie électrique relatif à une situation de la vie courante.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Réaliser des circuits électriques simples et exploiter les lois de l’électricité › Connaissances et compétences associées (compétence) (p. 103)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-30",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Puissance électrique P= U.I.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Réaliser des circuits électriques simples et exploiter les lois de l’électricité › Connaissances et compétences associées (connaissance) (p. 103)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-NRJ-31",
+     "theme": "L’énergie, ses transferts et ses conversions",
+     "texte": "Relation liant l’énergie, la puissance électrique et la durée.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › L’énergie, ses transferts et ses conversions › Réaliser des circuits électriques simples et exploiter les lois de l’électricité › Connaissances et compétences associées (compétence) (p. 103)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-SIG-01",
+     "theme": "Des signaux pour observer et communiquer",
+     "texte": "Caractériser différents types de signaux (lumineux, sonores, radio…).",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Des signaux pour observer et communiquer › Attendus de fin de cycle (p. 104)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-SIG-02",
+     "theme": "Des signaux pour observer et communiquer",
+     "texte": "Utiliser les propriétés de ces signaux.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Des signaux pour observer et communiquer › Attendus de fin de cycle (p. 104)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-SIG-03",
+     "theme": "Des signaux pour observer et communiquer",
+     "texte": "Distinguer une source primaire (objet lumineux) d’un objet diffusant.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Des signaux pour observer et communiquer › Signaux lumineux › Connaissances et compétences associées (compétence) (p. 104)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-SIG-04",
+     "theme": "Des signaux pour observer et communiquer",
+     "texte": "Exploiter expérimentalement la propagation rectiligne de la lumière dans le vide et le modèle du rayon lumineux.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Des signaux pour observer et communiquer › Signaux lumineux › Connaissances et compétences associées (compétence) (p. 104)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-SIG-05",
+     "theme": "Des signaux pour observer et communiquer",
+     "texte": "Utiliser l’unité « année-lumière » comme unité de distance.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Des signaux pour observer et communiquer › Signaux lumineux › Connaissances et compétences associées (compétence) (p. 104)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-SIG-06",
+     "theme": "Des signaux pour observer et communiquer",
+     "texte": "Lumière : sources, propagation, vitesse de propagation, année-lumière.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Des signaux pour observer et communiquer › Signaux lumineux › Connaissances et compétences associées (connaissance) (p. 104)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-SIG-07",
+     "theme": "Des signaux pour observer et communiquer",
+     "texte": "Modèle du rayon lumineux.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Des signaux pour observer et communiquer › Signaux lumineux › Connaissances et compétences associées (connaissance) (p. 104)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-SIG-08",
+     "theme": "Des signaux pour observer et communiquer",
+     "texte": "Décrire les conditions de propagation d’un son.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Des signaux pour observer et communiquer › Signaux sonores › Connaissances et compétences associées (compétence) (p. 104)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-SIG-09",
+     "theme": "Des signaux pour observer et communiquer",
+     "texte": "Relier la distance parcourue par un son à la durée de propagation.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Des signaux pour observer et communiquer › Signaux sonores › Connaissances et compétences associées (compétence) (p. 104)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-SIG-10",
+     "theme": "Des signaux pour observer et communiquer",
+     "texte": "Vitesse de propagation.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Des signaux pour observer et communiquer › Signaux sonores › Connaissances et compétences associées (connaissance) (p. 104)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-PC-SIG-11",
+     "theme": "Des signaux pour observer et communiquer",
+     "texte": "Notion de fréquence : sons audibles, infrasons et ultrasons.",
+     "source": "BO31-2020-C4",
+     "ou": "Physique-Chimie › Des signaux pour observer et communiquer › Signaux sonores › Connaissances et compétences associées (connaissance) (p. 104)",
+     "portee": "cycle 4"
+    }
+   ]
+  },
+  {
+   "matiere": "SVT",
+   "statut": "partiel",
+   "note": "Programme écrit pour le cycle 4 (5e, 4e, 3e) sans répartition officielle par année : aucun document Éduscol de repères annuels n’a été trouvé pour cette discipline (les repères annuels du cycle 4 publiés en 2019 portent sur le français, les mathématiques et l’EMC). Les attendus du cycle sont donc repris à l’identique en 5e, 4e et 3e (champ « portee »). 16 ligne(s) du programme non reprise(s) car relevant des thèmes exclus par le propriétaire (RM-CRS-020, migration 033 : évolution, reproduction et sexualité humaines).",
+   "attendus": [
+    {
+     "id": "5-SVT-TERRE-01",
+     "theme": "La planète Terre, l’environnement et l’action humaine",
+     "texte": "Explorer et expliquer certains phénomènes géologiques liés au fonctionnement de la Terre.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › La planète Terre, l’environnement et l’action humaine › Attendus de fin de cycle (p. 109)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-TERRE-02",
+     "theme": "La planète Terre, l’environnement et l’action humaine",
+     "texte": "Explorer et expliquer certains éléments de météorologie et de climatologie.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › La planète Terre, l’environnement et l’action humaine › Attendus de fin de cycle (p. 109)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-TERRE-03",
+     "theme": "La planète Terre, l’environnement et l’action humaine",
+     "texte": "Identifier les principaux impacts de l’action humaine, bénéfices et risques, à la surface de la planète Terre.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › La planète Terre, l’environnement et l’action humaine › Attendus de fin de cycle (p. 109)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-TERRE-04",
+     "theme": "La planète Terre, l’environnement et l’action humaine",
+     "texte": "Envisager ou justifier des comportements responsables face à l’environnement et à la préservation des ressources limitées de la planète.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › La planète Terre, l’environnement et l’action humaine › Attendus de fin de cycle (p. 109)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-TERRE-05",
+     "theme": "La planète Terre, l’environnement et l’action humaine",
+     "texte": "Expliquer quelques phénomènes géologiques à partir du contexte géodynamique global.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › La planète Terre, l’environnement et l’action humaine › associées › Connaissances et compétences associées (compétence) (p. 109)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-TERRE-06",
+     "theme": "La planète Terre, l’environnement et l’action humaine",
+     "texte": "La Terre dans le système solaire ; le globe terrestre, dynamique interne et tectonique des plaques lithosphériques ; séismes, éruptions volcaniques.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › La planète Terre, l’environnement et l’action humaine › associées › Connaissances et compétences associées (connaissance) (p. 109)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-TERRE-07",
+     "theme": "La planète Terre, l’environnement et l’action humaine",
+     "texte": "Ères géologiques.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › La planète Terre, l’environnement et l’action humaine › associées › Connaissances et compétences associées (connaissance) (p. 109)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-TERRE-08",
+     "theme": "La planète Terre, l’environnement et l’action humaine",
+     "texte": "Expliquer quelques phénomènes météorologiques et climatiques.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › La planète Terre, l’environnement et l’action humaine › associées › Connaissances et compétences associées (compétence) (p. 109)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-TERRE-09",
+     "theme": "La planète Terre, l’environnement et l’action humaine",
+     "texte": "Météorologie ; dynamique des masses d’air et des masses d’eau ; vents et courants océaniques.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › La planète Terre, l’environnement et l’action humaine › associées › Connaissances et compétences associées (connaissance) (p. 109)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-TERRE-10",
+     "theme": "La planète Terre, l’environnement et l’action humaine",
+     "texte": "Différence entre météo et climat ; Les grandes zones climatiques de la Terre et la répartition des faunes et des flores.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › La planète Terre, l’environnement et l’action humaine › associées › Connaissances et compétences associées (connaissance) (p. 109)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-TERRE-11",
+     "theme": "La planète Terre, l’environnement et l’action humaine",
+     "texte": "Les changements climatiques passés (temps géologiques) et actuels (influence des activités humaines sur le climat notamment par l’émission de gaz à effet de serre) ; leurs conséquences sur la répartition des êtres vivants.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › La planète Terre, l’environnement et l’action humaine › associées › Connaissances et compétences associées (connaissance) (p. 109)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-TERRE-12",
+     "theme": "La planète Terre, l’environnement et l’action humaine",
+     "texte": "Relier les connaissances scientifiques sur les risques naturels (ex. : séismes, cyclones, inondations) ainsi que ceux liés aux activités humaines (pollution de l’air et des mers, réchauffement climatique, montée du niveau des océans…) aux mesures de prévention, de protection, d’adaptation, ou d’atténuation.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › La planète Terre, l’environnement et l’action humaine › associées › Connaissances et compétences associées (compétence) (p. 109)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-TERRE-13",
+     "theme": "La planète Terre, l’environnement et l’action humaine",
+     "texte": "Les phénomènes naturels : risques et enjeux pour l’être humain.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › La planète Terre, l’environnement et l’action humaine › associées › Connaissances et compétences associées (connaissance) (p. 110)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-TERRE-14",
+     "theme": "La planète Terre, l’environnement et l’action humaine",
+     "texte": "Notions d’aléas, de vulnérabilité et de risque en lien avec les phénomènes naturels ; prévisions.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › La planète Terre, l’environnement et l’action humaine › associées › Connaissances et compétences associées (connaissance) (p. 110)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-TERRE-15",
+     "theme": "La planète Terre, l’environnement et l’action humaine",
+     "texte": "Caractériser quelques-uns des principaux enjeux de l’exploitation d’une ressource naturelle par l’être humain, en lien avec quelques grandes questions de société.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › La planète Terre, l’environnement et l’action humaine › associées › Connaissances et compétences associées (compétence) (p. 110)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-TERRE-16",
+     "theme": "La planète Terre, l’environnement et l’action humaine",
+     "texte": "L’exploitation de quelques ressources naturelles par l’être humain (eau, sol, pétrole, charbon, bois, ressources minérales, ressources halieutiques…) pour ses besoins en nourriture et ses activités quotidiennes.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › La planète Terre, l’environnement et l’action humaine › associées › Connaissances et compétences associées (connaissance) (p. 110)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-TERRE-17",
+     "theme": "La planète Terre, l’environnement et l’action humaine",
+     "texte": "Expliquer les choix en matière de gestion de ressources naturelles à différentes échelles.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › La planète Terre, l’environnement et l’action humaine › associées › Connaissances et compétences associées (compétence) (p. 110)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-TERRE-18",
+     "theme": "La planète Terre, l’environnement et l’action humaine",
+     "texte": "Expliquer comment une activité humaine peut modifier l’organisation et le fonctionnement des écosystèmes en lien avec quelques questions environnementales globales.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › La planète Terre, l’environnement et l’action humaine › associées › Connaissances et compétences associées (compétence) (p. 110)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-TERRE-19",
+     "theme": "La planète Terre, l’environnement et l’action humaine",
+     "texte": "Analyser les impacts engendrés par le rythme, la nature (bénéfices/nuisances), l’importance et la variabilité des actions de l’être humain sur l’environnement.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › La planète Terre, l’environnement et l’action humaine › associées › Connaissances et compétences associées (compétence) (p. 110)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-TERRE-20",
+     "theme": "La planète Terre, l’environnement et l’action humaine",
+     "texte": "Quelques exemples d’interactions entre les activités humaines et l’environnement, dont l’interaction être humain - biodiversité (de l’échelle d’un écosystème local et de sa dynamique jusqu’à celle de la planète).",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › La planète Terre, l’environnement et l’action humaine › associées › Connaissances et compétences associées (connaissance) (p. 110)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-VIV-01",
+     "theme": "Le vivant et son évolution",
+     "texte": "Expliquer l’organisation et le fonctionnement du monde vivant, sa dynamique à différentes échelles d’espace et de temps.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le vivant et son évolution › Attendus de fin de cycle (p. 111)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-VIV-02",
+     "theme": "Le vivant et son évolution",
+     "texte": "Relier les besoins en nutriments et dioxygène des cellules animales et le rôle des systèmes de transport dans l’organisme.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le vivant et son évolution › Connaissances et compétences associées (compétence) (p. 111)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-VIV-03",
+     "theme": "Le vivant et son évolution",
+     "texte": "Nutrition et organisation fonctionnelle à l’échelle de l’organisme, des organes, des tissus et des cellules.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le vivant et son évolution › Connaissances et compétences associées (connaissance) (p. 111)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-VIV-04",
+     "theme": "Le vivant et son évolution",
+     "texte": "Nutrition et interactions avec des micro-organismes.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le vivant et son évolution › Connaissances et compétences associées (connaissance) (p. 111)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-VIV-05",
+     "theme": "Le vivant et son évolution",
+     "texte": "Relier les besoins des cellules d’une plante chlorophyllienne (CO₂, eau, sels minéraux et énergie lumineuse), les lieux de production ou de prélèvement de matière et de stockage et les systèmes de transport au sein de la plante.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le vivant et son évolution › Connaissances et compétences associées (compétence) (p. 111)",
+     "note": "Indice « 2 » de CO₂ composé en indice dans le document ; transcrit ici en ligne.",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-VIV-06",
+     "theme": "Le vivant et son évolution",
+     "texte": "Dynamique des populations et paramètres d’influence.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le vivant et son évolution › Connaissances et compétences associées (connaissance) (p. 112)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-VIV-07",
+     "theme": "Le vivant et son évolution",
+     "texte": "Expliquer sur quoi reposent la diversité et la stabilité génétique des individus.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le vivant et son évolution › Connaissances et compétences associées (compétence) (p. 112)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-VIV-08",
+     "theme": "Le vivant et son évolution",
+     "texte": "Expliquer les mécanismes à l’origine de la diversité et de la stabilité génétique des individus.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le vivant et son évolution › Connaissances et compétences associées (compétence) (p. 112)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-VIV-09",
+     "theme": "Le vivant et son évolution",
+     "texte": "Expliquer comment les phénotypes sont déterminés par les génotypes et par l’action de l’environnement.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le vivant et son évolution › Connaissances et compétences associées (compétence) (p. 112)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-VIV-10",
+     "theme": "Le vivant et son évolution",
+     "texte": "Relier, comme des processus dynamiques, la diversité génétique et la biodiversité.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le vivant et son évolution › Connaissances et compétences associées (compétence) (p. 112)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-VIV-11",
+     "theme": "Le vivant et son évolution",
+     "texte": "Diversité et dynamique du monde vivant à différents niveaux d’organisation ; diversité des relations interspécifiques.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le vivant et son évolution › Connaissances et compétences associées (connaissance) (p. 112)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-VIV-12",
+     "theme": "Le vivant et son évolution",
+     "texte": "Diversité génétique au sein d’une population ; héritabilité, stabilité des groupes.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le vivant et son évolution › Connaissances et compétences associées (connaissance) (p. 112)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-CORPS-01",
+     "theme": "Le corps humain et la santé",
+     "texte": "Relier la connaissance de ces processus biologiques aux enjeux liés aux comportements responsables individuels et collectifs en matière de santé.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le corps humain et la santé › Attendus de fin de cycle (p. 113)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-CORPS-02",
+     "theme": "Le corps humain et la santé",
+     "texte": "Expliquer comment le système nerveux, le système respiratoire et le système cardiovasculaire interviennent lors d’un effort musculaire, en identifiant les capacités et les limites de l’organisme.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le corps humain et la santé › Connaissances et compétences associées (compétence) (p. 113)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-CORPS-03",
+     "theme": "Le corps humain et la santé",
+     "texte": "Rythmes cardiaque et respiratoire, et effort physique",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le corps humain et la santé › Connaissances et compétences associées (connaissance) (p. 113)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-CORPS-04",
+     "theme": "Le corps humain et la santé",
+     "texte": "Mettre en évidence le rôle du cerveau dans la réception et l’intégration d’informations multiples.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le corps humain et la santé › Connaissances et compétences associées (compétence) (p. 113)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-CORPS-05",
+     "theme": "Le corps humain et la santé",
+     "texte": "Message nerveux, centres nerveux, nerfs, cellules nerveuses.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le corps humain et la santé › Connaissances et compétences associées (connaissance) (p. 113)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-CORPS-06",
+     "theme": "Le corps humain et la santé",
+     "texte": "Relier quelques comportements à leurs effets sur le fonctionnement du système nerveux.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le corps humain et la santé › Connaissances et compétences associées (compétence) (p. 113)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-CORPS-07",
+     "theme": "Le corps humain et la santé",
+     "texte": "Activité cérébrale ; hygiène de vie : conditions d’un bon fonctionnement du système nerveux, perturbations par certaines situations ou consommations (seuils, excès, dopage, limites et effets de l’entraînement).",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le corps humain et la santé › Connaissances et compétences associées (connaissance) (p. 113)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-CORPS-08",
+     "theme": "Le corps humain et la santé",
+     "texte": "Expliquer le devenir des aliments dans le tube digestif.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le corps humain et la santé › Connaissances et compétences associées (compétence) (p. 113)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-CORPS-09",
+     "theme": "Le corps humain et la santé",
+     "texte": "Système digestif, digestion, absorption ; aliments et nutriments.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le corps humain et la santé › Connaissances et compétences associées (connaissance) (p. 113)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-CORPS-10",
+     "theme": "Le corps humain et la santé",
+     "texte": "Relier la nature des aliments et leurs apports qualitatifs et quantitatifs pour comprendre l’importance de l’alimentation pour l’organisme (besoins nutritionnels).",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le corps humain et la santé › Connaissances et compétences associées (compétence) (p. 113)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-CORPS-11",
+     "theme": "Le corps humain et la santé",
+     "texte": "Groupes d’aliments, besoins alimentaires, besoins nutritionnels et diversité des régimes alimentaires.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le corps humain et la santé › Connaissances et compétences associées (connaissance) (p. 113)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-CORPS-12",
+     "theme": "Le corps humain et la santé",
+     "texte": "Relier le monde microbien hébergé par notre organisme et son fonctionnement.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le corps humain et la santé › Connaissances et compétences associées (compétence) (p. 113)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-CORPS-13",
+     "theme": "Le corps humain et la santé",
+     "texte": "Expliquer les réactions qui permettent à l’organisme de se préserver des micro-organismes pathogènes.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le corps humain et la santé › Connaissances et compétences associées (compétence) (p. 114)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-CORPS-14",
+     "theme": "Le corps humain et la santé",
+     "texte": "Réactions immunitaires.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le corps humain et la santé › Connaissances et compétences associées (connaissance) (p. 114)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-CORPS-15",
+     "theme": "Le corps humain et la santé",
+     "texte": "Relier ses connaissances aux politiques de prévention et de lutte contre la contamination et/ou l’infection.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le corps humain et la santé › Connaissances et compétences associées (compétence) (p. 114)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-SVT-CORPS-16",
+     "theme": "Le corps humain et la santé",
+     "texte": "Mesures d’hygiène, vaccination, action des antiseptiques et des antibiotiques.",
+     "source": "BO31-2020-C4",
+     "ou": "SVT › Le corps humain et la santé › Connaissances et compétences associées (connaissance) (p. 114)",
+     "portee": "cycle 4"
+    }
+   ]
+  },
+  {
+   "matiere": "Technologie",
+   "statut": "partiel",
+   "note": "Programme écrit pour le cycle 4 (5e, 4e, 3e) sans répartition officielle par année : aucun document Éduscol de repères annuels n’a été trouvé pour cette discipline (les repères annuels du cycle 4 publiés en 2019 portent sur le français, les mathématiques et l’EMC). Les attendus du cycle sont donc repris à l’identique en 5e, 4e et 3e (champ « portee »).",
+   "attendus": [
+    {
+     "id": "5-TECH-DES-01",
+     "theme": "Design, innovation et créativité",
+     "texte": "Imaginer des solutions en réponse aux besoins, matérialiser des idées en intégrant une dimension design.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Attendus de fin de cycle (p. 119)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-02",
+     "theme": "Design, innovation et créativité",
+     "texte": "Réaliser, de manière collaborative, le prototype d’un objet communicant.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Attendus de fin de cycle (p. 119)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-03",
+     "theme": "Design, innovation et créativité",
+     "texte": "Identifier un besoin (biens matériels ou services) et énoncer un problème technique ; identifier les conditions, contraintes et ressources correspondantes dans une logique d’écoconception, qualifier et quantifier simplement les performances d’un objet technique existant ou à créer.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design › Connaissances et compétences associées (compétence) (p. 119)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-04",
+     "theme": "Design, innovation et créativité",
+     "texte": "Besoin, contraintes, normalisation.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design › Connaissances et compétences associées (connaissance) (p. 119)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-05",
+     "theme": "Design, innovation et créativité",
+     "texte": "Principaux éléments d’un cahier des charges.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design › Connaissances et compétences associées (connaissance) (p. 119)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-06",
+     "theme": "Design, innovation et créativité",
+     "texte": "Imaginer, synthétiser et formaliser une procédure, un protocole.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design › Connaissances et compétences associées (compétence) (p. 119)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-07",
+     "theme": "Design, innovation et créativité",
+     "texte": "Outils numériques de présentation.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design › Connaissances et compétences associées (connaissance) (p. 119)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-08",
+     "theme": "Design, innovation et créativité",
+     "texte": "Charte graphique.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design › Connaissances et compétences associées (connaissance) (p. 119)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-09",
+     "theme": "Design, innovation et créativité",
+     "texte": "Participer à l’organisation de projets, la définition des rôles, la planification (se projeter et anticiper) et aux revues de projet.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design › Connaissances et compétences associées (compétence) (p. 119)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-10",
+     "theme": "Design, innovation et créativité",
+     "texte": "Organisation d’un groupe de projet, rôle des participants, planning, revue de projets.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design › Connaissances et compétences associées (connaissance) (p. 119)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-11",
+     "theme": "Design, innovation et créativité",
+     "texte": "Imaginer des solutions pour produire des objets et des éléments de programmes informatiques en réponse au besoin.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design › Connaissances et compétences associées (compétence) (p. 120)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-12",
+     "theme": "Design, innovation et créativité",
+     "texte": "Design.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design › Connaissances et compétences associées (connaissance) (p. 120)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-13",
+     "theme": "Design, innovation et créativité",
+     "texte": "Innovation et créativité.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design › Connaissances et compétences associées (connaissance) (p. 120)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-14",
+     "theme": "Design, innovation et créativité",
+     "texte": "Veille.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design › Connaissances et compétences associées (connaissance) (p. 120)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-15",
+     "theme": "Design, innovation et créativité",
+     "texte": "Représentation de solutions (croquis, schémas, algorithmes).",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design › Connaissances et compétences associées (connaissance) (p. 120)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-16",
+     "theme": "Design, innovation et créativité",
+     "texte": "Réalité augmentée.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design › Connaissances et compétences associées (connaissance) (p. 120)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-17",
+     "theme": "Design, innovation et créativité",
+     "texte": "Objets connectés.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design › Connaissances et compétences associées (connaissance) (p. 120)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-18",
+     "theme": "Design, innovation et créativité",
+     "texte": "Organiser, structurer et stocker des ressources numériques.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design › Connaissances et compétences associées (compétence) (p. 120)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-19",
+     "theme": "Design, innovation et créativité",
+     "texte": "Arborescence.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design › Connaissances et compétences associées (connaissance) (p. 120)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-20",
+     "theme": "Design, innovation et créativité",
+     "texte": "Présenter à l’oral et à l’aide de supports numériques multimédia des solutions techniques au moment des revues de projet.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design › Connaissances et compétences associées (compétence) (p. 120)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-21",
+     "theme": "Design, innovation et créativité",
+     "texte": "Outils numériques de présentation.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design › Connaissances et compétences associées (connaissance) (p. 120)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-22",
+     "theme": "Design, innovation et créativité",
+     "texte": "Charte graphique.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Imaginer des solutions en réponse aux besoins, matérialiser une idée en intégrant une dimension design › Connaissances et compétences associées (connaissance) (p. 120)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-23",
+     "theme": "Design, innovation et créativité",
+     "texte": "Réaliser, de manière collaborative, le prototype d’un objet pour valider une solution.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Réaliser, de manière collaborative, le prototype d’un objet communicant › Connaissances et compétences associées (compétence) (p. 120)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-DES-24",
+     "theme": "Design, innovation et créativité",
+     "texte": "Prototypage rapide de structures et de circuits de commande à partir de cartes standard.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Design, innovation et créativité › Réaliser, de manière collaborative, le prototype d’un objet communicant › Connaissances et compétences associées (connaissance) (p. 120)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-OBJ-01",
+     "theme": "Les objets techniques, les services et les changements induits dans la société",
+     "texte": "Comparer et commenter les évolutions des objets et systèmes.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Les objets techniques, les services et les changements induits dans la société › Attendus de fin de cycle (p. 120)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-OBJ-02",
+     "theme": "Les objets techniques, les services et les changements induits dans la société",
+     "texte": "Exprimer sa pensée à l’aide d’outils de description adaptés.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Les objets techniques, les services et les changements induits dans la société › Attendus de fin de cycle (p. 120)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-OBJ-03",
+     "theme": "Les objets techniques, les services et les changements induits dans la société",
+     "texte": "Développer les bonnes pratiques de l’usage des objets communicants.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Les objets techniques, les services et les changements induits dans la société › Attendus de fin de cycle (p. 120)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-OBJ-04",
+     "theme": "Les objets techniques, les services et les changements induits dans la société",
+     "texte": "Regrouper des objets en familles et lignées.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Les objets techniques, les services et les changements induits dans la société › Comparer et commenter les évolutions des objets et systèmes › Connaissances et compétences associées (compétence) (p. 121)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-OBJ-05",
+     "theme": "Les objets techniques, les services et les changements induits dans la société",
+     "texte": "L’évolution des objets.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Les objets techniques, les services et les changements induits dans la société › Comparer et commenter les évolutions des objets et systèmes › Connaissances et compétences associées (connaissance) (p. 121)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-OBJ-06",
+     "theme": "Les objets techniques, les services et les changements induits dans la société",
+     "texte": "Impacts sociétaux et environnementaux dus aux objets.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Les objets techniques, les services et les changements induits dans la société › Comparer et commenter les évolutions des objets et systèmes › Connaissances et compétences associées (connaissance) (p. 121)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-OBJ-07",
+     "theme": "Les objets techniques, les services et les changements induits dans la société",
+     "texte": "Cycle de vie.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Les objets techniques, les services et les changements induits dans la société › Comparer et commenter les évolutions des objets et systèmes › Connaissances et compétences associées (connaissance) (p. 121)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-OBJ-08",
+     "theme": "Les objets techniques, les services et les changements induits dans la société",
+     "texte": "Les règles d’un usage raisonné des objets communicants respectant la propriété intellectuelle et l’intégrité d’autrui.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Les objets techniques, les services et les changements induits dans la société › Comparer et commenter les évolutions des objets et systèmes › Connaissances et compétences associées (connaissance) (p. 121)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-OBJ-09",
+     "theme": "Les objets techniques, les services et les changements induits dans la société",
+     "texte": "Relier les évolutions technologiques aux inventions et innovations qui marquent des ruptures dans les solutions techniques.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Les objets techniques, les services et les changements induits dans la société › Comparer et commenter les évolutions des objets et systèmes › Connaissances et compétences associées (compétence) (p. 121)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-OBJ-10",
+     "theme": "Les objets techniques, les services et les changements induits dans la société",
+     "texte": "Comparer et commenter les évolutions des objets en articulant différents points de vue : fonctionnel, structurel, environnemental (ressources disponibles, matériaux utilisés, bilan carbone, procédé de fabrication, recyclage…), technique, scientifique, social, historique, économique.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Les objets techniques, les services et les changements induits dans la société › Comparer et commenter les évolutions des objets et systèmes › Connaissances et compétences associées (compétence) (p. 121)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-OBJ-11",
+     "theme": "Les objets techniques, les services et les changements induits dans la société",
+     "texte": "Élaborer un document qui synthétise ces comparaisons et ces commentaires.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Les objets techniques, les services et les changements induits dans la société › Comparer et commenter les évolutions des objets et systèmes › Connaissances et compétences associées (compétence) (p. 121)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-OBJ-12",
+     "theme": "Les objets techniques, les services et les changements induits dans la société",
+     "texte": "Outils numériques de présentation.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Les objets techniques, les services et les changements induits dans la société › Comparer et commenter les évolutions des objets et systèmes › Connaissances et compétences associées (connaissance) (p. 121)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-OBJ-13",
+     "theme": "Les objets techniques, les services et les changements induits dans la société",
+     "texte": "Charte graphique.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Les objets techniques, les services et les changements induits dans la société › Comparer et commenter les évolutions des objets et systèmes › Connaissances et compétences associées (connaissance) (p. 121)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-OBJ-14",
+     "theme": "Les objets techniques, les services et les changements induits dans la société",
+     "texte": "Exprimer sa pensée à l’aide d’outils de description adaptés : croquis, schémas, graphes, diagrammes, tableaux.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Les objets techniques, les services et les changements induits dans la société › Exprimer sa pensée à l’aide d’outils de description adaptés › Connaissances et compétences associées (compétence) (p. 121)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-OBJ-15",
+     "theme": "Les objets techniques, les services et les changements induits dans la société",
+     "texte": "Croquis à main levée.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Les objets techniques, les services et les changements induits dans la société › Exprimer sa pensée à l’aide d’outils de description adaptés › Connaissances et compétences associées (connaissance) (p. 121)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-OBJ-16",
+     "theme": "Les objets techniques, les services et les changements induits dans la société",
+     "texte": "Différents schémas.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Les objets techniques, les services et les changements induits dans la société › Exprimer sa pensée à l’aide d’outils de description adaptés › Connaissances et compétences associées (connaissance) (p. 121)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-OBJ-17",
+     "theme": "Les objets techniques, les services et les changements induits dans la société",
+     "texte": "Carte heuristique.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Les objets techniques, les services et les changements induits dans la société › Exprimer sa pensée à l’aide d’outils de description adaptés › Connaissances et compétences associées (connaissance) (p. 121)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-OBJ-18",
+     "theme": "Les objets techniques, les services et les changements induits dans la société",
+     "texte": "Notion d’algorithme.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Les objets techniques, les services et les changements induits dans la société › Exprimer sa pensée à l’aide d’outils de description adaptés › Connaissances et compétences associées (connaissance) (p. 121)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-OBJ-19",
+     "theme": "Les objets techniques, les services et les changements induits dans la société",
+     "texte": "Lire, utiliser et produire, à l’aide d’outils de représentation numérique, des choix de solutions sous forme de dessins ou de schémas.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Les objets techniques, les services et les changements induits dans la société › Exprimer sa pensée à l’aide d’outils de description adaptés › Connaissances et compétences associées (compétence) (p. 121)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-OBJ-20",
+     "theme": "Les objets techniques, les services et les changements induits dans la société",
+     "texte": "Outils numériques de description des objets techniques.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › Les objets techniques, les services et les changements induits dans la société › Exprimer sa pensée à l’aide d’outils de description adaptés › Connaissances et compétences associées (connaissance) (p. 121)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-01",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Analyser le fonctionnement et la structure d’un objet.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Attendus de fin de cycle (p. 122)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-02",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Utiliser une modélisation et simuler le comportement d’un objet.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Attendus de fin de cycle (p. 122)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-03",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Respecter une procédure de travail garantissant un résultat en respectant les règles de sécurité et d’utilisation des outils mis à disposition.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (compétence) (p. 122)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-04",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Procédures, protocoles.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (connaissance) (p. 122)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-05",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Ergonomie.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (connaissance) (p. 122)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-06",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Associer des solutions techniques à des fonctions.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (compétence) (p. 122)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-07",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Analyse fonctionnelle systémique.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (connaissance) (p. 122)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-08",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Analyser le fonctionnement et la structure d’un objet, identifier les entrées et sorties.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (compétence) (p. 122)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-09",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Représentation fonctionnelle des systèmes.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (connaissance) (p. 122)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-10",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Structure des systèmes.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (connaissance) (p. 122)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-11",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Chaîne d’énergie.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (connaissance) (p. 122)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-12",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Chaîne d’information.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (connaissance) (p. 122)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-13",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Identifier le(s) matériau(x), les flux d’énergie et d’information sur un objet et décrire les transformations qui s’opèrent.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (compétence) (p. 122)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-14",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Familles de matériaux avec leurs principales caractéristiques.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (connaissance) (p. 122)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-15",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Sources d’énergies.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (connaissance) (p. 122)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-16",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Chaîne d’énergie.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (connaissance) (p. 122)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-17",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Chaîne d’information.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (connaissance) (p. 122)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-18",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Décrire, en utilisant les outils et langages de descriptions adaptés, le fonctionnement, la structure et le comportement des objets.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (compétence) (p. 122)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-19",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Outils de description d’un fonctionnement, d’une structure et d’un comportement.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (connaissance) (p. 122)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-20",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Mesurer des grandeurs de manière directe ou indirecte.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (compétence) (p. 123)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-21",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Instruments de mesure usuels.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (connaissance) (p. 123)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-22",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Principe de fonctionnement d’un capteur, d’un codeur, d’un détecteur.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (connaissance) (p. 123)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-23",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Nature du signal : analogique ou numérique.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (connaissance) (p. 123)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-24",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Nature d’une information : logique ou analogique.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (connaissance) (p. 123)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-25",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Consommation énergétique des objets du quotidien, notamment les objets numériques.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (connaissance) (p. 123)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-26",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Interpréter des résultats expérimentaux, en tirer une conclusion et la communiquer en argumentant.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (compétence) (p. 123)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-27",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Notions d’écarts entre les attentes fixées par le cahier des charges et les résultats de l’expérimentation.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Analyser le fonctionnement et la structure d’un objet › Connaissances et compétences associées (connaissance) (p. 123)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-28",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Utiliser une modélisation pour comprendre, formaliser, partager, construire, investiguer, prouver.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Utiliser une modélisation et simuler le comportement d’un objet › Connaissances et compétences associées (compétence) (p. 123)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-29",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Outils de description d’un fonctionnement, d’une structure et d’un comportement.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Utiliser une modélisation et simuler le comportement d’un objet › Connaissances et compétences associées (connaissance) (p. 123)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-30",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Simuler numériquement la structure et/ou le comportement d’un objet. Interpréter le comportement de l’objet technique et le communiquer en argumentant.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Utiliser une modélisation et simuler le comportement d’un objet › Connaissances et compétences associées (compétence) (p. 123)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-MOD-31",
+     "theme": "La modélisation et la simulation des objets et systèmes techniques",
+     "texte": "Notions d’écarts entre les attentes fixées par le cahier des charges et les résultats de la simulation.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › La modélisation et la simulation des objets et systèmes techniques › Utiliser une modélisation et simuler le comportement d’un objet › Connaissances et compétences associées (connaissance) (p. 123)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-INFO-01",
+     "theme": "L’informatique et la programmation",
+     "texte": "Comprendre le fonctionnement d’un réseau informatique.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › L’informatique et la programmation › Attendus de fin de cycle (p. 124)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-INFO-02",
+     "theme": "L’informatique et la programmation",
+     "texte": "Écrire, mettre au point et exécuter un programme.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › L’informatique et la programmation › Attendus de fin de cycle (p. 124)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-INFO-03",
+     "theme": "L’informatique et la programmation",
+     "texte": "Composants d'un réseau, architecture d'un réseau local, moyens de connexion d’un moyen informatique.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › L’informatique et la programmation › Comprendre le fonctionnement d’un réseau informatique › Connaissances et compétences associées (connaissance) (p. 124)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-INFO-04",
+     "theme": "L’informatique et la programmation",
+     "texte": "Notion de protocole, d'organisation de protocoles en couche, d'algorithme de routage.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › L’informatique et la programmation › Comprendre le fonctionnement d’un réseau informatique › Connaissances et compétences associées (connaissance) (p. 124)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-INFO-05",
+     "theme": "L’informatique et la programmation",
+     "texte": "Internet.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › L’informatique et la programmation › Comprendre le fonctionnement d’un réseau informatique › Connaissances et compétences associées (connaissance) (p. 124)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-INFO-06",
+     "theme": "L’informatique et la programmation",
+     "texte": "Impact environnemental lié au stockage et au flux de données et aux réseaux d’information.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › L’informatique et la programmation › Comprendre le fonctionnement d’un réseau informatique › Connaissances et compétences associées (connaissance) (p. 124)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-INFO-07",
+     "theme": "L’informatique et la programmation",
+     "texte": "Analyser le comportement attendu d’un système réel et décomposer le problème posé en sous-problèmes afin de structurer un programme de commande.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › L’informatique et la programmation › Écrire, mettre au point et exécuter un programme › Connaissances et compétences associées (compétence) (p. 124)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-INFO-08",
+     "theme": "L’informatique et la programmation",
+     "texte": "Écrire, mettre au point (tester, corriger) et exécuter un programme commandant un système réel et vérifier le comportement attendu.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › L’informatique et la programmation › Écrire, mettre au point et exécuter un programme › Connaissances et compétences associées (compétence) (p. 124)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-INFO-09",
+     "theme": "L’informatique et la programmation",
+     "texte": "Écrire un programme dans lequel des actions sont déclenchées par des événements extérieurs.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › L’informatique et la programmation › Écrire, mettre au point et exécuter un programme › Connaissances et compétences associées (compétence) (p. 124)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-INFO-10",
+     "theme": "L’informatique et la programmation",
+     "texte": "Notions d’algorithme et de programme.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › L’informatique et la programmation › Écrire, mettre au point et exécuter un programme › Connaissances et compétences associées (connaissance) (p. 124)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-INFO-11",
+     "theme": "L’informatique et la programmation",
+     "texte": "Notion de variable informatique.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › L’informatique et la programmation › Écrire, mettre au point et exécuter un programme › Connaissances et compétences associées (connaissance) (p. 124)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-INFO-12",
+     "theme": "L’informatique et la programmation",
+     "texte": "Déclenchement d'une action par un événement, séquences d'instructions, boucles, instructions conditionnelles.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › L’informatique et la programmation › Écrire, mettre au point et exécuter un programme › Connaissances et compétences associées (connaissance) (p. 124)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-INFO-13",
+     "theme": "L’informatique et la programmation",
+     "texte": "Systèmes embarqués.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › L’informatique et la programmation › Écrire, mettre au point et exécuter un programme › Connaissances et compétences associées (connaissance) (p. 124)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-INFO-14",
+     "theme": "L’informatique et la programmation",
+     "texte": "Forme et transmission du signal.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › L’informatique et la programmation › Écrire, mettre au point et exécuter un programme › Connaissances et compétences associées (connaissance) (p. 124)",
+     "portee": "cycle 4"
+    },
+    {
+     "id": "5-TECH-INFO-15",
+     "theme": "L’informatique et la programmation",
+     "texte": "Capteur, actionneur, interface.",
+     "source": "BO31-2020-C4",
+     "ou": "Technologie › L’informatique et la programmation › Écrire, mettre au point et exécuter un programme › Connaissances et compétences associées (connaissance) (p. 124)",
+     "portee": "cycle 4"
+    }
+   ]
+  },
+  {
+   "matiere": "Anglais (LV1)",
+   "statut": "lu",
+   "note": "Niveau visé en fin de cinquième pour une LVA (LV1) : A2 (tableau « Niveaux de maitrise linguistique visés à la fin de l’année » du programme) ; seuls les descripteurs de ce niveau sont repris, avec les axes culturels de la classe.",
+   "attendus": [
+    {
+     "id": "5-LVEN-CULT-01",
+     "theme": "Repères culturels",
+     "texte": "Axe 1. Portrait, autoportrait",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de cinquième › Repères culturels (p. 13)"
+    },
+    {
+     "id": "5-LVEN-CULT-02",
+     "theme": "Repères culturels",
+     "texte": "Axe 2. Le quotidien : lieux, rythmes, saisons",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de cinquième › Repères culturels (p. 13)"
+    },
+    {
+     "id": "5-LVEN-CULT-03",
+     "theme": "Repères culturels",
+     "texte": "Axe 3. Le réel et l’imaginaire",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de cinquième › Repères culturels (p. 13)"
+    },
+    {
+     "id": "5-LVEN-CULT-04",
+     "theme": "Repères culturels",
+     "texte": "Axe 4. École et loisirs",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de cinquième › Repères culturels (p. 14)"
+    },
+    {
+     "id": "5-LVEN-CULT-05",
+     "theme": "Repères culturels",
+     "texte": "Axe 5. Des langues, des lieux, des histoires",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de cinquième › Repères culturels (p. 14)"
+    },
+    {
+     "id": "5-LVEN-CULT-06",
+     "theme": "Repères culturels",
+     "texte": "Axe 6. Le Royaume-Uni",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de cinquième › Repères culturels (p. 14)"
+    },
+    {
+     "id": "5-LVEN-COMP-01",
+     "theme": "Repères linguistiques › Compréhension de l’oral et de l’écrit",
+     "texte": "Il peut comprendre et repérer des informations simples, relevant de situations prévisibles, exprimées dans une langue usuelle, à l’aide d’expressions connues, dans des textes, des histoires, ou des conversations. Il peut suivre les points essentiels de consignes et d’instructions à condition, en compréhension de l’oral, que la diction soit claire, bien articulée et lente.",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de cinquième › Repères linguistiques › Activités langagières › Compréhension de l’oral et de l’écrit › Ce que sait faire l’élève › niveau A2 (p. 14)"
+    },
+    {
+     "id": "5-LVEN-EXPR-01",
+     "theme": "Repères linguistiques › Expression orale et écrite",
+     "texte": "Il peut décrire des activités quotidiennes, des personnes et des lieux, ou parler brièvement de ses projets dans un futur proche en utilisant un vocabulaire de tous les jours et des expressions élémentaires avec des connecteurs simples. Il peut dire ce qu’il aime ou n’aime pas faire, ou donner ses impressions et son opinion sur des sujets d’intérêt personnel. Il peut écrire le début d’une histoire ou en continuer une, à condition de pouvoir consulter un dictionnaire et des ouvrages de référence.",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de cinquième › Repères linguistiques › Activités langagières › Expression orale et écrite › Ce que sait faire l’élève › niveau A2 (p. 15)"
+    },
+    {
+     "id": "5-LVEN-INTER-01",
+     "theme": "Repères linguistiques › Interaction orale et écrite, médiation",
+     "texte": "Il peut communiquer dans le cadre d’une tâche simple et courante ne demandant qu’un échange d’information simple et direct sur des sujets familiers. Il peut participer à des échanges de type social très courts, mais sa capacité à soutenir une conversation dépend fortement de l’aide que l’interlocuteur peut lui apporter (il est rarement capable de comprendre suffisamment pour alimenter volontairement la conversation). Il peut reconnaitre les difficultés et indiquer en langage simple la nature apparente d’un problème. Il peut transmettre les points principaux de conversations ou de textes sur des sujets d’intérêt immédiat à condition qu’ils soient exprimés clairement et en langage simple.",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de cinquième › Repères linguistiques › Activités langagières › Interaction orale et écrite, médiation › Ce que sait faire l’élève › niveau A2 (p. 17)"
+    }
+   ]
+  },
+  {
+   "matiere": "Espagnol (LV2)",
+   "statut": "lu",
+   "note": "Niveau visé en fin de cinquième pour une LVB (LV2) : A1+ (tableau « Niveaux de maitrise linguistique visés à la fin de l’année » du programme) ; seuls les descripteurs de ce niveau sont repris, avec les axes culturels de la classe.",
+   "attendus": [
+    {
+     "id": "5-LVES-CULT-01",
+     "theme": "Repères culturels",
+     "texte": "Axe 1. Portrait, autoportrait",
+     "source": "BO22-2025-LV-ES",
+     "ou": "Classe de cinquième › Repères culturels (p. 13)"
+    },
+    {
+     "id": "5-LVES-CULT-02",
+     "theme": "Repères culturels",
+     "texte": "Axe 2. Le quotidien : lieux, rythmes, saisons",
+     "source": "BO22-2025-LV-ES",
+     "ou": "Classe de cinquième › Repères culturels (p. 13)"
+    },
+    {
+     "id": "5-LVES-CULT-03",
+     "theme": "Repères culturels",
+     "texte": "Axe 3. École et loisirs",
+     "source": "BO22-2025-LV-ES",
+     "ou": "Classe de cinquième › Repères culturels (p. 13)"
+    },
+    {
+     "id": "5-LVES-CULT-04",
+     "theme": "Repères culturels",
+     "texte": "Axe 4. Le réel et l’imaginaire",
+     "source": "BO22-2025-LV-ES",
+     "ou": "Classe de cinquième › Repères culturels (p. 13)"
+    },
+    {
+     "id": "5-LVES-CULT-05",
+     "theme": "Repères culturels",
+     "texte": "Axe 5. Des langues, des lieux, des histoires",
+     "source": "BO22-2025-LV-ES",
+     "ou": "Classe de cinquième › Repères culturels (p. 13)"
+    },
+    {
+     "id": "5-LVES-CULT-06",
+     "theme": "Repères culturels",
+     "texte": "Axe 6. Le Mexique : partons à la découverte de ce pays fascinant !",
+     "source": "BO22-2025-LV-ES",
+     "ou": "Classe de cinquième › Repères culturels (p. 13)"
+    },
+    {
+     "id": "5-LVES-COMP-01",
+     "theme": "Repères linguistiques › Compréhension de l’oral et de l’écrit",
+     "texte": "Il peut comprendre et relier à un titre ou à un thème des expressions isolées dans des énoncés très simples, courts et concrets à propos de sujets familiers et quotidiens ; il peut suivre des consignes et instructions en situation prévisible à condition, en compréhension de l’oral, que le débit soit lent.",
+     "source": "BO22-2025-LV-ES",
+     "ou": "Classe de cinquième › Repères linguistiques › Activités langagières › Compréhension de l’oral et de l’écrit › Ce que sait faire l’élève › niveau A1+ (p. 14)"
+    },
+    {
+     "id": "5-LVES-EXPR-01",
+     "theme": "Repères linguistiques › Expression orale et écrite",
+     "texte": "Il peut décrire brièvement des personnes ou personnages, lieux et objets de son environnement familier en coordonnant des éléments simples ou en commençant à les organiser en suivant un modèle ou une trame connus. Il peut exprimer ses gouts ou souhaits de manière simple, raconter brièvement des évènements ou expériences grâce à un répertoire mémorisé ainsi que paraphraser, imiter et reprendre à son compte des phrases simples avec une aide éventuelle.",
+     "source": "BO22-2025-LV-ES",
+     "ou": "Classe de cinquième › Repères linguistiques › Activités langagières › Expression orale et écrite › Ce que sait faire l’élève › niveau A1+ (p. 15)"
+    },
+    {
+     "id": "5-LVES-INTER-01",
+     "theme": "Repères linguistiques › Interaction orale et écrite, médiation",
+     "texte": "Il peut interagir de façon stéréotypée dans des situations répétées. Il peut répondre à des questions simples et en poser, s’appuyer sur les réactions de son interlocuteur pour faire part de ses sentiments sur des sujets très concrets, familiers et prévisibles. Il peut engager et clore une conversation de manière adaptée à son interlocuteur. Il peut identifier une difficulté de compréhension d’ordre culturel et la signaler, faciliter la coopération en vérifiant si la compréhension est effective, demander de l’aide ou signaler le besoin d’aide d’autrui.",
+     "source": "BO22-2025-LV-ES",
+     "ou": "Classe de cinquième › Repères linguistiques › Activités langagières › Interaction orale et écrite, médiation › Ce que sait faire l’élève › niveau A1+ (p. 16)"
+    }
+   ]
+  },
+  {
+   "matiere": "Allemand (LV2)",
+   "statut": "lu",
+   "note": "Niveau visé en fin de cinquième pour une LVB (LV2) : A1+ (tableau « Niveaux de maitrise linguistique visés à la fin de l’année » du programme) ; seuls les descripteurs de ce niveau sont repris, avec les axes culturels de la classe.",
+   "attendus": [
+    {
+     "id": "5-LVDE-CULT-01",
+     "theme": "Repères culturels",
+     "texte": "Axe 1. Portrait, autoportrait",
+     "source": "BO22-2025-LV-DE",
+     "ou": "Classe de cinquième › Repères culturels (p. 15)"
+    },
+    {
+     "id": "5-LVDE-CULT-02",
+     "theme": "Repères culturels",
+     "texte": "Axe 2. Le quotidien : lieux, rythmes, saisons",
+     "source": "BO22-2025-LV-DE",
+     "ou": "Classe de cinquième › Repères culturels (p. 16)"
+    },
+    {
+     "id": "5-LVDE-CULT-03",
+     "theme": "Repères culturels",
+     "texte": "Axe 3. École et loisirs",
+     "source": "BO22-2025-LV-DE",
+     "ou": "Classe de cinquième › Repères culturels (p. 16)"
+    },
+    {
+     "id": "5-LVDE-CULT-04",
+     "theme": "Repères culturels",
+     "texte": "Axe 4. Le réel et l’imaginaire",
+     "source": "BO22-2025-LV-DE",
+     "ou": "Classe de cinquième › Repères culturels (p. 16)"
+    },
+    {
+     "id": "5-LVDE-CULT-05",
+     "theme": "Repères culturels",
+     "texte": "Axe 5. Des langues, des lieux, des histoires",
+     "source": "BO22-2025-LV-DE",
+     "ou": "Classe de cinquième › Repères culturels (p. 16)"
+    },
+    {
+     "id": "5-LVDE-CULT-06",
+     "theme": "Repères culturels",
+     "texte": "Axe 6. 16 nuances d’Allemagne",
+     "source": "BO22-2025-LV-DE",
+     "ou": "Classe de cinquième › Repères culturels (p. 16)"
+    },
+    {
+     "id": "5-LVDE-COMP-01",
+     "theme": "Repères linguistiques › Compréhension de l’oral et de l’écrit",
+     "texte": "Il peut comprendre et relier à un titre ou à un thème des expressions isolées dans des énoncés très simples, courts et concrets à propos de sujets familiers et quotidiens ; il peut suivre des consignes et instructions en situation prévisible à condition, en compréhension de l’oral, que le débit soit lent.",
+     "source": "BO22-2025-LV-DE",
+     "ou": "Classe de cinquième › Repères linguistiques › Activités langagières › Compréhension de l’oral et de l’écrit › Ce que sait faire l’élève › niveau A1+ (p. 17)"
+    },
+    {
+     "id": "5-LVDE-EXPR-01",
+     "theme": "Repères linguistiques › Expression orale et écrite",
+     "texte": "Il peut décrire brièvement des personnes ou personnages, lieux et objets de son environnement familier en coordonnant des éléments simples ou en commençant à les organiser en suivant un modèle ou une trame connus. Il peut exprimer ses gouts ou souhaits de manière simple, raconter brièvement des évènements ou expériences grâce à un répertoire mémorisé ainsi que paraphraser, imiter et reprendre à son compte des phrases simples avec une aide éventuelle.",
+     "source": "BO22-2025-LV-DE",
+     "ou": "Classe de cinquième › Repères linguistiques › Activités langagières › Expression orale et écrite › Ce que sait faire l’élève › niveau A1+ (p. 18)"
+    },
+    {
+     "id": "5-LVDE-INTER-01",
+     "theme": "Repères linguistiques › Interaction orale et écrite, médiation",
+     "texte": "Il peut interagir de façon stéréotypée dans des situations répétées. Il peut répondre à des questions simples et en poser, s’appuyer sur les réactions de son interlocuteur pour faire part de ses sentiments sur des sujets très concrets, familiers et prévisibles. Il peut engager et clore une conversation de manière adaptée à son interlocuteur. Il peut identifier une difficulté de compréhension d’ordre culturel et la signaler, faciliter la coopération en vérifiant si la compréhension est effective, demander de l’aide ou signaler le besoin d’aide d’autrui.",
+     "source": "BO22-2025-LV-DE",
+     "ou": "Classe de cinquième › Repères linguistiques › Activités langagières › Interaction orale et écrite, médiation › Ce que sait faire l’élève › niveau A1+ (p. 20)"
+    }
+   ]
+  }
+ ]
+}
