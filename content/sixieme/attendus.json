@@ -18,6 +18,21 @@
    "url": "https://www.education.gouv.fr/sites/default/files/ensel620_annexe1.pdf",
    "page_bo": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
    "lu_le": "2026-11-30"
+  },
+  {
+   "id": "BO-C3-2023",
+   "titre": "Programme du cycle 3 — En vigueur à la rentrée 2023 (version incluant le nouveau programme de sciences et technologie)",
+   "reference": "D’après le BOEN n°31 du 30 juillet 2020 (arrêté du 17-7-2020, NOR MENE2018714A) et le BOEN n°25 du 22 juin 2023 (NOR MENE2314101A) ; document publié par la DGESCO (eduscol)",
+   "url": "https://eduscol.education.gouv.fr/sites/default/files/document/programme-d-enseignement-du-cycle-3-2023-100806.pdf",
+   "lu_le": "2026-11-30"
+  },
+  {
+   "id": "BO22-2025-LV-EN",
+   "titre": "Programme d’anglais pour les classes de collège (annexe 3)",
+   "reference": "BOEN n°22 du 29 mai 2025, arrêté du 5-5-2025 fixant les programmes de langues vivantes étrangères et régionales (NOR MENE2504621A) ; application en 6e à la rentrée 2025, en 5e à la rentrée 2026 (calendrier relevé dans programme.json, non relu dans l’arrêté)",
+   "url": "https://www.education.gouv.fr/sites/default/files/annexe-3-programme-d-anglais-pour-les-classes-de-coll-ge-440358.pdf",
+   "page_bo": "https://www.education.gouv.fr/bo/2025/Hebdo22/MENE2504621A",
+   "lu_le": "2026-11-30"
   }
  ],
  "matieres": [
@@ -1331,21 +1346,911 @@
   },
   {
    "matiere": "Histoire-Géographie",
-   "statut": "source non lue",
-   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
-   "attendus": []
+   "statut": "lu",
+   "note": "Programme d’histoire et géographie du cycle 3 de 2020, en vigueur en 6e en 2026-2027 (le programme de 2026 n’y arrive qu’en 2027, selon programme.json). 3 sous-thèmes d’histoire non repris car relevant des thèmes exclus par le propriétaire (RM-CRS-020, migration 033 : débuts de l’humanité, histoire des religions).",
+   "attendus": [
+    {
+     "id": "6-HG-H1-01",
+     "theme": "Histoire – Thème 1 - La longue histoire de l’humanité et des migrations",
+     "texte": "La longue histoire de l’humanité et des migrations",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Histoire › Classe de sixième › Repères annuels de programmation › Thème 1 (intitulé du thème) (p. 71)"
+    },
+    {
+     "id": "6-HG-H1-02",
+     "theme": "Histoire – Thème 1 - La longue histoire de l’humanité et des migrations",
+     "texte": "La « révolution » néolithique.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Histoire › Classe de sixième › Repères annuels de programmation › Thème 1 (p. 71)"
+    },
+    {
+     "id": "6-HG-H1-03",
+     "theme": "Histoire – Thème 1 - La longue histoire de l’humanité et des migrations",
+     "texte": "Premiers États, premières écritures.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Histoire › Classe de sixième › Repères annuels de programmation › Thème 1 (p. 71)"
+    },
+    {
+     "id": "6-HG-H2-01",
+     "theme": "Histoire – Thème 2 - Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique au Ier millénaire avant J-C",
+     "texte": "Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique au Ier millénaire avant J-C",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Histoire › Classe de sixième › Repères annuels de programmation › Thème 2 (intitulé du thème) (p. 72)"
+    },
+    {
+     "id": "6-HG-H2-02",
+     "theme": "Histoire – Thème 2 - Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique au Ier millénaire avant J-C",
+     "texte": "Le monde des cités grecques.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Histoire › Classe de sixième › Repères annuels de programmation › Thème 2 (p. 72)"
+    },
+    {
+     "id": "6-HG-H2-03",
+     "theme": "Histoire – Thème 2 - Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique au Ier millénaire avant J-C",
+     "texte": "Rome du mythe à l’histoire.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Histoire › Classe de sixième › Repères annuels de programmation › Thème 2 (p. 72)"
+    },
+    {
+     "id": "6-HG-H3-01",
+     "theme": "Histoire – Thème 3 - L’empire romain dans le monde antique",
+     "texte": "L’empire romain dans le monde antique",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Histoire › Classe de sixième › Repères annuels de programmation › Thème 3 (intitulé du thème) (p. 72)"
+    },
+    {
+     "id": "6-HG-H3-02",
+     "theme": "Histoire – Thème 3 - L’empire romain dans le monde antique",
+     "texte": "Conquêtes, paix romaine et romanisation.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Histoire › Classe de sixième › Repères annuels de programmation › Thème 3 (p. 72)"
+    },
+    {
+     "id": "6-HG-H3-03",
+     "theme": "Histoire – Thème 3 - L’empire romain dans le monde antique",
+     "texte": "Les relations de l’empire romain avec les autres mondes anciens : l’ancienne route de la soie et la Chine des Han.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Histoire › Classe de sixième › Repères annuels de programmation › Thème 3 (p. 72)"
+    },
+    {
+     "id": "6-HG-G1-01",
+     "theme": "Géographie – Thème 1 - Habiter une métropole",
+     "texte": "Habiter une métropole",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 1 (intitulé du thème) (p. 76)"
+    },
+    {
+     "id": "6-HG-G1-02",
+     "theme": "Géographie – Thème 1 - Habiter une métropole",
+     "texte": "Les métropoles et leurs habitants.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 1 (p. 76)"
+    },
+    {
+     "id": "6-HG-G1-03",
+     "theme": "Géographie – Thème 1 - Habiter une métropole",
+     "texte": "La ville de demain.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 1 (p. 76)"
+    },
+    {
+     "id": "6-HG-G2-01",
+     "theme": "Géographie – Thème 2 - Habiter un espace de faible densité",
+     "texte": "Habiter un espace de faible densité",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 2 (intitulé du thème) (p. 77)"
+    },
+    {
+     "id": "6-HG-G2-02",
+     "theme": "Géographie – Thème 2 - Habiter un espace de faible densité",
+     "texte": "Habiter un espace à forte(s) contrainte(s) naturelle(s) ou/et de grande biodiversité.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 2 (p. 77)"
+    },
+    {
+     "id": "6-HG-G2-03",
+     "theme": "Géographie – Thème 2 - Habiter un espace de faible densité",
+     "texte": "Habiter un espace de faible densité à vocation agricole.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 2 (p. 77)"
+    },
+    {
+     "id": "6-HG-G3-01",
+     "theme": "Géographie – Thème 3 - Habiter les littoraux",
+     "texte": "Habiter les littoraux",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 3 (intitulé du thème) (p. 77)"
+    },
+    {
+     "id": "6-HG-G3-02",
+     "theme": "Géographie – Thème 3 - Habiter les littoraux",
+     "texte": "Littoral industrialo-portuaire, littoral touristique.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 3 (p. 77)"
+    },
+    {
+     "id": "6-HG-G4-01",
+     "theme": "Géographie – Thème 4 - Le monde habité",
+     "texte": "Le monde habité",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 4 (intitulé du thème) (p. 77)"
+    },
+    {
+     "id": "6-HG-G4-02",
+     "theme": "Géographie – Thème 4 - Le monde habité",
+     "texte": "La répartition de la population mondiale et ses dynamiques.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 4 (p. 77)"
+    },
+    {
+     "id": "6-HG-G4-03",
+     "theme": "Géographie – Thème 4 - Le monde habité",
+     "texte": "La variété des formes d’occupation spatiale dans le monde.",
+     "source": "BO-C3-2023",
+     "ou": "Histoire et géographie › Géographie › Classe de sixième › Repères annuels de programmation › Thème 4 (p. 77)"
+    }
+   ]
   },
   {
    "matiere": "Sciences et technologie",
-   "statut": "source non lue",
-   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
-   "attendus": []
+   "statut": "partiel",
+   "note": "Programme de sciences et technologie du cycle 3 modifié à la rentrée 2023 (BOEN n°25 du 22 juin 2023), toujours en vigueur en 6e en 2026-2027 (les programmes de 2026 n’y arrivent qu’en 2027, selon programme.json). Repris : les « attendus de fin de cycle » (portée cycle 3) et la colonne « Connaissances et compétences attendues en fin de sixième ». Pour la partie « Les objets techniques au cœur de la société », la colonne de sixième ne donne que des liens avec les autres thèmes : seuls les attendus de fin de cycle sont repris. 4 ligne(s) sur la puberté et la sexualité humaines non reprises (thème exclu par le propriétaire, RM-CRS-020). La partie « Cycle de vie » (colonnes mal découpées à l’extraction) n’est que partiellement reprise.",
+   "attendus": [
+    {
+     "id": "6-ST-MAT-01",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Décrire un échantillon de matière à l’aide du vocabulaire scientifique et des grandeurs physiques : masse, volume.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Attendus de fin de cycle (p. 82)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-MAT-02",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Caractériser la diversité de la matière et de ses transformations à l’échelle macroscopique.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Attendus de fin de cycle (p. 82)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-MAT-03",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Utiliser les propriétés physiques des matériaux pour les classer, notamment à des fins de tri.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Attendus de fin de cycle (p. 82)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-MAT-04",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Rechercher des informations relatives à la durée de décomposition dans la nature de quelques matériaux usuels (objets métalliques, papiers et cartons, plastiques, verres) pour connaître leurs conséquences éventuelles sur l’environnement.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Propriétés de la matière › Connaissances et compétences attendues en fin de sixième (p. 82)"
+    },
+    {
+     "id": "6-ST-MAT-05",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Réaliser des expériences ou exploiter des documents pour comparer et trier différents matériaux sur la base de leurs propriétés physiques (conductivité thermique ou électrique, capacité à interagir avec un aimant).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Propriétés de la matière › Connaissances et compétences attendues en fin de sixième (p. 82)"
+    },
+    {
+     "id": "6-ST-MAT-06",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Mesurer des températures de changement d’état.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Propriétés de la matière › Connaissances et compétences attendues en fin de sixième (p. 82)"
+    },
+    {
+     "id": "6-ST-MAT-07",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Relever l’évolution de la température au cours du temps lors du refroidissement ou de l’échauffement d’un corps et identifier les éventuels paliers de température lors des changements d’état.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Propriétés de la matière › Connaissances et compétences attendues en fin de sixième (p. 82)"
+    },
+    {
+     "id": "6-ST-MAT-08",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Mesurer un volume de gaz par déplacement de liquide.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Masse et volume › Connaissances et compétences attendues en fin de sixième (p. 82)"
+    },
+    {
+     "id": "6-ST-MAT-09",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Effectuer des conversions d’unités de masse et de volume.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Masse et volume › Connaissances et compétences attendues en fin de sixième (p. 82)"
+    },
+    {
+     "id": "6-ST-MAT-10",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Comparer et mesurer les masses de corps différents, mais de même volume et réciproquement.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Masse et volume › Connaissances et compétences attendues en fin de sixième (p. 82)"
+    },
+    {
+     "id": "6-ST-MAT-11",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Exploiter la relation de proportionnalité entre masse et volume d’un corps homogène.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Masse et volume › Connaissances et compétences attendues en fin de sixième (p. 82)"
+    },
+    {
+     "id": "6-ST-MAT-12",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Mettre en évidence expérimentalement un critère pour prévoir la position respective de deux couches liquides non miscibles superposées (comparaison de leurs masses pour un même volume).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Masse et volume › Connaissances et compétences attendues en fin de sixième (p. 82)"
+    },
+    {
+     "id": "6-ST-MAT-13",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Mettre en œuvre une technique de séparation de liquides non miscibles.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Mélanges › Connaissances et compétences attendues en fin de sixième (p. 83)"
+    },
+    {
+     "id": "6-ST-MAT-14",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Observer le phénomène de saturation lors du mélange d’un solide dans l’eau et en rendre compte quantitativement.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Mélanges › Connaissances et compétences attendues en fin de sixième (p. 83)"
+    },
+    {
+     "id": "6-ST-MAT-15",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Rechercher et exploiter des informations relatives à la composition de l’air et citer des gaz qui contribuent à l’effet de serre.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Mélanges › Connaissances et compétences attendues en fin de sixième (p. 83)"
+    },
+    {
+     "id": "6-ST-MAT-16",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Réaliser un mélange pour lequel les changements observés peuvent être interprétés par une transformation chimique (changement de couleur, production d’un gaz, etc.).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Mélanges › Connaissances et compétences attendues en fin de sixième (p. 83)"
+    },
+    {
+     "id": "6-ST-MAT-17",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Rechercher et exploiter des informations sur les contraintes de sécurité relatives à la manipulation des produits ménagers et sur les conséquences de ces produits sur l’environnement.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Mélanges › Connaissances et compétences attendues en fin de sixième (p. 83)"
+    },
+    {
+     "id": "6-ST-MAT-18",
+     "theme": "Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique",
+     "texte": "Associer les pictogrammes de sécurité visibles dans le laboratoire de chimie aux dangers et aux risques qui leur correspondent.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › États et constitution de la matière à l’échelle macroscopique › Mélanges › Connaissances et compétences attendues en fin de sixième (p. 83)"
+    },
+    {
+     "id": "6-ST-MVT-01",
+     "theme": "Matière, mouvement, énergie, information › Différents types de mouvement",
+     "texte": "Décrire un mouvement en précisant le point de vue.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Différents types de mouvement › Attendus de fin de cycle (p. 84)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-MVT-02",
+     "theme": "Matière, mouvement, énergie, information › Différents types de mouvement",
+     "texte": "Caractériser un mouvement par des mesures.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Différents types de mouvement › Attendus de fin de cycle (p. 84)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-MVT-03",
+     "theme": "Matière, mouvement, énergie, information › Différents types de mouvement",
+     "texte": "Calculer la valeur de la vitesse à partir de la distance parcourue et de la durée de déplacement dans le cas du mouvement uniforme d’un objet par rapport à un observateur.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Différents types de mouvement › Mouvements › Connaissances et compétences attendues en fin de sixième (p. 84)"
+    },
+    {
+     "id": "6-ST-MVT-04",
+     "theme": "Matière, mouvement, énergie, information › Différents types de mouvement",
+     "texte": "Observer et identifier des situations où la vitesse d’un objet en mouvement par rapport à un observateur a une valeur constante ou variable.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Différents types de mouvement › Mouvements › Connaissances et compétences attendues en fin de sixième (p. 84)"
+    },
+    {
+     "id": "6-ST-MVT-05",
+     "theme": "Matière, mouvement, énergie, information › Différents types de mouvement",
+     "texte": "Effectuer des conversions d’unités de distance et de temps, en particulier dans le contexte du mouvement de révolution des planètes autour du Soleil.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Différents types de mouvement › Mouvements › Connaissances et compétences attendues en fin de sixième (p. 84)"
+    },
+    {
+     "id": "6-ST-MVT-06",
+     "theme": "Matière, mouvement, énergie, information › Différents types de mouvement",
+     "texte": "Associer la durée d’une année au mouvement de révolution de la Terre autour du Soleil, du point de vue héliocentrique, et associer la durée d’un jour au mouvement de rotation de la Terre autour de l’axe des pôles.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Différents types de mouvement › Mouvements › Connaissances et compétences attendues en fin de sixième (p. 84)"
+    },
+    {
+     "id": "6-ST-NRJ-01",
+     "theme": "Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie",
+     "texte": "Identifier les formes d’énergie mises en jeu dans un dispositif de conversion d’énergie.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie › Attendus de fin de cycle (p. 85)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-NRJ-02",
+     "theme": "Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie",
+     "texte": "Rechercher et exploiter des informations relatives aux ressources en énergie et à leur utilisation en exerçant son esprit critique.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie › Attendus de fin de cycle (p. 85)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-NRJ-03",
+     "theme": "Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie",
+     "texte": "Identifier différentes formes d’énergie (énergies de pesanteur, cinétique, chimique, thermique, électrique, nucléaire et lumineuse) dans des situations variées.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie › Conversions d’énergie › Connaissances et compétences attendues en fin de sixième (p. 85)"
+    },
+    {
+     "id": "6-ST-NRJ-04",
+     "theme": "Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie",
+     "texte": "Réaliser expérimentalement un dispositif de conversion d’énergie et en rendre compte par la représentation d’une chaîne énergétique.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie › Conversions d’énergie › Connaissances et compétences attendues en fin de sixième (p. 85)"
+    },
+    {
+     "id": "6-ST-NRJ-05",
+     "theme": "Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie",
+     "texte": "Rechercher des informations relatives à différentes ressources en énergie (Soleil, eau, vent, pétrole, bois, charbon, dihydrogène, combustible nucléaire (uranium), etc.) et les différencier selon leur caractère renouvelable ou non à l’échelle temporelle de la vie humaine.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie › Conversions d’énergie › Connaissances et compétences attendues en fin de sixième (p. 85)"
+    },
+    {
+     "id": "6-ST-NRJ-06",
+     "theme": "Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie",
+     "texte": "Rechercher des informations relatives à l’utilisation de différentes ressources en énergie pour caractériser leurs conséquences sur l’environnement (émission de gaz à effet de serre, production de déchets, etc.).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Ressources en énergie et conversions d’énergie › Conversions d’énergie › Connaissances et compétences attendues en fin de sixième (p. 85)"
+    },
+    {
+     "id": "6-ST-SIG-01",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Interpréter la formation d’ombres, en particulier dans le contexte du système Soleil-Terre- Lune.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Attendus de fin de cycle (p. 86)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-SIG-02",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Mettre en œuvre des circuits électriques à une boucle en respectant des consignes de sécurité.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Attendus de fin de cycle (p. 86)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-SIG-03",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Identifier des signaux de natures différentes et citer des applications dans lesquelles un signal permet de transmettre une information.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Attendus de fin de cycle (p. 86)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-SIG-04",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Interpréter l’alternance du jour et de la nuit du point de vue d’un observateur sur Terre, en s’appuyant sur une modélisation du phénomène.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Lumière › Connaissances et compétences attendues en fin de sixième (p. 86)"
+    },
+    {
+     "id": "6-ST-SIG-05",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Associer l’alternance des saisons à l’inclinaison du Soleil et à la durée du jour pour un observateur sur la Terre.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Lumière › Connaissances et compétences attendues en fin de sixième (p. 86)"
+    },
+    {
+     "id": "6-ST-SIG-06",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Mettre en évidence expérimentalement la possibilité d’intervertir les positions des composants d’un circuit à une boucle.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Électricité › Connaissances et compétences attendues en fin de sixième (p. 87)"
+    },
+    {
+     "id": "6-ST-SIG-07",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Mettre en œuvre un circuit électrique à une boucle avec un convertisseur d’énergie (moteur, élément photovoltaïque, etc.).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Électricité › Connaissances et compétences attendues en fin de sixième (p. 87)"
+    },
+    {
+     "id": "6-ST-SIG-08",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Mettre en œuvre un circuit électrique à une boucle avec un capteur (de température, d’éclairement, de mouvement, etc.).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Électricité › Connaissances et compétences attendues en fin de sixième (p. 87)"
+    },
+    {
+     "id": "6-ST-SIG-09",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Donner une représentation schématique normalisée du circuit électrique réalisé.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Électricité › Connaissances et compétences attendues en fin de sixième (p. 87)"
+    },
+    {
+     "id": "6-ST-SIG-10",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Rechercher des informations sur les règles de sécurité électrique et les prendre en compte dans son activité.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Électricité › Connaissances et compétences attendues en fin de sixième (p. 87)"
+    },
+    {
+     "id": "6-ST-SIG-11",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Identifier différents signaux pour transmettre de l’information (signal sonore, lumineux, électrique, etc.).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Transmission de l’information › Connaissances et compétences attendues en fin de sixième (p. 87)"
+    },
+    {
+     "id": "6-ST-SIG-12",
+     "theme": "Matière, mouvement, énergie, information › Signal et information",
+     "texte": "Citer quelques applications des signaux pour transmettre de l’information.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Matière, mouvement, énergie, information › Signal et information › Transmission de l’information › Connaissances et compétences attendues en fin de sixième (p. 87)"
+    },
+    {
+     "id": "6-ST-VIV-01",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Caractériser la richesse, l’unité et la diversité actuelle et passée du vivant.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › Attendus de fin de cycle (p. 88)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-VIV-02",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Classer les organismes et établir les liens de parenté.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › Attendus de fin de cycle (p. 88)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-VIV-03",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Réaliser et représenter des observations microscopiques de cellules (issues de tissus animaux et végétaux, et d’organismes unicellulaires).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › en fin de sixième Organisation des êtres vivants › Connaissances et compétences attendues en fin de sixième (p. 88)"
+    },
+    {
+     "id": "6-ST-VIV-04",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Identifier la cellule comme l’unité structurale commune à tous les êtres vivants.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › en fin de sixième Organisation des êtres vivants › Connaissances et compétences attendues en fin de sixième (p. 88)"
+    },
+    {
+     "id": "6-ST-VIV-05",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Mettre en relation différents types de classification des êtres vivants (utilitaire, écologique, phylogénétique, etc.) et les objectifs de chacun.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › Classification du vivant › Connaissances et compétences attendues en fin de sixième (p. 88)"
+    },
+    {
+     "id": "6-ST-VIV-06",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Classer et établir des parentés à partir de collections d’espèces appartenant à différentes branches de l’arbre du vivant, en utilisant notamment des bases de données numériques.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › Classification du vivant › Connaissances et compétences attendues en fin de sixième (p. 88)"
+    },
+    {
+     "id": "6-ST-VIV-07",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Lire et interpréter des arbres de parenté simples.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › Classification du vivant › Connaissances et compétences attendues en fin de sixième (p. 88)"
+    },
+    {
+     "id": "6-ST-VIV-08",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Caractériser la diversité intraspécifique et discuter des attributs utilisés pour regrouper les individus au sein d’une espèce.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › Biodiversité actuelle et passée › Connaissances et compétences attendues en fin de sixième (p. 88)"
+    },
+    {
+     "id": "6-ST-VIV-09",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Déterminer des espèces biologiques actuelles ou fossiles, en utilisant une clé de détermination.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › Biodiversité actuelle et passée › Connaissances et compétences attendues en fin de sixième (p. 88)"
+    },
+    {
+     "id": "6-ST-VIV-10",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Exploiter la reconstitution d’un paléoenvironnement en un lieu donné afin de comparer la biodiversité actuelle et passée.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › Biodiversité actuelle et passée › Connaissances et compétences attendues en fin de sixième (p. 88)"
+    },
+    {
+     "id": "6-ST-VIV-11",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant",
+     "texte": "Exploiter des documents pour mettre en évidence l’existence de grandes crises biologiques à placer sur une échelle des temps.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Panorama du monde vivant › Biodiversité actuelle et passée › Connaissances et compétences attendues en fin de sixième (p. 88)"
+    },
+    {
+     "id": "6-ST-ALIM-01",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine",
+     "texte": "Expliquer le rôle des aliments pour le fonctionnement de l’organisme.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine › Attendus de fin de cycle (p. 89)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-ALIM-02",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine",
+     "texte": "Identifier les principes des technologies mises en œuvre pour transformer et conserver les aliments.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine › Attendus de fin de cycle (p. 89)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-ALIM-03",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine",
+     "texte": "Rechercher et exploiter des informations sur l’alimentation humaine pour identifier des comportements favorables à la santé (composition d’aliments, adéquation entre les apports et les besoins, etc.).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine › en fin de sixième Besoins alimentaires et nutrition humaine › Connaissances et compétences attendues en fin de sixième (p. 89)"
+    },
+    {
+     "id": "6-ST-ALIM-04",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine",
+     "texte": "Relier la diversité des aliments avec les cultures et les sociétés humaines, et leur mode de production.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine › en fin de sixième Besoins alimentaires et nutrition humaine › Connaissances et compétences attendues en fin de sixième (p. 89)"
+    },
+    {
+     "id": "6-ST-ALIM-05",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine",
+     "texte": "Relier les processus de conservation des aliments et la limitation des risques sanitaires (salaison, conservation au froid, stérilisation, etc.).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine › Production et conservation des aliments › Connaissances et compétences attendues en fin de sixième (p. 89)"
+    },
+    {
+     "id": "6-ST-ALIM-06",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine",
+     "texte": "Réaliser une transformation alimentaire impliquant des microorganismes effectuant une fermentation et identifier certains paramètres d’influence.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Alimentation humaine › Production et conservation des aliments › Connaissances et compétences attendues en fin de sixième (p. 89)"
+    },
+    {
+     "id": "6-ST-CYCLE-01",
+     "theme": "Le vivant, sa diversité et les fonctions qui le caractérisent › Cycle de vie et reproduction des êtres vivants",
+     "texte": "Décrire le cycle de vie d’une plante à fleurs et celui d’un animal.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Le vivant, sa diversité et les fonctions qui le caractérisent › Cycle de vie et reproduction des êtres vivants › Attendus de fin de cycle (p. 90)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-01",
+     "theme": "Les objets techniques au cœur de la société › Les objets techniques au cœur de la société",
+     "texte": "Identifier un besoin exprimé par la société et lui associer des objets techniques permettant d’y répondre.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Les objets techniques au cœur de la société › Attendus de fin de cycle (p. 91)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-02",
+     "theme": "Les objets techniques au cœur de la société › Les objets techniques au cœur de la société",
+     "texte": "Distinguer un objet technique d’un objet naturel.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Les objets techniques au cœur de la société › Attendus de fin de cycle (p. 91)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-03",
+     "theme": "Les objets techniques au cœur de la société › Les objets techniques au cœur de la société",
+     "texte": "Repérer les évolutions des objets techniques en fonction de leur contexte d’utilisation.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Les objets techniques au cœur de la société › Attendus de fin de cycle (p. 91)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-04",
+     "theme": "Les objets techniques au cœur de la société › Les objets techniques au cœur de la société",
+     "texte": "Citer quelques exemples d’objets techniques conçus pour répondre à un besoin spécifique et ayant été détournés de leur usage initial.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Les objets techniques au cœur de la société › Attendus de fin de cycle (p. 91)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-05",
+     "theme": "Les objets techniques au cœur de la société › Description du fonctionnement et de la constitution d’objets techniques",
+     "texte": "Distinguer besoins, fonctions techniques et solutions technologiques.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Description du fonctionnement et de la constitution d’objets techniques › Attendus de fin de cycle (p. 92)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-06",
+     "theme": "Les objets techniques au cœur de la société › Description du fonctionnement et de la constitution d’objets techniques",
+     "texte": "Décrire un objet technique par un schéma (représentation du fonctionnement de l’objet) et un croquis (ce que l’on observe).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Description du fonctionnement et de la constitution d’objets techniques › Attendus de fin de cycle (p. 92)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-07",
+     "theme": "Les objets techniques au cœur de la société › Démarche de conception et de réalisation d’un objet technique",
+     "texte": "Décrire et pratiquer la démarche technologique dans le cadre d’un projet.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Démarche de conception et de réalisation d’un objet technique › Attendus de fin de cycle (p. 93)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-08",
+     "theme": "Les objets techniques au cœur de la société › Démarche de conception et de réalisation d’un objet technique",
+     "texte": "Participer à un travail collectif.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Démarche de conception et de réalisation d’un objet technique › Attendus de fin de cycle (p. 93)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-09",
+     "theme": "Les objets techniques au cœur de la société › Démarche de conception et de réalisation d’un objet technique",
+     "texte": "Identifier les liens entre des choix de conception et leurs effets sur les étapes du cycle de vie d’un objet technique.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Démarche de conception et de réalisation d’un objet technique › Attendus de fin de cycle (p. 93)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-10",
+     "theme": "Les objets techniques au cœur de la société › Programmation d’objets techniques",
+     "texte": "Repérer la chaîne d’information et la chaîne d’action d’un objet programmable.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Programmation d’objets techniques › Attendus de fin de cycle (p. 95)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-OBJ-11",
+     "theme": "Les objets techniques au cœur de la société › Programmation d’objets techniques",
+     "texte": "Programmer un objet technique pour obtenir un comportement attendu.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › Les objets techniques au cœur de la société › Programmation d’objets techniques › Attendus de fin de cycle (p. 95)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-TERRE-01",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active",
+     "texte": "Identifier l’activité de la planète Terre et ses conséquences.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active › Attendus de fin de cycle (p. 96)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-TERRE-02",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active",
+     "texte": "Décrire les conditions de la vie terrestre.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active › Attendus de fin de cycle (p. 96)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-TERRE-03",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active",
+     "texte": "Différencier la météorologie du climat.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active › Attendus de fin de cycle (p. 96)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-TERRE-04",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active",
+     "texte": "Construire une argumentation scientifique pour expliquer le réchauffement climatique actuel.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active › Attendus de fin de cycle (p. 96)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-TERRE-05",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active",
+     "texte": "Décrire les conditions qui permettent la présence de la vie sur Terre (atmosphère et température compatibles avec la vie, présence d’eau liquide) en lien avec la place de la Terre dans le système solaire.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active › La Terre, une planète active qui abrite la vie › Connaissances et compétences attendues en fin de sixième (p. 96)"
+    },
+    {
+     "id": "6-ST-TERRE-06",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active",
+     "texte": "Construire une argumentation relative au réchauffement climatique récent, à partir de données (évolution de la température moyenne depuis la période préindustrielle, fonte de glaciers, etc.) ; relier le réchauffement climatique à l’évolution de la teneur en gaz à effet de serre, conséquence des activités humaines.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active › La Terre, une planète active qui abrite la vie › Connaissances et compétences attendues en fin de sixième (p. 96)"
+    },
+    {
+     "id": "6-ST-TERRE-07",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active",
+     "texte": "Décrire quelques conséquences du réchauffement climatique récent sur le peuplement des milieux.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active › La Terre, une planète active qui abrite la vie › Connaissances et compétences attendues en fin de sixième (p. 96)"
+    },
+    {
+     "id": "6-ST-TERRE-08",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active",
+     "texte": "Citer des stratégies d’atténuation ou d’adaptation au réchauffement climatique.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › La Terre, une planète singulière et active › La Terre, une planète active qui abrite la vie › Connaissances et compétences attendues en fin de sixième (p. 96)"
+    },
+    {
+     "id": "6-ST-ECO-01",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Décrire un écosystème et caractériser les interactions qui s’y déroulent.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Attendus de fin de cycle (p. 97)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-ECO-02",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Mettre en évidence la place et l’interdépendance de différents êtres vivants dans un réseau trophique.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Attendus de fin de cycle (p. 97)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-ECO-03",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Caractériser les conséquences d’une action humaine sur un écosystème.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Attendus de fin de cycle (p. 97)",
+     "portee": "cycle 3"
+    },
+    {
+     "id": "6-ST-ECO-04",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Décrire et interpréter les composantes biologiques, géologiques et anthropiques d’un paysage local à partir d’une sortie.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Écosystème › Connaissances et compétences attendues en fin de sixième (p. 97)"
+    },
+    {
+     "id": "6-ST-ECO-05",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Comparer deux écosystèmes, à l’aide de données recueillies lors de sorties et/ou de recherches documentaires, pour établir un lien entre le milieu et son peuplement (écosystèmes aquatique et terrestre).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Écosystème › Connaissances et compétences attendues en fin de sixième (p. 97)"
+    },
+    {
+     "id": "6-ST-ECO-06",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Suivre les changements de peuplement au cours des saisons pour un même écosystème et les relier aux changements des paramètres physiques et biologiques (température, ensoleillement, précipitations, présence de nourriture, etc.).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Écosystème › Connaissances et compétences attendues en fin de sixième (p. 97)"
+    },
+    {
+     "id": "6-ST-ECO-07",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Présenter différentes adaptations au passage de la « mauvaise » saison.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Écosystème › Connaissances et compétences attendues en fin de sixième (p. 97)"
+    },
+    {
+     "id": "6-ST-ECO-08",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Décrire les effets d’une perturbation naturelle sur un écosystème (chablis, incendie, etc.) et son évolution au cours du temps.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Écosystème › Connaissances et compétences attendues en fin de sixième (p. 97)"
+    },
+    {
+     "id": "6-ST-ECO-09",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Concevoir et mettre en œuvre des expériences pour relier la production de matière par les végétaux et leurs besoins (lumière, eau, sels minéraux, dioxyde de carbone).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Place des êtres vivants dans les chaînes alimentaires › Connaissances et compétences attendues en fin de sixième (p. 97)"
+    },
+    {
+     "id": "6-ST-ECO-10",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Justifier la place des végétaux dans les chaînes alimentaires par leur propriété de production primaire.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Place des êtres vivants dans les chaînes alimentaires › Connaissances et compétences attendues en fin de sixième (p. 97)"
+    },
+    {
+     "id": "6-ST-ECO-11",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Mettre en évidence que la matière organique des êtres vivants est décomposée après leur mort (exemple du sol).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Place des êtres vivants dans les chaînes alimentaires › Connaissances et compétences attendues en fin de sixième (p. 97)"
+    },
+    {
+     "id": "6-ST-ECO-12",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Dégager le rôle clé des êtres vivants, en particulier des microorganismes, dans la décomposition de la matière organique, contribuant au cycle de la matière.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Place des êtres vivants dans les chaînes alimentaires › Connaissances et compétences attendues en fin de sixième (p. 97)"
+    },
+    {
+     "id": "6-ST-ECO-13",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Justifier la nécessité d’une exploitation raisonnée des ressources dans une perspective de développement durable.",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Conséquences des actions humaines sur l’environnement › Connaissances et compétences attendues en fin de sixième (p. 98)"
+    },
+    {
+     "id": "6-ST-ECO-14",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "Identifier les conditions favorables à la vie et à la reproduction d’êtres vivants d’un milieu pour concevoir et fabriquer en conséquence des objets techniques favorisant la biodiversité (nichoir, mangeoire, hôtel à insectes, etc.).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Conséquences des actions humaines sur l’environnement › Connaissances et compétences attendues en fin de sixième (p. 98)"
+    },
+    {
+     "id": "6-ST-ECO-15",
+     "theme": "La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique",
+     "texte": "S’impliquer dans des actions et des projets relatifs à l’éducation au développement durable sur un thème au choix (alimentation responsable, santé, biodiversité, eau, énergie, gestion et recyclage des déchets, bio-inspiration).",
+     "source": "BO-C3-2023",
+     "ou": "Sciences et technologie › La Terre, une planète peuplée par des êtres vivants › Écosystème : structure, fonctionnement et dynamique › Conséquences des actions humaines sur l’environnement › Connaissances et compétences attendues en fin de sixième (p. 98)"
+    }
+   ]
   },
   {
    "matiere": "Anglais (LV1)",
-   "statut": "source non lue",
-   "note": "Pas encore relevé dans ce lot (priorité donnée aux mathématiques et au français).",
-   "attendus": []
+   "statut": "lu",
+   "note": "Niveau visé en fin de sixième pour une LVA (LV1, langue apprise dès le primaire) : A1+ (tableau « Niveaux de maitrise linguistique visés à la fin de l’année » du programme) ; seuls les descripteurs de ce niveau sont repris, avec les axes culturels de la classe.",
+   "attendus": [
+    {
+     "id": "6-LVEN-CULT-01",
+     "theme": "Repères culturels",
+     "texte": "Axe 1. Personnes et personnages",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de sixième › Repères culturels (p. 6)"
+    },
+    {
+     "id": "6-LVEN-CULT-02",
+     "theme": "Repères culturels",
+     "texte": "Axe 2. Le quotidien : vivre, jouer, apprendre",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de sixième › Repères culturels (p. 6)"
+    },
+    {
+     "id": "6-LVEN-CULT-03",
+     "theme": "Repères culturels",
+     "texte": "Axe 3. Pays et paysages",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de sixième › Repères culturels (p. 6)"
+    },
+    {
+     "id": "6-LVEN-CULT-04",
+     "theme": "Repères culturels",
+     "texte": "Axe 4. Imaginaire, contes et légendes",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de sixième › Repères culturels (p. 6)"
+    },
+    {
+     "id": "6-LVEN-CULT-05",
+     "theme": "Repères culturels",
+     "texte": "Axe 5. Arts et expression des sentiments",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de sixième › Repères culturels (p. 6)"
+    },
+    {
+     "id": "6-LVEN-COMP-01",
+     "theme": "Repères linguistiques › Compréhension de l’oral et de l’écrit",
+     "texte": "Il peut comprendre et relier à un titre ou à un thème des expressions isolées dans des énoncés très simples, courts et concrets à propos de sujets familiers et quotidiens, ainsi que suivre des consignes et des instructions en situation prévisible à condition, en compréhension de l’oral, que le débit soit lent.",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de sixième › Repères linguistiques › Activités langagières › Compréhension de l’oral et de l’écrit › Ce que sait faire l’élève › niveau A1+ (p. 7)"
+    },
+    {
+     "id": "6-LVEN-EXPR-01",
+     "theme": "Repères linguistiques › Expression orale et écrite",
+     "texte": "Il peut décrire brièvement des personnes ou des personnages, des lieux et des objets de son environnement familier en coordonnant des éléments simples ou en commençant à les organiser en suivant un modèle ou une trame connus. Il peut exprimer ses gouts ou ses souhaits de manière simple, raconter brièvement des évènements ou des expériences grâce à un répertoire mémorisé ainsi que paraphraser, imiter et reprendre à son compte des phrases simples avec une aide éventuelle.",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de sixième › Repères linguistiques › Activités langagières › Expression orale et écrite › Ce que sait faire l’élève › niveau A1+ (p. 8)"
+    },
+    {
+     "id": "6-LVEN-INTER-01",
+     "theme": "Repères linguistiques › Interaction orale et écrite, médiation",
+     "texte": "Il peut interagir de façon stéréotypée dans des situations répétées. Il peut répondre à des questions simples et en poser, s’appuyer sur les réactions de son interlocuteur pour faire part de ses sentiments sur des sujets très concrets, familiers et prévisibles. Il peut engager et clore une conversation de manière adaptée à son interlocuteur. Il peut identifier une difficulté de compréhension d’ordre culturel et la signaler, faciliter la coopération en vérifiant si la compréhension est effective, demander de l’aide ou signaler le besoin d’aide d’autrui.",
+     "source": "BO22-2025-LV-EN",
+     "ou": "Classe de sixième › Repères linguistiques › Activités langagières › Interaction orale et écrite, médiation › Ce que sait faire l’élève › niveau A1+ (p. 9)"
+    }
+   ]
   }
  ]
 }
