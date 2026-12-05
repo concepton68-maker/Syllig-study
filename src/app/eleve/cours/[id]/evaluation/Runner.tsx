@@ -9,6 +9,7 @@ import { AnswerInput, TextsAside } from '../exercices/Player';
 import { submitEvaluation } from './actions';
 import { isStaleBuildError, reloadOnceForNewVersion } from '@/lib/stale-build';
 import { FigureView } from '@/components/Figure';
+import { scrollAreaToTop } from '@/lib/scroll-top';
 
 type Section = { label: string; questions: PublicQuestion[] };
 
@@ -113,7 +114,7 @@ export function EvalRunner({ courseId, attemptId, remaining, sections, texts, in
   const mm = String(Math.floor(left / 60)).padStart(2, '0'), ss = String(left % 60).padStart(2, '0');
   const [tab, setTab] = useState(0);
   const list = useRef<HTMLDivElement>(null);
-  useEffect(() => { list.current?.scrollTo({ top: 0 }); }, [tab]);
+  useEffect(() => { scrollAreaToTop(list.current); }, [tab]);
   const sec = sections[tab];
   const jump = () => {
     const i = sections.findIndex(x => x.questions.some(q => !(answers[q.id] ?? '').trim()));
@@ -153,7 +154,7 @@ export function EvalRunner({ courseId, attemptId, remaining, sections, texts, in
           </div>
           {notice && <p role="status" className="m-0 rounded-xl bg-soft px-4 py-2.5 text-sm">{notice}</p>}
         </div>
-        <div ref={list} role="tabpanel" className="flex-1 min-h-0 overflow-y-auto pane p-4 sm:p-6 flex flex-col gap-4 [&>*]:shrink-0">
+        <div ref={list} role="tabpanel" className="lg:flex-1 lg:min-h-0 lg:overflow-y-auto pane p-4 sm:p-6 flex flex-col gap-4 [&>*]:shrink-0">
           <h2 className="text-lg font-semibold m-0">{sec.label}</h2>
           {sec.questions.map(q => (
             <section key={q.id} id={`q-${q.id}`} className={`rounded-2xl border p-5 flex flex-col gap-3 bg-white scroll-mt-4 ${(answers[q.id] ?? '').trim() ? 'border-brand-mid' : 'border-line'}`}>

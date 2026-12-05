@@ -5,7 +5,7 @@
     {
       "id": "RM-AFF-001",
       "titre": "Écran fixe : seules les zones de contenu défilent",
-      "enonce": "Sur grand écran, la page ne défile jamais en entier : la barre du haut et les titres restent en place, seules les zones de contenu défilent (Screen, Panes, Pane). Sur téléphone, défilement simple de la zone de contenu, jamais de la page ; l'application occupe la hauteur visible de l'écran (100dvh, et sur Android le clavier réduit la zone au lieu de la recouvrir : interactive-widget=resizes-content).",
+      "enonce": "Sur grand écran, la page ne défile jamais en entier : la barre du haut et les titres restent en place, seules les zones de contenu défilent (Screen, Panes, Pane). Sur téléphone, défilement simple de la zone de contenu, jamais de la page ; l'application occupe la hauteur visible de l'écran (100dvh, et sur Android le clavier réduit la zone au lieu de la recouvrir : interactive-widget=resizes-content). Sur téléphone, un geste du doigt fait défiler où qu'il commence : aucune zone intérieure ne se déclare « qui défile » sans hauteur limitée (elle bloquerait le geste, bug corrigé le 05/12/2026).",
       "fondement": "choix",
       "source": "Décision du propriétaire.",
       "decidee": "22/11/2026, cadrage initial (socle v1)",
@@ -13,14 +13,15 @@
       "code": [
         "src/components/Layout.tsx",
         "src/components/Shell.tsx",
-        "src/app/layout.tsx"
+        "src/app/layout.tsx",
+        "src/lib/scroll-top.ts"
       ],
       "ecrans": [
         "Toutes les pages"
       ],
       "test": {
         "fichier": "tests/e2e-telephone.mjs",
-        "verifie": "sur téléphone, la page ne s'élargit ni ne défile en entier"
+        "verifie": "sur téléphone, la page ne s'élargit ni ne défile en entier ; aucune zone piège au doigt (leçon, exercices, évaluation) et un geste du doigt sur une question de l'évaluation fait défiler"
       },
       "liees": [
         "RM-AFF-002"

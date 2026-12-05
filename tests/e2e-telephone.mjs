@@ -40,6 +40,26 @@ const phone = async dev => {
   return p;
 };
 // éléments qui dépassent à droite de l'écran, hors de ceux rangés dans un cadre qui défile lui-même (onglets, formules larges)
+// Piège au doigt (bug du 05/12/2026) : une zone « qui défile » (overflow auto + overscroll contain) qui n'a rien à faire
+// défiler, à l'intérieur d'une zone qui défile : le geste commencé dessus ne fait rien bouger.
+const traps = p => p.evaluate(() => [...document.querySelectorAll('body *')].filter(e => {
+  const cs = getComputedStyle(e);
+  if (!/(auto|scroll)/.test(cs.overflowY) || cs.overscrollBehaviorY === 'auto' || e.scrollHeight > e.clientHeight + 1 || e.clientHeight < 40) return false;
+  for (let a = e.parentElement; a; a = a.parentElement) if (/(auto|scroll)/.test(getComputedStyle(a).overflowY) && a.scrollHeight > a.clientHeight + 1) return true;
+  return false;
+}).map(e => `${e.tagName.toLowerCase()}.${[...e.classList].slice(0, 3).join('.')}`));
+// geste du doigt vers le haut au milieu de l'écran (Chromium) : de combien `main` a défilé
+const swipe = async p => {
+  const before = await p.evaluate(() => document.querySelector('main').scrollTop);
+  const cdp = await p.context().newCDPSession(p);
+  const vp = p.viewportSize();
+  const x = Math.round(vp.width / 2), y = Math.round(vp.height * 0.7);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+  for (let i = 1; i <= 15; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y - i * 20 }] }); await p.waitForTimeout(16); }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await p.waitForTimeout(400);
+  return (await p.evaluate(() => document.querySelector('main').scrollTop)) - before;
+};
 const overflow = p => p.evaluate(() => {
   const vw = document.documentElement.clientWidth, out = [];
   const main = document.querySelector('main');
@@ -70,6 +90,7 @@ for (const dev of ['iPhone 13', 'Pixel 7']) {
   for (const [name, url] of pages) {
     await p.goto(BASE + url); await p.waitForTimeout(900);
     const o = await overflow(p); ok(o.length === 0, `${name} : rien ne dépasse${o.length ? ' — ' + o.join(' ; ') : ''}`);
+    const t = await traps(p); ok(t.length === 0, `${name} : le doigt fait défiler partout${t.length ? ' — piège : ' + t.join(' ; ') : ''}`);
   }
   await p.click('[data-scratch-open]');
   ok((await overflow(p)).length === 0, 'brouillon ouvert (écrire) : rien ne dépasse');
@@ -79,6 +100,8 @@ for (const dev of ['iPhone 13', 'Pixel 7']) {
   if (await p.locator('button:has-text("Commencer")').count()) { await p.click('button:has-text("Commencer")'); await p.waitForSelector('[role=timer]'); }
   await p.waitForTimeout(900);
   let o = await overflow(p); ok(o.length === 0, `évaluation (TG034) : rien ne dépasse${o.length ? ' — ' + o.join(' ; ') : ''}`);
+  const t = await traps(p); ok(t.length === 0, `évaluation (TG034) : le doigt fait défiler partout${t.length ? ' — piège : ' + t.join(' ; ') : ''}`);
+  if (dev === 'Pixel 7') { const d = await swipe(p); ok(d > 100, `évaluation : un geste du doigt sur une question fait défiler (${Math.round(d)} px)`); }
   await p.goto(BASE + '/eleve/revision'); await p.waitForTimeout(900);
   o = await overflow(p); ok(o.length === 0, `révision du jour : rien ne dépasse${o.length ? ' — ' + o.join(' ; ') : ''}`);
   await p.goto(`${BASE}/eleve/cours/${ids.TG037}/entrainement`); await p.waitForTimeout(900);

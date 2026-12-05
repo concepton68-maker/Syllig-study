@@ -9,6 +9,7 @@ import { BlockView } from '@/components/CourseBlocks';
 import { RichText } from '@/components/RichText';
 import { Checkpoint } from './Checkpoint';
 import type { CheckpointPublic } from './state';
+import { scrollAreaToTop } from '@/lib/scroll-top';
 
 export type BookPage =
   | { kind: 'intro'; title: string; objectives: string[]; essential?: string }
@@ -32,7 +33,7 @@ export function LessonBook({ courseId, pages, startPage, current, checkpoint, to
   useEffect(() => { setPage(startPage); }, [startPage]);
   // chaque nouvelle page s'ouvre en haut (sur téléphone, c'est la page entière qui défile)
   useEffect(() => {
-    body.current?.scrollTo({ top: 0 });
+    scrollAreaToTop(body.current);
     if (first.current) { first.current = false; return; }
     if (window.matchMedia('(max-width: 1023px)').matches) art.current?.scrollIntoView({ block: 'start' });
   }, [page]);
@@ -74,7 +75,7 @@ export function LessonBook({ courseId, pages, startPage, current, checkpoint, to
 
       <article ref={art} className="card p-0 scroll-mt-4 flex-[999_1_560px] min-w-0 flex flex-col lg:h-full lg:min-h-0 overflow-hidden">
         <div className="h-1.5 bg-track shrink-0"><div className="h-full bg-brand transition-all" style={{ width: `${((page + 1) / pages.length) * 100}%` }} /></div>
-        <div ref={body} className="flex-1 min-h-0 overflow-y-auto pane px-6 sm:px-10 py-8 flex flex-col gap-5 [&>*]:shrink-0">
+        <div ref={body} className="lg:flex-1 lg:min-h-0 lg:overflow-y-auto pane px-6 sm:px-10 py-8 flex flex-col gap-5 [&>*]:shrink-0">
           {p.kind === 'intro' && (
             <>
               <span className="lbl spark">Avant de commencer</span>

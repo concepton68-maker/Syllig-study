@@ -10,6 +10,7 @@ import { AnswerProgress } from '@/components/AnswerProgress';
 import { submitExercises, validateExercises } from './actions';
 import { FigureView } from '@/components/Figure';
 import { ReportError } from '@/components/ReportError';
+import { scrollAreaToTop } from '@/lib/scroll-top';
 
 export type Solved = { solution: string; auto: boolean | null; expected?: string };
 
@@ -64,7 +65,7 @@ export function ExercisesPlayer({ courseId, items, texts, initial, submitted, so
   const levels = [...new Set(items.map(q => q.stars ?? 0))].sort();
   const [tab, setTab] = useState(levels[0]);
   const list = useRef<HTMLDivElement>(null);
-  useEffect(() => { list.current?.scrollTo({ top: 0 }); }, [tab]);
+  useEffect(() => { scrollAreaToTop(list.current); }, [tab]);
 
   // Sauvegarde fiable : seules les réponses modifiées sont envoyées (le serveur fusionne), moins d'une seconde
   // après la frappe, et aussitôt qu'on quitte la page (Quitter, onglet, rechargement) grâce à keepalive.
@@ -152,7 +153,7 @@ export function ExercisesPlayer({ courseId, items, texts, initial, submitted, so
             );
           })}
         </div>
-        <div ref={list} role="tabpanel" className="flex-1 min-h-0 overflow-y-auto pane p-4 sm:p-6 flex flex-col gap-4 [&>*]:shrink-0">
+        <div ref={list} role="tabpanel" className="lg:flex-1 lg:min-h-0 lg:overflow-y-auto pane p-4 sm:p-6 flex flex-col gap-4 [&>*]:shrink-0">
           {instructions && tabIdx === 0 && <div className="rounded-2xl bg-surface-2 border border-line px-4 py-3 text-sm text-ink-2"><strong className="text-ink">Consigne · </strong>{instructions}</div>}
           {shown.map(q => {
             const sol = solved?.[q.id];

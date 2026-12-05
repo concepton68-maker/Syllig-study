@@ -33,7 +33,7 @@ export function PlacementRunner({ id, items, initial, remaining }: { id: string;
   return (
     <section className="card !p-0 flex flex-col lg:flex-1 lg:min-h-0 overflow-hidden" data-exam-focus>
       <AnswerProgress answered={answered} total={items.length} onJump={jump} />
-      <div className="flex-1 min-h-0 overflow-y-auto pane p-4 sm:p-6 flex flex-col gap-4 [&>*]:shrink-0">
+      <div className="lg:flex-1 lg:min-h-0 lg:overflow-y-auto pane p-4 sm:p-6 flex flex-col gap-4 [&>*]:shrink-0">
         {items.map((q, i) => (
           <section key={q.id} id={`q-${q.id}`} className={`rounded-2xl border p-5 flex flex-col gap-3 bg-white scroll-mt-4 ${(answers[q.id] ?? '').trim() ? 'border-brand-mid' : 'border-line'}`}>
             <div className="flex gap-2 items-center text-sm"><strong>Question {i + 1}</strong><span className="pill bg-soft text-ink-2">{q.matiere}</span></div>
