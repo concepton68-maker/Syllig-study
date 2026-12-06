@@ -690,7 +690,7 @@ section.card > h2, section.card > div > h2, section.card h2.text-xl { font-size:
 .q-grid > .q-menu { grid-column: 4; grid-row: 1 / 3; }
 .q-grid > .q-cells [data-l]::before { content: attr(data-l) ' '; font-weight: 600; color: var(--color-ink-2); }
 @media (min-width: 640px) {
-  .q-grid { grid-template-columns: 22px minmax(0, 1fr) repeat(5, 50px) 118px 34px; }
+  .q-grid { grid-template-columns: 22px minmax(0, 1fr) repeat(4, 50px) 64px 50px 118px 34px; }
   .q-grid > .q-cells { display: contents; }
   .q-grid > .q-state, .q-grid > .q-menu { grid-column: auto; grid-row: auto; }
   .q-grid > .q-cells [data-l]::before { content: none; }

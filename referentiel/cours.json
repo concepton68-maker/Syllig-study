@@ -280,7 +280,7 @@
     {
       "id": "RM-CRS-011",
       "titre": "Circuit automatique : rédaction, relecture, correction, par des agents séparés",
-      "enonce": "Commandé au connecteur Claude, un cours retenu par le propriétaire (RM-CRS-021) entre dans un circuit : rédaction s'il n'a pas de contenu, sinon relecture de sa dernière version ; puis relecture → vérification → correction → relecture… Chaque étape de rédaction, relecture et correction est faite par un agent Claude séparé, qui ne voit que sa mission ; à l'étape « vérification », un AUTRE agent Claude fait la seconde relecture (tâche « seconde relecture ») sans voir la première, puis le circuit décide. À chaque version déposée, les calculs et la cohérence sont refaits par la machine (RM-CRS-022 à RM-CRS-024). Un seul circuit ouvert par cours. Une étape prise sans dépôt depuis 90 minutes redevient libre. Claude passe toutes les heures.",
+      "enonce": "Commandé au connecteur Claude, un cours retenu par le propriétaire (RM-CRS-021) entre dans un circuit : rédaction s'il n'a pas de contenu, sinon relecture de sa dernière version ; puis relecture → vérification → correction → relecture… Chaque étape de rédaction, relecture et correction est faite par un agent Claude séparé, qui ne voit que sa mission ; à l'étape « vérification », un AUTRE agent Claude fait la seconde relecture (tâche « seconde relecture ») sans voir la première, puis le circuit décide. À chaque version déposée, les calculs et la cohérence sont refaits par la machine (RM-CRS-022 à RM-CRS-024). Un seul circuit ouvert par cours. Une étape se prend avec « mission » ; elle redevient libre si l'agent la rend (« liberer_tache », par exemple pour ne pas relire son propre travail) ou sans dépôt après 90 minutes. « lire_cours » ne fait que lire et n'attribue aucune étape (06/12/2026). Claude passe toutes les heures.",
       "fondement": "choix",
       "source": "Décision du propriétaire.",
       "decidee": "29/11/2026, maquette validée (migration 030) ; étapes de contrôle ajoutées le 30/11/2026 (migration 034) ; seconde relecture par un second agent Claude le 06/12/2026 (migration 036)",
@@ -925,6 +925,40 @@
         "RM-CRS-028",
         "RM-CRS-030",
         "RM-AFF-019"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-CRS-033",
+      "titre": "Ajouter des schémas à un cours en ligne, sans le réécrire",
+      "enonce": "Action groupée « Ajouter des schémas (Claude) » (Qualité, Avancement › En ligne), seulement sur des cours retenus et en ligne, sans circuit ouvert ; précision facultative (500 caractères) donnée à Claude. Circuit court sur la version en ligne, qui reste visible des élèves : un agent SCHÉMATISTE dépose ; la machine compare le dépôt à la version en ligne et le refuse, sans créer de version, s'il ne fait pas QUE ajouter des schémas : blocs « figure » dans la leçon, au plus une phrase de renvoi (bloc texte de 240 caractères au plus) collée à chaque schéma ajouté, champ « figure » sur une question qui n'en avait pas ; tout le reste identique (blocs d'origine dans le même ordre, exercices, corrigés, évaluation, barème, durées, attendus) ; au moins un schéma ajouté. Puis deux relectures indépendantes limitées aux schémas (exacts, lisibles, utiles, bien placés, sans thème exclu ; faux = bloquant, illisible ou inutile = important). Tout vert → nouvelle version publiée automatiquement (ou « prêt à publier ») ; sinon nouveau tour du schématiste avec les problèmes relevés, jusqu'au nombre de tours du circuit, puis « À trancher ». Si la version en ligne change pendant le circuit : bloqué. Les signalements ouverts ne sont pas clos par un ajout de schémas. Qualité : colonne « Schémas » (nombre dans la version, détail au survol) et critère aucun / 1 à 2 / 3 et plus. « Comparer » ne montre que les ajouts.",
+      "fondement": "choix",
+      "source": "Demande du propriétaire (« commander de la schématisation supplémentaire sans remettre en cause tout le cours »), maquette validée le 06/12/2026.",
+      "decidee": "06/12/2026",
+      "reglage": "app_settings.circuit (max_rounds, auto_publish)",
+      "code": [
+        "src/lib/figure-add.ts",
+        "src/lib/pipeline.ts",
+        "src/lib/mcp-tools.ts",
+        "src/lib/schemas-text.ts",
+        "src/app/contenu/qualite/page.tsx",
+        "src/app/contenu/tunnel/page.tsx",
+        "src/app/contenu/cours/[id]/comparer/page.tsx",
+        "db/migrations/039_ajout_schemas.sql"
+      ],
+      "ecrans": [
+        "Contenu"
+      ],
+      "test": {
+        "fichier": "tests/unit-schemas.ts",
+        "verifie": "ajout accepté (schéma + une phrase, schéma de question) ; refusés : rien d'ajouté, deux phrases pour un schéma, phrase de 241 caractères, texte ou corrigé modifié, barème modifié, bloc retiré, autre bloc ajouté ; e2e-ajout-schemas : colonne et critère, fenêtre des garanties, précision, dépôt refusé sans version créée, deux relectures limitées, publication, fil, Comparer, nouveau tour après un problème"
+      },
+      "liees": [
+        "RM-CRS-021",
+        "RM-CRS-022",
+        "RM-CRS-030",
+        "RM-CRS-031"
       ],
       "couverture": "oui",
       "ecart": null

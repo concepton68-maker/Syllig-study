@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic';
 
 // Circuit d'un cours : une ligne par étape ; le détail d'une relecture se déplie (une ligne par problème, la correction au survol)
 const when = (d: Date) => d.toLocaleString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-const STEP: Record<string, string> = { redaction: 'Rédaction', relecture: 'Relecture', relecture_croisee: 'Seconde relecture', controles: 'Contrôles', correction: 'Correction', publication: 'Publication', bloque: 'Bloqué', refus: 'Arrêté' };
+const STEP: Record<string, string> = { redaction: 'Rédaction', relecture: 'Relecture', relecture_croisee: 'Seconde relecture', controles: 'Contrôles', correction: 'Correction', publication: 'Publication', bloque: 'Bloqué', refus: 'Arrêté', schemas_demande: 'Schémas demandés', schemas: 'Schémas déposés', schemas_refus: 'Dépôt refusé' };
 const GRAV: Record<string, string> = { bloquant: 'text-[#B42318]', important: 'text-warm-dark', mineur: 'muted' };
 
 export default async function CircuitDetail({ params }: { params: Promise<{ id: string }> }) {
@@ -33,7 +33,7 @@ export default async function CircuitDetail({ params }: { params: Promise<{ id: 
     <Screen top={<PageTitle kicker="Circuit" title={p.title}>
       <Link className="btn" href={`/contenu/cours/${p.course_id}`}>Voir le cours</Link>
       <Link className="btn" href={`/contenu/qualite/${p.course_id}`}>Dossier de preuve</Link>
-      {steps.some(s => s.kind === 'correction') && <Link className="btn" href={`/contenu/cours/${p.course_id}/comparer`}>Ce qui a changé</Link>}
+      {steps.some(s => s.kind === 'correction' || s.kind === 'schemas') && <Link className="btn" href={`/contenu/cours/${p.course_id}/comparer`}>Ce qui a changé</Link>}
       {p.status === 'publie' && canRestore.n > 0 && <form action={restorePreviousAction}><input type="hidden" name="course" value={p.course_id} />
         <ConfirmButton className="btn" message="Revenir à la version publiée d’avant ? Les élèves verront de nouveau l’ancienne version." confirmLabel="Revenir">Revenir à la version d’avant</ConfirmButton></form>}
     </PageTitle>}>

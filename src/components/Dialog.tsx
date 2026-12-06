@@ -57,7 +57,7 @@ export function DialogHost() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { e.preventDefault(); close(false); }
       if (e.key === 'Tab') {   // la tabulation reste dans la fenêtre
-        const f = [...document.querySelectorAll<HTMLElement>('[data-dialog] button')];
+        const f = [...document.querySelectorAll<HTMLElement>('[data-dialog] button, [data-dialog] textarea, [data-dialog] input')];
         const i = f.indexOf(document.activeElement as HTMLElement);
         e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length]?.focus();
       }

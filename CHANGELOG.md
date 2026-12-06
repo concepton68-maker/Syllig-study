@@ -847,3 +847,11 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 - Grand écran : la colonne matière · chapitre du tunnel n'apparaît qu'à partir de 1600 px, pour ne pas écraser les titres.
 - Couverture du programme en pourcentage (maquette validée, RM-CRS-032) : sous le titre de l'Avancement, « x % du programme écrit » et une barre en quatre parts (en ligne et vérifié, écrit en vérification, prévu, sans cours), calculée sur les attendus du programme officiel, définition affichée. Dans Couverture du programme, la même barre par matière.
 - Date de sortie des cours (maquette validée, RM-CRS-031) : le bouton « Programme · Récents » est retiré. En ligne : colonne « Sorti le » (mise en ligne de la version visible, historique des versions au survol) ; À trancher : « Déposé le ». Un clic sur l'en-tête classe du plus récent au plus ancien. Aucune date sur les cours pas encore écrits.
+
+## 1.05 — 06/12/2026
+- Ajouter des schémas à un cours sans le réécrire (maquette validée, RM-CRS-033) :
+  - Qualité : colonne « Schémas » (nombre de schémas de la version, détail leçon · exercices · évaluation au survol) et critère à cocher « Schémas » (aucun, 1 à 2, 3 et plus).
+  - Action groupée « Ajouter des schémas (Claude) » dans Qualité et dans Avancement › En ligne, avec une fenêtre qui dit ce qui change et ce qui ne change pas, et une précision facultative pour Claude.
+  - Circuit court : un agent Claude ajoute les schémas ; la machine refuse tout dépôt qui touche à autre chose (texte, exercices, évaluation, barème) ; deux relecteurs indépendants ne jugent que les schémas ; la nouvelle version sort seule si tout est vert, sinon « À trancher ». Le cours reste en ligne pendant ce temps.
+  - Fil du cours avec ces étapes ; « Comparer » ne montre que les schémas ajoutés, en vert, tels que l'élève les verra. L'ancienne version est gardée.
+- Connecteur Claude : `lire_cours` ne fait plus que lire. Avant, un correcteur qui relisait son dépôt recevait la relecture suivante, qui restait marquée « prise » 90 minutes. Nouvel outil `liberer_tache` pour rendre une tâche qu'on ne doit pas faire ; `travail_en_attente` dit à quelle heure une tâche prise redevient libre. Les tâches verrouillées sont libérées à la mise en ligne.

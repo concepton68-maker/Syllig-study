@@ -13,7 +13,9 @@ import { ConfirmButton } from '@/components/ConfirmButton';
 import { AutoRefresh } from '@/components/AutoRefresh';
 import { STAGES, STEPS, tunnelRows, courseThread, type Stage, type TunnelRow } from '@/lib/tunnel';
 import { LevelSelect } from './LevelSelect';
-import { retainAction, rejectAction, orderAction, stopAction, relaunchAction, publishAction } from './actions';
+import { retainAction, rejectAction, orderAction, stopAction, relaunchAction, publishAction, schemasAction } from './actions';
+import { SCHEMAS_ACTION } from '@/lib/schemas-text';
+import type { BulkAction } from '@/components/Bulk';
 
 export const metadata = { title: 'Cours' };
 export const dynamic = 'force-dynamic';
@@ -24,7 +26,7 @@ type View = Stage | 'ecarte';
 const uniq = (v: string[]) => [...new Set(v.filter(Boolean))].map(id => ({ id }));
 // situation d'un cours sans les numéros (version, nombre d'erreurs), pour le filtre
 const situation = (now: string) => now.replace(/ · v\d+/g, '').replace(/ \(tour \d+\)/g, '').replace(/\b\d+ /g, '').trim();
-const ACTIONS: Record<View, { label: string; action: (f: FormData) => Promise<void>; tone?: 'primary' | 'danger'; confirm?: string }[]> = {
+const ACTIONS: Record<View, BulkAction[]> = {
   'feu-vert': [{ label: 'Retenir', action: retainAction, tone: 'primary' },
     { label: 'Écarter', action: rejectAction, tone: 'danger', confirm: 'Écarter {n} ? Ils ne seront ni rédigés, ni relus, ni montrés aux élèves.' }],
   commander: [{ label: 'Commander à Claude', action: orderAction, tone: 'primary', confirm: 'Commander {n} à Claude ? Rédaction, deux relectures, correction, puis publication si tout est vert.' },
@@ -33,7 +35,7 @@ const ACTIONS: Record<View, { label: string; action: (f: FormData) => Promise<vo
   trancher: [{ label: 'Publier', action: publishAction, tone: 'primary', confirm: 'Publier {n} ? Les élèves les verront aussitôt.' },
     { label: 'Relancer un tour', action: relaunchAction, confirm: 'Relancer {n} pour un tour de plus (nouvelle relecture par Claude) ?' },
     { label: 'Écarter', action: rejectAction, tone: 'danger', confirm: 'Écarter {n} ? Ils ne seront plus montrés aux élèves.' }],
-  'en-ligne': [{ label: 'Faire relire par Claude', action: orderAction, confirm: 'Faire relire {n} par Claude ? Deux relectures, correction si besoin ; la version en ligne reste visible pendant ce temps.' }],
+  'en-ligne': [{ ...SCHEMAS_ACTION, action: schemasAction }, { label: 'Faire relire par Claude', action: orderAction, confirm: 'Faire relire {n} par Claude ? Deux relectures, correction si besoin ; la version en ligne reste visible pendant ce temps.' }],
   ecarte: [{ label: 'Retenir', action: retainAction, tone: 'primary' }],
 };
 
@@ -49,7 +51,7 @@ function Dots({ step }: { step: number }) {
   );
 }
 
-export default async function Tunnel({ searchParams }: { searchParams: Promise<{ niveau?: string; etape?: string; cours?: string; signales?: string; fait?: string; tri?: string; q?: string; f_matiere?: string; f_chapitre?: string; f_situation?: string }> }) {
+export default async function Tunnel({ searchParams }: { searchParams: Promise<{ niveau?: string; etape?: string; cours?: string; signales?: string; fait?: string; erreur?: string; tri?: string; q?: string; f_matiere?: string; f_chapitre?: string; f_situation?: string }> }) {
   await requireUser('admin');
   const sp = await searchParams;
   const levels = await sql<{ code: string; name: string }[]>`select l.code, l.name from levels l where l.removed_at is null
@@ -144,6 +146,7 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
       </section>
 
       {sp.fait && <p role="status" className="m-0 rounded-xl bg-brand-soft text-brand-ink px-4 py-2.5 text-sm" data-done>{sp.fait}</p>}
+      {sp.erreur && <p role="alert" className="m-0 rounded-xl bg-warm-soft text-warm-dark px-4 py-2.5 text-sm" data-error>{sp.erreur}</p>}
 
       <div className="flex flex-wrap gap-4 items-start">
         <section aria-labelledby="liste" className="card !py-3 flex flex-col gap-2 flex-[999_1_520px] min-w-0">
@@ -214,6 +217,7 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
             <div className="flex flex-wrap gap-2">
               {(sel.published || sel.draft) && <Link className="btn btn-sm" href={`/contenu/cours/${sel.id}`}>Lire le cours</Link>}
               <Link className="btn btn-sm" href={`/contenu/qualite/${sel.id}`}>Preuves</Link>
+              {(sel.draft || (sel.history?.length ?? 0) > 1) && <Link className="btn btn-sm" href={`/contenu/cours/${sel.id}/comparer`} data-compare-link>Comparer</Link>}
             </div>
           </aside>
         )}

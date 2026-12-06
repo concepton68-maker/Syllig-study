@@ -127,7 +127,8 @@ const bad2 = await call('deposer_cours', { cours_id: c1, document: { ...lecon } 
 ok(bad2.isError && (await sql`select error from course_pipelines where id = ${T1}`)[0].error.includes('refusé'), 'dépôt refusé : noté dans le circuit, l’agent corrige');
 const d1 = await call('deposer_cours', { cours_id: c1, document: sample });
 ok(d1.content[0].text.includes('relecture par un autre agent'), 'dépôt accepté : le cours passe à la relecture');
-ok((await call('lire_cours', { cours_id: c1 })).content[0].text.startsWith('Tu es l\'agent RELECTEUR'), 'lire_cours pendant la relecture donne la mission du relecteur (client à l’ancienne liste d’outils)');
+{ const lu = (await call('lire_cours', { cours_id: c1 })).content[0].text;   // le correcteur relit son dépôt : lecture seule (06/12/2026)
+  ok(lu.startsWith('Lecture seule') && (await sql`select claimed_at from course_pipelines where id = ${T1}`)[0].claimed_at === null, 'lire_cours pendant la relecture : lecture seule, la relecture n’est pas prise par le correcteur'); }
 const m2 = await call('mission', { tache_id: T1 });
 ok(m2.content[0].text.startsWith('Tu es l\'agent RELECTEUR') && m2.content[0].text.includes('relecture 1/3') && m2.content[0].text.includes('"lesson"'), 'mission du relecteur : le cours seul, d’un œil neuf');
 const prob = { gravite: 'bloquant', ou: 'exercice ex1', constat: 'Corrigé faux de test', correction: 'Mettre la bonne réponse' };

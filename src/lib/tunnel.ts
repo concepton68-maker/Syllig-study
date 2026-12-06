@@ -20,6 +20,7 @@ export type TunnelRow = {
   id: number; code: string | null; title: string; subject: string; chapter: string; approval: 'retenu' | 'ecarte' | 'a_decider';
   published: number | null; draft: number | null; pipe_id: string | null; pipe_status: string | null; round: number | null; max_rounds: number | null;
   claimed: boolean | null; cross_done: boolean | null; pipe_error: string | null; last_id: string | null; last_status: string | null; reports: number;
+  pipe_purpose: string | null; last_purpose: string | null;   // 'schemas' = ajout de schémas sur un cours en ligne (RM-CRS-033)
   published_at: Date | null; draft_at: Date | null;   // sortie de la version en ligne ; dépôt du dernier brouillon — RM-CRS-031
   history: { v: number; pub: string; arch: string | null }[] | null;   // versions déjà sorties, de la plus récente à la plus ancienne
   stage: Stage | 'ecarte'; now: string; step: number; mine: boolean; empty: boolean;
@@ -33,15 +34,15 @@ export async function tunnelRows(level: string): Promise<TunnelRow[]> {
       (select json_agg(json_build_object('v', v.version, 'pub', v.published_at, 'arch', v.archived_at) order by v.version desc)
         from course_versions v where v.course_id = c.id and v.published_at is not null) as history,
       (select max(v.version) from course_versions v where v.course_id = c.id and v.status = 'draft' and v.version > coalesce(pv.version, 0)) as draft,
-      op.id::text as pipe_id, op.status as pipe_status, op.round, op.max_rounds, op.claimed_at > now() - interval '90 minutes' as claimed, op.error as pipe_error,
+      op.id::text as pipe_id, op.status as pipe_status, op.round, op.max_rounds, op.claimed_at > now() - interval '90 minutes' as claimed, op.error as pipe_error, op.purpose as pipe_purpose,
       case when op.status = 'verification' then exists (select 1 from course_checks k where k.version_id = op.version_id and k.kind = 'relecture_croisee'
         and k.ok is not null and k.at >= coalesce(op.review_started_at, '-infinity')) end as cross_done,
-      lp.id::text as last_id, lp.status as last_status,
+      lp.id::text as last_id, lp.status as last_status, lp.purpose as last_purpose,
       (select count(*)::int from course_reports r where r.course_id = c.id and r.status = 'ouvert') as reports
     from courses c join chapters ch on ch.id = c.chapter_id join subjects s on s.id = ch.subject_id join course_approval a on a.id = c.id
     left join lateral (select version, published_at from course_versions where course_id = c.id and status = 'published' limit 1) pv on true
     left join lateral (select * from course_pipelines where course_id = c.id and status in ('redaction', 'relecture', 'verification', 'correction') order by id desc limit 1) op on true
-    left join lateral (select id, status from course_pipelines where course_id = c.id order by id desc limit 1) lp on true
+    left join lateral (select id, status, purpose from course_pipelines where course_id = c.id order by id desc limit 1) lp on true
     where s.level_code = ${level} and c.removed_at is null and ch.removed_at is null and s.removed_at is null
       and (c.id in (select id from live_courses) or a.approval = 'ecarte')
     order by s.position, ch.position, c.position, c.id`;
@@ -58,11 +59,19 @@ export function place(r: Omit<TunnelRow, 'stage' | 'now' | 'step' | 'mine' | 'em
     const tour = (r.round ?? 1) > 1 ? ` (tour ${r.round}/${r.max_rounds})` : '';
     const err = r.pipe_error ? ' · ⚠ dépôt refusé, Claude recommence' : '';
     const s = r.pipe_status;
+    if (r.pipe_purpose === 'schemas') {
+      const errS = r.pipe_error ? ' · ⚠ dépôt refusé, Claude recommence' : '';
+      if (s === 'relecture') return { stage: 'claude', now: `Schémas · 1re relecture${tour} : ${wait}`, step: 1, mine: false, empty };
+      if (s === 'verification') return { stage: 'claude', now: r.cross_done ? `Schémas · décision du circuit${tour}` : `Schémas · 2e relecture${tour} : ${wait}`, step: 2, mine: false, empty };
+      return { stage: 'claude', now: `Schémas${tour} : ${wait}${errS}`, step: 3, mine: false, empty };
+    }
     if (s === 'redaction') return { stage: 'claude', now: `Rédaction : ${wait}${err}`, step: 0, mine: false, empty };
     if (s === 'relecture') return { stage: 'claude', now: `1re relecture${tour} : ${wait}${err}`, step: 1, mine: false, empty };
     if (s === 'verification') return { stage: 'claude', now: r.cross_done ? `Décision du circuit${tour}` : `2e relecture${tour} : ${wait}`, step: 2, mine: false, empty };
     return { stage: 'claude', now: `Correction${tour} : ${wait}${err}`, step: 3, mine: false, empty };
   }
+  if (r.last_purpose === 'schemas' && r.last_status === 'bloque') return { stage: 'trancher', now: 'Schémas bloqués : à vous (le cours reste en ligne)', step: 4, mine: true, empty };
+  if (r.last_purpose === 'schemas' && r.last_status === 'pret') return { stage: 'trancher', now: 'Schémas prêts à publier : à vous', step: 4, mine: true, empty };
   if (r.last_status === 'bloque') return { stage: 'trancher', now: 'Bloqué : les relecteurs ne sont pas d’accord', step: 4, mine: true, empty };
   if (r.last_status === 'pret') return { stage: 'trancher', now: 'Prêt à publier : à vous', step: 4, mine: true, empty };
   if (r.draft && r.last_status === 'arrete') return { stage: 'commander', now: 'Arrêté par vous : brouillon en attente', step: -1, mine: true, empty };
@@ -72,7 +81,8 @@ export function place(r: Omit<TunnelRow, 'stage' | 'now' | 'step' | 'mine' | 'em
 }
 
 export type Moment = { label: string; detail: string; at: Date | null; state: 'fait' | 'en-cours' | 'a-venir' | 'alerte' };
-const STEP_LABEL: Record<string, string> = { redaction: 'Rédaction', relecture: '1re relecture', relecture_croisee: '2e relecture', controles: 'Contrôles de la machine', correction: 'Correction', publication: 'Publication', bloque: 'Bloqué', refus: 'Arrêté' };
+const STEP_LABEL: Record<string, string> = { redaction: 'Rédaction', relecture: '1re relecture', relecture_croisee: '2e relecture', controles: 'Contrôles de la machine', correction: 'Correction', publication: 'Publication', bloque: 'Bloqué', refus: 'Arrêté',
+  schemas_demande: 'Schémas demandés', schemas: 'Schémas déposés par Claude', schemas_refus: 'Dépôt refusé : pas seulement des schémas' };
 
 /** Le fil d'un cours : tout ce qui lui est arrivé, du feu vert à la mise en ligne, puis ce qui vient. */
 export async function courseThread(r: TunnelRow): Promise<Moment[]> {
@@ -82,14 +92,20 @@ export async function courseThread(r: TunnelRow): Promise<Moment[]> {
     ? { label: 'Feu vert', detail: 'À décider : retenir ou écarter', at: null, state: 'en-cours' }
     : { label: 'Feu vert', detail: r.approval === 'ecarte' ? `Écarté${c?.approval_note ? ` : ${c.approval_note}` : ''}` : 'Retenu', at: c?.approval_at ?? null, state: r.approval === 'ecarte' ? 'alerte' : 'fait' });
   if (r.approval !== 'retenu') return out;
+  if (r.published && (r.pipe_purpose === 'schemas' || (r.stage === 'trancher' && r.last_purpose === 'schemas')))
+    out.push({ label: `En ligne · version ${r.published}`, detail: 'Version visible des élèves pendant tout l’ajout de schémas', at: r.published_at, state: 'fait' });
   const pid = r.pipe_id ?? r.last_id;
   if (pid) {
     const steps = await sql<{ kind: string; round: number; detail: string | null; at: Date }[]>`
       select kind, round, detail, at from pipeline_steps where pipeline_id = ${Number(pid)} order by at, id`;
     for (const s of steps) out.push({ label: `${STEP_LABEL[s.kind] ?? s.kind}${(s.kind === 'relecture' || s.kind === 'relecture_croisee') && s.round > 1 ? ` (tour ${s.round})` : ''}`,
-      detail: s.detail ?? '', at: s.at, state: s.kind === 'bloque' || s.kind === 'refus' ? 'alerte' : 'fait' });
+      detail: s.detail ?? '', at: s.at, state: s.kind === 'bloque' || s.kind === 'refus' || s.kind === 'schemas_refus' ? 'alerte' : 'fait' });
   }
-  if (r.stage === 'claude') {
+  if (r.stage === 'claude' && r.pipe_purpose === 'schemas') {
+    out.push({ label: STEPS[r.step] === 'Correction' ? 'Schémas' : `${STEPS[r.step] ?? 'En cours'} des schémas`, detail: r.now.split(' : ').slice(1).join(' : ') || r.now, at: null, state: 'en-cours' });
+    if (r.step < 2) out.push({ label: 'Deux relectures des schémas', detail: 'Exacts, lisibles, utiles, sans thème exclu', at: null, state: 'a-venir' });
+    out.push({ label: 'Sortie de la nouvelle version', detail: 'Automatique si tout est vert, sinon « À trancher » ; la version en ligne reste visible des élèves', at: null, state: 'a-venir' });
+  } else if (r.stage === 'claude') {
     out.push({ label: STEPS[r.step] ?? 'En cours', detail: r.now.split(' : ').slice(1).join(' : ') || r.now, at: null, state: 'en-cours' });
     if (r.step < 2) out.push({ label: '2e relecture', detail: 'Un autre agent Claude, qui ne voit pas la 1re', at: null, state: 'a-venir' });
     out.push({ label: 'Publication', detail: 'Automatique si les deux relectures et les contrôles sont verts', at: null, state: 'a-venir' });
