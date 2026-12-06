@@ -20,7 +20,7 @@ export async function discardAction(form: FormData) {
   await requireUser('admin');
   const id = String(form.get('version'));
   if (!/^[0-9a-f-]{36}$/i.test(id)) return;
-  await sql`update course_versions set status = 'archived' where id = ${id} and status = 'draft'`;
+  await sql`update course_versions set status = 'archived', archived_at = now() where id = ${id} and status = 'draft'`;
   revalidatePath('/contenu', 'layout');
   redirect('/contenu/a-relire?ecarte=1');
 }
@@ -28,7 +28,7 @@ export async function discardAction(form: FormData) {
 export async function discardBulkAction(form: FormData) {
   await requireUser('admin');
   const ids = form.getAll('ids').map(String).filter(x => /^[0-9a-f-]{36}$/i.test(x));
-  if (ids.length) await sql`update course_versions set status = 'archived' where id in ${sql(ids)} and status = 'draft'`;
+  if (ids.length) await sql`update course_versions set status = 'archived', archived_at = now() where id in ${sql(ids)} and status = 'draft'`;
   revalidatePath('/contenu', 'layout');
   redirect(`/contenu/a-relire?ecarte=${ids.length}`);
 }

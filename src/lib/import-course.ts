@@ -53,7 +53,7 @@ export async function publishVersion(versionId: string) {
   const courseId = await sql.begin(async tx => {
     const [v] = await tx<{ course_id: number }[]>`select course_id from course_versions where id = ${versionId} and status = 'draft' for update`;
     if (!v) throw new Error('Version introuvable ou déjà publiée');
-    await tx`update course_versions set status = 'archived' where course_id = ${v.course_id} and status = 'published'`;
+    await tx`update course_versions set status = 'archived', archived_at = now() where course_id = ${v.course_id} and status = 'published'`;
     await tx`update course_versions set status = 'published', published_at = now() where id = ${versionId}`;
     return v.course_id;
   });

@@ -868,6 +868,36 @@
       ],
       "couverture": "oui",
       "ecart": null
+    },
+    {
+      "id": "RM-CRS-031",
+      "titre": "Versions des cours horodatées ; tunnel classé par les plus récents",
+      "enonce": "Chaque version d'un cours garde trois dates (heure de Paris) : arrivée (rédaction, dépôt ou import), dernière mise en ligne (publication ou remise en ligne après « Restaurer ») et retrait (remplacée, restaurée ou brouillon écarté). Les retraits antérieurs au 06/12/2026 ne sont pas connus et restent vides. Dans le tunnel, « Programme » (ordre du programme) ou « Récents » : les cours dont le dernier changement daté (version arrivée, publiée, retirée, ou étape du circuit) est le plus récent d'abord, avec la date ; ouvrir un cours garde le classement. Le fil d'un cours en ligne montre « En ligne · version n » et sa date ; la page du cours montre les trois dates de chaque version.",
+      "fondement": "choix",
+      "source": "Demande du propriétaire.",
+      "decidee": "06/12/2026",
+      "reglage": null,
+      "code": [
+        "db/migrations/038_horodatage_versions.sql",
+        "src/lib/import-course.ts",
+        "src/lib/pipeline.ts",
+        "src/lib/tunnel.ts",
+        "src/app/contenu/tunnel/page.tsx",
+        "src/app/contenu/cours/[id]/page.tsx"
+      ],
+      "ecrans": [
+        "Contenu › Cours (tunnel)",
+        "Contenu › Cours › un cours"
+      ],
+      "test": {
+        "fichier": "tests/e2e-tunnel.mjs",
+        "verifie": "date de mise en ligne enregistrée, « Récents » met en tête le cours qui vient de changer, date dans la liste et dans le fil"
+      },
+      "liees": [
+        "RM-CRS-030"
+      ],
+      "couverture": "oui",
+      "ecart": null
     }
   ]
 }

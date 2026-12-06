@@ -20,13 +20,16 @@ export type TunnelRow = {
   id: number; code: string | null; title: string; subject: string; chapter: string; approval: 'retenu' | 'ecarte' | 'a_decider';
   published: number | null; draft: number | null; pipe_id: string | null; pipe_status: string | null; round: number | null; max_rounds: number | null;
   claimed: boolean | null; cross_done: boolean | null; pipe_error: string | null; last_id: string | null; last_status: string | null; reports: number;
+  published_at: Date | null; last_at: Date | null;   // mise en ligne de la version publiée ; dernier changement (version arrivée, publiée, retirée, étape du circuit) — RM-CRS-031
   stage: Stage | 'ecarte'; now: string; step: number; mine: boolean; empty: boolean;
 };
 
 export async function tunnelRows(level: string): Promise<TunnelRow[]> {
   const rows = await sql<Omit<TunnelRow, 'stage' | 'now' | 'step' | 'mine' | 'empty'>[]>`
     select c.id, c.code, c.title, s.name as subject, ch.name as chapter, a.approval,
-      pv.version as published,
+      pv.version as published, pv.published_at,
+      greatest((select max(greatest(v.imported_at, v.published_at, v.archived_at)) from course_versions v where v.course_id = c.id),
+        (select max(st.at) from pipeline_steps st join course_pipelines cp on cp.id = st.pipeline_id where cp.course_id = c.id)) as last_at,
       (select max(v.version) from course_versions v where v.course_id = c.id and v.status = 'draft' and v.version > coalesce(pv.version, 0)) as draft,
       op.id::text as pipe_id, op.status as pipe_status, op.round, op.max_rounds, op.claimed_at > now() - interval '90 minutes' as claimed, op.error as pipe_error,
       case when op.status = 'verification' then exists (select 1 from course_checks k where k.version_id = op.version_id and k.kind = 'relecture_croisee'
@@ -34,7 +37,7 @@ export async function tunnelRows(level: string): Promise<TunnelRow[]> {
       lp.id::text as last_id, lp.status as last_status,
       (select count(*)::int from course_reports r where r.course_id = c.id and r.status = 'ouvert') as reports
     from courses c join chapters ch on ch.id = c.chapter_id join subjects s on s.id = ch.subject_id join course_approval a on a.id = c.id
-    left join lateral (select version from course_versions where course_id = c.id and status = 'published' limit 1) pv on true
+    left join lateral (select version, published_at from course_versions where course_id = c.id and status = 'published' limit 1) pv on true
     left join lateral (select * from course_pipelines where course_id = c.id and status in ('redaction', 'relecture', 'verification', 'correction') order by id desc limit 1) op on true
     left join lateral (select id, status from course_pipelines where course_id = c.id order by id desc limit 1) lp on true
     where s.level_code = ${level} and c.removed_at is null and ch.removed_at is null and s.removed_at is null
@@ -92,7 +95,9 @@ export async function courseThread(r: TunnelRow): Promise<Moment[]> {
     out.push({ label: 'Commande', detail: r.draft ? 'Le brouillon entre dans le circuit au prochain passage de Claude' : '« Commander à Claude » pour lancer la rédaction', at: null, state: 'en-cours' });
   } else if (r.stage === 'trancher') {
     out.push({ label: 'Votre décision', detail: r.last_status === 'pret' ? 'Publier, ou relancer un tour' : 'Relancer un tour, publier quand même, ou arrêter', at: null, state: 'en-cours' });
-  } else if (r.stage === 'en-ligne' && r.reports) {
+  }
+  if (r.stage === 'en-ligne' && r.published) out.push({ label: `En ligne · version ${r.published}`, detail: 'Version visible des élèves', at: r.published_at, state: 'fait' });
+  if (r.stage === 'en-ligne' && r.reports) {
     out.push({ label: 'Signalements', detail: `${r.reports} erreur${r.reports > 1 ? 's' : ''} signalée${r.reports > 1 ? 's' : ''} par les familles : à regarder dans les preuves`, at: null, state: 'alerte' });
   }
   return out;

@@ -439,6 +439,32 @@
       ],
       "couverture": "oui",
       "ecart": null
+    },
+    {
+      "id": "RM-AFF-017",
+      "titre": "Grand écran : parent et contenu utilisent la largeur",
+      "enonce": "La zone de contenu est limitée à 1320 px, sauf pour le parent et le contenu (administrateur) sur un écran d'au moins 1600 px : jusqu'à 1840 px. L'espace élève reste à 1320 px (lecture et une action évidente). Sur grand écran, la liste du tunnel montre en plus la matière et le chapitre de chaque cours.",
+      "fondement": "choix",
+      "source": "Demande du propriétaire (« pourquoi tant de largeur non exploitée ? »).",
+      "decidee": "06/12/2026",
+      "reglage": null,
+      "code": [
+        "src/components/Shell.tsx",
+        "src/app/contenu/tunnel/page.tsx"
+      ],
+      "ecrans": [
+        "Contenu",
+        "Parent"
+      ],
+      "test": {
+        "fichier": "tests/e2e-tunnel.mjs",
+        "verifie": "sur un écran de 1920 px, la page du tunnel dépasse 1320 px de large et montre la colonne matière · chapitre"
+      },
+      "liees": [
+        "RM-CRS-030"
+      ],
+      "couverture": "oui",
+      "ecart": null
     }
   ]
 }
