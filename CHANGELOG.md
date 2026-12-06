@@ -823,3 +823,6 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 - Chaque cours : une ligne avec la petite barre des étapes (rédaction, 1re relecture, 2e relecture, correction, publication) et où il en est ; à côté, son fil complet et « À vous de décider » ou « Rien à faire de votre côté ».
 - Actions groupées selon l'étape : Retenir, Écarter, Commander à Claude, Arrêter, Publier, Relancer un tour, Faire relire par Claude.
 - Menu : « Cours » en tête (badge = ce qui attend votre décision) ; « À relire » et « Qualité » ne sont plus dans le menu, on les ouvre depuis le tunnel (Lire le cours, Preuves).
+
+## 1.01 — 06/12/2026
+- Activité (parent) : le choix de la semaine devient une seule pièce compacte de taille fixe « ‹ Cette semaine › ». Pour une semaine passée, elle affiche ses dates (« 23 nov. – 29 nov. ») ; un clic au milieu revient à cette semaine. Plus de boutons qui changent de taille.
