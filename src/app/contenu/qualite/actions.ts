@@ -24,10 +24,11 @@ export async function recheckAction(f: FormData) {
 export async function relaunchAction(f: FormData) {
   const u = await requireUser('admin');
   let k = 0; const refused: string[] = [];
+  const note = String(f.get('note') ?? '');   // précision du propriétaire (RM-CRS-034)
   for (const id of ids(f)) {
     const why = await gate(id);
     if (why) { refused.push(why); continue; }
-    if (await startPipeline(id, u.id)) k++;
+    if (await startPipeline(id, u.id, note)) k++;
   }
   back(f, k ? `${n(k, 'cours')} dans le circuit : relecture de la version actuelle (signalements compris), puis correction si besoin.${refused.length ? ` ${refused.length} refusé(s) : pas retenu(s).` : ''}`
     : refused[0] ?? 'Déjà dans le circuit.', !k);

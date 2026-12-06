@@ -6,11 +6,11 @@ import { Screen } from '@/components/Layout';
 import { PageTitle } from '@/components/Shell';
 import { Tabs } from '@/components/Tabs';
 import { RowMenu, MenuPanel } from '@/components/RowMenu';
-import { ConfirmButton } from '@/components/ConfirmButton';
 import { questionFlags, REASON, FLAG_DAYS, FLAG_MIN_ANSWERS, courseProgramme, APPROVAL_LABEL, type Approval } from '@/lib/quality';
 import type { CheckItem, CheckResult } from '@/lib/course-checks';
 import type { Review } from '@/lib/course-review';
 import { relaunchAction, retireAction, recheckAction } from '../actions';
+import { NoteField } from '@/components/NoteField';
 
 export const metadata = { title: 'Dossier de preuve' };
 export const dynamic = 'force-dynamic';
@@ -79,8 +79,14 @@ export default async function Dossier({ params, searchParams }: { params: Promis
       <PageTitle kicker={`Qualité · ${c.level} · ${c.subject}`} title={c.title} sub={<span className="text-sm" data-dossier-head>{c.code ?? '—'}{cur ? ` · v${cur.version}${cur.status === 'published' ? ' publiée' : ' (brouillon)'}` : ' · sans contenu'} · {APPROVAL_LABEL[c.approval]}{c.approval_note ? ` (${c.approval_note})` : ''}</span>}>
         <Link className="btn btn-sm" href="/contenu/qualite">‹ Qualité</Link>
         {c.approval === 'retenu' && cur && <form action={recheckAction}><input type="hidden" name="ids" value={id} /><input type="hidden" name="back" value={self} /><button className="btn btn-sm" type="submit">Refaire les contrôles</button></form>}
-        {c.approval === 'retenu' && !inCircuit && <form action={relaunchAction}><input type="hidden" name="ids" value={id} /><input type="hidden" name="back" value={self} />
-          <ConfirmButton className="btn btn-sm btn-primary" message="Faire corriger par le circuit ? Relecture de la version actuelle (signalements compris), seconde relecture et contrôles, puis correction si besoin." confirmLabel="Faire corriger">Faire corriger (circuit)</ConfirmButton></form>}
+        {c.approval === 'retenu' && !inCircuit && <details className="relative" data-review-panel>
+          <summary className="btn btn-sm btn-primary list-none cursor-pointer">Faire corriger (circuit)</summary>
+          <form action={relaunchAction} className="absolute right-0 z-30 mt-1.5 w-[min(420px,85vw)] card shadow-lg flex flex-col gap-2" data-review-note><input type="hidden" name="ids" value={id} /><input type="hidden" name="back" value={self} />
+            <NoteField id="note-dossier" placeholder="ex. « Exercice 6 : prendre le rat au lieu du cheval »" />
+            <span className="text-xs muted">Relecture de la version actuelle (signalements compris) par deux relecteurs, puis correction si besoin ; chaque point de la précision est vérifié. Le cours reste en ligne.</span>
+            <button className="btn btn-sm btn-primary self-start" type="submit" data-review-send>Faire corriger</button>
+          </form>
+        </details>}
         {inCircuit && <Link className="btn btn-sm" href={`/contenu/claude/circuit/${pipe.id}`}>Dans le circuit</Link>}
         {c.approval !== 'ecarte' && <span data-retire><RowMenu trigger="Retirer" triggerClass="btn btn-sm btn-danger" width={320}>
           <MenuPanel label="Retirer le cours">

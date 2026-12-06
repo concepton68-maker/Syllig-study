@@ -962,6 +962,41 @@
       ],
       "couverture": "oui",
       "ecart": null
+    },
+    {
+      "id": "RM-CRS-034",
+      "titre": "Préciser à Claude ce qu'il doit revoir dans un cours en ligne",
+      "enonce": "« Faire relire par Claude » (Avancement › En ligne, dans le fil du cours ou en groupe) et « Faire corriger » (Qualité, dossier du cours ou en groupe) acceptent une précision facultative « Ce que Claude doit revoir » (1 500 caractères au plus ; en groupe, la même précision vaut pour tous les cours cochés). Le circuit est le circuit habituel (relecture complète, deux relecteurs indépendants, correction, contrôles de la machine, publication seule si tout est vert) ; la précision est gardée avec le circuit et montrée dans le fil (étape « Relecture demandée »). Chaque relecteur reçoit les points signalés et les vérifie un par un : un point non réglé compte « important » (« bloquant » si erreur de fond), donc empêche la publication ; le correcteur et le rédacteur la reçoivent aussi. Le cours reste en ligne pendant ce temps. Sans précision, rien ne change.",
+      "fondement": "choix",
+      "source": "Demande du propriétaire (retouches mineures signalées sur des cours publiés), maquette validée le 06/12/2026.",
+      "decidee": "06/12/2026",
+      "reglage": "app_settings.circuit (max_rounds, auto_publish)",
+      "code": [
+        "src/lib/pipeline.ts",
+        "src/components/NoteField.tsx",
+        "src/components/Bulk.tsx",
+        "src/lib/schemas-text.ts",
+        "src/app/contenu/tunnel/page.tsx",
+        "src/app/contenu/tunnel/actions.ts",
+        "src/app/contenu/qualite/[id]/page.tsx",
+        "src/app/contenu/qualite/actions.ts",
+        "db/migrations/040_precision_relecture.sql"
+      ],
+      "ecrans": [
+        "Contenu"
+      ],
+      "test": {
+        "fichier": "tests/e2e-precision.mjs",
+        "verifie": "précision saisie dans le fil, gardée avec le circuit, étape « Relecture demandée » ; missions des deux relecteurs (points à vérifier, non réglé = important, second relecteur sans la première relecture) et du correcteur ; précision commune en groupe ; dossier Qualité ; sans précision, comme avant"
+      },
+      "liees": [
+        "RM-CRS-011",
+        "RM-CRS-021",
+        "RM-CRS-030",
+        "RM-CRS-033"
+      ],
+      "couverture": "oui",
+      "ecart": null
     }
   ]
 }

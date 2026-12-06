@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic';
 
 // Circuit d'un cours : une ligne par étape ; le détail d'une relecture se déplie (une ligne par problème, la correction au survol)
 const when = (d: Date) => d.toLocaleString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-const STEP: Record<string, string> = { redaction: 'Rédaction', relecture: 'Relecture', relecture_croisee: 'Seconde relecture', controles: 'Contrôles', correction: 'Correction', publication: 'Publication', bloque: 'Bloqué', refus: 'Arrêté', schemas_demande: 'Schémas demandés', schemas: 'Schémas déposés', schemas_refus: 'Dépôt refusé' };
+const STEP: Record<string, string> = { redaction: 'Rédaction', relecture: 'Relecture', relecture_croisee: 'Seconde relecture', controles: 'Contrôles', correction: 'Correction', publication: 'Publication', bloque: 'Bloqué', refus: 'Arrêté', schemas_demande: 'Schémas demandés', schemas: 'Schémas déposés', schemas_refus: 'Dépôt refusé', demande: 'Relecture demandée' };
 const GRAV: Record<string, string> = { bloquant: 'text-[#B42318]', important: 'text-warm-dark', mineur: 'muted' };
 
 export default async function CircuitDetail({ params }: { params: Promise<{ id: string }> }) {

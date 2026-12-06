@@ -82,7 +82,7 @@ export function place(r: Omit<TunnelRow, 'stage' | 'now' | 'step' | 'mine' | 'em
 
 export type Moment = { label: string; detail: string; at: Date | null; state: 'fait' | 'en-cours' | 'a-venir' | 'alerte' };
 const STEP_LABEL: Record<string, string> = { redaction: 'Rédaction', relecture: '1re relecture', relecture_croisee: '2e relecture', controles: 'Contrôles de la machine', correction: 'Correction', publication: 'Publication', bloque: 'Bloqué', refus: 'Arrêté',
-  schemas_demande: 'Schémas demandés', schemas: 'Schémas déposés par Claude', schemas_refus: 'Dépôt refusé : pas seulement des schémas' };
+  schemas_demande: 'Schémas demandés', schemas: 'Schémas déposés par Claude', schemas_refus: 'Dépôt refusé : pas seulement des schémas', demande: 'Relecture demandée' };
 
 /** Le fil d'un cours : tout ce qui lui est arrivé, du feu vert à la mise en ligne, puis ce qui vient. */
 export async function courseThread(r: TunnelRow): Promise<Moment[]> {
