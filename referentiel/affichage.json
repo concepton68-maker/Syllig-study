@@ -525,7 +525,7 @@
     {
       "id": "RM-AFF-020",
       "titre": "Une seule porte pour les cours",
-      "enonce": "Le menu de l'espace Contenu n'a qu'une entrée pour les cours, « Cours », et l'espace s'ouvre dessus (7 entrées : Cours, Programmes, Comptes, IA, Connecteur Claude, E-mails, Règles). Catalogue, Importer et Leçons à créer quittent le menu sans perdre aucune fonction : Leçons à créer devient la vue « Leçons proposées » de Cours (avec le nombre en attente) ; le menu « ⋯ » de Cours ouvre les réglages du circuit (nombre de tours, publier seul ou « prêt à publier », venus de Connecteur Claude), l'import d'un fichier, l'export et import manuels (ancien Catalogue, gardé pour travailler sans connecteur) et le programme du niveau ; le menu « ⋯ » de chaque cours ajoute « Préparer la consigne ». Connecteur Claude ne garde que Relier Claude, Connexions et Journal ; son ancien onglet Circuit mène aux réglages dans Cours. Les pages rangées sous Cours gardent « Cours » allumé dans le menu. Les traces de l'ancien système ne s'affichent plus dans les listes (anciennes tâches en échec, anciennes relectures de l'IA du serveur) ; rien n'est supprimé de la base.",
+      "enonce": "Le menu de l'espace Contenu n'a qu'une entrée pour les cours, « Cours », et l'espace s'ouvre dessus (7 entrées : Cours, Programmes, Comptes, IA, Connecteur Claude, E-mails, Règles). Catalogue, Importer et Leçons à créer quittent le menu sans perdre aucune fonction : Leçons à créer devient la vue « Leçons proposées » de Cours (avec le nombre en attente) ; le menu « ⋯ » de Cours ouvre les réglages du circuit (nombre de tours, publier seul ou « prêt à publier », venus de Connecteur Claude), l'import d'un fichier, l'export et import manuels (ancien Catalogue, gardé pour travailler sans connecteur) et le programme du niveau ; le menu « ⋯ » de chaque cours ajoute « Préparer la consigne », et la page de la consigne mène à « Importer la réponse ». Connecteur Claude ne garde que Relier Claude, Connexions et Journal ; son ancien onglet Circuit mène aux réglages dans Cours. Les pages rangées sous Cours gardent « Cours » allumé dans le menu. Les traces de l'ancien système ne s'affichent plus dans les listes (anciennes tâches en échec, anciennes relectures de l'IA du serveur) ; rien n'est supprimé de la base.",
       "fondement": "choix",
       "source": "Demande du propriétaire (« je crois que nous n'avons pas un seul pipe pour faire passer les cours »), maquette validée le 06/12/2026, avec la consigne de ne supprimer aucune fonction vitale.",
       "decidee": "06/12/2026",
@@ -538,7 +538,8 @@
         "src/app/contenu/tunnel/reglages/page.tsx",
         "src/app/contenu/claude/page.tsx",
         "src/app/contenu/catalogue/page.tsx",
-        "src/lib/lesson-count.ts"
+        "src/lib/lesson-count.ts",
+        "src/app/contenu/generer/[id]/page.tsx"
       ],
       "ecrans": [
         "Contenu"

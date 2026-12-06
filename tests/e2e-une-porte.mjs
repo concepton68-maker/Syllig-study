@@ -64,6 +64,8 @@ await row.locator('button[aria-label="Autres actions"]').click();
 ok(await ad.locator(`a[role=menuitem][href="/contenu/cours/${c.id}"]`).isVisible() && await ad.locator(`a[role=menuitem][href="/contenu/qualite/${c.id}"]`).isVisible(), 'lire le cours et ses preuves');
 await ad.click(`a[role=menuitem][href="/contenu/generer/${c.id}"]`); await ad.waitForURL(/generer/);
 ok((await ad.locator('main').innerText()).length > 200 && await ad.locator('a[href="/contenu/tunnel"]').count() >= 1, 'préparer la consigne : la page s’ouvre, avec retour à Cours');
+await ad.click('[data-goto-import]'); await ad.waitForURL(/importer/);
+ok(true, 'la page de la consigne mène à « Importer la réponse »');
 
 console.log('5. Traces de l’ancien système : plus affichées');
 const [e] = await sql`select c.id, c.title from courses c where c.id <> ${c.id} order by c.id limit 1`;

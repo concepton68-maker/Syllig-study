@@ -31,7 +31,7 @@ console.log('1. Leçons à créer → catalogue');
 await ad.goto(BASE + '/contenu/a-creer');
 await ad.locator('label:has-text("Tout sélectionner") input').first().check(); clicks++;
 await click('button:has-text("Ajouter aux cours (1)")');
-await ad.waitForSelector('text=1 leçon ajoutée au catalogue');
+await ad.waitForSelector('text=1 leçon ajoutée aux cours');
 const [c] = await sql`select c.id, c.code, ch.name as chapter from courses c join chapters ch on ch.id = c.chapter_id where c.title = 'Les fractions : simplifier et comparer'`;
 ok(c?.code === 'RN001' && c.chapter === 'Remise à niveau', 'leçon rangée au catalogue (Mathématiques 3e › Remise à niveau, code RN001)');
 
@@ -54,7 +54,7 @@ console.log('3. Import de la réponse de Claude');
 const sample = JSON.parse(fs.readFileSync(new URL('../content/troisieme-generale/cours/TG034.json', import.meta.url), 'utf8'));
 const f = k => prompt.match(new RegExp(`^- ${k} : (.+)$`, 'm'))[1].trim();
 const claudeJson = JSON.stringify({ ...sample, code: f('code'), level: f('level'), subject: f('subject'), chapter: f('chapter'), title: f('title') });
-await click('a:has-text("Importer")');
+await click('[data-goto-import]');
 await ad.waitForURL(/\/contenu\/importer/);
 await ad.fill('textarea[name=json]', claudeJson);
 await click('button:has-text("Vérifier et importer")');
