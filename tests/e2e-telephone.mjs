@@ -97,6 +97,10 @@ for (const dev of ['iPhone 13', 'Pixel 7']) {
   await p.click('[data-scratch-draw]');
   ok((await overflow(p)).length === 0, 'brouillon ouvert (dessiner) : rien ne dépasse');
   await p.goto(`${BASE}/eleve/cours/${ids.TG034}/evaluation`);
+  // revenir en arrière avant l'évaluation (06/12/2026) : deux petits boutons, jamais pleine largeur sur téléphone
+  const back = await p.locator('[data-step-back-nav] a').evaluateAll(as => as.map(a => { const r = a.getBoundingClientRect(); return { t: a.textContent, h: r.height, w: r.width, vw: innerWidth }; }));
+  if (await p.locator('[role=timer]').count()) ok(back.length === 0, 'évaluation commencée : pas de retour en arrière');
+  else ok(back.length === 2 && back.every(b => b.h <= 44 && b.w < b.vw * 0.6), `avant l’évaluation : « Relire la leçon » et « Refaire des exercices », petits boutons (${back.map(b => Math.round(b.w) + '×' + Math.round(b.h)).join(', ')})`);
   if (await p.locator('button:has-text("Commencer")').count()) { await p.click('button:has-text("Commencer")'); await p.waitForSelector('[role=timer]'); }
   await p.waitForTimeout(900);
   let o = await overflow(p); ok(o.length === 0, `évaluation (TG034) : rien ne dépasse${o.length ? ' — ' + o.join(' ; ') : ''}`);

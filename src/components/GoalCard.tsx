@@ -23,7 +23,9 @@ export function GoalCard({ g }: { g: GoalView }) {
         </div>
       </div>
       <div className="flex flex-col gap-1.5">
-        <div className="flex justify-between text-[13px]"><span className="muted">Cette semaine</span><strong data-goal-week>{hm(g.week_min)} sur {hm(g.week_goal)}</strong></div>
+        <div className="flex justify-between text-[13px]"><span className="muted">Cette semaine</span><strong data-goal-week>{g.week_goal > 0 && g.week_min >= g.week_goal
+          ? <>Objectif de {hm(g.week_goal)} atteint ✓ <span className="font-normal muted">({hm(g.week_min)})</span></>
+          : `${hm(g.week_min)} sur ${hm(g.week_goal)}`}</strong></div>
         <div className="grid grid-cols-7 gap-1.5">
           {g.days.map((d, i) => (
             <span key={d.day} tabIndex={0} data-tip={`${d.minutes} min${d.goal ? ` sur ${d.goal}` : ''}`} data-day-cell={d.met ? 'atteint' : d.goal === null && g.mode === 'jour' ? 'libre' : 'non'}

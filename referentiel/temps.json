@@ -196,10 +196,10 @@
     {
       "id": "RM-TPS-008",
       "titre": "Objectif de temps : par semaine ou par jour sur les jours choisis",
-      "enonce": "Le parent fixe un objectif par semaine (300 min par défaut) ou par jour (30 min par défaut, du lundi au vendredi par défaut). Par jour, l'objectif de la semaine vaut minutes × nombre de jours, enregistré pour que toutes les pages restent cohérentes. Un jour d'objectif compte comme écoulé une fois passé, ou aujourd'hui seulement s'il est déjà atteint. Par semaine, un jour atteint est un jour travaillé (10 min).",
+      "enonce": "Le parent fixe un objectif par semaine (300 min par défaut) ou par jour (30 min par défaut, du lundi au vendredi par défaut). Par jour, l'objectif de la semaine vaut minutes × nombre de jours, enregistré pour que toutes les pages restent cohérentes. Un jour d'objectif compte comme écoulé une fois passé, ou aujourd'hui seulement s'il est déjà atteint. Par semaine, un jour atteint est un jour travaillé (10 min). L'élève voit « temps de la semaine sur objectif » ; une fois l'objectif dépassé, « Objectif de … atteint ✓ » suivi du temps fait (jamais « 5 h 51 sur 5 h »). Un nouveau réglage du parent s'applique à l'affichage suivant.",
       "fondement": "choix",
       "source": "Décision du propriétaire.",
-      "decidee": "27/11/2026, maquette validée",
+      "decidee": "27/11/2026, maquette validée ; affichage de l'objectif atteint, 06/12/2026",
       "reglage": "réglage de l'enfant : Réglages › Temps de travail (objectif)",
       "code": [
         "src/lib/goal.ts",
@@ -213,7 +213,7 @@
       ],
       "test": {
         "fichier": "tests/e2e-objectif.mjs",
-        "verifie": "objectif par jour ou par semaine, anneau du jour, barre pendant le travail"
+        "verifie": "objectif par jour ou par semaine, anneau du jour, barre pendant le travail ; objectif dépassé : « Objectif de 20 min atteint ✓ »"
       },
       "liees": [
         "RM-TPS-006",

@@ -72,6 +72,12 @@ export default async function EvaluationPage({ params }: { params: Promise<{ id:
         ) : (
           <p className="m-0 rounded-xl bg-soft px-4 py-3">{'reason' in av ? av.reason : ''} <Link href={`/eleve/cours/${course.id}/exercices`}>Aller aux exercices</Link></p>
         )}
+        {/* revenir en arrière quand on veut (demande du propriétaire, 06/12/2026) : jamais pendant une évaluation commencée */}
+        <nav aria-label="Revoir avant" className="flex flex-wrap items-center gap-2 pt-3 border-t border-line" data-step-back-nav>
+          <span className="text-sm muted">Pas encore prêt ?</span>
+          <Link className="btn btn-sm" href={`/eleve/cours/${course.id}/lecon?debut=1`} data-step-back="lecon">① Relire la leçon</Link>
+          <Link className="btn btn-sm" href={`/eleve/cours/${course.id}/exercices`} data-step-back="exercices">② Refaire des exercices</Link>
+        </nav>
       </section>
     </Screen>
   );

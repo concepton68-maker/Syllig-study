@@ -101,6 +101,13 @@ const [s2] = await sql`select settings from students where id = ${st.id}`;
 ok(s2.settings.goal_mode === 'semaine' && s2.settings.weekly_goal_minutes === 240, 'par semaine : 4 h');
 await el.goto(BASE + '/eleve');
 ok((await el.locator('[data-goal-week]').innerText()).includes('30 min sur 4 h') && (await el.locator('[data-goal-today]').innerText()).includes('30 min de travail'), 'l’élève voit 30 min sur 4 h, et son temps du jour sans objectif journalier');
+// objectif dépassé (06/12/2026) : « Objectif de … atteint ✓ » plutôt que « 5 h 51 sur 5 h »
+await pa.goto(`${BASE}/parent/enfants/${st.id}?onglet=regles&partie=temps`);
+await pa.fill('input[name=week_h]', '0'); await pa.fill('input[name=week_m]', '20');
+await pa.click('button:has-text("Enregistrer")'); await pa.waitForSelector('text=Règles enregistrées');
+await el.goto(BASE + '/eleve');
+{ const t = await el.locator('[data-goal-week]').innerText(); ok(t.includes('Objectif de 20 min atteint') && t.includes('30 min') && !t.includes('sur'), `objectif dépassé, nouveau réglage du parent repris aussitôt : « ${t} »`); }
+await sql`update students set settings = settings || '{"weekly_goal_minutes": 240}'::jsonb where id = ${st.id}`;
 console.log('Barre en direct : le chiffre vient du serveur');
 const live = await el.evaluate(async (c) => {
   const post = (b) => fetch('/api/activity', { method: 'POST', body: JSON.stringify(b) }).then(r => r.json());

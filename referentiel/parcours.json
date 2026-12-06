@@ -5,13 +5,15 @@
     {
       "id": "RM-PAR-001",
       "titre": "Un cours se fait en trois étapes : leçon, exercices, évaluation",
-      "enonce": "Pour chaque cours publié, l'étape proposée est la leçon tant qu'elle n'est pas terminée, puis les exercices, puis l'évaluation. Un cours sans version publiée apparaît « Bientôt disponible ». Un cours au niveau « acquis » (4) est affiché « Acquis » ; sinon une nouvelle tentative est proposée après le délai réglé.",
+      "enonce": "Pour chaque cours publié, l'étape proposée est la leçon tant qu'elle n'est pas terminée, puis les exercices, puis l'évaluation. Un cours sans version publiée apparaît « Bientôt disponible ». Un cours au niveau « acquis » (4) est affiché « Acquis » ; sinon une nouvelle tentative est proposée après le délai réglé. Revenir en arrière reste toujours possible (06/12/2026, demande du propriétaire) : depuis les exercices, « Relire la leçon » ; avant de commencer l'évaluation, « ① Relire la leçon » et « ② Refaire des exercices » ; jamais pendant une évaluation commencée.",
       "fondement": "choix",
       "source": "Décision du propriétaire (cadrage initial du socle).",
-      "decidee": "22/11/2026, cadrage initial (socle v1)",
+      "decidee": "22/11/2026, cadrage initial (socle v1) ; retour en arrière, 06/12/2026",
       "reglage": null,
       "code": [
-        "src/lib/progress.ts"
+        "src/lib/progress.ts",
+        "src/app/eleve/cours/[id]/exercices/page.tsx",
+        "src/app/eleve/cours/[id]/evaluation/page.tsx"
       ],
       "ecrans": [
         "Élève › Aujourd'hui",

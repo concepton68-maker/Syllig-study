@@ -46,11 +46,12 @@ export default async function ExercisesPage({ params }: { params: Promise<{ id: 
     }>
       <ExercisesPlayer pointsJustEarned={fresh} key={sub.id} courseId={id} mathIds={mathQuestionIds(course.subject, ex.items)} submissionId={sub.id} scratch={await scratchOf('exercises', sub.id)} items={ex.items.map(publicQuestion)} texts={ex.texts} initial={sub.answers} submitted={!!sub.submitted_at}
         solved={solved} checked={!!sub.checked_at} initialSelf={sub.self_check ?? {}} threshold={ex.pass_threshold}
-        instructions={<>{ex.instructions ? `${ex.instructions} ` : ''}Ici, pas de note : tu t’entraînes.</>}
+        instructions={<>{ex.instructions ? `${ex.instructions} ` : ''}Ici, pas de note : tu t’entraînes. <Link href={`/eleve/cours/${course.id}/lecon?debut=1`} className="font-semibold" data-step-back="lecon">Relire la leçon</Link></>}
         after={
           <div className="flex flex-wrap gap-3 pt-2">
             <Link className="btn btn-primary" href={`/eleve/cours/${course.id}/evaluation`}>③ Passer à l’évaluation</Link>
             <form action={restartExercises.bind(null, id)}><ConfirmButton className="btn" message="Recommencer les exercices ? Ton score actuel reste dans ton historique.">Refaire les exercices</ConfirmButton></form>
+            <Link className="btn" href={`/eleve/cours/${course.id}/lecon?debut=1`} data-step-back="lecon">Relire la leçon</Link>
           </div>
         } />
     </PaneScreen>
