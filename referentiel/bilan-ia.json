@@ -279,7 +279,7 @@
     {
       "id": "RM-IA-011",
       "titre": "File de tâches : deux files, trois essais",
-      "enonce": "Les tâches d'arrière-plan tournent dans le serveur : une file rapide (corrections, bilans) et une file des cours (rédaction, relecture, correction de cours), pour que les corrections n'attendent jamais un cours. Trois essais au plus ; une tâche restée « en cours » plus de 20 min (rapide) ou 70 min (cours) repart dans la file ; une même tâche n'est jamais en double. Les tâches de cours confiées au connecteur Claude ne sont pas prises par le serveur.",
+      "enonce": "Les tâches d'arrière-plan tournent dans le serveur : une file rapide (corrections, bilans) et une file des cours (rédaction, relecture, correction de cours), pour que les corrections n'attendent jamais un cours. Trois essais au plus ; une tâche restée « en cours » plus de 20 min (rapide) ou 70 min (cours) repart dans la file ; une même tâche n'est jamais en double. Les tâches de cours (rédaction, relecture, seconde relecture, correction) sont toujours confiées au connecteur Claude depuis le 06/12/2026 et ne sont jamais prises par le serveur (RM-CRS-029).",
       "fondement": "choix",
       "source": "Décision du propriétaire.",
       "decidee": "24/11/2026, IA branchée ; 29/11/2026, connecteur Claude",

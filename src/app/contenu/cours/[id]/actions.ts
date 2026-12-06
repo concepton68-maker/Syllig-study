@@ -95,6 +95,18 @@ export async function reviewBulkAction(form: FormData) {
   revalidatePath('/contenu', 'layout');
   if (refused.length) redirect(`/contenu?${new URLSearchParams({ refus: refusal(refused.length) })}`);
 }
+// « À relire » : brouillons cochés (ids = identifiants de versions) confiés au circuit Claude (deux relectures, correction, publication)
+export async function reviewDraftsBulkAction(form: FormData) {
+  await requireUser('admin');
+  const ids = form.getAll('ids').map(String).filter(x => /^[0-9a-f-]{36}$/i.test(x));
+  const rows = ids.length ? await sql<{ course_id: number }[]>`select distinct course_id from course_versions where id in ${sql(ids)}` : [];
+  const { requestReview } = await import('@/lib/course-review');
+  const { gate } = await import('@/lib/quality');
+  let refused = 0, sent = 0;
+  for (const r of rows) { if (await gate(r.course_id)) refused++; else if (await requestReview(r.course_id)) sent++; }
+  revalidatePath('/contenu', 'layout');
+  redirect(`/contenu/a-relire?${new URLSearchParams({ circuit: String(sent), ...(refused ? { refus: refusal(refused) } : {}) })}`);
+}
 export async function fixAction(reviewId: string) {
   const u = await requireUser('admin');
   const { requestFix } = await import('@/lib/course-review');

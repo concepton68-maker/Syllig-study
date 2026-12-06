@@ -117,13 +117,13 @@ export default async function CoursePreview({ params, searchParams }: { params: 
       <section className="card !py-3 flex flex-col gap-3" aria-labelledby="relecture">
         <AutoRefresh active={running} />
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="relecture" className="text-base font-semibold m-0 flex items-center gap-2"><Bot size={18} aria-hidden="true" />Relecture par l’IA</h2>
+          <h2 id="relecture" className="text-base font-semibold m-0 flex items-center gap-2"><Bot size={18} aria-hidden="true" />Relecture par Claude</h2>
           {running ? <span className="pill bg-accent-soft text-ink-2">{job!.kind === 'relecture' ? 'Relecture' : 'Correction'} en cours{job!.progress ? ` · ${job!.progress}` : '…'}</span>
-            : reviewReady ? <form action={reviewAction.bind(null, courseId)}><button className="btn" type="submit">{review ? 'Relire à nouveau' : 'Relire avec l’IA'}</button></form>
+            : reviewReady ? <form action={reviewAction.bind(null, courseId)}><button className="btn" type="submit">{review ? 'Relire à nouveau' : 'Faire relire par Claude'}</button></form>
             : <span className="muted text-sm">Choisissez une IA pour « Relecture et correction des cours » (Contenu › IA).</span>}
         </div>
         {job?.status === 'echec' && <p role="alert" className="m-0 rounded-lg bg-warm-soft text-warm-dark px-3 py-2 text-sm">La dernière {job.kind === 'relecture' ? 'relecture' : 'correction'} a échoué : {job.error}</p>}
-        {!review ? <p className="m-0 muted text-sm">L’IA relit le cours comme un inspecteur : erreurs de fond, corrigés faux, barèmes, adéquation au niveau. Elle liste les problèmes ; vous décidez ensuite de les faire corriger.</p> : (
+        {!review ? <p className="m-0 muted text-sm">Claude relit le cours comme un inspecteur : erreurs de fond, corrigés faux, barèmes, adéquation au niveau. Elle liste les problèmes ; vous décidez ensuite de les faire corriger.</p> : (
           <div className="flex flex-col gap-2 text-sm">
             <p className="m-0"><span className={`pill ${review.data.verdict === 'publiable' ? 'bg-brand-soft text-brand-dark' : 'bg-warm-soft text-warm-dark'}`}>{VERDICT_LABEL[review.data.verdict]}</span>
               <span className="muted"> · relecture de la v{review.version} · {review.created_at.toLocaleString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} · {review.provider} ({review.model})</span></p>
@@ -141,7 +141,7 @@ export default async function CoursePreview({ params, searchParams }: { params: 
             {review.fixed ? <p className="m-0">Version corrigée : <Link href={`/contenu/cours/${courseId}`} className="font-semibold">v{review.fixed}, en brouillon à relire</Link>.</p>
               : review.data.problemes.length > 0 && !running && reviewReady && (
                 <form action={fixAction.bind(null, review.id)}><ConfirmButton className="btn btn-primary" confirmLabel="Faire corriger"
-                  message={`Faire corriger ces ${review.data.problemes.length} problème(s) par l’IA ? Une nouvelle version arrivera en brouillon, à relire avant publication.`}>Faire corriger par l’IA</ConfirmButton></form>)}
+                  message={`Faire corriger ces ${review.data.problemes.length} problème(s) par Claude ? Le cours repasse dans le circuit : correction, deux relectures, puis publication si tout est vert.`}>Faire corriger par Claude</ConfirmButton></form>)}
           </div>
         )}
       </section>

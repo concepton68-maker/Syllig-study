@@ -8,8 +8,8 @@ import { buildPrompt, suggestOptions, FIGURE_RULE, MATH_RULE, EXCLUSION_RULE } f
 // Circuit automatique des cours par Claude (maquette validée le 29/11/2026, qualité des cours le 30/11/2026) :
 // feu vert du propriétaire d'abord (RM-CRS-021), puis rédaction → relecture → correction → relecture… ; chaque étape par un agent
 // séparé (contexte neuf, il ne voit que sa mission). À chaque version déposée : calculs refaits par la machine et cohérence
-// (src/lib/course-checks.ts), et seconde relecture indépendante par l'IA du serveur (file « relecture_croisee »), qui ne voit pas
-// la première. « Publiable » = les deux relectures sans problème bloquant ni important ET aucun échec des contrôles (calculé ici).
+// (src/lib/course-checks.ts), et seconde relecture indépendante par un AUTRE agent Claude (étape « relecture_croisee », depuis le
+// 06/12/2026 : tout par Claude, Mistral seulement pour les données d'élèves), qui ne voit pas la première. « Publiable » = les deux relectures sans problème bloquant ni important ET aucun échec des contrôles (calculé ici).
 // Fin : publication automatique (ou « prêt à publier ») ; au bout de max_rounds relectures sans succès : « bloqué ».
 // Aucune donnée d'élève : seulement le catalogue, les cours et les signalements (question et raison, sans nom).
 
@@ -19,7 +19,7 @@ export const STATUS_LABEL: Record<PipelineStatus, string> = {
   redaction: 'Rédaction', relecture: 'Relecture', verification: 'Vérification', correction: 'Correction', publie: 'Publié', pret: 'Prêt à publier', bloque: 'Bloqué', arrete: 'Arrêté',
 };
 const OPEN_SQL = () => sql`('redaction', 'relecture', 'verification', 'correction')`;
-export const ROLE: Record<'redaction' | 'relecture' | 'correction', string> = { redaction: 'RÉDACTEUR', relecture: 'RELECTEUR', correction: 'CORRECTEUR' };
+export const ROLE: Record<'redaction' | 'relecture' | 'relecture_croisee' | 'correction', string> = { redaction: 'RÉDACTEUR', relecture: 'RELECTEUR', relecture_croisee: 'SECOND RELECTEUR', correction: 'CORRECTEUR' };
 /** Une étape prise par un agent et restée sans dépôt plus longtemps que ça redevient libre (agent interrompu). */
 const CLAIM_MINUTES = 90;
 
@@ -54,14 +54,16 @@ export async function startPipeline(courseId: number, userId: string | null) {
   return p?.id ?? null;
 }
 
-/** Une version entre en relecture : contrôles de la machine aussitôt (preuves), seconde relecture du serveur en file. */
+/** Une version entre en relecture : contrôles de la machine aussitôt (preuves) ; les deux relectures suivent, par deux agents Claude. */
 async function enterReview(pipelineId: string | number, round: number, versionId: string) {
   await sql`update course_pipelines set review_started_at = now() where id = ${Number(pipelineId)}`;
   const q = await import('./quality');
   const r = await q.runMachineChecks(versionId);
   if (r) await step(pipelineId, 'controles', round, r.summary, { version: versionId });
-  await q.enqueueCrossReview(versionId, pipelineId);
 }
+/** Seconde relecture faite (résultat connu) pour la version examinée depuis le début de la relecture. */
+const CROSS_DONE = () => sql`exists (select 1 from course_checks k where k.version_id = p.version_id and k.kind = 'relecture_croisee' and k.ok is not null
+  and k.at >= coalesce(p.review_started_at, '-infinity'))`;
 
 /** Brouillons déjà écrits et pas encore publiés (plus récents que la version publiée) : le circuit les reprend à la relecture. */
 export async function adoptDrafts() {
@@ -101,16 +103,20 @@ export async function adoptConnectorJobs() {
   }
 }
 
-export type Task = { id: string; course_id: number; title: string; code: string | null; status: 'redaction' | 'relecture' | 'correction'; round: number; max_rounds: number; claimed: boolean };
-/** Étapes à faire, une par cours (la prochaine du circuit). */
+export type Task = { id: string; course_id: number; title: string; code: string | null; status: 'redaction' | 'relecture' | 'relecture_croisee' | 'correction'; round: number; max_rounds: number; claimed: boolean };
+/** Étapes à faire, une par cours (la prochaine du circuit) ; « vérification » sans seconde relecture = tâche du second relecteur. */
 export async function pendingTasks(): Promise<Task[]> {
-  return sql<Task[]>`select p.id::text, p.course_id, c.title, c.code, p.status, p.round, p.max_rounds,
+  return sql<Task[]>`select p.id::text, p.course_id, c.title, c.code, case when p.status = 'verification' then 'relecture_croisee' else p.status end as status, p.round, p.max_rounds,
       (p.claimed_at is not null and p.claimed_at > now() - make_interval(mins => ${CLAIM_MINUTES})) as claimed
     from course_pipelines p join courses c on c.id = p.course_id
-    where p.status in ('redaction', 'relecture', 'correction') and p.course_id in (select id from live_courses)
+    where (p.status in ('redaction', 'relecture', 'correction') or (p.status = 'verification' and not ${CROSS_DONE()})) and p.course_id in (select id from live_courses)
       and p.course_id in (select id from course_approval where approval = 'retenu') order by p.id`;
 }
 
+async function crossDone(p: { id: string }) {
+  const [r] = await sql<{ done: boolean }[]>`select ${CROSS_DONE()} as done from course_pipelines p where p.id = ${Number(p.id)}`;
+  return !!r?.done;
+}
 async function openPipeline(id: string | number) {
   const [p] = await sql<{ id: string; course_id: number; status: PipelineStatus; round: number; max_rounds: number; auto_publish: boolean; version_id: string | null; review_id: string | null; review_started_at: Date | null }[]>`
     select id::text, course_id, status, round, max_rounds, auto_publish, version_id, review_id, review_started_at from course_pipelines where id = ${Number(id)} and status in ${OPEN_SQL()}`;
@@ -127,7 +133,8 @@ const DEPOT = (id: number) => `Dépôt : deposer_cours (cours_id ${id}) avec le 
 export async function mission(taskId: number): Promise<{ text: string[] } | { error: string }> {
   const p = await openPipeline(taskId);
   if (!p) return { error: 'Tâche introuvable ou terminée : rappelle travail_en_attente.' };
-  if (p.status === 'verification') return { error: 'Cette tâche attend la seconde relecture et les contrôles du serveur : rien à faire pour un agent. Rappelle travail_en_attente.' };
+  const crossTodo = p.status === 'verification' && !(await crossDone(p));
+  if (p.status === 'verification' && !crossTodo) return { error: 'Cette tâche est en vérification : rien à faire pour un agent. Rappelle travail_en_attente.' };
   const refused = await (await import('./quality')).gate(p.course_id);
   if (refused) return { error: refused };
   const ctx = await promptContext(p.course_id);
@@ -146,9 +153,14 @@ export async function mission(taskId: number): Promise<{ text: string[] } | { er
   }
   const [v] = await sql<{ version: number; document: unknown }[]>`select version, document from course_versions where id = ${p.version_id}`;
   if (!v) return { error: 'Version à examiner introuvable.' };
+  if (crossTodo) {
+    // second relecteur : un autre agent, qui ne voit ni la première relecture ni son auteur
+    const usage = await q.usageForMission(p.course_id) + (ref ? attendusForReview(ref) : '');
+    return { text: [`Tu es l'agent SECOND RELECTEUR de Syllig Study (tâche ${p.id}, relecture ${p.round}/${p.max_rounds}). Tu n'as ni écrit ce cours ni vu sa première relecture : ta relecture doit être entièrement indépendante, d'un œil neuf et exigeant. Les calculs et la cohérence sont refaits à part par la machine.\n\n${SYSTEM_REVIEW}${usage}\n\nDépose ton rapport avec deposer_relecture (tache_id ${p.id}) : verdict, synthese, problemes [{ gravite, ou, constat, correction }], points_forts. Ne modifie pas le cours toi-même. Si l'outil deposer_relecture n'existe pas chez toi et que tu ne relèves aucun problème bloquant ni important : terminer_tache (tache_id ${p.id}, resultat = ta synthèse).\n\nCours « ${ctx.title} », version ${v.version} (JSON) :\n${JSON.stringify(v.document)}`] };
+  }
   if (p.status === 'relecture') {
     const usage = await q.usageForMission(p.course_id) + (ref ? attendusForReview(ref) : '');
-    return { text: [`Tu es l'agent RELECTEUR de Syllig Study (tâche ${p.id}, relecture ${p.round}/${p.max_rounds}). Tu n'as pas écrit ce cours : relis-le d'un œil neuf et exigeant. Les calculs, la cohérence et une seconde relecture indépendante sont faits à part par le serveur.\n\n${SYSTEM_REVIEW}${usage}\n\nDépose ton rapport avec deposer_relecture (tache_id ${p.id}) : verdict, synthese, problemes [{ gravite, ou, constat, correction }], points_forts. Ne modifie pas le cours toi-même. Seulement si l'outil deposer_relecture n'existe pas chez toi : s'il y a un problème bloquant ou important, dépose la version corrigée complète avec deposer_cours (cours_id ${p.course_id}) — un autre agent la relira ; sinon appelle terminer_tache (tache_id ${p.id}, resultat = ta synthèse).\n\nCours « ${ctx.title} », version ${v.version} (JSON) :\n${JSON.stringify(v.document)}`] };
+    return { text: [`Tu es l'agent RELECTEUR de Syllig Study (tâche ${p.id}, relecture ${p.round}/${p.max_rounds}). Tu n'as pas écrit ce cours : relis-le d'un œil neuf et exigeant. Les calculs et la cohérence sont refaits par la machine ; un autre agent fera une seconde relecture indépendante.\n\n${SYSTEM_REVIEW}${usage}\n\nDépose ton rapport avec deposer_relecture (tache_id ${p.id}) : verdict, synthese, problemes [{ gravite, ou, constat, correction }], points_forts. Ne modifie pas le cours toi-même. Seulement si l'outil deposer_relecture n'existe pas chez toi : s'il y a un problème bloquant ou important, dépose la version corrigée complète avec deposer_cours (cours_id ${p.course_id}) — un autre agent la relira ; sinon appelle terminer_tache (tache_id ${p.id}, resultat = ta synthèse).\n\nCours « ${ctx.title} », version ${v.version} (JSON) :\n${JSON.stringify(v.document)}`] };
   }
   // problèmes de toutes les sources, chacun avec la sienne : relecture de Claude, seconde relecture, calculs et cohérence de la machine
   const todo = await q.blockingProblems(p.version_id!, p.review_id, p.review_started_at);
@@ -188,14 +200,21 @@ export async function onRefused(courseId: number, errors: string) {
 
 const isPublishable = (r: Review) => !r.problemes.some(x => x.gravite === 'bloquant' || x.gravite === 'important');
 
-/** Rapport de l'agent relecteur : enregistré ; le circuit avance tout seul dès que la seconde relecture et les contrôles sont là. */
+/** Rapport d'un agent relecteur (premier ou second) : enregistré ; le circuit avance tout seul dès que les deux relectures et les contrôles sont là. */
 export async function depositReview(taskId: number, raw: unknown, agent = 'agent relecteur (Claude)') {
   const p = await openPipeline(taskId);
   if (!p) return { error: 'Tâche introuvable ou terminée.' };
-  if (p.status !== 'relecture') return { error: `Cette tâche attend une ${STATUS_LABEL[p.status].toLowerCase()}, pas une relecture.` };
+  const cross = p.status === 'verification' && !(await crossDone(p));
+  if (p.status !== 'relecture' && !cross) return { error: `Cette tâche attend une ${STATUS_LABEL[p.status].toLowerCase()}, pas une relecture.` };
   if (!p.version_id) return { error: 'Aucune version à relire.' };
   const parsed = Review.safeParse(raw);
   if (!parsed.success) return { error: `Rapport mal formé : ${parsed.error.issues.slice(0, 4).map(i => `${i.path.join('.')} : ${i.message}`).join(' ; ')}. Attendu : verdict (publiable | a_corriger | a_reecrire), synthese, problemes [{ gravite (bloquant | important | mineur), ou, constat, correction }], points_forts [].` };
+  if (cross) {
+    await (await import('./quality')).recordCrossReview(p.course_id, p.version_id, Number(p.id), p.round, parsed.data, 'second agent relecteur (Claude)');
+    await sql`update course_pipelines set claimed_at = null, updated_at = now() where id = ${p.id}`;
+    const r = await advance(Number(p.id));
+    return { done: `Seconde relecture enregistrée. ${r}` };
+  }
   const ok = isPublishable(parsed.data);
   const data: Review = { ...parsed.data, verdict: ok ? 'publiable' : parsed.data.verdict === 'publiable' ? 'a_corriger' : parsed.data.verdict };
   const [rv] = await sql<{ id: string }[]>`insert into course_reviews (course_id, version_id, provider, model, data)
@@ -214,12 +233,7 @@ export async function advance(pipelineId: number): Promise<string> {
   const q = await import('./quality');
   const k = await q.latestChecks(p.version_id, p.review_started_at);
   const cross = k.relecture_croisee;
-  if (!cross) return 'La seconde relecture (serveur) est en cours : le circuit avancera seul. Tâche terminée.';
-  if (cross.ok === null) {
-    const why = String(cross.detail.reason ?? 'non faite');
-    await sql`update course_pipelines set error = ${`Seconde relecture non faite : ${why}`.slice(0, 1000)}, updated_at = now() where id = ${p.id}`;
-    return `La seconde relecture n’a pas pu être faite (${why}) : le cours attend, il n’est pas publié. Tâche terminée.`;
-  }
+  if (!cross || cross.ok === null) return `Première relecture faite. La seconde relecture (tâche ${p.id}) est maintenant à faire par un AUTRE agent, le second relecteur, qui ne voit pas la première.`;
   const [rv] = await sql<{ data: Review }[]>`select data from course_reviews where id = ${p.review_id}`;
   const claudeOk = !!rv && isPublishable(rv.data);
   const prog = await q.versionProgramme(p.version_id);

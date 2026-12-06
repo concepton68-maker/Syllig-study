@@ -1,6 +1,6 @@
-// Automatismes et rédaction de cours par l'IA : correction dès la remise, bilan automatique, test de positionnement proposé seul,
-// leçons de rattrapage rédigées (essai refusé par le validateur puis corrigé), publication → en tête du parcours de l'élève,
-// bouton « Rédiger avec l'IA » du catalogue, file d'attente.
+// Automatismes : correction dès la remise, bilan automatique, test de positionnement proposé seul (Mistral, données d'élèves) ;
+// cours entièrement par Claude (décision du propriétaire, 06/12/2026) : leçons de rattrapage et catalogue → circuit, publication → en tête
+// du parcours de l'élève, relecture d'un cours et « À relire » groupé → circuit ; rien n'est envoyé à l'IA du serveur pour un cours.
 // Fournisseur simulé (port 3999). Serveur lancé avec AI_MISTRAL_BASE_URL=http://127.0.0.1:3999 et JOBS_TICK_MS=1000.
 // Prérequis : tests/reset-db.sh puis `node scripts/seed.mjs`. Usage : BASE=… DATABASE_URL=… node tests/e2e-automatismes.mjs
 import fs from 'node:fs';
@@ -146,7 +146,7 @@ const setFunction = async (provider, task, model) => {
 };
 ok((await setKey('mistral', 'cle')).includes('vérifiée et enregistrée'), 'Contenu › IA › Mes clés : « + Ajouter une clé », choix « Mistral » dans la liste, clé collée et vérifiée');
 const [{ value: s0 }] = await sql`select value from app_settings where key = 'ia'`;
-ok(s0.tasks.cours?.model === 'mistral-large-latest', 'la rédaction des cours reçoit Mistral Large d’office');
+ok(s0.tasks.correction?.provider === 'mistral' && !s0.tasks.cours && !s0.tasks.relecture, 'Mistral reçoit les corrections d’élèves, jamais les cours (faits par Claude)');
 
 const pa = await page('parent@test.local', 'parent-test-1234');
 // Bilan : les lignes « Pour aller plus loin » sont repliées ; ce test vérifie leur contenu, il les ouvre toutes
@@ -190,28 +190,22 @@ await ad.goto(BASE + '/contenu/ia?onglet=taches'); await ad.click('button:has-te
 await ad.waitForSelector('text=0 bilan');
 ok(true, 'pas de second bilan tant que la semaine n’est pas écoulée');
 
-console.log('Leçons de rattrapage rédigées par l’IA');
+console.log('Leçons de rattrapage confiées à Claude');
 await ad.goto(BASE + '/contenu/a-creer');
 await ad.locator('label:has-text("Tout sélectionner") input').first().check();
-await ad.click('button:has-text("Rédiger avec l’IA (2)")'); await ad.click('[data-dialog-ok]');
-await ad.waitForSelector('text=2 leçons en cours de rédaction');
-let seenProgress = false;
-const watcher = setInterval(async () => { const [r] = await sql`select 1 from jobs where kind = 'cours' and progress like '%rédigé%'`; if (r) seenProgress = true; }, 200);
-const drafts = await until(async () => { const r = await sql`select c.code, c.title, ch.name as chapter from course_versions v join courses c on c.id = v.course_id join chapters ch on ch.id = c.chapter_id where c.code like 'RN%' and v.status = 'draft'`; return r.length === 2 ? r : null; }, 45_000);
-clearInterval(watcher);
-ok(drafts && drafts.every(d => d.chapter === 'Remise à niveau'), 'deux cours « Remise à niveau » rédigés et placés en brouillon (À relire)');
-const rn2 = calls.cours.filter(c => field(c.user, 'code') === 'RN002');
-ok(rn2.length === 2 && rn2[1].user.includes('refusée par le validateur') && calls.cours.every(c => c.model === 'mistral-large-latest'), 'un premier essai refusé par le validateur est corrigé au second essai');
-ok(calls.cours.every(c => c.stream), 'la rédaction est reçue au fil de l’eau (pas de coupure au bout de 5 minutes)');
-ok(seenProgress, 'l’avancement de la rédaction est visible pendant le travail (« … % rédigé »)');
-// (« Léa » existe comme personnage fictif dans les cours d'exemple : on vérifie l'absence de ce qui identifie l'élève réel)
-ok(!calls.cours.some(c => c.user.includes(st.id) || c.user.includes('parent@test.local') || c.user.includes('Erreur de signe') || c.user.includes('4 − (−11) = −7')),
-  'aucune donnée d’élève dans la demande de rédaction (ni identifiant, ni contenu du bilan)');
-await ad.goto(BASE + '/contenu/a-creer');
-ok(await ad.locator('a:has-text("Brouillon prêt : à relire")').count() === 2, '« Leçons à créer » : lien vers chaque brouillon prêt');
+await ad.click('button:has-text("Faire rédiger par Claude (2)")'); await ad.click('[data-dialog-ok]');
+await ad.waitForSelector('text=2 leçons confiées à Claude');
+const pipes = await sql`select c.code, ch.name as chapter, p.status from course_pipelines p join courses c on c.id = p.course_id join chapters ch on ch.id = c.chapter_id where c.code like 'RN%' order by c.code`;
+ok(pipes.length === 2 && pipes.every(p => p.chapter === 'Remise à niveau' && p.status === 'redaction'), 'deux cours « Remise à niveau » créés et entrés dans le circuit de Claude (rédaction)');
+ok(calls.cours.length === 0 && !(await sql`select 1 from jobs where kind = 'cours'`).length, 'rien n’est envoyé à l’IA du serveur pour rédiger un cours (décision du propriétaire, 06/12/2026)');
+ok(await ad.locator('text=Chez Claude…').count() === 2, '« Leçons à créer » : chaque leçon est « Chez Claude… »');
 
 console.log('Publication : la leçon passe en tête du parcours de l’élève');
 const [rn1] = await sql`select c.id, c.title from courses c where c.code = 'RN001'`;
+const [{ user_id: admId }] = await sql`select user_id from user_roles where role = 'admin' limit 1`;
+// le dépôt de Claude (outil deposer_cours, testé dans e2e-mcp) est simulé ici par un brouillon
+await sql`insert into course_versions (course_id, version, status, document, source_name, imported_by)
+  values (${rn1.id}, 1, 'draft', ${sql.json({ ...sample, code: 'RN001', title: rn1.title })}, 'test', ${admId})`;
 await ad.goto(`${BASE}/contenu/cours/${rn1.id}`);
 await ad.click('text=Publier cette version'); await ad.click('[data-dialog-ok]');
 await ad.waitForURL(/publie=1/);
@@ -221,35 +215,53 @@ await sql`delete from placement_tests where student_id = ${st.id}`;
 await el.goto(BASE + '/eleve');
 ok((await el.locator('main').innerText()).includes(rn1.title), `l’élève voit « ${rn1.title} » comme prochaine étape`);
 
-console.log('Catalogue : « Rédiger avec l’IA »');
+console.log('Catalogue : « Commander » à Claude');
 const [empty] = await sql`select c.id, c.title from courses c where c.code = 'TG002'`;
 await sql`delete from course_versions where course_id = ${empty.id}`;
+await sql`update courses set approval = 'retenu' where code in ('TG002', 'TG003')`;
 await ad.goto(BASE + '/contenu');
 await ad.fill('input[type=search]', 'TG002');
-await ad.locator(`[data-cat-row][data-title="${empty.title}"] button:has-text("Rédiger")`).click();
-await ad.waitForSelector('text=/Rédaction IA/');
-ok(true, 'catalogue : « Rédaction IA… » affiché pendant le travail');
-await ad.locator(`[data-cat-row][data-title="${empty.title}"] >> text=À relire · v1`).waitFor({ timeout: 60_000 });
-ok(!!(await sql`select 1 from course_versions where course_id = ${empty.id} and status = 'draft'`)[0], 'bouton du catalogue : le cours est rédigé, et la page affiche « À relire » toute seule (sans F5)');
-await ad.goto(BASE + '/contenu/ia?onglet=taches');
-ok((await ad.locator('[data-jobs]').innerText()).includes('terminé'), 'la file d’attente (onglet Tâches) montre les tâches terminées');
+await ad.locator(`[data-cat-row][data-title="${empty.title}"] button:has-text("Commander")`).click();
+await ad.locator(`[data-cat-row][data-title="${empty.title}"] >> text=/Claude ·/`).waitFor();
+ok((await sql`select status from course_pipelines where course_id = ${empty.id}`)[0]?.status === 'redaction' && calls.cours.length === 0, 'bouton du catalogue : le cours est commandé à Claude (circuit), rien envoyé à l’IA du serveur');
 
-console.log('Relecture d’un cours existant par l’IA, puis correction');
+console.log('Relecture et correction d’un cours existant : par Claude');
 await ad.goto(`${BASE}/contenu/cours/${rn1.id}`);
-await ad.click('button:has-text("Relire avec l’IA")');
-await ad.waitForSelector('text=Règle des signes énoncée à l’envers', { timeout: 30_000 });
-const rv = await ad.locator('section[aria-labelledby="relecture"]').innerText();
-ok(rv.includes('À corriger') && rv.includes('Bloquant (1)') && rv.includes('Important (1)'), 'relecture : verdict et problèmes classés par gravité, affichés sans recharger la page');
-await ad.click('button:has-text("Faire corriger par l’IA")'); await ad.click('[data-dialog-ok]');
-await ad.waitForSelector('text=en brouillon à relire', { timeout: 30_000 });
-const [fixed] = await sql`select version, status, document->'lesson'->>'essential' as ess from course_versions where course_id = ${rn1.id} order by version desc limit 1`;
-ok(fixed.version === 2 && fixed.status === 'draft' && fixed.ess.includes('moins par moins donne plus') && calls.fix.includes('Règle des signes énoncée à l’envers'),
-  'correction : l’IA reçoit la liste des problèmes, la version corrigée (v2) arrive en brouillon à relire, la v1 reste publiée');
-await ad.goto(BASE + '/contenu');
-await ad.fill('input[type=search]', rn1.title.slice(0, 20));
-ok((await ad.locator('main').innerText()).includes('Relu : 2 problèmes'), 'catalogue : la colonne Statut indique le résultat de la relecture');
+await ad.click('button:has-text("Faire relire par Claude")');
+const rp = await until(async () => (await sql`select status from course_pipelines where course_id = ${rn1.id} and status not in ('publie', 'arrete') order by id desc limit 1`)[0]);
+ok(rp && !calls.relecture && !(await sql`select 1 from jobs where kind in ('relecture', 'cours_corrige', 'relecture_croisee') and status <> 'echec'`).length,
+  'page du cours : « Faire relire par Claude » ouvre le circuit, rien n’est relu par l’IA du serveur');
 
-console.log('Fournisseur ajouté (GLM) pour la rédaction des cours');
+console.log('« À relire » : faire relire plusieurs brouillons par Claude');
+const [tg3] = await sql`select c.id, c.title from courses c where c.code = 'TG003'`;
+await sql`delete from course_versions where course_id = ${tg3.id}`;
+await sql`insert into course_versions (course_id, version, status, document, source_name, imported_by)
+  values (${tg3.id}, 1, 'draft', ${sql.json({ ...sample, code: 'TG003', title: tg3.title })}, 'test', ${admId})`;
+await ad.goto(BASE + '/contenu/a-relire');
+await ad.locator('label:has-text("Tout sélectionner") input').first().check();
+await ad.click('button:has-text("Faire relire par Claude")'); await ad.click('[data-dialog-ok]');
+await ad.waitForSelector('[data-sent-circuit]');
+ok(!!(await sql`select 1 from course_pipelines where course_id = ${tg3.id} and status not in ('publie', 'arrete')`)[0], '« À relire » : action groupée « Faire relire par Claude », le brouillon entre dans le circuit');
+
+console.log('« Déjà traitées » : un brouillon prêt se fait relire par Claude ou se publie sur place');
+const [rn2c] = await sql`select c.id, c.title from courses c where c.code = 'RN002'`;
+await sql`update course_pipelines set status = 'arrete' where course_id = ${rn2c.id}`;   // Claude a déposé : son circuit est clos
+await sql`insert into course_versions (course_id, version, status, document, source_name, imported_by)
+  values (${rn2c.id}, 1, 'draft', ${sql.json({ ...sample, code: 'RN002', title: rn2c.title })}, 'test', ${admId})`;
+await sql`update lesson_suggestions set status = 'creee' where course_id = ${rn2c.id}`;
+await ad.goto(BASE + '/contenu/a-creer');
+const done = ad.locator('section:has(h2:has-text("Déjà traitées"))');
+await done.locator('label:has-text("Tout sélectionner") input').check();
+await done.locator('button:has-text("Faire relire par Claude")').click(); await ad.click('[data-dialog-ok]');
+await ad.waitForSelector('[data-sent-circuit]');
+ok((await sql`select status from course_pipelines where course_id = ${rn2c.id} and status not in ('publie', 'arrete')`)[0]?.status === 'relecture',
+  '« Déjà traitées » : « Faire relire par Claude » envoie le brouillon dans le circuit (relecture)');
+await ad.locator('section:has(h2:has-text("Déjà traitées")) label:has-text("Tout sélectionner") input').check();
+await ad.locator('section:has(h2:has-text("Déjà traitées")) button:has-text("Publier")').click(); await ad.click('[data-dialog-ok]');
+await ad.waitForSelector('[data-published]');
+ok(!!(await sql`select 1 from course_versions where course_id = ${rn2c.id} and status = 'published'`)[0], '« Déjà traitées » : « Publier » met le brouillon en ligne');
+
+console.log('Fournisseur ajouté (GLM) : jamais pour les données d’élèves');
 const glmBad = await setKey('glm', 'mauvaise', { base_url: `http://127.0.0.1:${process.env.FAKE_AI_PORT ?? 3999}/api/paas/v4`, models: 'glm-4.6' });
 ok(glmBad.includes('GLM (Z.ai)') && glmBad.includes('refusée'), 'clé refusée par le fournisseur ajouté : rien n’est enregistré');
 await ad.locator('form[data-slot] input[name=key]').last().fill('cle-glm');
@@ -269,17 +281,8 @@ await ad.goto(BASE + '/contenu/ia?onglet=cles');
 ok((await ad.locator('section[aria-labelledby="cles"]').innerText()).includes('Chine / Singapour'), '« Clés » indique où GLM traite les données');
 await ad.goto(BASE + '/contenu/ia');
 ok(await ad.locator('form[data-assign] select[name=task_correction] option[value="x-glm-z-ai"]').isDisabled(), 'règle Europe : GLM verrouillé pour la correction (données d’élèves) sans dérogation');
-ok((await setFunction('x-glm-z-ai', 'cours', 'glm-4.6')).includes('Enregistré'), '« Qui fait quoi » : GLM choisi pour la rédaction des cours');
-ok((await sql`select value->'tasks'->'cours'->>'provider' as p from app_settings where key = 'ia'`)[0].p === 'x-glm-z-ai', 'GLM choisi pour la rédaction des cours, sans dérogation (aucune donnée d’élève)');
-const [glmCourse] = await sql`select c.id, c.title from courses c where c.code = 'TG003'`;
-await sql`delete from course_versions where course_id = ${glmCourse.id}`;
-await ad.goto(BASE + '/contenu');
-await ad.fill('input[type=search]', glmCourse.title.slice(0, 25));
-await ad.locator(`[data-cat-row][data-title="${glmCourse.title}"] button:has-text("Rédiger")`).click();
-await ad.locator(`[data-cat-row][data-title="${glmCourse.title}"] >> text=À relire · v1`).waitFor({ timeout: 60_000 });
-const glmCall = calls.cours.at(-1);
-ok(glmCall.path === '/api/paas/v4/chat/completions' && glmCall.model === 'glm-4.6' && glmCall.stream,
-  'cours rédigé par GLM et placé en brouillon, alors que GLM refuse le mode JSON et réfléchit avant d’écrire');
+ok(await ad.locator('form[data-assign] select[name=task_cours]').count() === 0 && (await ad.locator('[data-task-claude]').innerText()).includes('Claude'),
+  '« Qui fait quoi » : les cours ne se choisissent plus, ils sont faits par Claude');
 
 // React #418 (écart d'hydratation, intermittent, sans effet visible) : avertissement connu, non bloquant ; toute autre erreur bloque.
 const hydr418 = errs.filter(e => /Minified React error #418/.test(e));

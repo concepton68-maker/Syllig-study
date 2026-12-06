@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { AiButton } from '@/app/parent/a-faire/AiButton';
 import { sql } from '@/lib/db';
 import { PaneScreen, Panes, Pane } from '@/components/Layout';
 import { BulkBar, BulkCheck } from '@/components/Bulk';
@@ -7,8 +6,7 @@ import { LEVEL_CATALOG, subjectsFor } from '@/lib/levels-catalog';
 import { PickList } from '@/components/PickList';
 import { RowMenu, MenuPanel, MenuAction } from '@/components/RowMenu';
 import { ChevronRight } from 'lucide-react';
-import { aiOverview } from '@/lib/ai';
-import { retainAction, excludeAction, activateAction, proposeAiAction, proposeImportAction, deactivateAction, removeAction, addLevelAction, addSubjectAction, addChapterAction, addCourseAction, renameAction, importProgrammeAction } from './actions';
+import { retainAction, excludeAction, activateAction, proposeImportAction, deactivateAction, removeAction, addLevelAction, addSubjectAction, addChapterAction, addCourseAction, renameAction, importProgrammeAction } from './actions';
 
 export const metadata = { title: 'Programmes' };
 export const dynamic = 'force-dynamic';
@@ -67,7 +65,6 @@ export default async function Programmes({ searchParams }: { searchParams: Promi
   const missing = LEVEL_CATALOG.filter(l => !present.has(l.code));
   // matières de la liste du niveau, pas encore présentes
   const freeSubjects = subjectsFor(niv).filter(n => !subs.some(s => s.name === n));
-  const aiProg = (await aiOverview()).ready.programme;
   const off = (a: boolean) => a ? '' : 'opacity-55';
   const offPill = (a: boolean) => a ? null : <span className="pill-xs bg-soft text-muted" data-tip="Désactivé : invisible pour les élèves, rien n’est effacé">off</span>;
   const Check = ({ formId, value, label }: { formId: string; value: string | number; label: string }) =>
@@ -161,13 +158,8 @@ export default async function Programmes({ searchParams }: { searchParams: Promi
         <Pane className="flex-[999_1_520px]">
           {cur && cur.courses === 0 && subjectsFor(niv).length > 0 && <section className="card flex flex-col gap-3 !p-4" data-empty-programme={niv}>
             <strong className="text-[17px]">{cur.name} n’a pas encore de programme</strong>
-            <div className="grid gap-3 md:grid-cols-2">
-              <form action={proposeAiAction} className="flex flex-col gap-1.5 p-3 rounded-2xl border-2 border-brand bg-brand-soft" data-propose-ai>
-                <input type="hidden" name="niveau" value={niv} />
-                <strong data-tip="Matières, chapitres et cours du programme officiel ; aucune donnée d’élève envoyée. Tu vérifies avant d’ajouter.">Proposé par l’IA</strong>
-                {aiProg ? <span className="self-start"><AiButton n={0} label="Proposer le programme" busy="Proposition en cours… (environ 1 minute)" /></span>
-                  : <span className="text-sm muted">Aucune IA prête : <Link href="/contenu/ia">configurer l’IA</Link>.</span>}
-              </form>
+            <div className="grid gap-3">
+              {/* programme d'un niveau : préparé par Claude seulement (décision du propriétaire, 06/12/2026) */}
               <div className="flex flex-col gap-1.5 p-3 rounded-2xl border border-line-strong" data-propose-claude>
                 <strong data-tip="La consigne se télécharge ; tu la donnes à Claude ; tu importes sa réponse ici, puis tu vérifies.">Préparé par Claude (sans clé)</strong>
                 <span className="flex flex-wrap gap-2">

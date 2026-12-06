@@ -73,7 +73,7 @@ export function RunAutoButton() {
 }
 
 // ── « Qui fait quoi » : une ligne par fonction de la liste centrale (TASKS) ; une nouvelle fonction y apparaît d'elle-même
-export type FnTask = { id: string; label: string; desc: string; studentData: boolean; fallback?: string; serverOnly?: boolean };
+export type FnTask = { id: string; label: string; desc: string; studentData: boolean; fallback?: string };
 export type KeyedProvider = { id: string; name: string; eu: boolean; where: string; models: Model[]; defaults: Record<string, string | undefined> };
 
 export function AssignTable({ tasks, providers, current, allowNonEu, problems }: {
@@ -120,11 +120,11 @@ export function AssignTable({ tasks, providers, current, allowNonEu, problems }:
               {pr && lock(pr.eu) && <span className="pill-xs bg-warm-soft text-warm-dark" data-tip={`${pr.name} est hors UE et la dérogation n’est pas accordée : choisissez une IA européenne.`}>⚠ bloqué</span>}</span>
             <span className={`dot md:order-last ${problem ? 'bg-line-strong' : 'bg-brand'}`} data-tip={problem ?? 'Prête'} data-ready={problem ? '0' : '1'} aria-label={problem ? `Pas prête : ${problem}` : 'Prête'} role="img" />
             <select className="field !min-h-9 !py-1 text-sm col-span-2 md:col-span-1" name={`task_${t.id}`} value={cur.p} onChange={e => pick(t.id, e.target.value)} aria-label={`Fournisseur pour ${label(t)}`}>
-              <option value="">{fb ? `— Même IA que « ${MERGED[fb.id] || hiddenIds.has(fb.id) ? 'Cours' : fb.label} »${t.serverOnly ? ' (sauf connecteur)' : ''} —` : '— Aucune IA —'}</option>
+              <option value="">{fb ? `— Même IA que « ${MERGED[fb.id] || hiddenIds.has(fb.id) ? 'Cours' : fb.label} » —` : '— Aucune IA —'}</option>
               <optgroup label="Clé enregistrée">
                 {providers.map(p => <option key={p.id} value={p.id} disabled={lock(p.eu)}>{p.name}{lock(p.eu) ? ' — 🔒 hors UE' : p.eu ? ' · Europe' : ''}</option>)}
               </optgroup>
-              {!t.studentData && !t.serverOnly && <optgroup label="Sans clé">
+              {!t.studentData && <optgroup label="Sans clé">
                 <option value="connecteur">Claude (connecteur, ton abonnement)</option>
               </optgroup>}
               <optgroup label="Clé à ajouter">

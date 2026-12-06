@@ -156,9 +156,9 @@ ok(!JSON.stringify(v).includes('sk-ant-test') && v.providers.claude.key_hint ===
 ok(v.tasks.correction?.provider === 'gemini', 'Claude (hors UE) n’est pas choisi d’office pour des données d’élèves');
 await ad.goto(BASE + '/contenu/ia');
 const opt = (task, prov) => ad.locator(`form[data-assign] select[name=task_${task}] option[value="${prov}"]`);
-ok(await opt('correction', 'claude').isDisabled() && await opt('bilan', 'claude').isDisabled() && !(await opt('cours', 'claude').isDisabled())
+ok(await opt('correction', 'claude').isDisabled() && await opt('bilan', 'claude').isDisabled() && await ad.locator('form[data-assign] select[name=task_cours]').count() === 0
   && (await opt('correction', 'claude').innerText()).includes('hors UE'),
-  'règle Europe : dans « Qui fait quoi », Claude est verrouillé (🔒 hors UE) pour la correction et le bilan, possible pour la rédaction des cours');
+  'règle Europe : dans « Qui fait quoi », Claude (API) est verrouillé (🔒 hors UE) pour la correction et le bilan ; les cours ne se choisissent plus (toujours Claude par le connecteur)');
 ok((await setKey('mistral', 'cle-mistral')).includes('2 modèles'), 'clé Mistral vérifiée : modèles de conversation seulement (ni embeddings, ni modèles retirés, un par famille)');
 v = await settings();
 ok(v.tasks.correction?.provider === 'mistral' && v.tasks.correction.model === 'mistral-small-latest' && v.tasks.bilan?.model === 'mistral-large-latest',

@@ -35,29 +35,30 @@ export function providerInfo(id: string, s: Pick<AiSettings, 'custom'>): Provide
 }
 // Liste centrale des fonctions attribuables à une IA. Pour en ajouter une : une ligne ici (+ son traitement) ;
 // la page Contenu › IA, la règle Europe, le consentement et la page Confidentialité la prennent en compte d'elles-mêmes.
-// serverOnly : faite par une IA du serveur, jamais par le connecteur (la seconde relecture doit être indépendante de Claude)
-export const TASKS: Record<Task, { label: string; desc: string; studentData: boolean; fallback?: Task; serverOnly?: boolean }> = {
+// Décision du propriétaire (06/12/2026) : tout ce qui touche aux cours (sans donnée d'élève) est fait par Claude, par le connecteur,
+// chaque étape par un agent séparé ; Mistral (UE) reste seulement pour ce qui porte des données d'élèves (correction, bilan).
+export const TASKS: Record<Task, { label: string; desc: string; studentData: boolean; fallback?: Task }> = {
   correction: { label: 'Correction des copies', desc: 'Réponses rédigées des élèves (sans nom), énoncés et corrigés.', studentData: true },
   bilan: { label: 'Bilan pédagogique et test de positionnement', desc: 'Temps de travail, notes, questions ratées (sans nom).', studentData: true },
   cours: { label: 'Rédaction des cours', desc: 'Fiche du cours et programme officiel seulement : aucune donnée d’élève (toute IA possible).', studentData: false },
   relecture: { label: 'Relecture et correction des cours', desc: 'Le cours seulement : aucune donnée d’élève (toute IA possible).', studentData: false, fallback: 'cours' },
-  relecture_croisee: { label: 'Seconde relecture des cours (croisée)', desc: 'Le cours seulement, sans la première relecture : aucune donnée d’élève. Une IA du serveur (ex. Mistral), jamais le connecteur.', studentData: false, fallback: 'relecture', serverOnly: true },
+  relecture_croisee: { label: 'Seconde relecture des cours (croisée)', desc: 'Le cours seulement, sans la première relecture : aucune donnée d’élève. Un autre agent Claude, indépendant du premier.', studentData: false, fallback: 'relecture' },
   programme: { label: 'Programme d’un niveau', desc: 'Le nom du niveau et sa liste officielle de matières : aucune donnée d’élève (toute IA possible).', studentData: false, fallback: 'cours' },
 };
 // « Claude (connecteur) » : la fonction n'appelle aucune API ; le travail attend dans la file que Claude le prenne (connecteur MCP)
 export const CONNECTOR = 'connecteur';
 /** Fonctions confiées à Claude par le connecteur (choix direct ou par la fonction de repli). */
 export async function connectorTasks(): Promise<Task[]> {
-  const s = await loadAiSettings();
-  if (!s.enabled) return [];
-  return (Object.keys(TASKS) as Task[]).filter(t => !TASKS[t].studentData && !TASKS[t].serverOnly && taskConf(s, t)?.provider === CONNECTOR);
+  // toujours : rédaction, relecture, seconde relecture, programme (décision du propriétaire, 06/12/2026), IA du serveur active ou non
+  return (Object.keys(TASKS) as Task[]).filter(isCourseTask);
 }
-// IA effectivement utilisée pour une fonction (sans choix : celle de la fonction de repli, ex. relecture → rédaction)
-// (une fonction « serveur seulement » ne passe jamais au connecteur, même par repli : elle est alors sans IA)
-const taskConf = (s: AiSettings, t: Task) => {
+// IA effectivement utilisée pour une fonction. Sans donnée d'élève : toujours Claude par le connecteur (décision du propriétaire,
+// 06/12/2026). Avec données d'élèves : le choix de Contenu › IA (sans choix : celui de la fonction de repli).
+export const isCourseTask = (t: Task) => !TASKS[t].studentData;
+const taskConf = (s: AiSettings, t: Task): { provider: Provider; model: string } | undefined => {
+  if (isCourseTask(t)) return { provider: CONNECTOR as Provider, model: 'claude' };
   const fb = TASKS[t].fallback;
-  const c = s.tasks[t] ?? (fb ? s.tasks[fb] ?? (TASKS[fb].fallback ? s.tasks[TASKS[fb].fallback!] : undefined) : undefined);
-  return c?.provider === CONNECTOR && TASKS[t].serverOnly ? undefined : c;
+  return s.tasks[t] ?? (fb ? s.tasks[fb] ?? (TASKS[fb].fallback ? s.tasks[TASKS[fb].fallback!] : undefined) : undefined);
 };
 export const CLAUDE_MODELS: Model[] = [
   { id: 'claude-opus-5-5', label: 'Claude Opus 5.5 — le plus fiable (≈ 5 centimes par copie)' },
@@ -142,6 +143,7 @@ export async function aiOverview() {
   return { ...s, providers, catalog, problems, ready: Object.fromEntries((Object.keys(TASKS) as Task[]).map(t => [t, problems[t] === null])) as Record<Task, boolean> };
 }
 function taskProblem(s: AiSettings, task: Task): string | null {
+  if (isCourseTask(task)) return null;   // Claude par le connecteur, sans clé ni IA du serveur
   if (!s.enabled) return 'L’IA est désactivée (Contenu › IA).';
   const t = taskConf(s, task);
   if (!t) return `Aucune IA choisie pour « ${TASKS[task].label} » (Contenu › IA).`;

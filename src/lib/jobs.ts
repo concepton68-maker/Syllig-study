@@ -27,8 +27,8 @@ export async function enqueue(kind: JobKind, payload: Record<string, unknown>, d
 export function kick() { setTimeout(() => { void tick(); }, 50); }
 
 // tâches laissées à Claude (connecteur) : le serveur ne les prend pas, Claude les traite depuis claude.ai
-// (la seconde relecture « relecture_croisee » n'y est jamais : toujours faite par le serveur)
-const JOB_TASK: Partial<Record<JobKind, string>> = { cours: 'cours', relecture: 'relecture', cours_corrige: 'relecture' };
+// (depuis le 06/12/2026, tout ce qui touche aux cours, seconde relecture comprise, est fait par Claude : rien n'est pris par le serveur)
+const JOB_TASK: Partial<Record<JobKind, string>> = { cours: 'cours', relecture: 'relecture', cours_corrige: 'relecture', relecture_croisee: 'relecture_croisee' };
 async function kindsFor(lane: Lane): Promise<string[]> {
   if (lane !== 'cours') return [...LANES[lane]];
   const { connectorTasks } = await import('./ai');

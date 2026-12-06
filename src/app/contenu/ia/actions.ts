@@ -16,6 +16,7 @@ async function assignDefaults(provider: Provider, key: string, models: Model[], 
   const info = providerInfo(provider, s);
   const tasks = { ...s.tasks };
   for (const t of Object.keys(TASKS) as Task[]) {
+    if (!TASKS[t].studentData) continue;   // cours : toujours Claude (connecteur), décision du propriétaire du 06/12/2026
     const cur = tasks[t];
     const curBlocked = !!cur && TASKS[t].studentData && !providerInfo(cur.provider, s).eu && !s.allow_non_eu;   // ex. ancien réglage Gemini, bloqué par la règle Europe
     if ((cur && !curBlocked) || (TASKS[t].studentData && !info.eu && !s.allow_non_eu)) continue;
@@ -173,11 +174,11 @@ export async function saveAssignments(_: TaskState, form: FormData): Promise<Tas
   const tasks: typeof s.tasks = {};
   const notes: string[] = [];
   for (const t of Object.keys(TASKS) as Task[]) {
+    if (!TASKS[t].studentData) continue;   // cours : toujours Claude par le connecteur (décision du propriétaire, 06/12/2026)
     const p = String(form.get(`task_${t}`) ?? '');
     if (!p) continue;
     if (p === CONNECTOR) {
       if (TASKS[t].studentData) return { error: `${TASKS[t].label} : le connecteur Claude ne traite pas les données d’élèves.` };
-      if (TASKS[t].serverOnly) return { error: `${TASKS[t].label} : doit être faite par une IA du serveur (ex. Mistral), indépendante de Claude.` };
       tasks[t] = { provider: CONNECTOR as never, model: 'claude.ai' }; continue;
     }
     if (!isProvider(p, s) || !s.providers[p]) return { error: `${TASKS[t].label} : pas de clé enregistrée pour ce fournisseur.` };

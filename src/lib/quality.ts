@@ -10,7 +10,7 @@ export { FLAG_RATE, FLAG_MIN_ANSWERS, FLAG_DAYS, type Flag } from './usage-flags
 // Qualité des cours (décision du propriétaire, 30/11/2026, maquette validée) :
 // 0. feu vert du propriétaire avant tout travail (RM-CRS-021) ;
 // 1–3. contrôles automatiques à chaque dépôt du circuit, enregistrés comme preuves (table course_checks) : calculs refaits par la
-//      machine (RM-CRS-022), cohérence (RM-CRS-023), seconde relecture indépendante par l'IA du serveur (RM-CRS-024) ;
+//      machine (RM-CRS-022), cohérence (RM-CRS-023), seconde relecture indépendante par un autre agent Claude (RM-CRS-024, 06/12/2026) ;
 // 6. surveillance après publication : signalements (RM-CRS-026) et questions au taux d'échec anormal (RM-CRS-027).
 // Programme officiel (RM-CRS-028) : attendus recopiés et rattachement des cours, contrôle pur `programmeCheck` (src/lib/attendus.ts).
 
@@ -82,7 +82,7 @@ export async function courseProgramme(courseId: number, doc?: { attendus?: unkno
   return ref ? programmeCheck(ref) : null;
 }
 
-// ───────── 3. Seconde relecture, par l'IA du serveur, sans voir la première ─────────
+// ───────── 3. Seconde relecture, sans voir la première (depuis le 06/12/2026 : un autre agent Claude, recordCrossReview ; l’ancienne file du serveur reste pour l’historique) ─────────
 export async function enqueueCrossReview(versionId: string, pipelineId: string | number | null) {
   const { enqueue } = await import('./jobs');
   return enqueue('relecture_croisee', { versionId, pipelineId: pipelineId === null ? null : String(pipelineId) }, `croisee:${pipelineId ?? 'qualite'}:${versionId}`);
@@ -145,6 +145,17 @@ export async function runCrossReviewJob(versionId: string, pipelineId: string | 
     values (${v.course_id}, ${versionId}, ${conf.cfg.provider}, ${conf.cfg.model}, ${sql.json(fixed)}, 'croisee') returning id`;
   await record(ok, { status: 'faite', review_id: rv.id, provider: conf.cfg.name, model: conf.cfg.model }, `${conf.cfg.name} : ${reviewSummary(fixed)}`);
   return { review: rv.id, ok };
+}
+/** Seconde relecture déposée par un autre agent Claude (connecteur), qui n'a pas vu la première (décision du propriétaire, 06/12/2026). */
+export async function recordCrossReview(courseId: number, versionId: string, pipelineId: number, round: number, data: Review, agent: string) {
+  const ok = !data.problemes.some(x => x.gravite === 'bloquant' || x.gravite === 'important');
+  const fixed: Review = { ...data, verdict: ok ? 'publiable' : data.verdict === 'publiable' ? 'a_corriger' : data.verdict };
+  const [rv] = await sql<{ id: string }[]>`insert into course_reviews (course_id, version_id, provider, model, data, kind)
+    values (${courseId}, ${versionId}, 'claude-connecteur', ${agent}, ${sql.json(fixed)}, 'croisee') returning id`;
+  await sql`insert into course_checks (course_id, version_id, kind, ok, detail) values (${courseId}, ${versionId}, 'relecture_croisee', ${ok},
+    ${sql.json({ status: 'faite', review_id: rv.id, provider: 'Claude (second agent)', model: agent } as never)})`;
+  await sql`insert into pipeline_steps (pipeline_id, kind, round, version_id, review_id, detail) values (${pipelineId}, 'relecture_croisee', ${round}, ${versionId}, ${rv.id}, ${`Claude (second agent) : ${reviewSummary(fixed)}`.slice(0, 1000)})`;
+  return ok;
 }
 export function reviewSummary(r: Review) {
   const n = (g: string) => r.problemes.filter(x => x.gravite === g).length;
@@ -274,8 +285,8 @@ export async function recheck(courseIds: number[]) {
   for (const id of courseIds) {
     const [v] = await sql<{ id: string }[]>`select id from course_versions where course_id = ${id} and status in ('published', 'draft') order by status = 'published' desc, version desc limit 1`;
     if (!v || !(await isRetained(id))) continue;
-    await runMachineChecks(v.id);
-    await enqueueCrossReview(v.id, null);
+    // calculs et cohérence aussitôt ; les deux relectures, par des agents Claude, dans le circuit (republié seulement si tout est vert)
+    if (!(await (await import('./pipeline')).startPipeline(id, null))) await runMachineChecks(v.id);
     n++;
   }
   return n;
