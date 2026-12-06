@@ -1,5 +1,6 @@
 import { ConfirmButton } from '@/components/ConfirmButton';
 import { todayInfo } from '@/lib/goal';
+import { strictClosed } from '@/lib/planning';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { sql } from '@/lib/db';
@@ -19,6 +20,9 @@ export const dynamic = 'force-dynamic';
 export default async function ExercisesPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { student, course, version, progress } = await loadCourse(id);
+  // planning en Strict : hors séance, seules les révisions sont ouvertes (RM-TPS-018)
+  if (await strictClosed(student.id, student.settings)) redirect('/eleve?hors=1');
+  const { guard, ...ti } = await todayInfo(student.id, student.settings);
   let [sub] = await sql<{ id: string; version_id: string; answers: Record<string, string>; auto_results: Record<string, boolean> | null; self_check: Record<string, boolean> | null; submitted_at: Date | null; checked_at: Date | null }[]>`
     select id, version_id, answers, auto_results, self_check, submitted_at, checked_at from exercise_submissions
     where student_id = ${student.id} and course_id = ${course.id} order by created_at desc limit 1`;
@@ -39,8 +43,8 @@ export default async function ExercisesPage({ params }: { params: Promise<{ id: 
     and reason = 'Exercices terminés' and at > now() - interval '15 minutes') as fresh`;
   return (
     <PaneScreen top={
-      <WorkHeader back={`/eleve/cours/${course.id}`} kicker={`${course.subject} · ${course.chapter} · environ ${ex.duration_min} min · ${ex.pass_threshold}/10 conseillé avant l’évaluation`} title={course.title} step="② Exercices">
-        {!sub.checked_at && <ActivityTracker kind="exercises" courseId={course.id} where={`${course.title} · ② Exercices`} idleSeconds={student.settings.idle_seconds} {...(await todayInfo(student.id, student.settings))} />}
+      <WorkHeader back={`/eleve/cours/${course.id}`} guard={guard} kicker={`${course.subject} · ${course.chapter} · environ ${ex.duration_min} min · ${ex.pass_threshold}/10 conseillé avant l’évaluation`} title={course.title} step="② Exercices">
+        {!sub.checked_at && <ActivityTracker kind="exercises" courseId={course.id} where={`${course.title} · ② Exercices`} idleSeconds={student.settings.idle_seconds} {...ti} />}
       </WorkHeader>
     }>
       <ExercisesPlayer pointsJustEarned={fresh} key={sub.id} courseId={id} mathIds={mathQuestionIds(course.subject, ex.items)} submissionId={sub.id} scratch={await scratchOf('exercises', sub.id)} items={ex.items.map(publicQuestion)} texts={ex.texts} initial={sub.answers} submitted={!!sub.submitted_at}

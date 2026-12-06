@@ -9,6 +9,8 @@ import { PageTitle } from '@/components/Shell';
 import { ChildPicker } from '@/components/ChildPicker';
 import { Screen } from '@/components/Layout';
 import { Info } from '@/components/Info';
+import { planOn, planWeekFor } from '@/lib/planning';
+import { PlanStats, PlanSeances } from '@/components/PlanSeances';
 
 export const metadata = { title: 'Activité' };
 export const dynamic = 'force-dynamic';
@@ -94,6 +96,9 @@ export default async function Activite({ searchParams }: { searchParams: Promise
   const pct = w.goal_min ? Math.min(1, w.active_min / w.goal_min) : 0;
   const R = 26, L = 2 * Math.PI * R;
   const maxSubj = Math.max(1, ...w.bySubject.map(p => p.minutes));
+  // planning de travail (RM-TPS-019) : séances de la semaine, mesurées depuis la mise en place du planning
+  const pw = planOn(student.settings) ? await planWeekFor(student.id, student.settings, w.start) : null;
+  const souple = student.settings.plan_frame === 'souple';
 
   return (
     <Screen top={<>
@@ -118,9 +123,9 @@ export default async function Activite({ searchParams }: { searchParams: Promise
             <circle cx="32" cy="32" r={R} fill="none" stroke="var(--color-track)" strokeWidth="8" />
             {pct > 0 && <circle cx="32" cy="32" r={R} fill="none" stroke="var(--color-brand)" strokeWidth="8" strokeLinecap="round" strokeDasharray={`${pct * L} ${L}`} transform="rotate(-90 32 32)" />}
           </svg>
-          <span className="flex flex-col"><span className="text-[13px] muted">Temps de travail{weekNote && <> <Info tip={weekNote} label="Changement de mesure" hook="rule-note" /></>}</span><strong className="text-[22px]">{hm(w.active_min)}</strong><span className="text-[13px] muted">objectif {hm(w.goal_min)} · <Link className="font-semibold no-underline" href={`/parent/enfants/${student.id}?onglet=regles&partie=temps`} data-goal-edit>Modifier</Link></span></span>
+          <span className="flex flex-col"><span className="text-[13px] muted">Temps de travail{weekNote && <> <Info tip={weekNote} label="Changement de mesure" hook="rule-note" /></>}</span><strong className="text-[22px]">{hm(w.active_min)}</strong><span className="text-[13px] muted">{pw && pw.outsideSec > 0 && <span className="block" data-plan-outside-sum>dont {hm(Math.floor(pw.outsideSec / 60))} hors séances</span>}{pw ? 'prévu' : 'objectif'} {hm(w.goal_min)} · <Link className="font-semibold no-underline" href={`/parent/enfants/${student.id}?onglet=regles&partie=temps`} data-goal-edit>Modifier</Link></span></span>
         </div>
-        <div className="card !py-3 flex flex-col gap-2" data-days>
+        {pw && pw.seances.length > 0 ? <PlanStats p={pw} souple={souple} /> : <div className="card !py-3 flex flex-col gap-2" data-days>
           <span className="text-[13px] muted" data-tip="jours avec au moins 10 minutes de travail" tabIndex={0}>Jours travaillés</span>
           <span className="flex items-center gap-3 flex-wrap"><strong className="text-[22px]">{w.days_worked} / 7</strong>
             <span className="flex gap-1.5">{w.days.map(d => (
@@ -128,8 +133,8 @@ export default async function Activite({ searchParams }: { searchParams: Promise
                 className={`size-[22px] rounded-md text-[11px] font-semibold grid place-items-center ${d.minutes >= 10 ? 'bg-brand text-white' : 'bg-track text-ink-2'}`}>{d.label.charAt(0).toUpperCase()}</span>
             ))}</span>
           </span>
-        </div>
-        <div className="card !py-3 flex flex-col gap-2" data-subjects>
+        </div>}
+        {(!pw || !pw.seances.length || souple) && <div className="card !py-3 flex flex-col gap-2" data-subjects>
           <span className="text-[13px] muted">Par matière</span>
           {w.bySubject.length === 0 ? <span className="text-sm muted">Pas de temps de travail.</span> : (
             <ul className="list-none m-0 p-0 flex flex-col gap-1.5 text-[13px]">
@@ -142,8 +147,9 @@ export default async function Activite({ searchParams }: { searchParams: Promise
               ))}
             </ul>
           )}
-        </div>
+        </div>}
       </section>
+      {pw && <PlanSeances p={pw} name={name} />}
 
       <section aria-labelledby="fil" className="card flex flex-col">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3">

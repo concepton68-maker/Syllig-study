@@ -1,5 +1,7 @@
+import { redirect } from 'next/navigation';
 import { sql } from '@/lib/db';
 import { todayInfo } from '@/lib/goal';
+import { strictClosed } from '@/lib/planning';
 import { loadCourse } from '../data';
 import { lessonState } from './state';
 import { LessonBook, type BookPage } from './Book';
@@ -16,6 +18,9 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   const { id } = await params;
   const { debut } = await searchParams;
   const { student, course, version, doc, progress } = await loadCourse(id);
+  // planning en Strict : hors séance, seules les révisions sont ouvertes (RM-TPS-018)
+  if (await strictClosed(student.id, student.settings)) redirect('/eleve?hors=1');
+  const { guard, ...ti } = await todayInfo(student.id, student.settings);
   const st = await lessonState(student.id, course.id, version.id, doc, !!progress.lesson_done_at);
   const done = st.current === -1;
   const parts = doc.lesson.parts;
@@ -38,10 +43,10 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
     and reason = 'Leçon terminée' and at > now() - interval '15 minutes') as fresh`;
   return (
     <PaneScreen top={
-      <WorkHeader back={`/eleve/cours/${course.id}`} kicker={`${course.subject} · ${course.chapter}${course.code ? ` · ${course.code}` : ''}`} title={course.title} step="① Leçon"
+      <WorkHeader back={`/eleve/cours/${course.id}`} guard={guard} kicker={`${course.subject} · ${course.chapter}${course.code ? ` · ${course.code}` : ''}`} title={course.title} step="① Leçon"
         end={!done && <form action={skipCourse.bind(null, course.id)}><button className="btn work-skip" type="submit" data-skip data-tip="Passer cette leçon, sans sanction : elle t’attend dans Tous mes cours" data-tip-pos="bottom">
           <SkipForward size={16} aria-hidden="true" className="sm:hidden" /><span className="max-sm:sr-only">Passer cette leçon</span></button></form>}>
-        <ActivityTracker kind="lesson" courseId={course.id} where={`${course.title} · ① Leçon`} idleSeconds={student.settings.idle_seconds} {...(await todayInfo(student.id, student.settings))} />
+        <ActivityTracker kind="lesson" courseId={course.id} where={`${course.title} · ① Leçon`} idleSeconds={student.settings.idle_seconds} {...ti} />
         <span className="pill bg-soft text-ink-2 work-aside">{done ? 'Leçon terminée' : `Partie ${st.current + 1} sur ${parts.length}`}</span>
       </WorkHeader>
     }>

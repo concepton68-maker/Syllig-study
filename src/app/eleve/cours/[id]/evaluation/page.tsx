@@ -2,6 +2,7 @@ import { ConfirmButton } from '@/components/ConfirmButton';
 import Link from 'next/link';
 import { evalMinutes } from '@/lib/settings';
 import { redirect } from 'next/navigation';
+import { strictClosed } from '@/lib/planning';
 import { sql } from '@/lib/db';
 import { loadCourse } from '../data';
 import { publicQuestion } from '@/lib/course-format';
@@ -26,6 +27,7 @@ export default async function EvaluationPage({ params }: { params: Promise<{ id:
   let attempt = cur ? await getAttempt(cur.id) : null;
   if (attempt) attempt = await expireIfNeeded(attempt);
   if (attempt?.status === 'submitted') redirect(`/eleve/cours/${course.id}/bilan/${attempt.id}`);
+  if (attempt?.status !== 'in_progress' && await strictClosed(student.id, student.settings)) redirect('/eleve?hors=1');   // RM-TPS-018
 
   const header = (
     <WorkHeader back={attempt?.status !== 'in_progress' ? `/eleve/cours/${course.id}` : undefined} kicker={`${course.subject} · ${course.chapter}`} title={course.title} step="③ Évaluation"

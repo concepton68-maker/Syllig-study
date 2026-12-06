@@ -5,6 +5,8 @@ import { parcours, nextStep, pickNext } from '@/lib/progress';
 import { skipCourse } from './skip-actions';
 import { goalView } from '@/lib/goal';
 import { GoalCard } from '@/components/GoalCard';
+import { SeanceCard } from '@/components/SeanceCard';
+import { planOn, planToday } from '@/lib/planning';
 import { nextReviews, revisionToday } from '@/lib/revisions';
 import { practiceOffer } from '@/lib/practice';
 import { practiceLaterAction } from './practice-actions';
@@ -21,8 +23,8 @@ import { CHECKIN_EVERY_DAYS } from '@/lib/checkin';
 export const metadata = { title: 'Aujourd’hui' };
 export const dynamic = 'force-dynamic';
 
-export default async function Today({ searchParams }: { searchParams: Promise<{ questionnaire?: string; passee?: string; ferme?: string }> }) {
-  const { questionnaire, passee, ferme } = await searchParams;
+export default async function Today({ searchParams }: { searchParams: Promise<{ questionnaire?: string; passee?: string; ferme?: string; hors?: string }> }) {
+  const { questionnaire, passee, ferme, hors } = await searchParams;
   const { student } = await requireStudent();
   const items = await parcours(student.id, student.level_code);
   const [w, s, [{ total }]] = await Promise.all([weekStats(student.id), streak(student.id),
@@ -55,6 +57,9 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
     select a.id, a.course_id, c.title, a.final_score from eval_attempts a join courses c on c.id = a.course_id
     where a.student_id = ${student.id} and a.status = 'graded' and a.graded_at > now() - interval '3 days' order by a.graded_at desc limit 1`;
   const gv = await goalView(student.id, student.settings);
+  // planning de travail (RM-TPS-015) : la séance du jour remplace l'objectif ; en Strict, hors séance, seules les révisions
+  const plan = planOn(student.settings) ? await planToday(student.id, student.settings) : null;
+  const closed = !!plan && student.settings.plan_frame === 'strict' && !plan.open;
 
   return (
     <PaneScreen top={
@@ -90,7 +95,7 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
               </div>
             </section>
           )}
-          <GoalCard g={gv} />
+          {plan ? <SeanceCard t={plan} slots={student.settings.plan_slots} strict={student.settings.plan_frame === 'strict'} startHref={next && step && !closed ? stepHref(next.course_id, step) : null} /> : <GoalCard g={gv} />}
           {placement && (
             <section className="card p-6 flex flex-wrap items-center gap-4 border-2 border-accent">
               <span className="kpi-icon tone-brand !w-12 !h-12" aria-hidden="true"><Compass size={24} /></span>
@@ -110,6 +115,7 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
               <Link className="btn btn-primary min-h-[52px] text-base" href="/eleve/revision">{reviewStarted ? 'Continuer' : 'Commencer'}</Link>
             </section>
           )}
+          {hors && closed && <p role="status" className="m-0 rounded-xl bg-soft px-4 py-3 text-sm" data-hors><strong>Les cours s’ouvrent à ta séance.</strong> En attendant, tu peux réviser.</p>}
           {ferme && <p role="status" className="m-0 rounded-xl bg-soft px-4 py-3 text-sm" data-closed><strong>Ta séance a été fermée</strong> : personne n’a répondu à « Tu es là ? ». Tu reprends quand tu veux.</p>}
           {skippedTitle && <p role="status" className="m-0 rounded-xl bg-soft px-4 py-3 text-sm" data-skipped><strong>C’est noté.</strong> « {skippedTitle} » t’attend dans Tous mes cours : tu y reviens quand tu veux.</p>}
           {questionnaire === 'merci' && <p role="status" className="m-0 rounded-xl bg-brand-soft text-brand-ink px-4 py-3 text-sm"><strong>Merci !</strong> Tes réponses aident ton parent à mieux t’accompagner.</p>}
@@ -121,7 +127,7 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
               <Link className="btn" href="/eleve/questionnaire">Répondre</Link>
             </section>
           )}
-          {next && step ? (
+          {closed ? null : next && step ? (
             <section className="card p-7 flex flex-col gap-5 border-2 border-brand">
               <div className="flex flex-wrap justify-between gap-3">
                 <div className="flex flex-col gap-1.5">
@@ -160,7 +166,7 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
             </section>
           )}
 
-          <section className="card flex flex-col gap-1">
+          {!closed && <section className="card flex flex-col gap-1">
             <div className="flex justify-between items-center mb-2"><h2 className="text-xl font-semibold">Ou choisis toi-même</h2><Link href="/eleve/parcours" className="text-sm font-semibold">Tous mes cours</Link></div>
             {upcoming.length > 0 && <span className="muted text-sm -mt-1 mb-1">Tu peux commencer par le cours qui te tente le plus : ton parcours s’adapte.</span>}
             {upcoming.length === 0 && <span className="muted text-sm py-2">{soonCount ? `Les ${soonCount} autres cours du programme arrivent au fur et à mesure.` : 'Rien d’autre pour l’instant.'}</span>}
@@ -175,7 +181,7 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
                 </Link>
               );
             })}
-          </section>
+          </section>}
         </Pane>
 
         <Pane className="flex-[1_1_340px]">

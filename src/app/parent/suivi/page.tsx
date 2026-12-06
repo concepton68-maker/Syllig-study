@@ -10,6 +10,8 @@ import { Screen } from '@/components/Layout';
 import { AutoRefresh } from '@/components/AutoRefresh';
 import { LiveBoard } from './LiveBoard';
 import { Info } from '@/components/Info';
+import { planOn, planToday } from '@/lib/planning';
+import { MARGIN } from '@/lib/planning-core';
 
 export const metadata = { title: 'Suivi en direct' };
 export const dynamic = 'force-dynamic';
@@ -28,12 +30,17 @@ export default async function Suivi({ searchParams }: { searchParams: Promise<{ 
     where student_id = ${student.id} and gesture_seconds is not null and (started_at at time zone 'Europe/Paris')::date = (now() at time zone 'Europe/Paris')::date`;
   const rythm = ry.g !== null && ry.s >= 300 ? Math.round((ry.g / ry.s) * 100) : null;
 
+  const plan = planOn(student.settings) ? await planToday(student.id, student.settings) : null;   // RM-TPS-021
   return (
     <Screen top={<>
       <ChildPicker students={students} current={student} path="/parent/suivi" />
       <PageTitle kicker="En direct" title={`${student.first_name}, en ce moment`} info="Heures du serveur. Une minute compte si l’élève agit sur la page de travail." />
     </>}>
       <AutoRefresh active every={60_000} />
+      {plan?.seance && (() => { const sc = plan.seance; const late = sc.state === 'pas-commencee';
+        const txt = { 'a-venir': 'à venir', ouverte: 'ouverte', 'en-cours': `en cours · ${hm(Math.floor(sc.doneSec / 60))} sur ${hm(sc.due)}`, faite: `faite · ${hm(Math.floor(sc.doneSec / 60))}`, 'pas-commencee': `pas commencée ${MARGIN} min après l’heure`, arretee: 'arrêtée', manquee: 'pas faite', off: 'pas de séance' }[sc.state];
+        return <p className={`m-0 rounded-xl px-4 py-3 text-sm ${late ? 'bg-warm-soft text-warm-dark' : 'bg-soft'}`} data-plan-today={sc.state}>
+          <strong>Séance du planning</strong> · prévue {sc.start} – {sc.end} · {txt}</p>; })()}
       <LiveBoard studentId={student.id} name={student.first_name} idleMin={student.settings.idle_seconds / 60} initial={{ live, today, now: new Date().toISOString() }} />
       <section className="card flex flex-col" aria-labelledby="seances" data-today-list>
         <div className="flex flex-wrap justify-between items-baseline gap-2 mb-2"><h2 id="seances" className="text-lg font-semibold m-0">Séances du jour <Info label="Définition" tip="Les séances commencées aujourd’hui. Une séance compte pour le jour où elle commence ; la frise ci-dessus compte chaque minute le jour où elle a lieu." /></h2>

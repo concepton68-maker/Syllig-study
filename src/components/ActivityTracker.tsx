@@ -14,7 +14,7 @@ const REASONS = [['repas', 'Repas'], ['besoin', 'Besoin d’une pause'], ['appel
 type Pause = { id: string; reason: string; note: string | null; since: string };
 const fmtSince = (ms: number) => { const m = Math.max(0, Math.floor(ms / 60000)); return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
 
-export function ActivityTracker({ kind, courseId, idleSeconds = 600, todaySec, goalMin, canPause = true, where }: { kind: string; courseId: number | null; idleSeconds?: number; todaySec?: number; goalMin?: number | null; canPause?: boolean; where?: string }) {
+export function ActivityTracker({ kind, courseId, idleSeconds = 600, todaySec, goalMin, seance, canPause = true, where }: { kind: string; courseId: number | null; idleSeconds?: number; todaySec?: number; goalMin?: number | null; seance?: { due: number; offsetSec: number; open: boolean; start: string } | null; guard?: string | null; canPause?: boolean; where?: string }) {
   const session = useRef<string | null>(null);
   const lastInput = useRef(Date.now());
   const [away, setAway] = useState(false);
@@ -140,7 +140,16 @@ export function ActivityTracker({ kind, courseId, idleSeconds = 600, todaySec, g
           </div>
         </div>
       )}
-      {todaySec !== undefined && (
+      {/* planning (RM-TPS-015) : la séance du jour à la place de l'objectif ; le temps hors séance du jour (avant l'ouverture) n'y compte pas */}
+      {todaySec !== undefined && seance && kind !== 'evaluation' && (() => {
+        const sm = Math.max(0, Math.floor((today - seance.offsetSec) / 60));
+        return (
+          <span className="flex items-center gap-2 text-[13px] font-semibold whitespace-nowrap" data-seance-bar aria-label={seance.open ? `Ta séance ${sm} minutes sur ${seance.due}` : `Ta séance commence à ${seance.start}`}>
+            {!seance.open ? <>Séance à {seance.start.replace(':', ' h ').replace(' h 00', ' h')}</> : sm >= seance.due ? <>Séance faite ✓</> : <>Séance {sm} / {seance.due} min
+              <span className="w-20 max-sm:w-10 h-2 rounded-full bg-track overflow-hidden"><span className="block h-2 rounded-full bg-brand" style={{ width: `${Math.min(100, (sm / seance.due) * 100)}%` }} /></span></>}
+          </span>);
+      })()}
+      {todaySec !== undefined && !seance && (
         <span className="flex items-center gap-2 text-[13px] font-semibold whitespace-nowrap" data-today-bar aria-label={goalMin ? `Aujourd’hui ${mins} minutes sur ${goalMin}` : `Aujourd’hui ${mins} minutes`}>
           {goalMin ? <>{mins >= goalMin ? 'Objectif du jour atteint' : `Aujourd’hui ${mins} / ${goalMin} min`}
             <span className="w-20 max-sm:w-10 h-2 rounded-full bg-track overflow-hidden"><span className="block h-2 rounded-full bg-brand" style={{ width: `${Math.min(100, (mins / goalMin) * 100)}%` }} /></span></>
