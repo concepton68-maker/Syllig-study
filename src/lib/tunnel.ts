@@ -7,10 +7,10 @@ import { sql } from './db';
 
 export type Stage = 'feu-vert' | 'commander' | 'claude' | 'trancher' | 'en-ligne';
 export const STAGES: { id: Stage; label: string; short: string; who: string; mine: boolean }[] = [
-  { id: 'feu-vert', label: 'Feu vert', short: 'Feu vert', who: 'à décider · vous', mine: true },
-  { id: 'commander', label: 'À commander', short: 'Commander', who: 'retenus, pas encore chez Claude', mine: false },
-  { id: 'claude', label: 'Chez Claude', short: 'Claude', who: 'rédaction, relectures, correction', mine: false },
-  { id: 'trancher', label: 'À trancher', short: 'Trancher', who: 'bloqués ou prêts · vous', mine: true },
+  { id: 'feu-vert', label: 'Feu vert', short: 'Feu vert', who: 'à retenir ou écarter · vous', mine: true },
+  { id: 'commander', label: 'À commander', short: 'Commander', who: 'retenus, pas encore écrits', mine: false },
+  { id: 'claude', label: 'Chez Claude', short: 'Claude', who: 'écriture et relectures en cours', mine: false },
+  { id: 'trancher', label: 'À trancher', short: 'Trancher', who: 'prêts ou bloqués · vous', mine: true },
   { id: 'en-ligne', label: 'En ligne', short: 'En ligne', who: 'visibles des élèves', mine: false },
 ];
 /** Étapes du circuit, dans l'ordre des petites barres d'une ligne. */

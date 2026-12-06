@@ -67,11 +67,19 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
   const reported = rows.filter(r => r.stage === 'en-ligne' && r.reports > 0);
   const href = (p: Record<string, string>) => `/contenu/tunnel?${new URLSearchParams({ niveau: level.code, etape: stage, ...(recent ? { tri: 'recent' } : {}), ...p })}`;
   const todo = [
-    count['feu-vert'] > 0 && { id: 'feu-vert', title: `Donner le feu vert à ${count['feu-vert']} cours`, sub: 'sans « retenu », Claude n’y touche pas', go: href({ etape: 'feu-vert' }), label: 'Décider' },
-    toOrder.length > 0 && { id: 'commander', title: `Commander ${toOrder.length} cours retenu${toOrder.length > 1 ? 's' : ''}`, sub: 'pas encore de contenu', order: toOrder.map(r => r.id) },
-    count.trancher > 0 && { id: 'trancher', title: `Trancher ${count.trancher} cours`, sub: 'bloqués après plusieurs tours, ou prêts à publier', go: href({ etape: 'trancher' }), label: 'Voir' },
-    reported.length > 0 && { id: 'signales', title: `${reported.length} cours avec une erreur signalée`, sub: 'par les élèves ou les parents', go: href({ etape: 'en-ligne', signales: '1' }), label: 'Voir' },
+    count['feu-vert'] > 0 && { id: 'feu-vert', title: `Choisir les cours à faire écrire : ${count['feu-vert']} en attente`, sub: 'retenir = Claude l’écrit, écarter = jamais montré aux élèves ; sans choix, rien ne bouge', go: href({ etape: 'feu-vert' }), label: 'Choisir' },
+    toOrder.length > 0 && { id: 'commander', title: `Envoyer à Claude ${toOrder.length} cours retenu${toOrder.length > 1 ? 's' : ''}`, sub: 'retenus mais pas encore écrits', order: toOrder.map(r => r.id) },
+    count.trancher > 0 && { id: 'trancher', title: `Trancher ${count.trancher} cours`, sub: 'prêts à publier, ou encore des erreurs après plusieurs tours : publier, relancer ou écarter', go: href({ etape: 'trancher' }), label: 'Voir' },
+    reported.length > 0 && { id: 'signales', title: `${reported.length} cours avec une erreur signalée`, sub: 'par un élève ou un parent : à faire relire', go: href({ etape: 'en-ligne', signales: '1' }), label: 'Voir' },
   ].filter(Boolean) as { id: string; title: string; sub: string; go?: string; label?: string; order?: number[] }[];
+  const HELP: Record<View, string> = {
+    'feu-vert': 'Cochez des cours. Retenir : Claude l’écrit, le fait relire deux fois et le met en ligne si tout est bon. Écarter : jamais écrit ni montré aux élèves.',
+    commander: 'Retenus, pas encore écrits. « Commander à Claude » lance l’écriture.',
+    claude: 'Claude écrit, relit et corrige seul, à chaque passage (toutes les heures). Rien à faire.',
+    trancher: 'Prêt à publier : les deux relectures sont bonnes, publiez. Bloqué : encore des erreurs après plusieurs tours, relancez un tour ou écartez.',
+    'en-ligne': 'Ce que voient les élèves. Une erreur signalée : « Faire relire par Claude », le cours reste visible pendant ce temps.',
+    ecarte: 'Jamais écrits ni montrés aux élèves. « Retenir » les remet dans le circuit.',
+  };
   const stageName = stage === 'ecarte' ? 'Écartés' : STAGES.find(s => s.id === stage)!.label;
   const num = STAGES.findIndex(s => s.id === stage) + 1;
 
@@ -127,6 +135,7 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
                   className={`px-3 inline-flex items-center no-underline ${(id === 'recent') === recent ? 'bg-brand text-white' : 'text-ink hover:bg-surface-2'}`}>{label}</Link>))}
             </nav>}
           </div>
+          <p className="m-0 text-[13px] text-ink-2" data-stage-help>{HELP[stage]}</p>
           {list.length > 8 && <CourseFilter listId="tunnel-list" subjects={[...new Set(list.map(r => r.subject))]} states={[]} />}
           {list.length > 0 && <BulkBar formId="bulk-tunnel" noun="cours" compact hidden={{ niveau: level.code, etape: stage }} actions={ACTIONS[stage]} />}
           {list.length === 0

@@ -48,8 +48,10 @@ await ad.goto(T('feu-vert'));
 ok(await ad.locator('[data-tunnel] [data-stage]').count() === 5, 'cinq étapes : Feu vert, À commander, Chez Claude, À trancher, En ligne');
 ok(await count('feu-vert') === all.filter(c => c.approval === 'a_decider').length && await count('en-ligne') === online.length,
   'chaque étape compte ses cours (feu vert à décider, en ligne = publiés)');
-ok((await ad.locator('[data-todo-item="feu-vert"]').innerText()).includes(`Donner le feu vert à ${await count('feu-vert')} cours`), '« À faire par vous » : donner le feu vert');
+ok((await ad.locator('[data-todo-item="feu-vert"]').innerText()).includes(`Choisir les cours à faire écrire : ${await count('feu-vert')} en attente`) && (await ad.locator('[data-todo-item="feu-vert"] a').innerText()).trim() === 'Choisir', '« À faire par vous » : donner le feu vert');
 ok(await ad.locator('[data-stage="feu-vert"]').getAttribute('aria-current') === 'step', 'l’étape ouverte est marquée');
+
+ok((await ad.locator('[data-stage-help]').innerText()).includes('Retenir : Claude l’écrit'), 'chaque étape dit en une phrase ce que l’on y fait');
 
 console.log('2. Feu vert : retenir, écarter');
 const [a1, a2, a3] = undecided;
@@ -63,7 +65,7 @@ ok((await sql`select approval from courses where id = ${a3.id}`)[0].approval ===
 ok((await ad.locator('#liste ~ a[data-stage="ecarte"], [data-stage="ecarte"]').first().innerText()).includes('écarté'), 'les écartés restent accessibles en bas de la liste');
 
 console.log('3. À commander → Chez Claude, en un clic depuis « À faire »');
-ok((await ad.locator('[data-todo-item="commander"]').innerText()).includes('Commander 2 cours retenus'), '« À faire » : commander les 2 cours retenus');
+ok((await ad.locator('[data-todo-item="commander"]').innerText()).includes('Envoyer à Claude 2 cours retenus'), '« À faire » : commander les 2 cours retenus');
 await after(async () => { await ad.locator('[data-todo-item="commander"] button').click(); await ad.click('[data-dialog-ok]'); });
 const pipes = await sql`select course_id, status from course_pipelines where course_id in ${sql([a1.id, a2.id])}`;
 ok(pipes.length === 2 && pipes.every(p => p.status === 'redaction'), 'les deux cours sont dans le circuit (rédaction)');
