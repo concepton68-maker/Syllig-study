@@ -466,6 +466,61 @@
       ],
       "couverture": "oui",
       "ecart": null
+    },
+    {
+      "id": "RM-AFF-018",
+      "titre": "Listes du Contenu : recherche à la frappe et filtres à cocher",
+      "enonce": "Chaque liste du Contenu qui en a besoin porte une recherche qui filtre à la frappe et des critères à cocher (plusieurs choix par critère : les cases d'un critère s'additionnent, les critères se combinent). Chaque case montre combien de lignes elle donnerait ; les choix sont rappelés en pastilles (× pour retirer), « Effacer » remet tout, le filtre est gardé dans l'adresse. Une ligne masquée par le filtre est décochée : une action groupée ne porte que sur ce qu'on voit. Le panneau de cases s'ouvre au-dessus de la page, jamais rogné. En place : Cours › Avancement (Matière, Chapitre, Situation), Couverture du programme (Thème, État), Qualité (Niveau, Matière, Problème).",
+      "fondement": "choix",
+      "decidee": "06/12/2026",
+      "reglage": null,
+      "couverture": "oui",
+      "ecart": null,
+      "source": "Demande du propriétaire (« on n'a pas de filtre de recherche rapide… multicritères par coche »), maquette validée le 06/12/2026.",
+      "code": [
+        "src/components/ListFilter.tsx",
+        "src/app/contenu/tunnel/page.tsx",
+        "src/app/contenu/qualite/page.tsx",
+        "src/app/contenu/qualite/couverture/page.tsx"
+      ],
+      "ecrans": [
+        "Contenu"
+      ],
+      "test": {
+        "fichier": "tests/e2e-tunnel.mjs",
+        "verifie": "une case cochée ne garde que ses lignes, deux cases d'un même critère s'additionnent, la recherche se combine aux cases, « Effacer » rend toutes les lignes"
+      },
+      "liees": [
+        "RM-AFF-003",
+        "RM-AFF-019"
+      ]
+    },
+    {
+      "id": "RM-AFF-019",
+      "titre": "Rubrique Cours : trois vues, toujours repérable",
+      "enonce": "La rubrique Cours du Contenu a trois vues, choisies en haut de chaque page : Avancement (le tunnel), Couverture du programme, Qualité. « Cours » reste allumé dans le menu sur les trois et dans le dossier d'un cours ; le niveau se choisit de la même façon (liste à droite du titre) et suit d'une vue à l'autre. Aucune page de la rubrique n'est atteinte seulement par un bouton caché.",
+      "fondement": "choix",
+      "decidee": "06/12/2026",
+      "reglage": null,
+      "couverture": "oui",
+      "ecart": null,
+      "source": "Demande du propriétaire (« une page cachée… on est perdu »), maquette validée le 06/12/2026.",
+      "code": [
+        "src/components/CoursNav.tsx",
+        "src/components/NavLinks.tsx",
+        "src/app/contenu/layout.tsx"
+      ],
+      "ecrans": [
+        "Contenu"
+      ],
+      "test": {
+        "fichier": "tests/e2e-tunnel.mjs",
+        "verifie": "les trois vues sont en haut de page, « Cours » reste allumé sur Couverture et Qualité, le niveau suit"
+      },
+      "liees": [
+        "RM-CRS-030",
+        "RM-AFF-018"
+      ]
     }
   ]
 }

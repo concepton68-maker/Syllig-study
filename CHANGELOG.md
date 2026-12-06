@@ -839,3 +839,9 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 - Contenu › Cours : bouton « Programme | Récents » ; « Récents » classe les cours par dernier changement (version, étape chez Claude) et affiche la date, le classement est gardé en ouvrant un cours. Le fil du cours montre « En ligne · version n » avec sa date.
 - Grand écran (RM-AFF-017) : à partir de 1600 px, les pages parent et contenu s'élargissent jusqu'à 1840 px (l'espace élève ne change pas) ; la liste du tunnel montre en plus la matière et le chapitre.
 - Contenu › Cours, textes métier clairs : « Choisir les cours à faire écrire : n en attente » (bouton « Choisir ») au lieu de « Donner le feu vert… Décider », et une phrase sous chaque étape qui dit ce qu'on y fait (Retenir = Claude l'écrit, Écarter = jamais montré aux élèves…).
+
+## 1.04 — 06/12/2026
+- Contenu › Cours devient une rubrique en trois vues, choisies en haut de chaque page : Avancement (le tunnel), Couverture du programme, Qualité (maquette validée, RM-AFF-019). « Cours » reste allumé dans le menu sur les trois ; le niveau se choisit de la même façon et suit d'une vue à l'autre. Fini la page Couverture cachée derrière un bouton.
+- Filtres standard des listes du Contenu (maquette validée, RM-AFF-018) : recherche à la frappe et critères à cocher, plusieurs choix par critère, nombre de lignes sur chaque case, pastilles des choix, « Effacer ». Avancement : Matière, Chapitre, Situation. Couverture : Thème, État. Qualité : Niveau, Matière, Problème.
+- Plus d'ombre au survol d'une ligne : l'infobulle d'un titre coupé par « … » s'affiche entière au-dessus de la page.
+- Grand écran : la colonne matière · chapitre du tunnel n'apparaît qu'à partir de 1600 px, pour ne pas écraser les titres.

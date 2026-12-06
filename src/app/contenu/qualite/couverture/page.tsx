@@ -1,4 +1,8 @@
 import Link from 'next/link';
+import { CoursNav } from '@/components/CoursNav';
+import { PageTitle } from '@/components/Shell';
+import { ListFilter } from '@/components/ListFilter';
+import { LevelSelect } from '../../tunnel/LevelSelect';
 import { sql } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
 import { Tabs } from '@/components/Tabs';
@@ -21,7 +25,7 @@ const STATE: Record<CoverageRow['state'], [string, string, string]> = {
 type CountKey = 'cautionne' | 'controle' | 'a_rediger' | 'a_couvrir' | 'hors';
 const COUNT_LABEL: [CountKey, string][] = [['cautionne', 'Cautionné'], ['controle', 'En contrôle'], ['a_rediger', 'Prévu'], ['a_couvrir', 'À couvrir'], ['hors', 'Hors programme']];
 
-export default async function Couverture({ searchParams }: { searchParams: Promise<{ niveau?: string; matiere?: string }> }) {
+export default async function Couverture({ searchParams }: { searchParams: Promise<{ niveau?: string; matiere?: string; q?: string; f_theme?: string; f_etat?: string }> }) {
   await requireUser('admin');
   const sp = await searchParams;
   const levels = (await sql<{ code: string; name: string }[]>`select code, name from levels where removed_at is null order by position`).filter(l => loadLevel(l.code));
@@ -52,15 +56,10 @@ export default async function Couverture({ searchParams }: { searchParams: Promi
 
   return (
     <PaneScreen top={<div className="flex flex-col gap-2" data-couverture>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <Link href="/contenu/qualite" className="text-sm no-underline muted">← Qualité</Link>
-        <h1 className="m-0 text-[22px] font-bold">Couverture du programme</h1>
-        <span className="flex-1" />
-        <nav className="flex gap-1 flex-wrap" aria-label="Niveau">
-          {levels.map(l => <Link key={l.code} href={href(l.code)} aria-current={l.code === level?.code ? 'page' : undefined} data-level={l.code}
-            className={`pill-xs no-underline ${l.code === level?.code ? 'bg-brand text-white' : 'bg-soft text-ink-2'}`}>{l.name}</Link>)}
-        </nav>
-      </div>
+      <CoursNav current="couverture" niveau={level?.code} />
+      <PageTitle kicker="Cours" title={level ? `${level.name} · couverture du programme` : 'Couverture du programme'}>
+        {level && <LevelSelect levels={levels} current={level.code} path="/contenu/qualite/couverture" />}
+      </PageTitle>
       {level && <Tabs label="Matières" current={subject?.matiere ?? ''} href={m => href(level.code, m)}
         tabs={subjects.map(s => ({ id: s.matiere, label: s.matiere }))} />}
       {cov && <div className="flex flex-wrap gap-1.5 text-[13px]" data-cov-counts>
@@ -71,19 +70,25 @@ export default async function Couverture({ searchParams }: { searchParams: Promi
       </div>}
     </div>}>
       <section className="card !p-0 flex flex-col lg:flex-1 lg:min-h-0 overflow-hidden max-w-[1100px] w-full" aria-label="Attendus" data-cov-list>
+        {cov && cov.rows.length + cov.hors.length > 1 && <div className="px-3 pt-3 pb-2 shrink-0">
+          <ListFilter key={`${level?.code}-${subject?.matiere}`} listId="cov-list" noun="lignes" placeholder="Mot de l’attendu, titre d’un cours" q0={sp.q ?? ''} sel0={{ theme: sp.f_theme ?? '', etat: sp.f_etat ?? '' }}
+            facets={[{ key: 'theme', label: 'Thème', options: [...themes, ...(cov.hors.length ? ['Hors programme officiel'] : [])].map(id => ({ id })) },
+              { key: 'etat', label: 'État', options: [...(Object.keys(STATE) as CoverageRow['state'][]).filter(k => cov!.rows.some(r => r.state === k)).map(k => ({ id: k, label: STATE[k][0] })), ...(cov.hors.length ? [{ id: 'hors', label: 'hors programme' }] : [])] }]} />
+        </div>}
         <div className="hidden sm:grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_96px] gap-3 px-3 py-1.5 border-b border-line text-[11px] font-bold uppercase tracking-wide muted shrink-0" aria-hidden="true">
           <span>Attendu officiel</span><span>Cours qui le traitent</span><span>État</span>
         </div>
-        <div className="flex flex-col lg:flex-1 lg:min-h-0 lg:overflow-y-auto pane">
+        <div id="cov-list" className="flex flex-col lg:flex-1 lg:min-h-0 lg:overflow-y-auto pane">
           {!cov && <span className="muted text-sm p-4">Aucun texte officiel recopié pour ce niveau.</span>}
           {cov && cov.rows.length === 0 && <span className="muted text-sm p-4" data-cov-empty>Texte officiel pas encore recopié pour cette matière{subject?.note ? ` : ${subject.note}` : '.'}</span>}
-          {themes.map(t => <div key={t} className="contents">
+          {themes.map(t => <div key={t} className="contents" data-course-group>
             <div className="px-3 py-1 text-[13px] font-bold bg-surface-2 border-t border-soft">{t}</div>
             {cov!.rows.filter(r => r.attendu.theme === t).map(r => {
               const a = r.attendu;
               const live = r.courses.filter(c => c.state !== 'ecarte');
               return (
-                <div key={a.id} className="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_96px] gap-x-3 items-center px-3 py-1.5 min-h-[40px] border-t border-soft text-sm" data-cov-row={a.id} data-state={r.state}>
+                <div key={a.id} className="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_96px] gap-x-3 items-center px-3 py-1.5 min-h-[40px] border-t border-soft text-sm" data-cov-row={a.id} data-state={r.state}
+                  data-course-item data-text={`${a.id} ${a.texte} ${t} ${r.courses.map(c => c.title).join(' ')}`} data-f-theme={t} data-f-etat={r.state}>
                   <span className="truncate" data-tip={`${a.id} · ${a.texte} — ${a.ou}${a.ecarte ? ` · écarté : ${a.ecarte}` : ''}`} data-tip-pos="bottom">{a.texte}</span>
                   <span className="truncate muted text-[13px] col-start-1 row-start-2 sm:col-start-2 sm:row-start-1" data-tip={live.length > 1 ? live.map(c => c.title).join(' · ') : undefined}>
                     {live.length ? live.map((c, i) => <span key={c.id}>{i ? ' · ' : ''}<Link href={`/contenu/qualite/${c.id}?onglet=programme`} className="no-underline text-ink-2">{c.title}</Link></span>) : <span className="text-ink-3">aucun</span>}
@@ -93,9 +98,10 @@ export default async function Couverture({ searchParams }: { searchParams: Promi
               );
             })}
           </div>)}
-          {cov && cov.hors.length > 0 && <div className="contents" data-cov-hors>
+          {cov && cov.hors.length > 0 && <div className="contents" data-cov-hors data-course-group>
             <div className="px-3 py-1 text-[13px] font-bold bg-surface-2 border-t border-soft">Hors programme officiel</div>
-            {cov.hors.map(h => <div key={h.id} className="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_96px] gap-x-3 items-center px-3 py-1.5 min-h-[40px] border-t border-soft text-sm" data-cov-hors-row={h.id}>
+            {cov.hors.map(h => <div key={h.id} className="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_96px] gap-x-3 items-center px-3 py-1.5 min-h-[40px] border-t border-soft text-sm" data-cov-hors-row={h.id}
+              data-course-item data-text={`${h.title} ${h.motif}`} data-f-theme="Hors programme officiel" data-f-etat="hors">
               <span className="truncate muted" data-tip={h.motif}>{h.motif.replace(/^hors programme : /, '')}</span>
               <Link href={`/contenu/qualite/${h.id}?onglet=programme`} className="truncate no-underline text-ink-2 text-[13px] col-start-1 row-start-2 sm:col-start-2 sm:row-start-1">{h.title}</Link>
               <span className="pill-xs justify-self-start row-span-2 sm:row-span-1 bg-soft text-ink-2" data-tip="Aucun attendu officiel : à garder ou à retirer (Qualité › Retirer)">à retirer ?</span>

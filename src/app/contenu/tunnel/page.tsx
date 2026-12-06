@@ -1,11 +1,12 @@
 import Link from 'next/link';
+import { CoursNav } from '@/components/CoursNav';
 import { sql } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
 import { PageTitle } from '@/components/Shell';
 import { Screen } from '@/components/Layout';
 import { BulkBar, BulkCheck } from '@/components/Bulk';
 import { RowMenu } from '@/components/RowMenu';
-import { CourseFilter } from '@/components/CourseFilter';
+import { ListFilter } from '@/components/ListFilter';
 import { ConfirmButton } from '@/components/ConfirmButton';
 import { AutoRefresh } from '@/components/AutoRefresh';
 import { STAGES, STEPS, tunnelRows, courseThread, type Stage, type TunnelRow } from '@/lib/tunnel';
@@ -18,6 +19,9 @@ export const dynamic = 'force-dynamic';
 // Tunnel des cours (maquette validée le 06/12/2026, RM-CRS-030) : la seule page qui dit où en est chaque cours et quoi faire.
 const when = (d: Date) => d.toLocaleString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 type View = Stage | 'ecarte';
+const uniq = (v: string[]) => [...new Set(v.filter(Boolean))].map(id => ({ id }));
+// situation d'un cours sans les numéros (version, nombre d'erreurs), pour le filtre
+const situation = (now: string) => now.replace(/ · v\d+/g, '').replace(/ \(tour \d+\)/g, '').replace(/\b\d+ /g, '').trim();
 const ACTIONS: Record<View, { label: string; action: (f: FormData) => Promise<void>; tone?: 'primary' | 'danger'; confirm?: string }[]> = {
   'feu-vert': [{ label: 'Retenir', action: retainAction, tone: 'primary' },
     { label: 'Écarter', action: rejectAction, tone: 'danger', confirm: 'Écarter {n} ? Ils ne seront ni rédigés, ni relus, ni montrés aux élèves.' }],
@@ -43,7 +47,7 @@ function Dots({ step }: { step: number }) {
   );
 }
 
-export default async function Tunnel({ searchParams }: { searchParams: Promise<{ niveau?: string; etape?: string; cours?: string; signales?: string; fait?: string; tri?: string }> }) {
+export default async function Tunnel({ searchParams }: { searchParams: Promise<{ niveau?: string; etape?: string; cours?: string; signales?: string; fait?: string; tri?: string; q?: string; f_matiere?: string; f_chapitre?: string; f_situation?: string }> }) {
   await requireUser('admin');
   const sp = await searchParams;
   const levels = await sql<{ code: string; name: string }[]>`select l.code, l.name from levels l where l.removed_at is null
@@ -84,10 +88,12 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
   const num = STAGES.findIndex(s => s.id === stage) + 1;
 
   return (
-    <Screen top={<PageTitle kicker="Cours" title={`${level.name} · ${rows.length - count.ecarte} cours`}>
-      <Link className="btn btn-sm hidden sm:inline-flex" href={`/contenu/qualite/couverture?niveau=${level.code}`}>Couverture du programme</Link>
-      <LevelSelect levels={levels} current={level.code} stage={stage} />
-    </PageTitle>}>
+    <Screen top={<div className="flex flex-col gap-3">
+      <CoursNav current="avancement" niveau={level.code} />
+      <PageTitle kicker="Cours" title={`${level.name} · ${rows.length - count.ecarte} cours`}>
+        <LevelSelect levels={levels} current={level.code} stage={stage} />
+      </PageTitle>
+    </div>}>
       <AutoRefresh active={count.claude > 0} every={15000} />
       <nav aria-label="Étapes du tunnel" className="grid grid-cols-5 gap-1 sm:gap-1.5" data-tunnel>
         {STAGES.map((s, i) => {
@@ -136,18 +142,20 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
             </nav>}
           </div>
           <p className="m-0 text-[13px] text-ink-2" data-stage-help>{HELP[stage]}</p>
-          {list.length > 8 && <CourseFilter listId="tunnel-list" subjects={[...new Set(list.map(r => r.subject))]} states={[]} />}
+          {list.length > 1 && <ListFilter key={stage} listId="tunnel-list" noun="cours" placeholder="Titre, chapitre, code" q0={sp.q ?? ''} sel0={{ matiere: sp.f_matiere ?? '', chapitre: sp.f_chapitre ?? '', situation: sp.f_situation ?? '' }}
+            facets={[{ key: 'matiere', label: 'Matière', options: uniq(list.map(r => r.subject)) }, { key: 'chapitre', label: 'Chapitre', options: uniq(list.map(r => r.chapter)) },
+              { key: 'situation', label: 'Situation', options: uniq(list.map(r => situation(r.now))) }]} />}
           {list.length > 0 && <BulkBar formId="bulk-tunnel" noun="cours" compact hidden={{ niveau: level.code, etape: stage }} actions={ACTIONS[stage]} />}
           {list.length === 0
             ? <p className="m-0 muted text-sm py-3">Aucun cours ici.</p>
             : <ul id="tunnel-list" className="m-0 p-0 list-none flex flex-col">
                 {list.map(r => (
-                  <li key={r.id} data-course-item data-tunnel-row={r.code ?? r.id} data-text={`${r.code ?? ''} ${r.title} ${r.chapter} ${r.subject}`} data-subject={r.subject}
+                  <li key={r.id} data-course-item data-tunnel-row={r.code ?? r.id} data-text={`${r.code ?? ''} ${r.title} ${r.chapter} ${r.subject}`} data-subject={r.subject} data-f-matiere={r.subject} data-f-chapitre={r.chapter} data-f-situation={situation(r.now)}
                     className={`flex items-center gap-2.5 px-1.5 py-2 border-t border-soft rounded-lg min-w-0 ${sel?.id === r.id ? 'bg-brand-soft/60' : ''}`}>
                     <BulkCheck formId="bulk-tunnel" value={r.id} label={r.title} />
                     <span className="w-12 shrink-0 text-xs muted tabular-nums hidden sm:block">{r.code}</span>
                     <Link href={href({ cours: String(r.id) })} scroll={false} className="flex-[1_1_160px] min-w-[120px] truncate font-semibold text-[14px] no-underline text-ink" data-tip={`${r.subject} · ${r.chapter}`}>{r.title}</Link>
-                    <span className="hidden xl:block flex-[0_100_28%] max-w-[340px] min-w-0 truncate text-xs muted" data-tip={`${r.subject} · ${r.chapter}`} data-where-col>{r.subject} · {r.chapter}</span>
+                    <span className="hidden min-[1600px]:block flex-[0_100_28%] max-w-[340px] min-w-0 truncate text-xs muted" data-tip={`${r.subject} · ${r.chapter}`} data-where-col>{r.subject} · {r.chapter}</span>
                     {recent && <span className="w-[86px] shrink-0 text-xs muted tabular-nums text-right" data-when tabIndex={0}
                       data-tip={r.last_at ? `Dernier changement : ${full(r.last_at)}` : 'Aucune date'}>{r.last_at ? short(r.last_at) : '—'}</span>}
                     <Dots step={r.step} />

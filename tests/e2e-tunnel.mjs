@@ -138,6 +138,33 @@ await ad.goto(T('en-ligne', '&tri=recent'));
 await ad.locator('[data-tunnel-row]').nth(1).locator('a').first().click();
 ok(new URL(ad.url()).searchParams.get('tri') === 'recent', 'ouvrir un cours garde le classement');
 
+console.log('6 quater. Rubrique Cours (trois vues) et filtres à cocher');
+await ad.goto(T('en-ligne'));
+const side = () => ad.locator('.side-link[aria-current="page"]').first().innerText();
+ok(await ad.locator('[data-cours-view]').count() === 3 && await ad.locator('[data-cours-view="avancement"][aria-current]').count() === 1, 'Avancement · Couverture du programme · Qualité en haut de la page');
+await ad.click('[data-cours-view="couverture"]'); await ad.waitForSelector('[data-couverture]');
+ok(new URL(ad.url()).searchParams.get('niveau') === L && (await side()).includes('Cours') && await ad.locator('[data-tunnel-level]').count() === 1,
+  'Couverture : même niveau, « Cours » reste allumé dans le menu, niveau en liste comme l’Avancement');
+await ad.click('[data-cours-view="qualite"]'); await ad.waitForSelector('[data-qualite]');
+ok((await side()).includes('Cours') && await ad.locator('[data-cours-view="qualite"][aria-current]').count() === 1, 'Qualité : une vue de « Cours », plus une page cachée');
+await ad.goto(T('en-ligne'));
+const vis = () => ad.locator('[data-tunnel-row]:visible');
+const n0 = await vis().count();
+await ad.click('[data-facet="matiere"]');
+const opts = ad.locator('[data-facet-panel="matiere"] [data-facet-option]');
+const [m1, m2] = [await opts.nth(0).getAttribute('data-facet-option'), await opts.nth(1).getAttribute('data-facet-option')];
+await opts.nth(0).check();
+const subj = async () => [...new Set(await vis().evaluateAll(els => els.map(e => e.getAttribute('data-f-matiere'))))].sort();
+ok(JSON.stringify(await subj()) === JSON.stringify([m1]) && new URL(ad.url()).searchParams.get('f_matiere') === m1 && await ad.locator('[data-filter-chips] button').count() === 1,
+  `une case cochée (${m1}) : seules ses lignes, gardée dans l’adresse, rappelée en pastille`);
+await opts.nth(1).check();
+ok(JSON.stringify(await subj()) === JSON.stringify([m1, m2].sort()), 'deux cases dans le même critère : les deux matières (OU)');
+await ad.keyboard.press('Escape');
+await ad.fill('[data-filter-search]', 'zzzz-introuvable');
+ok(await vis().count() === 0 && (await ad.locator('[data-filter-count]').innerText()).startsWith('0'), 'recherche à la frappe, combinée aux cases (ET)');
+await ad.click('[data-filter-clear]');
+ok(await vis().count() === n0 && !new URL(ad.url()).searchParams.get('f_matiere'), '« Effacer » : toutes les lignes reviennent');
+
 console.log('6 ter. Grand écran');
 const wide = await page({ viewport: { width: 1920, height: 1000 } });
 await wide.goto(T('en-ligne'));
