@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { sql } from '@/lib/db';
 import { requireParent } from '@/lib/access';
 import { goalView } from '@/lib/goal';
+import { lateToday } from '@/lib/planning';
 import { duree } from '@/lib/duration';
 import { parcours, pickNext, nextStep } from '@/lib/progress';
 import { dueCourses } from '@/lib/revisions';
@@ -29,6 +30,7 @@ export default async function ParentDashboard({ searchParams }: { searchParams: 
   }
   const q = `?eleve=${student.id}`;
   const [live, gv, items, sum] = await Promise.all([liveStatus(student.id), goalView(student.id, student.settings), parcours(student.id, student.level_code), subjectSummary(student.id, student.level_code)]);
+  const late = await lateToday(student.id, student.settings);   // planning : séance pas commencée 15 min après l'heure (RM-TPS-021)
   const LIVE = { travaille: ['Au travail', 'bg-brand-soft text-brand-dark'], pause: ['En pause', 'bg-soft text-ink-2'], hors_ligne: ['Aucune page de travail ouverte', 'bg-soft text-ink-2'] }[live.state];
   // à faire pour le parent : copies remises à valider, demandes d'évaluation
   const todo = await sql<{ id: string; status: string; title: string; at: Date | null }[]>`
@@ -90,7 +92,11 @@ export default async function ParentDashboard({ searchParams }: { searchParams: 
 
         <section aria-labelledby="todo" className="card flex flex-col gap-2" data-home-todo>
           <h2 id="todo" className="text-[17px] font-semibold m-0">À faire pour vous</h2>
-          {todo.length === 0 && <p className="m-0 text-sm muted">Rien à faire pour l’instant.</p>}
+          {late && <Link href={`/parent/suivi${q}`} className="flex justify-between items-center gap-2 rounded-xl bg-warm-soft px-3 py-2 no-underline text-ink text-sm" data-plan-late>
+            <span className="pill !py-0 bg-white text-warm-dark shrink-0">Séance</span>
+            <span className="flex-1 min-w-0">La séance de {late.start} n’a pas commencé.</span>
+            <span className="font-semibold text-brand-dark whitespace-nowrap">En direct ›</span></Link>}
+          {todo.length === 0 && !late && <p className="m-0 text-sm muted">Rien à faire pour l’instant.</p>}
           {todo.map(x => (
             <Link key={x.id} href={x.status === 'submitted' ? `/parent/copies/${x.id}` : '/parent/a-faire'} className="flex justify-between items-center gap-2 rounded-xl bg-warm-soft px-3 py-2 no-underline text-ink text-sm"
               data-tip={`${x.status === 'submitted' ? 'Copie remise' : 'Évaluation demandée'} ${day(x.at)}`} data-tip-pos="bottom">

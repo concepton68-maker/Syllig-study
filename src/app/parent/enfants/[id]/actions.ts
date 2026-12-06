@@ -9,6 +9,7 @@ import { resetCourse, resetStudent, ResetRefused } from '@/lib/reset';
 import { verifyLogin } from '@/lib/auth';
 import { sql } from '@/lib/db';
 import { isTheme } from '@/lib/settings';
+import { isClock } from '@/lib/planning-core';
 import { startNewYear, correctLevel, setFollowedSubjects, LevelChangeRefused } from '@/lib/school-years';
 
 export type ResetState = { ok?: string; error?: string } | undefined;
@@ -56,6 +57,22 @@ export async function saveRulesAction(_: ResetState, form: FormData): Promise<Re
     const r = z.coerce.number().int().min(1).max(30).safeParse(form.get('retry'));
     if (!r.success) return { error: 'Délai : entre 1 et 30 jours.' };
     patch = { retry_delay_days: r.data, eval_requires_approval: form.get('approval') === 'on', eval_pause: form.get('eval_pause') === 'on' };
+  } else if (part === 'temps' && form.get('plan_mode') === 'planning') {
+    // planning de travail (RM-TPS-015) : une séance par jour choisi ; l'objectif de la semaine = somme des durées
+    let raw: unknown;
+    try { raw = JSON.parse(String(form.get('plan_slots') ?? '[]')); } catch { return { error: 'Planning illisible.' }; }
+    const slots = z.array(z.object({ dow: z.number().int().min(1).max(7), start: z.string().refine(isClock), minutes: z.number().int() })).safeParse(raw);
+    if (!slots.success || !slots.data.length) return { error: 'Choisissez au moins un jour, avec une heure de début.' };
+    if (new Set(slots.data.map(x => x.dow)).size !== slots.data.length) return { error: 'Une seule séance par jour.' };
+    if (slots.data.some(x => x.minutes < 5 || x.minutes > 480)) return { error: 'Durée d’une séance : entre 5 min et 8 h.' };
+    const frame = String(form.get('plan_frame'));
+    const idle = Number(form.get('idle'));
+    if (!['souple', 'cadre', 'strict'].includes(frame) || ![300, 600, 900].includes(idle)) return { error: 'Valeurs invalides.' };
+    const [cur] = await sql<{ since: string | null; mode: string | null }[]>`select settings->>'plan_since' as since, settings->>'plan_mode' as mode from students where id = ${s.id}`;
+    const [{ today }] = await sql<{ today: string }[]>`select to_char((now() at time zone 'Europe/Paris')::date, 'YYYY-MM-DD') as today`;
+    const sorted = [...slots.data].sort((a, b) => a.dow - b.dow);
+    patch = { plan_mode: 'planning', plan_slots: sorted, plan_frame: frame, plan_carry: form.get('plan_carry') === '1', plan_alert: form.get('plan_alert') === 'on',
+      plan_since: cur?.mode === 'planning' && cur.since ? cur.since : today, weekly_goal_minutes: sorted.reduce((n, x) => n + x.minutes, 0), idle_seconds: idle };
   } else if (part === 'temps') {
     // objectif par jour (minutes × jours choisis) ou par semaine ; l'objectif de la semaine est toujours enregistré (pages et message du lundi)
     const mode = form.get('goal_mode') === 'jour' ? 'jour' : 'semaine';
@@ -68,7 +85,7 @@ export async function saveRulesAction(_: ResetState, form: FormData): Promise<Re
     if (mode === 'semaine' && !(weekly >= 5 && weekly <= 2400)) return { error: 'Temps par semaine : entre 5 min et 40 h.' };
     const idle = Number(form.get('idle'));
     if (![300, 600, 900].includes(idle)) return { error: 'Valeurs invalides.' };
-    patch = { weekly_goal_minutes: weekly, idle_seconds: idle, ...(mode === 'jour' ? { goal_mode: mode, daily_goal_minutes: daily, goal_days: days } : { goal_mode: mode }) };
+    patch = { plan_mode: 'objectif', weekly_goal_minutes: weekly, idle_seconds: idle, ...(mode === 'jour' ? { goal_mode: mode, daily_goal_minutes: daily, goal_days: days } : { goal_mode: mode }) };
   } else return { error: 'Partie inconnue.' };
   await sql`update students set settings = settings || ${sql.json(patch as never)} where id = ${s.id}`;
   revalidatePath('/parent', 'layout');
@@ -151,4 +168,24 @@ export async function followedSubjectsAction(_: ResetState, form: FormData): Pro
   revalidatePath('/parent', 'layout');
   revalidatePath('/eleve', 'layout');
   return { ok: 'Matières enregistrées : le parcours de l’élève est mis à jour.' };
+}
+
+// Planning : jours sans séance et vacances (RM-TPS-020). Un jour seul ou une période ; on retire en groupe.
+export async function addPlanOffAction(form: FormData) {
+  const u = await requireUser('parent');
+  const s = await assertParentOf(u.id, z.string().uuid().parse(form.get('student')));
+  const from = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).parse(form.get('from'));
+  const toRaw = String(form.get('to') ?? '');
+  const to = /^\d{4}-\d{2}-\d{2}$/.test(toRaw) && toRaw >= from ? toRaw : from;
+  await sql`insert into plan_off (student_id, day_from, day_to, created_by) values (${s.id}, ${from}, ${to}, ${u.id})`;
+  revalidatePath('/parent', 'layout'); revalidatePath('/eleve', 'layout');
+  redirect(`/parent/enfants/${s.id}?onglet=regles&partie=temps`);
+}
+export async function removePlanOffAction(form: FormData) {
+  const u = await requireUser('parent');
+  const s = await assertParentOf(u.id, z.string().uuid().parse(form.get('student')));
+  const ids = form.getAll('ids').map(Number).filter(n => Number.isInteger(n) && n > 0);
+  if (ids.length) await sql`delete from plan_off where student_id = ${s.id} and id in ${sql(ids)}`;
+  revalidatePath('/parent', 'layout'); revalidatePath('/eleve', 'layout');
+  redirect(`/parent/enfants/${s.id}?onglet=regles&partie=temps`);
 }

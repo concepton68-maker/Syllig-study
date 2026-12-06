@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BackLink } from './BackLink';
 
 // En-tête d'une séance de travail (leçon, exercices, évaluation).
 // Sur ordinateur : bouton « Quitter », matière et chapitre, titre complet, outils du temps à droite.
@@ -6,8 +7,9 @@ import Link from 'next/link';
 //  - Ligne 1 : « ‹ », titre sur une ligne (titre entier en infobulle), étape ; `end` à droite (ex. « Passer cette leçon »).
 //  - Ligne 2 : les outils du temps (Pause, temps du jour, pastille « temps compté ») et `aside`.
 //  - La matière est cachée. La hauteur passe d'environ 130–160 px à moins de 100 px (test e2e-telephone).
-export function WorkHeader({ back, kicker, title, step, stepMore, end, children }: {
+export function WorkHeader({ back, guard, kicker, title, step, stepMore, end, children }: {
   back?: string;            // lien « Quitter » (absent pendant une évaluation commencée)
+  guard?: string | null;    // planning Cadré ou Strict : séance pas finie, on demande avant de quitter (RM-TPS-017)
   kicker?: string;          // matière · chapitre… (caché sur téléphone)
   title: string;
   step: string;             // « ① Leçon », « ② Exercices »…
@@ -19,7 +21,8 @@ export function WorkHeader({ back, kicker, title, step, stepMore, end, children 
   return (
     <div className="card p-4 flex flex-wrap items-center justify-between gap-3 qhead work-head" data-work-head>
       <div className="work-head-top flex items-center gap-3 flex-wrap min-w-0">
-        {back && <Link className="btn work-back" href={back}><span aria-hidden="true">‹</span><span className="max-sm:sr-only"> Quitter</span></Link>}
+        {back && (guard ? <BackLink href={back} guard={guard} />
+          : <Link className="btn work-back" href={back}><span aria-hidden="true">‹</span><span className="max-sm:sr-only"> Quitter</span></Link>)}
         <div className="work-title min-w-0" data-tip={full} data-tip-pos="bottom" tabIndex={0}>
           {kicker && <div className="lbl">{kicker}</div>}
           <h1 className="font-[family-name:var(--font-display)] !text-lg font-bold m-0 leading-snug" aria-label={full}>

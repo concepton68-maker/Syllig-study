@@ -826,3 +826,10 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 
 ## 1.01 — 06/12/2026
 - Activité (parent) : le choix de la semaine devient une seule pièce compacte de taille fixe « ‹ Cette semaine › ». Pour une semaine passée, elle affiche ses dates (« 23 nov. – 29 nov. ») ; un clic au milieu revient à cette semaine. Plus de boutons qui changent de taille.
+
+## 1.02 — 06/12/2026
+- Planning de travail (maquette validée, RM-TPS-015 à 021). Dans Réglages › Temps de travail, le parent choisit « Objectif seul » ou « Planning » : un total par semaine et des jours (réparti tout seul, par exemple 3 h sur lundi, mercredi, vendredi = 1 h par jour), puis l'heure de début et la durée de chaque séance.
+- Trois cadres : Souple (quand il veut ces jours-là), Cadré, conseillé (la séance s'ouvre à l'heure prévue avec 15 min de marge ; avant la fin, « Quitter » demande confirmation ; le travail en dehors compte en plus), Strict (comme Cadré ; hors séance, seules les révisions sont ouvertes).
+- Le temps qui manque à une séance passe à la séance suivante de la semaine (30 min de plus au maximum), si le parent le veut. Exceptions : un jour sans séance ou des vacances, retirées en groupe.
+- Élève : carte « Ta séance » sur l'accueil (à venir, « C'est l'heure ! », minutes faites, « Séance faite » et la prochaine) et barre « Séance X / Y min » pendant le travail.
+- Parent : dans l'Activité, « Séances faites », « Commencées à l'heure » et le tableau des séances (prévue, commencée, faite, état, reports, hors séances) ; une séance pas commencée 15 min après l'heure est signalée à l'Accueil et dans « En direct ». Uniquement des heures et des durées mesurées.

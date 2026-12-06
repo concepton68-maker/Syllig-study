@@ -22,6 +22,32 @@ import { MASTERY } from '@/lib/settings';
 import { Tabs } from '@/components/Tabs';
 import { Info } from '@/components/Info';
 import { RowMenu, MenuPanel, MenuAction } from '@/components/RowMenu';
+import { planOn, planOffList, type PlanOff } from '@/lib/planning';
+import { addPlanOffAction, removePlanOffAction } from './actions';
+
+// Planning : exceptions (un jour sans séance, des vacances) — RM-TPS-020
+const dayFr = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('fr-FR', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' });
+function PlanOffCard({ studentId, list }: { studentId: string; list: PlanOff[] }) {
+  return (
+    <section className="card max-w-[760px] flex flex-col gap-3" data-plan-off>
+      <h2 className="text-base font-semibold m-0">5. Exceptions</h2>
+      <form action={addPlanOffAction} className="flex flex-wrap items-end gap-2 text-sm">
+        <input type="hidden" name="student" value={studentId} />
+        <label className="flex flex-col gap-1 font-semibold">Pas de séance du<input className="field" type="date" name="from" required data-off-from /></label>
+        <label className="flex flex-col gap-1 font-semibold">au (facultatif)<input className="field" type="date" name="to" data-off-to /></label>
+        <button className="btn" type="submit" data-off-add>Ajouter</button>
+      </form>
+      {list.length === 0 ? <span className="text-sm muted">Aucune exception à venir.</span> : <>
+        <BulkBar compact formId="bulk-off" noun="exception" feminine hidden={{ student: studentId }} actions={[{ label: 'Retirer', action: removePlanOffAction, tone: 'danger' }]} />
+        <div className="flex flex-col">{list.map(o => (
+          <label key={o.id} className="flex items-center gap-3 py-2 border-t border-soft text-sm" data-off-row>
+            <BulkCheck formId="bulk-off" value={o.id} label={dayFr(o.day_from)} />
+            <span>{o.day_from === o.day_to ? dayFr(o.day_from) : `${dayFr(o.day_from)} → ${dayFr(o.day_to)}`}</span>
+          </label>))}</div>
+      </>}
+    </section>
+  );
+}
 
 export const metadata = { title: 'Fiche enfant' };
 export const dynamic = 'force-dynamic';
@@ -30,7 +56,7 @@ type Row = { course_id: number; title: string; subject: string; mastery: number;
 type Pub = { course_id: number; title: string; subject: string; mastery: number; forced: string | null };
 const PARTS = [
   { id: 'profil', label: 'Profil scolaire', sub: 'classe, naissance, tiers-temps' },
-  { id: 'temps', label: 'Temps de travail', sub: 'objectif, pause' },
+  { id: 'temps', label: 'Temps de travail', sub: 'objectif ou planning, pause' },
   { id: 'evaluations', label: 'Évaluations', sub: 'accord, délai' },
   { id: 'theme', label: 'Thème', sub: 'couleurs de son espace' },
 ] as const;
@@ -188,7 +214,8 @@ export default async function ChildSheet({ params, searchParams }: { params: Pro
             {PARTS.map(p => <Link key={p.id} href={`/parent/enfants/${s.id}?onglet=regles&partie=${p.id}`} aria-current={p.id === part ? 'page' : undefined} data-part-link={p.id}
               data-tip={p.sub} data-tip-pos="bottom" className={`btn btn-sm shrink-0 rounded-full !min-h-9 px-3 text-[13px] no-underline ${p.id === part ? 'btn-primary' : ''}`}>{p.label}</Link>)}
           </nav>
-          <section className="card max-w-[760px]"><RulesForm key={part} part={part} studentId={s.id} s={s.settings} level={s.level_code} levels={(await allLevels()).map(l => ({ code: l.code, name: l.name }))} /></section>
+          <section className="card max-w-[760px]"><RulesForm key={part} part={part} name={s.first_name} studentId={s.id} s={s.settings} level={s.level_code} levels={(await allLevels()).map(l => ({ code: l.code, name: l.name }))} /></section>
+          {part === 'temps' && planOn(s.settings) && <PlanOffCard studentId={s.id} list={await planOffList(s.id)} />}
         </div>
         <p className="m-0 text-[13px] muted">Ce que Syllig Study ne fait jamais <Info label="Ce que Syllig Study ne fait jamais" tip="Filmer, enregistrer le micro ou l’écran ; lire ce que l’élève fait hors de Syllig Study ; comparer l’élève à d’autres ou afficher un classement." /></p>
       </>
