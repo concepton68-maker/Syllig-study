@@ -9,7 +9,8 @@ import { BulkBar, BulkCheck } from '@/components/Bulk';
 import { RowMenu, MenuAction, MenuPanel } from '@/components/RowMenu';
 import { AutoRefresh } from '@/components/AutoRefresh';
 import { qualityRows, retryCrossReviews, FLAG_DAYS, type QualityRow, type QualityStatus } from '@/lib/quality';
-import { recheckAction, relaunchAction, retireAction } from './actions';
+import { recheckAction, relaunchAction, retireAction, schemasAction } from './actions';
+import { SCHEMAS_ACTION } from '@/lib/schemas-text';
 
 export const metadata = { title: 'Qualité' };
 export const dynamic = 'force-dynamic';
@@ -41,10 +42,12 @@ function cells(r: QualityRow) {
   const use = r.reports + r.flags.length;
   const usage = use ? [`${use} ⚑`, [r.reports ? `${r.reports} signalement${r.reports > 1 ? 's' : ''} ouvert${r.reports > 1 ? 's' : ''}` : '', ...r.flags.map(f => `${f.qid} : ${f.wrong}/${f.total} faux au premier essai`)].filter(Boolean).join(' · ')]
     : ['—', `Aucun signalement ; aucune question à plus de 80 % d’échec (${FLAG_DAYS} jours)`];
-  return { calc, coh, rel, usage, bad: { calc: r.calc_ok === false, coh: r.coh_ran && !r.coh_ok, rel: okReviews < 2 && (r.claude_ok === false || r.cross_ok === false), use: use > 0 } };
+  const nf = r.fig_lesson + r.fig_ex + r.fig_eval;
+  const fig = [String(nf), nf ? `Leçon ${r.fig_lesson} · exercices ${r.fig_ex} · évaluation ${r.fig_eval}${r.published ? '' : ' (brouillon)'}` : `Aucun schéma${r.published ? ' dans la version en ligne' : ''}`];
+  return { calc, coh, rel, usage, fig, figBand: nf === 0 ? 'aucun' : nf <= 2 ? '1-2' : '3+', bad: { calc: r.calc_ok === false, coh: r.coh_ran && !r.coh_ok, rel: okReviews < 2 && (r.claude_ok === false || r.cross_ok === false), use: use > 0 } };
 }
 
-export default async function Qualite({ searchParams }: { searchParams: Promise<{ onglet?: string; q?: string; fait?: string; erreur?: string; f_niveau?: string; f_matiere?: string; f_probleme?: string }> }) {
+export default async function Qualite({ searchParams }: { searchParams: Promise<{ onglet?: string; q?: string; fait?: string; erreur?: string; f_niveau?: string; f_matiere?: string; f_probleme?: string; f_schemas?: string }> }) {
   await requireUser('admin');
   const sp = await searchParams;
   await retryCrossReviews(true).catch(() => 0);   // seconde relecture restée « non faite » : reprise dès qu'une IA est prête
@@ -69,14 +72,15 @@ export default async function Qualite({ searchParams }: { searchParams: Promise<
     </div>}>
       <section className="card !p-0 flex flex-col lg:flex-1 lg:min-h-0 overflow-hidden max-w-[1100px] w-full" aria-label="Cours" data-quality-list>
         {rows.length > 1 && <div className="px-3 pt-3 pb-2 shrink-0 border-b border-line">
-          <ListFilter key={tab} listId="quality-list" noun="cours" placeholder="Titre, code" q0={q} sel0={{ niveau: sp.f_niveau ?? '', matiere: sp.f_matiere ?? '', probleme: sp.f_probleme ?? '' }}
+          <ListFilter key={tab} listId="quality-list" noun="cours" placeholder="Titre, code" q0={q} sel0={{ niveau: sp.f_niveau ?? '', matiere: sp.f_matiere ?? '', probleme: sp.f_probleme ?? '', schemas: sp.f_schemas ?? '' }}
             facets={[{ key: 'niveau', label: 'Niveau', options: [...new Set(rows.map(r => r.level))].map(id => ({ id })) },
               { key: 'matiere', label: 'Matière', options: [...new Set(rows.map(r => r.subject))].sort().map(id => ({ id })) },
-              { key: 'probleme', label: 'Problème', options: [['prog', 'Programme officiel'], ['calc', 'Calculs faux'], ['coh', 'Cohérence'], ['rel', 'Relectures'], ['use', 'Usage (signalé, échecs)'], ['circuit', 'Dans le circuit']].map(([id, label]) => ({ id, label })) }]} />
+              { key: 'probleme', label: 'Problème', options: [['prog', 'Programme officiel'], ['calc', 'Calculs faux'], ['coh', 'Cohérence'], ['rel', 'Relectures'], ['use', 'Usage (signalé, échecs)'], ['circuit', 'Dans le circuit']].map(([id, label]) => ({ id, label })) },
+              { key: 'schemas', label: 'Schémas', options: [['aucun', 'Aucun'], ['1-2', '1 à 2'], ['3+', '3 et plus']].map(([id, label]) => ({ id, label })) }]} />
         </div>}
         <div className="hidden sm:grid q-grid q-head px-3 py-1.5 border-b border-line text-[11px] font-bold uppercase tracking-wide muted shrink-0" aria-hidden="true">
           <span /><span>Cours</span><span className="text-center" data-tip="Rattachement au programme officiel">Prog.</span><span className="text-center" data-tip="Calculs refaits par la machine">Calc.</span>
-          <span className="text-center" data-tip="Cohérence du cours">Cohér.</span><span className="text-center" data-tip="Deux relectures indépendantes">Relec.</span><span className="text-center" data-tip="Signalements et taux d’échec">Usage</span><span>État</span><span />
+          <span className="text-center" data-tip="Cohérence du cours">Cohér.</span><span className="text-center" data-tip="Deux relectures indépendantes">Relec.</span><span className="text-center" data-tip="Nombre de schémas (leçon, exercices, évaluation)">Schémas</span><span className="text-center" data-tip="Signalements et taux d’échec">Usage</span><span>État</span><span />
         </div>
         <div id="quality-list" className="flex flex-col lg:flex-1 lg:min-h-0 lg:overflow-y-auto pane">
           {rows.length === 0 && <span className="muted text-sm p-4">Aucun cours dans cet onglet.</span>}
@@ -85,7 +89,7 @@ export default async function Qualite({ searchParams }: { searchParams: Promise<
             const inCircuit = !!r.pipe_status && OPEN.includes(r.pipe_status);
             return (
               <div key={r.id} className="q-grid grid items-center px-3 py-1.5 min-h-[44px] border-t border-soft first:border-t-0 text-sm hover:bg-surface-2/60" data-quality-row={r.id} data-title={r.title}
-                data-course-item data-text={`${r.code ?? ''} ${r.title} ${r.subject} ${r.level}`} data-f-niveau={r.level} data-f-matiere={r.subject}
+                data-course-item data-text={`${r.code ?? ''} ${r.title} ${r.subject} ${r.level}`} data-f-niveau={r.level} data-f-matiere={r.subject} data-f-schemas={c.figBand}
                 data-f-probleme={[r.prog.ok === false && 'prog', c.bad.calc && 'calc', c.bad.coh && 'coh', c.bad.rel && 'rel', c.bad.use && 'use', inCircuit && 'circuit'].filter(Boolean).join('|')}>
                 <BulkCheck formId="bulk-qualite" value={r.id} label={r.title} />
                 <Link href={`/contenu/qualite/${r.id}`} className="q-title min-w-0 truncate no-underline text-ink font-medium" data-tip={`${r.level} · ${r.subject}${r.code ? ` · ${r.code}` : ''}${r.version ? ` · v${r.version}${r.published ? '' : ' (brouillon)'}` : ''}`} data-tip-pos="bottom">{r.title}</Link>
@@ -94,12 +98,14 @@ export default async function Qualite({ searchParams }: { searchParams: Promise<
                   <span data-col="calc" className="contents"><C l="Calc." v={c.calc} bad={c.bad.calc} /></span>
                   <span data-col="coh" className="contents"><C l="Cohér." v={c.coh} bad={c.bad.coh} /></span>
                   <span data-col="rel" className="contents"><C l="Relec." v={c.rel} bad={c.bad.rel} /></span>
+ 
+                  <span data-col="fig" className="contents"><C l="Schémas" v={c.fig} /></span>
                   <span data-col="use" className="contents"><C l="Usage" v={c.usage} bad={c.bad.use} /></span>
                 </span>
                 <span className="q-state flex items-center gap-1 min-w-0">
                   <span className={`pill-xs shrink-0 ${PILL[r.status][1]}`} data-quality-status={r.status}
                     data-tip={r.status === 'retire' ? (r.approval_note ?? 'Écarté par le propriétaire') : inCircuit ? `Dans le circuit (${r.pipe_status})` : undefined}>{PILL[r.status][0]}</span>
-                  {inCircuit && <span className="pill-xs shrink-0 bg-brand-soft text-brand-dark" data-tip="Dans le circuit : relecture, contrôles ou correction en cours">circuit</span>}
+                  {inCircuit && <span className="pill-xs shrink-0 bg-brand-soft text-brand-dark" data-tip={r.pipe_purpose === 'schemas' ? 'Chez Claude pour des schémas : la version en ligne reste visible' : 'Dans le circuit : relecture, contrôles ou correction en cours'}>{r.pipe_purpose === 'schemas' ? 'schémas' : 'circuit'}</span>}
                 </span>
                 <span className="q-menu justify-self-end"><RowMenu>
                   <Link role="menuitem" className="menu-item" href={`/contenu/qualite/${r.id}`}>Voir le dossier</Link>
@@ -122,6 +128,7 @@ export default async function Qualite({ searchParams }: { searchParams: Promise<
             children={tab !== 'retire' ? <input className="field !min-h-8 !py-0.5 text-[13px] w-full sm:w-56" name="reason" maxLength={300} placeholder="Raison d’un retrait" aria-label="Raison du retrait" data-bulk-reason /> : undefined}
             actions={tab === 'retire' ? [] : [
               { label: 'Refaire les contrôles', action: recheckAction, tone: 'primary' },
+              { ...SCHEMAS_ACTION, action: schemasAction },
               { label: 'Faire corriger', action: relaunchAction, confirm: 'Faire corriger {n} par le circuit ? Relecture de la version actuelle (signalements compris), seconde relecture et contrôles, puis correction si besoin.' },
               { label: 'Retirer', action: retireAction, tone: 'danger', confirm: 'Retirer {n} ? Ils ne seront plus visibles pour les élèves, et plus rien ne se rédige ni ne se relit.' },
             ]} />

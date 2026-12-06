@@ -245,7 +245,8 @@ export type QualityRow = {
   calc_ok: boolean | null; calc_ran: boolean; calc_detail: { counts?: Record<string, number> } | null;
   coh_ok: boolean | null; coh_ran: boolean; coh_detail: { failures?: CheckItem[] } | null;
   claude_ok: boolean | null; cross_ok: boolean | null; cross_ran: boolean; cross_detail: { status?: string; reason?: string } | null;
-  reports: number; pipe_id: string | null; pipe_status: string | null;
+  reports: number; pipe_id: string | null; pipe_status: string | null; pipe_purpose: string | null;
+  fig_lesson: number; fig_ex: number; fig_eval: number;   // schémas de la version (RM-CRS-033)
   level_code: string; subject_src: string; title_src: string; declared: unknown;
   prog: ProgrammeCheck; flags: Flag[]; status: QualityStatus;
 };
@@ -259,14 +260,17 @@ export async function qualityRows(): Promise<QualityRow[]> {
       case when rv.data is null then null else not exists (select 1 from jsonb_array_elements(rv.data->'problemes') x where x->>'gravite' in ('bloquant', 'important')) end as claude_ok,
       kx.ok as cross_ok, kx.kind is not null as cross_ran, kx.detail as cross_detail,
       (select count(*)::int from course_reports r where r.course_id = c.id and r.status = 'ouvert') as reports,
-      pp.id::text as pipe_id, pp.status as pipe_status
+      pp.id::text as pipe_id, pp.status as pipe_status, pp.purpose as pipe_purpose,
+      (select count(*)::int from course_versions x, jsonb_path_query(x.document, '$.lesson.parts[*].blocks[*] ? (@.type == "figure")') where x.id = v.id) as fig_lesson,
+      (select count(*)::int from course_versions x, jsonb_path_query(x.document, '$.exercises.items[*].figure') where x.id = v.id) as fig_ex,
+      (select count(*)::int from course_versions x, jsonb_path_query(x.document, '$.evaluation.variants[*].sections[*].questions[*].figure') where x.id = v.id) as fig_eval
     from courses c join course_approval a on a.id = c.id join chapters ch on ch.id = c.chapter_id join subjects s on s.id = ch.subject_id join levels l on l.code = s.level_code
     join lateral (select id, version, status from course_versions where course_id = c.id and status in ('published', 'draft') order by status = 'published' desc, version desc limit 1) v on true
     left join lateral (select kind, ok, detail from course_checks where version_id = v.id and kind = 'calculs' order by at desc limit 1) kc on true
     left join lateral (select kind, ok, detail from course_checks where version_id = v.id and kind = 'coherence' order by at desc limit 1) kh on true
     left join lateral (select kind, ok, detail from course_checks where version_id = v.id and kind = 'relecture_croisee' order by at desc limit 1) kx on true
     left join lateral (select data from course_reviews where version_id = v.id and kind = 'relecture' order by created_at desc limit 1) rv on true
-    left join lateral (select id, status from course_pipelines where course_id = c.id order by id desc limit 1) pp on true
+    left join lateral (select id, status, purpose from course_pipelines where course_id = c.id order by id desc limit 1) pp on true
     where l.removed_at is null and s.removed_at is null
     order by l.position, s.position, ch.position, c.position`;
   const flags = await questionFlags(rows.map(r => r.id));

@@ -21,7 +21,7 @@ export const STATUS_LABEL: Record<PipelineStatus, string> = {
 const OPEN_SQL = () => sql`('redaction', 'relecture', 'verification', 'correction')`;
 export const ROLE: Record<'redaction' | 'relecture' | 'relecture_croisee' | 'correction', string> = { redaction: 'RÉDACTEUR', relecture: 'RELECTEUR', relecture_croisee: 'SECOND RELECTEUR', correction: 'CORRECTEUR' };
 /** Une étape prise par un agent et restée sans dépôt plus longtemps que ça redevient libre (agent interrompu). */
-const CLAIM_MINUTES = 90;
+export const CLAIM_MINUTES = 90;
 
 export type CircuitSettings = { max_rounds: number; auto_publish: boolean };
 export async function circuitSettings(): Promise<CircuitSettings> {
@@ -55,11 +55,13 @@ export async function startPipeline(courseId: number, userId: string | null) {
 }
 
 /** Une version entre en relecture : contrôles de la machine aussitôt (preuves) ; les deux relectures suivent, par deux agents Claude. */
-async function enterReview(pipelineId: string | number, round: number, versionId: string) {
+async function enterReview(pipelineId: string | number, round: number, versionId: string, onlyFigures?: string) {
   await sql`update course_pipelines set review_started_at = now() where id = ${Number(pipelineId)}`;
   const q = await import('./quality');
-  const r = await q.runMachineChecks(versionId);
-  if (r) await step(pipelineId, 'controles', round, r.summary, { version: versionId });
+  const r = await q.runMachineChecks(versionId);   // preuves gardées dans tous les cas
+  // ajout de schémas : le texte est celui de la version en ligne ; le contrôle qui compte est « rien d'autre que des schémas » (RM-CRS-033)
+  if (onlyFigures) await step(pipelineId, 'controles', round, onlyFigures, { version: versionId });
+  else if (r) await step(pipelineId, 'controles', round, r.summary, { version: versionId });
 }
 /** Seconde relecture faite (résultat connu) pour la version examinée depuis le début de la relecture. */
 const CROSS_DONE = () => sql`exists (select 1 from course_checks k where k.version_id = p.version_id and k.kind = 'relecture_croisee' and k.ok is not null
@@ -103,14 +105,23 @@ export async function adoptConnectorJobs() {
   }
 }
 
-export type Task = { id: string; course_id: number; title: string; code: string | null; status: 'redaction' | 'relecture' | 'relecture_croisee' | 'correction'; round: number; max_rounds: number; claimed: boolean };
+export type Task = { id: string; course_id: number; title: string; code: string | null; status: 'redaction' | 'relecture' | 'relecture_croisee' | 'correction'; round: number; max_rounds: number; claimed: boolean; purpose: Purpose; free_at: string | null };
+export type Purpose = 'complet' | 'schemas';
 /** Étapes à faire, une par cours (la prochaine du circuit) ; « vérification » sans seconde relecture = tâche du second relecteur. */
 export async function pendingTasks(): Promise<Task[]> {
-  return sql<Task[]>`select p.id::text, p.course_id, c.title, c.code, case when p.status = 'verification' then 'relecture_croisee' else p.status end as status, p.round, p.max_rounds,
-      (p.claimed_at is not null and p.claimed_at > now() - make_interval(mins => ${CLAIM_MINUTES})) as claimed
+  return sql<Task[]>`select p.id::text, p.course_id, c.title, c.code, case when p.status = 'verification' then 'relecture_croisee' else p.status end as status, p.round, p.max_rounds, p.purpose,
+      (p.claimed_at is not null and p.claimed_at > now() - make_interval(mins => ${CLAIM_MINUTES})) as claimed,
+      to_char((p.claimed_at + make_interval(mins => ${CLAIM_MINUTES})) at time zone 'Europe/Paris', 'HH24:MI') as free_at
     from course_pipelines p join courses c on c.id = p.course_id
     where (p.status in ('redaction', 'relecture', 'correction') or (p.status = 'verification' and not ${CROSS_DONE()})) and p.course_id in (select id from live_courses)
       and p.course_id in (select id from course_approval where approval = 'retenu') order by p.id`;
+}
+
+/** Un agent rend la tâche qu'il ne doit pas faire (ex. relire son propre travail) : elle redevient libre aussitôt. */
+export async function releaseTask(taskId: number) {
+  if (!Number.isInteger(taskId)) return false;
+  const r = await sql`update course_pipelines set claimed_at = null, updated_at = now() where id = ${taskId} and status in ${OPEN_SQL()} returning id`;
+  return r.length > 0;
 }
 
 async function crossDone(p: { id: string }) {
@@ -118,12 +129,12 @@ async function crossDone(p: { id: string }) {
   return !!r?.done;
 }
 async function openPipeline(id: string | number) {
-  const [p] = await sql<{ id: string; course_id: number; status: PipelineStatus; round: number; max_rounds: number; auto_publish: boolean; version_id: string | null; review_id: string | null; review_started_at: Date | null }[]>`
-    select id::text, course_id, status, round, max_rounds, auto_publish, version_id, review_id, review_started_at from course_pipelines where id = ${Number(id)} and status in ${OPEN_SQL()}`;
+  const [p] = await sql<{ id: string; course_id: number; status: PipelineStatus; round: number; max_rounds: number; auto_publish: boolean; version_id: string | null; review_id: string | null; review_started_at: Date | null; purpose: Purpose; note: string | null; base_version_id: string | null }[]>`
+    select id::text, course_id, status, round, max_rounds, auto_publish, version_id, review_id, review_started_at, purpose, note, base_version_id from course_pipelines where id = ${Number(id)} and status in ${OPEN_SQL()}`;
   return p ?? null;
 }
 export async function openPipelineFor(courseId: number) {
-  const [p] = await sql<{ id: string; status: PipelineStatus }[]>`select id::text, status from course_pipelines where course_id = ${courseId} and status in ${OPEN_SQL()}`;
+  const [p] = await sql<{ id: string; status: PipelineStatus; purpose: Purpose }[]>`select id::text, status, purpose from course_pipelines where course_id = ${courseId} and status in ${OPEN_SQL()}`;
   return p ?? null;
 }
 
@@ -144,6 +155,7 @@ export async function mission(taskId: number): Promise<{ text: string[] } | { er
   const [vdoc] = p.version_id ? await sql<{ document: { attendus?: unknown } }[]>`select document from course_versions where id = ${p.version_id}` : [];
   const ref = await q.courseRef(p.course_id, vdoc?.document);
   const { attendusForWriter, attendusForReview } = await import('./attendus');
+  if (p.purpose === 'schemas') return schemasMission(p, ctx.title, crossTodo);
   if (p.status === 'redaction') {
     const ex = pickExample(ctx.level.code, ctx.subject);
     return { text: [
@@ -169,10 +181,16 @@ export async function mission(taskId: number): Promise<{ text: string[] } | { er
 
 /** Un cours vient d'être accepté par le validateur : la rédaction ou la correction est faite, la relecture suit. */
 export async function onDeposit(courseId: number, versionId: string, version: number) {
-  const [p] = await sql<{ id: string; round: number }[]>`
+  const [p] = await sql<{ id: string; round: number; purpose: Purpose; base_version_id: string | null }[]>`
     update course_pipelines set status = 'relecture', version_id = ${versionId}, claimed_at = null, error = null, updated_at = now()
-    where course_id = ${courseId} and status in ('redaction', 'correction') returning id::text, round`;
+    where course_id = ${courseId} and status in ('redaction', 'correction') returning id::text, round, purpose, base_version_id`;
   if (!p) return null;
+  if (p.purpose === 'schemas') {
+    const r = await schemasCheck(p.base_version_id, versionId);
+    await step(p.id, 'schemas', p.round, `v${version} : ${r ? addedText(r) : 'schémas ajoutés'}`, { version: versionId });
+    await enterReview(p.id, p.round, versionId, r ? `Seuls des schémas${r.links ? ` (et ${r.links} phrase${r.links > 1 ? 's' : ''} de renvoi)` : ''} ont été ajoutés ; aucun autre changement` : 'Seuls des schémas ont été ajoutés');
+    return p.id;
+  }
   await step(p.id, p.round === 1 ? 'redaction' : 'correction', p.round, `v${version}`, { version: versionId });
   await enterReview(p.id, p.round, versionId);
   return p.id;
@@ -238,7 +256,9 @@ export async function advance(pipelineId: number): Promise<string> {
   const claudeOk = !!rv && isPublishable(rv.data);
   const prog = await q.versionProgramme(p.version_id);
   const progOk = !prog?.unknown.length;
-  const machineOk = k.calculs?.ok !== false && k.coherence?.ok === true && progOk;
+  // ajout de schémas : le texte n'a pas bougé (prouvé au dépôt) ; on vérifie seulement que la base est toujours la version en ligne
+  const baseOk = p.purpose !== 'schemas' || !!(await sql`select 1 from course_versions where id = ${p.base_version_id} and status = 'published'`).length;
+  const machineOk = p.purpose === 'schemas' ? baseOk : k.calculs?.ok !== false && k.coherence?.ok === true && progOk;
   const ok = claudeOk && cross.ok === true && machineOk;
   await sql`update course_pipelines set error = null where id = ${p.id}`;
   if (ok) {
@@ -248,21 +268,28 @@ export async function advance(pipelineId: number): Promise<string> {
       await sql`update course_pipelines set status = 'publie', claimed_at = null, finished_at = now(), updated_at = now() where id = ${p.id}`;
       await step(p.id, 'publication', p.round, v?.status === 'draft' ? `v${v.version} publiée` : `v${v?.version} déjà publiée`, { version: p.version_id });
       // les signalements ouverts ont été donnés aux relecteurs : traités par cette version
-      await sql`update course_reports set status = 'traite', handled_at = now() where course_id = ${p.course_id} and status = 'ouvert'`;
+      if (p.purpose !== 'schemas') await sql`update course_reports set status = 'traite', handled_at = now() where course_id = ${p.course_id} and status = 'ouvert'`;
       return `Deux relectures et contrôles sans problème : cours publié (v${v?.version}). Tâche terminée.`;
     }
     await sql`update course_pipelines set status = 'pret', claimed_at = null, finished_at = now(), updated_at = now() where id = ${p.id}`;
     await step(p.id, 'publication', p.round, `v${v?.version} prête`, { version: p.version_id });
     return 'Deux relectures et contrôles sans problème : cours prêt à publier. Tâche terminée.';
   }
-  const why = [!claudeOk && 'relecture', cross.ok !== true && 'seconde relecture', k.calculs?.ok === false && 'calculs', k.coherence?.ok !== true && 'cohérence', !progOk && 'programme'].filter(Boolean).join(', ');
+  const why = p.purpose === 'schemas'
+    ? [!claudeOk && 'relecture des schémas', cross.ok !== true && 'seconde relecture des schémas', !baseOk && 'la version en ligne a changé entre-temps'].filter(Boolean).join(', ')
+    : [!claudeOk && 'relecture', cross.ok !== true && 'seconde relecture', k.calculs?.ok === false && 'calculs', k.coherence?.ok !== true && 'cohérence', !progOk && 'programme'].filter(Boolean).join(', ');
+  if (!baseOk) {
+    await sql`update course_pipelines set status = 'bloque', claimed_at = null, finished_at = now(), updated_at = now() where id = ${p.id}`;
+    await step(p.id, 'bloque', p.round, why, { review: p.review_id });
+    return `Le cours a changé de version en ligne pendant l'ajout de schémas : bloqué, l’administrateur décidera. Tâche terminée.`;
+  }
   if (p.round >= p.max_rounds) {
     await sql`update course_pipelines set status = 'bloque', claimed_at = null, finished_at = now(), updated_at = now() where id = ${p.id}`;
     await step(p.id, 'bloque', p.round, `après ${p.max_rounds} tours : ${why}`, { review: p.review_id });
     return `Après ${p.max_rounds} tours, le cours reste bloqué (${why}) : l’administrateur décidera. Tâche terminée.`;
   }
   await sql`update course_pipelines set status = 'correction', round = round + 1, claimed_at = null, updated_at = now() where id = ${p.id}`;
-  return `Problèmes relevés (${why}) : une correction (tâche ${p.id}) est maintenant à faire par un autre agent, le correcteur.`;
+  return `Problèmes relevés (${why}) : une correction (tâche ${p.id}) est maintenant à faire par un autre agent, ${p.purpose === 'schemas' ? 'le schématiste' : 'le correcteur'}.`;
 }
 
 /** Actions de l'administrateur sur des circuits cochés. */
@@ -275,9 +302,13 @@ export async function stopPipelines(ids: number[]) {
 /** Un tour de plus pour un circuit terminé, bloqué ou arrêté : nouvelle relecture de la dernière version. */
 export async function relaunchPipelines(ids: number[], userId: string) {
   if (!ids.length) return 0;
-  const rows = await sql<{ course_id: number }[]>`select course_id from course_pipelines where id in ${sql(ids)} and status not in ${OPEN_SQL()}`;
+  const rows = await sql<{ course_id: number; purpose: Purpose; note: string | null; base_version_id: string | null; version_id: string | null }[]>`
+    select course_id, purpose, note, base_version_id, version_id from course_pipelines where id in ${sql(ids)} and status not in ${OPEN_SQL()}`;
   let n = 0;
-  for (const r of rows) if (await startPipeline(r.course_id, userId)) n++;
+  for (const r of rows) {
+    if (r.purpose === 'schemas') { if (await relaunchSchemas(r, userId)) n++; }
+    else if (await startPipeline(r.course_id, userId)) n++;
+  }
   return n;
 }
 
@@ -311,4 +342,143 @@ export async function publishFromPipelines(courseIds: number[]) {
     n++;
   }
   return n;
+}
+
+// ───────── Ajouter des schémas (maquette validée le 06/12/2026, RM-CRS-033) ─────────
+// Circuit court sur un cours EN LIGNE : un agent SCHÉMATISTE ajoute des schémas ; la machine refuse tout autre changement
+// (src/lib/figure-add.ts) ; deux relecteurs indépendants ne jugent que les schémas ajoutés ; sortie automatique si tout est vert,
+// sinon « À trancher ». La version en ligne reste visible des élèves pendant tout le circuit.
+
+async function docOf(versionId: string | null) {
+  if (!versionId) return null;
+  const [v] = await sql<{ document: unknown; version: number }[]>`select document, version from course_versions where id = ${versionId}`;
+  if (!v) return null;
+  const { CourseDocument } = await import('./course-format');
+  const d = CourseDocument.safeParse(v.document);
+  return d.success ? { doc: d.data, version: v.version } : null;
+}
+async function schemasCheck(baseId: string | null, versionId: string) {
+  const [b, n] = [await docOf(baseId), await docOf(versionId)];
+  if (!b || !n) return null;
+  return (await import('./figure-add')).figuresOnly(b.doc, n.doc);
+}
+function addedText(r: import('./figure-add').FigureAddResult) {
+  const t = r.added.lesson + r.added.exercises + r.added.evaluation;
+  const out = r.added.exercises + r.added.evaluation;
+  return `${t} schéma${t > 1 ? 's' : ''} ajouté${t > 1 ? 's' : ''} : ${r.added.lesson} dans la leçon, ${out} ailleurs`;
+}
+
+export type SchemasStart = { started: number; skipped: { id: number; why: string }[] };
+/** Commande groupée « Ajouter des schémas (Claude) » : seulement des cours retenus, déjà en ligne, sans circuit ouvert. */
+export async function startSchemas(courseIds: number[], userId: string | null, note?: string | null): Promise<SchemasStart> {
+  const out: SchemasStart = { started: 0, skipped: [] };
+  const { gate } = await import('./quality');
+  const s = await circuitSettings();
+  const clean = note?.trim().slice(0, 500) || null;
+  for (const id of courseIds) {
+    const refused = await gate(id);
+    if (refused) { out.skipped.push({ id, why: refused }); continue; }
+    const [pub] = await sql<{ id: string; version: number }[]>`select id, version from course_versions where course_id = ${id} and status = 'published'`;
+    if (!pub) { out.skipped.push({ id, why: 'pas encore en ligne' }); continue; }
+    const [p] = await sql<{ id: string }[]>`insert into course_pipelines (course_id, status, max_rounds, auto_publish, version_id, base_version_id, purpose, note, created_by)
+      values (${id}, 'correction', ${s.max_rounds}, ${s.auto_publish}, ${pub.id}, ${pub.id}, 'schemas', ${clean}, ${userId})
+      on conflict (course_id) where status in ('redaction', 'relecture', 'verification', 'correction') do nothing returning id::text`;
+    if (!p) { out.skipped.push({ id, why: 'déjà chez Claude' }); continue; }
+    await step(p.id, 'schemas_demande', 1, `sur la version ${pub.version}${clean ? ` · précision : « ${clean} »` : ''}`, { version: pub.id });
+    out.started++;
+  }
+  return out;
+}
+
+export function schemasMessage(r: SchemasStart) {
+  const why = [...new Set(r.skipped.map(x => x.why))];
+  const skipped = r.skipped.length ? `${r.skipped.length} non commandé${r.skipped.length > 1 ? 's' : ''} (${why.slice(0, 2).join(' ; ')}).` : '';
+  return r.started ? `${r.started} cours chez Claude pour des schémas : ${r.started > 1 ? 'ils restent' : 'il reste'} en ligne pendant ce temps. ${skipped}`.trim() : skipped || 'Rien à commander.';
+}
+
+/** Dépôt d'un agent pendant un ajout de schémas : refusé (aucune version créée) s'il ne fait pas QUE ajouter des schémas. */
+export async function schemasRefusal(courseId: number, raw: unknown): Promise<string | null> {
+  const [p] = await sql<{ id: string; round: number; base_version_id: string | null }[]>`select id::text, round, base_version_id from course_pipelines
+    where course_id = ${courseId} and purpose = 'schemas' and status in ('correction', 'relecture')`;
+  if (!p) return null;
+  const { validateCourse } = await import('./course-format');
+  const v = validateCourse(raw);
+  if (!v.ok) return null;   // le validateur dira pourquoi
+  const b = await docOf(p.base_version_id);
+  if (!b) return 'Version de base introuvable : demande à l’administrateur de relancer.';
+  const r = (await import('./figure-add')).figuresOnly(b.doc, v.doc);
+  if (r.ok) return null;
+  const why = r.failures.slice(0, 6).join(' ; ');
+  await sql`update course_pipelines set error = ${('refusé par la machine (pas seulement des schémas) : ' + why).slice(0, 1000)}, updated_at = now() where id = ${Number(p.id)}`;
+  await step(p.id, 'schemas_refus', p.round, why);
+  return `La machine refuse ce dépôt : il ne fait pas QUE ajouter des schémas à la version en ligne.\n- ${r.failures.slice(0, 12).join('\n- ')}\nRepars du cours en ligne tel quel (lire_cours ou la mission), ajoute seulement des blocs « figure » (et au plus une phrase de renvoi collée à chacun) ou un « figure » sur une question qui n'en a pas, puis redépose.`;
+}
+
+async function schemasMission(p: NonNullable<Awaited<ReturnType<typeof openPipeline>>>, title: string, crossTodo: boolean): Promise<{ text: string[] } | { error: string }> {
+  const cur = await docOf(p.version_id);
+  if (!cur) return { error: 'Version du cours introuvable.' };
+  const json = JSON.stringify(cur.doc);
+  if (p.status === 'correction') {
+    const q = await import('./quality');
+    const todo = p.round > 1 && p.version_id !== p.base_version_id
+      ? (await q.blockingProblems(p.version_id!, p.review_id, p.review_started_at)).filter(x => x.source === 'Relecture (Claude)' || x.source === 'Seconde relecture') : [];
+    return { text: [`Tu es l'agent SCHÉMATISTE de Syllig Study (tâche ${p.id}${p.round > 1 ? `, tour ${p.round}/${p.max_rounds}` : ''}). Le cours « ${title} » (cours_id ${p.course_id}) est en ligne. Ta seule mission : lui AJOUTER des schémas là où ils aident l'élève à comprendre (relier deux notions, montrer une démarche, une figure de géométrie, une frise, un montage, un graphique…).
+
+Règles strictes — la machine compare ton dépôt à la version en ligne et refuse tout autre changement :
+1. Ne modifie, ne déplace et ne retire RIEN : textes, titres, listes, points de contrôle, mémo, exercices, corrigés, évaluation, barème et durées restent identiques au caractère près.
+2. Dans la leçon, insère des blocs { "type": "figure", "svg", "alt", "caption" } entre les blocs existants. Une question qui n'a pas de schéma peut recevoir un champ « figure » { svg, alt, caption } s'il aide à comprendre l'énoncé, sans jamais donner la réponse.
+3. Au plus UNE phrase courte (bloc « text » de 240 caractères au plus) juste avant ou juste après un schéma ajouté, pour y renvoyer.
+4. Aucun schéma décoratif. Chaque schéma est exact (mesures, angles, échelle, proportions, dates, légendes) et lisible sur un téléphone.
+${p.note ? `\nPrécision du propriétaire : « ${p.note} »\n` : ''}
+${FIGURE_RULE}
+${MATH_RULE}
+${EXCLUSION_RULE}${todo.length ? `\n\nLes deux relecteurs ont relevé ces problèmes sur tes schémas précédents (corrige-les, toujours sans toucher au reste) :\n${todo.map((x, i) => `${i + 1}. [${x.source} · ${x.gravite}] ${x.ou} — ${x.constat} → ${x.correction}`).join('\n')}` : ''}
+
+${DEPOT(p.course_id)}
+
+Cours ${p.round > 1 && p.version_id !== p.base_version_id ? `(ta version précédente, v${cur.version})` : `en ligne, version ${cur.version}`} (JSON) :\n${json}`] };
+  }
+  const r = await schemasCheck(p.base_version_id, p.version_id!);
+  const list = r?.where.length ? r.where.map(w => `- ${w}`).join('\n') : '- (voir les blocs « figure » ajoutés)';
+  const who = crossTodo ? `SECOND RELECTEUR de Syllig Study (tâche ${p.id}). Tu n'as ni dessiné ces schémas ni vu la première relecture : ta relecture doit être entièrement indépendante` : `RELECTEUR de Syllig Study (tâche ${p.id}). Tu n'as pas dessiné ces schémas : relis-les d'un œil neuf et exigeant ; un autre agent fera une seconde relecture indépendante`;
+  return { text: [`Tu es l'agent ${who}.
+
+RELECTURE LIMITÉE AUX SCHÉMAS : le cours « ${title} » est déjà en ligne et relu. On lui a seulement ajouté des schémas ; la machine a vérifié que rien d'autre n'a changé. Ne juge QUE les schémas ajoutés listés ci-dessous et leurs phrases de renvoi :
+- exacts : mesures, angles, échelle, proportions, légendes, dates, cohérents avec le texte du cours ;
+- lisibles : taille, contraste, textes lisibles sur un téléphone ;
+- utiles et bien placés : ils aident à comprendre et ne donnent pas la réponse d'une question ;
+- sans thème exclu.
+Ne relève AUCUN problème sur le reste du cours. Un schéma faux ou trompeur est « bloquant » ; illisible, inutile ou mal placé est « important ».
+
+Schémas ajoutés :
+${list}
+
+${EXCLUSION_RULE}
+
+Format du rapport (le fond est ci-dessus : seuls les schémas comptent) :
+${SYSTEM_REVIEW}
+
+Dépose ton rapport avec deposer_relecture (tache_id ${p.id}) : verdict, synthese, problemes [{ gravite, ou, constat, correction }], points_forts. Ne modifie pas le cours toi-même.
+
+Cours « ${title} », version ${cur.version} (JSON) :\n${json}`] };
+}
+
+/** Relancer un ajout de schémas terminé (bloqué, arrêté…) : nouvelle relecture de la version déposée, ou nouveau dépôt si aucune. */
+async function relaunchSchemas(r: { course_id: number; note: string | null; base_version_id: string | null; version_id: string | null }, userId: string) {
+  if (await (await import('./quality')).gate(r.course_id)) return null;
+  const [pub] = await sql<{ id: string }[]>`select id from course_versions where course_id = ${r.course_id} and status = 'published'`;
+  if (!pub || pub.id !== r.base_version_id) return startPipeline(r.course_id, userId);   // la base a changé : circuit habituel
+  const [draft] = r.version_id && r.version_id !== r.base_version_id
+    ? await sql<{ id: string }[]>`select id from course_versions where id = ${r.version_id} and status = 'draft'` : [];
+  const s = await circuitSettings();
+  const [p] = await sql<{ id: string }[]>`insert into course_pipelines (course_id, status, max_rounds, auto_publish, version_id, base_version_id, purpose, note, created_by)
+    values (${r.course_id}, ${draft ? 'relecture' : 'correction'}, ${s.max_rounds}, ${s.auto_publish}, ${draft?.id ?? pub.id}, ${pub.id}, 'schemas', ${r.note}, ${userId})
+    on conflict (course_id) where status in ('redaction', 'relecture', 'verification', 'correction') do nothing returning id::text`;
+  if (!p) return null;
+  await step(p.id, 'schemas_demande', 1, draft ? 'relancé : nouvelle relecture des schémas déposés' : 'relancé', { version: draft?.id ?? pub.id });
+  if (draft) {
+    const c = await schemasCheck(pub.id, draft.id);
+    await enterReview(p.id, 1, draft.id, c?.ok ? `Seuls des schémas ont été ajoutés ; aucun autre changement` : 'Seuls des schémas ont été ajoutés');
+  }
+  return p.id;
 }

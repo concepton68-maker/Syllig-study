@@ -53,3 +53,10 @@ export async function publishAction(form: FormData) {
   const n = await (await import('@/lib/pipeline')).publishFromPipelines(courseIds(form));
   back(form, { fait: `${n} cours publié${n > 1 ? 's' : ''} : ils sont en ligne.` });
 }
+/** En ligne › Ajouter des schémas (Claude) : circuit court, la version en ligne reste visible (RM-CRS-033). */
+export async function schemasAction(form: FormData) {
+  const u = await requireUser('admin');
+  const { startSchemas, schemasMessage } = await import('@/lib/pipeline');
+  const r = await startSchemas(courseIds(form), u.id, String(form.get('note') ?? ''));
+  back(form, { [r.started ? 'fait' : 'erreur']: schemasMessage(r) });
+}

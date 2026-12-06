@@ -5,7 +5,7 @@ import { buildPrompt, suggestOptions, FIGURE_RULE, MATH_RULE } from './prompt-bu
 import { importCourse } from './import-course';
 import { appUrl } from './mailer';
 import { gate } from './quality';
-import { adoptAll, pendingTasks, mission, depositReview, onDeposit, onRefused, onReviewerCorrection, openPipelineFor, ROLE } from './pipeline';
+import { adoptAll, pendingTasks, mission, depositReview, onDeposit, onRefused, onReviewerCorrection, openPipelineFor, ROLE, schemasRefusal, releaseTask, CLAIM_MINUTES } from './pipeline';
 
 // Outils du connecteur Claude (MCP) : lire le catalogue et la consigne, lire un cours, déposer un cours (en entier ou en
 // trois parties) → validé comme un import, puis brouillon « À relire ». Aucune donnée d'élève. Tout est consigné (mcp_log).
@@ -23,6 +23,8 @@ export const TOOLS = [
     inputSchema: { type: 'object', properties: {} } },
   { name: 'mission', description: 'Mission complète d’un agent pour une tâche du circuit (rédaction, relecture ou correction) : son rôle, le cours, ce qu’il doit déposer.',
     inputSchema: { type: 'object', properties: { tache_id: { type: 'integer' } }, required: ['tache_id'] } },
+  { name: 'liberer_tache', description: 'Rend une tâche du circuit que tu as prise avec mission mais que tu ne dois pas faire (par exemple relire ton propre travail) : elle redevient libre aussitôt pour un autre agent.',
+    inputSchema: { type: 'object', properties: { tache_id: { type: 'integer' } }, required: ['tache_id'] } },
   { name: 'deposer_relecture', description: 'Rapport d’un agent relecteur (premier ou second). Le circuit avance tout seul : seconde relecture par un autre agent, puis, avec les contrôles de la machine, correction, publication ou blocage.',
     inputSchema: { type: 'object', properties: { tache_id: { type: 'integer' }, verdict: { type: 'string', enum: ['publiable', 'a_corriger', 'a_reecrire'] }, synthese: { type: 'string' },
       problemes: { type: 'array', items: { type: 'object', properties: { gravite: { type: 'string', enum: ['bloquant', 'important', 'mineur'] }, ou: { type: 'string' }, constat: { type: 'string' }, correction: { type: 'string' } }, required: ['gravite', 'ou', 'constat', 'correction'] } },
@@ -35,7 +37,7 @@ export const TOOLS = [
       statut: { type: 'string', enum: ['sans_contenu', 'a_relire', 'publie', 'tous'] }, limite: LIMIT } } },
   { name: 'consigne_cours', description: 'Consigne complète de rédaction d’un cours (programme officiel, cours voisins, format JSON, règles), avec un cours d’exemple du même niveau.',
     inputSchema: { type: 'object', properties: { cours_id: { type: 'integer' } }, required: ['cours_id'] } },
-  { name: 'lire_cours', description: 'Document JSON de la dernière version d’un cours (pour le relire ou le corriger).',
+  { name: 'lire_cours', description: 'Lecture seule : document JSON de la dernière version d’un cours (par exemple pour vérifier son propre dépôt). N’attribue aucune tâche du circuit : pour en prendre une, mission(tache_id).',
     inputSchema: { type: 'object', properties: { cours_id: { type: 'integer' } }, required: ['cours_id'] } },
   { name: 'deposer_cours', description: 'Dépose un cours complet (document JSON au format de la consigne). Vérifié, puis enregistré en brouillon « À relire ».',
     inputSchema: { type: 'object', properties: { cours_id: { type: 'integer' }, document: { type: 'object' } }, required: ['cours_id', 'document'] } },
@@ -66,7 +68,7 @@ async function pendingNote(): Promise<string> {
   await adoptAll();
   const rows = await pendingTasks();
   if (!rows.length) return '';
-  return `TRAVAIL EN ATTENTE DANS LE CIRCUIT (${rows.length}) : appelle travail_en_attente pour la méthode (un agent séparé par tâche). Pour un cours en relecture ou en correction, lire_cours donne la mission complète.\n\n`;
+  return `TRAVAIL EN ATTENTE DANS LE CIRCUIT (${rows.length}) : appelle travail_en_attente pour la méthode (un agent séparé par tâche). Chaque tâche se prend avec mission(tache_id) ; lire_cours ne fait que lire.\n\n`;
 }
 
 async function log(userId: string, tool: string, courseId: number | null, ok: boolean, detail: string) {
@@ -86,6 +88,9 @@ async function store(userId: string, tool: string, id: number, doc: Json): Promi
   const open = await openPipelineFor(id);
   const ctx = await promptContext(id);
   const fixed = { ...doc, code: ctx?.code ?? c.code, level: c.level, subject: c.subject, chapter: c.chapter, title: c.title };
+  // ajout de schémas (RM-CRS-033) : tout autre changement que des schémas ajoutés est refusé avant d'enregistrer quoi que ce soit
+  const onlyFigures = await schemasRefusal(id, fixed);
+  if (onlyFigures) { await log(userId, tool, id, false, 'pas seulement des schémas'); return text(onlyFigures, true); }
   const r = await importCourse(JSON.stringify(fixed), 'Rédigé par Claude (connecteur)', userId);
   if (!r.ok) { await log(userId, tool, id, false, r.errors.join(' · ')); await markRefused(id, r.errors.join(' · ')); await onRefused(id, r.errors.join(' · ')); return text(`Le validateur refuse le cours :\n- ${r.errors.join('\n- ')}\nCorrige puis redépose.`, true); }
   await sql`delete from mcp_parts where course_id = ${id}`;
@@ -105,7 +110,7 @@ export async function callTool(userId: string, name: string, a: Json): Promise<T
       if (!rows.length) return text('Rien en attente : le circuit est vide. Fin du travail.');
       const free = rows.filter(r => !r.claimed);
       return text(`${rows.length} tâche(s) dans le circuit${free.length < rows.length ? ` (${rows.length - free.length} déjà prise(s) par un agent)` : ''} :
-${rows.map(r => `- tâche ${r.id} · ${ROLE[r.status]} · cours #${r.course_id} « ${r.title} »${r.status !== 'redaction' ? ` · tour ${r.round}/${r.max_rounds}` : ''}${r.claimed ? ' · déjà prise' : ''}`).join('\n')}
+${rows.map(r => `- tâche ${r.id} · ${r.purpose === 'schemas' ? (r.status === 'correction' ? 'SCHÉMATISTE' : `${ROLE[r.status]} (schémas seulement)`) : ROLE[r.status]} · cours #${r.course_id} « ${r.title} »${r.status !== 'redaction' ? ` · tour ${r.round}/${r.max_rounds}` : ''}${r.claimed ? ` · déjà prise (libre seule à ${r.free_at})` : ''}`).join('\n')}
 
 Méthode (obligatoire) :
 1. Pour chaque tâche libre, lance un AGENT SÉPARÉ (sous-agent, contexte neuf ; au plus 3 en même temps, jamais deux sur le même cours) avec ce message : « Tu es l'agent <RÔLE> de Syllig Study. Appelle l'outil mission avec tache_id=<id> et suis-la exactement jusqu'au dépôt accepté. »
@@ -113,7 +118,13 @@ Méthode (obligatoire) :
 3. Quand un agent a fini, rappelle travail_en_attente : l'étape suivante du même cours apparaît (relecture, correction…) et doit être confiée à un NOUVEL agent.
 4. Arrête-toi quand travail_en_attente dit que le circuit est vide.
 Si tu ne peux pas lancer d'agents, traite les tâches une par une avec mission, en ne te fiant qu'au texte de chaque mission.
-Si l'outil mission n'existe pas chez toi (liste d'outils ancienne : reconnecter le connecteur la met à jour) : rédaction = consigne_cours(cours_id) puis dépôt ; relecture ou correction = lire_cours(cours_id), qui donne la mission complète.`);
+Si l'outil mission n'existe pas chez toi (liste d'outils ancienne : reconnecter le connecteur la met à jour) : rédaction = consigne_cours(cours_id) puis dépôt ; relecture ou correction : reconnecte le connecteur (lire_cours ne fait que lire, il n'attribue aucune tâche).
+Un agent qui ne doit pas faire sa tâche (par exemple relire son propre travail) appelle liberer_tache(tache_id) : elle redevient libre aussitôt. Sans cela, une tâche prise et jamais déposée redevient libre seule ${CLAIM_MINUTES} minutes après avoir été prise.`);
+    }
+    case 'liberer_tache': {
+      const r = await releaseTask(Number(a.tache_id));
+      await log(userId, name, null, r, `tâche ${a.tache_id}`);
+      return r ? text(`Tâche ${a.tache_id} rendue : elle est libre pour un autre agent. Ta mission est terminée.`) : text('Tâche introuvable ou déjà terminée.', true);
     }
     case 'mission': {
       const m = await mission(Number(a.tache_id));
@@ -179,16 +190,12 @@ Si l'outil mission n'existe pas chez toi (liste d'outils ancienne : reconnecter 
       ] };
     }
     case 'lire_cours': {
-      const op = Number.isInteger(id) ? await openPipelineFor(id) : null;
-      if (op && op.status !== 'redaction') {
-        const m = await mission(Number(op.id));
-        if (!('error' in m)) { await log(userId, name, id, true, `mission ${op.status}`); return { content: m.text.map(t => ({ type: 'text' as const, text: t })) }; }
-      }
+      // lecture seule (06/12/2026) : n'attribue AUCUNE tâche du circuit. Avant, lire_cours donnait la mission suivante et la marquait
+      // « prise » : un correcteur qui relisait son propre dépôt verrouillait la relecture qu'il devait refuser.
       const [v] = await sql<{ version: number; status: string; document: Json }[]>`select version, status, document from course_versions where course_id = ${id} and status in ('draft', 'published') order by version desc limit 1`;
       if (!v) return text('Ce cours n’a pas encore de contenu : utilise consigne_cours.', true);
       await log(userId, name, id, true, `v${v.version}`);
-      await markStarted(id, 'Claude relit');
-      return text(`Version ${v.version} (${v.status === 'published' ? 'publiée' : 'brouillon à relire'}) :\n${JSON.stringify(v.document)}`);
+      return text(`Lecture seule : version ${v.version} (${v.status === 'published' ? 'publiée' : 'brouillon'}). Cette lecture ne t'attribue aucune tâche ; une tâche du circuit se prend avec mission(tache_id).\n${JSON.stringify(v.document)}`);
     }
     case 'deposer_cours': {
       if (!a.document || typeof a.document !== 'object') return text('« document » manquant.', true);
