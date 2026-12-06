@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { CoursNav } from '@/components/CoursNav';
+import { lessonsToCreate } from '@/lib/lesson-count';
 import { CoverageBar, CoverageLegend } from '@/components/CoverageBar';
 import { levelCoverage } from '@/lib/coverage-stats';
 import { sql } from '@/lib/db';
@@ -97,9 +98,18 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
 
   return (
     <Screen top={<div className="flex flex-col gap-3">
-      <CoursNav current="avancement" niveau={level.code} />
+      <CoursNav lessons={await lessonsToCreate()} current="avancement" niveau={level.code} />
       <PageTitle kicker="Cours" title={`${level.name} · ${rows.length - count.ecarte} cours`}>
-        <LevelSelect levels={levels} current={level.code} stage={stage} />
+        <span className="flex items-center gap-2">
+          <LevelSelect levels={levels} current={level.code} stage={stage} />
+          {/* une seule porte (RM-AFF-020) : ce qui sert rarement, rangé dans le « ⋯ » de la page */}
+          <RowMenu label="Autres actions sur les cours" width={260}>
+            <Link role="menuitem" className="menu-item" href="/contenu/tunnel/reglages" data-page-menu="reglages">Réglages du circuit</Link>
+            <Link role="menuitem" className="menu-item" href="/contenu/importer" data-page-menu="importer">Importer un cours (fichier)</Link>
+            <Link role="menuitem" className="menu-item" href="/contenu/catalogue" data-page-menu="catalogue">Export et import manuels</Link>
+            <Link role="menuitem" className="menu-item" href={`/contenu/programmes?niveau=${level.code}`} data-page-menu="programmes">Programme du niveau</Link>
+          </RowMenu>
+        </span>
       </PageTitle>
     </div>}>
       {cov && <section aria-label="Couverture du programme" className="card !py-3 grid sm:grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2 items-center" data-coverage>
@@ -187,6 +197,7 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
                       <Link role="menuitem" className="menu-item" href={`/contenu/cours/${r.id}`}>Lire le cours</Link>
                       <Link role="menuitem" className="menu-item" href={`/contenu/qualite/${r.id}`}>Preuves</Link>
                       {(r.pipe_id ?? r.last_id) && <Link role="menuitem" className="menu-item" href={`/contenu/claude/circuit/${r.pipe_id ?? r.last_id}`}>Circuit en détail</Link>}
+                      {r.approval === 'retenu' && <Link role="menuitem" className="menu-item" href={`/contenu/generer/${r.id}`} data-row-consigne>Préparer la consigne</Link>}
                     </RowMenu>
                   </li>
                 ))}

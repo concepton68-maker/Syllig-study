@@ -57,7 +57,7 @@ export async function draftWithAiBulkAction(form: FormData) {
   const refused = await notRetained(form);
   for (const id of form.getAll('ids').map(Number).filter(Number.isInteger)) if (!refused.includes(id)) await draftCourse(id, u.id);
   revalidatePath('/contenu', 'layout');
-  if (refused.length) redirect(`/contenu?${new URLSearchParams({ refus: refusal(refused.length) })}`);
+  if (refused.length) redirect(`/contenu/catalogue?${new URLSearchParams({ refus: refusal(refused.length) })}`);
 }
 // feu vert du propriétaire d'abord (RM-CRS-021) : les cours cochés qui ne sont pas retenus sont refusés, avec un message clair
 async function notRetained(form: FormData) {
@@ -93,7 +93,7 @@ export async function reviewBulkAction(form: FormData) {
   const refused = await notRetained(form);
   for (const id of form.getAll('ids').map(Number).filter(Number.isInteger)) if (!refused.includes(id)) await requestReview(id);
   revalidatePath('/contenu', 'layout');
-  if (refused.length) redirect(`/contenu?${new URLSearchParams({ refus: refusal(refused.length) })}`);
+  if (refused.length) redirect(`/contenu/catalogue?${new URLSearchParams({ refus: refusal(refused.length) })}`);
 }
 // « À relire » : brouillons cochés (ids = identifiants de versions) confiés au circuit Claude (deux relectures, correction, publication)
 export async function reviewDraftsBulkAction(form: FormData) {

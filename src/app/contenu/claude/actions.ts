@@ -1,5 +1,6 @@
 'use server';
 import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
 import { sql } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
 
@@ -36,7 +37,8 @@ export async function saveCircuitAction(form: FormData) {
   const u = await requireUser('admin');
   const n = Number(form.get('max_rounds'));
   await (await import('@/lib/pipeline')).saveCircuitSettings({ max_rounds: [2, 3, 4].includes(n) ? n : 3, auto_publish: form.get('auto_publish') !== '0' }, u.id);
-  revalidatePath('/contenu/claude');
+  revalidatePath('/contenu', 'layout');
+  redirect('/contenu/tunnel/reglages?enregistre=1');
 }
 // Revenir à la version publiée d'avant
 export async function restorePreviousAction(form: FormData) {

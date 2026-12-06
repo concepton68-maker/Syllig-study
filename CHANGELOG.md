@@ -860,3 +860,12 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 - Dire à Claude ce qu'il doit revoir (maquette validée, RM-CRS-034) : « Faire relire par Claude » (Avancement › En ligne, dans le fil du cours ou en groupe) et « Faire corriger » (Qualité) acceptent une précision facultative, par exemple « Exercice 6 : prendre le rat au lieu du cheval ».
   - Le circuit reste le même (relecture complète, deux relecteurs indépendants, publication seule si tout est vert) ; chaque relecteur vérifie les points signalés un par un, et un point non réglé empêche la publication.
   - La précision apparaît dans le fil du cours (« Relecture demandée ») ; le cours reste en ligne pendant ce temps.
+
+## 1.07 — 06/12/2026
+- Une seule porte pour les cours (maquette validée, RM-AFF-020) : le menu Contenu passe de 10 à 7 entrées et s'ouvre sur « Cours ». Aucune fonction retirée :
+  - « Leçons à créer » devient la vue « Leçons proposées » de Cours, avec toutes ses actions.
+  - Menu « ⋯ » de Cours : réglages du circuit (venus de Connecteur Claude), importer un cours, export et import manuels (l'ancien Catalogue, gardé pour travailler sans connecteur), programme du niveau.
+  - Menu « ⋯ » de chaque cours : « Préparer la consigne » en plus de Lire le cours, Preuves et Circuit en détail.
+  - Connecteur Claude ne garde que le branchement : Relier Claude, Connexions, Journal.
+  - Les anciennes tâches en échec et les anciennes relectures de l'IA du serveur ne s'affichent plus dans les listes (rien n'est supprimé).
+- Correction : un cours « bloqué » qui avait plusieurs brouillons repartait tout seul dans le circuit au passage suivant de Claude, au lieu d'attendre votre décision dans « À trancher ». Seul le dernier brouillon est désormais repris.

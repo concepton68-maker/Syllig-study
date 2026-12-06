@@ -18,7 +18,7 @@ export default async function GeneratePage({ params }: { params: Promise<{ id: s
     <PaneScreen top={
       <PageTitle kicker={`${ctx.subject} · ${ctx.chapter} · ${ctx.code}`} title={`Consigne Claude : ${ctx.title}`}
         sub={ctx.isNewVersion ? 'Ce cours est déjà publié : la consigne demandera une nouvelle version complète, à relire avant publication.' : 'La fiche du cours, le programme officiel, les cours voisins et les compétences existantes sont déjà intégrés.'}>
-        <Link className="btn" href="/contenu">‹ Catalogue</Link>
+        <Link className="btn" href="/contenu/tunnel">‹ Cours</Link>
       </PageTitle>}>
       <Generator ctx={ctx} />
     </PaneScreen>

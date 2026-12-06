@@ -36,7 +36,7 @@ export function CatalogueList({ rows, levels, aiReady, reviewReady, claude = [] 
   return (
     <div className="flex flex-col gap-2.5 lg:flex-1 lg:min-h-0">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 shrink-0" data-cat-head>
-        <h1 className="m-0 text-[22px] font-bold">Catalogue</h1>
+        <h1 className="m-0 text-[22px] font-bold">Export et import manuels</h1><Link href="/contenu/tunnel" className="btn btn-sm" data-back-cours>‹ Cours</Link>
         <span className="text-[13px] muted" data-cat-stats>{pub} publié{pub > 1 ? 's' : ''} · {toReview} à relire · {empty} sans contenu</span>
         <span className="flex-1" />
         <input className={`${fld} !w-full sm:!w-52 lg:!max-w-none`} type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Rechercher (titre, chapitre, code)" aria-label="Rechercher" />

@@ -78,6 +78,8 @@ export async function adoptDrafts() {
   const rows = await sql<{ course_id: number }[]>`select distinct v.course_id from course_versions v join live_courses c on c.id = v.course_id
     join course_approval a on a.id = v.course_id and a.approval = 'retenu'
     where v.status = 'draft' and v.version > coalesce((select max(version) from course_versions p where p.course_id = v.course_id and p.status = 'published'), 0)
+      -- seulement le dernier brouillon : un brouillon plus ancien d'un cours « bloqué » ne doit pas le relancer tout seul
+      and v.version = (select max(w.version) from course_versions w where w.course_id = v.course_id and w.status = 'draft')
       and not exists (select 1 from course_pipelines q where q.course_id = v.course_id and (q.status in ${OPEN_SQL()} or q.version_id = v.id))`;
   for (const r of rows) await startPipeline(r.course_id, null);
   return rows.length;

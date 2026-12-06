@@ -42,7 +42,7 @@ const bulk = (label, confirm = true) => after(async () => {
 console.log('1. Une seule page : le menu y mène, cinq étapes, ce qu’il faut faire');
 await ad.goto(BASE + '/contenu');
 ok((await ad.locator('nav a[href="/contenu/tunnel"]').first().innerText()).includes('Cours'), 'menu du Contenu : « Cours » mène au tunnel');
-ok(await ad.locator('nav a[href="/contenu/a-relire"]').count() === 0 && await ad.locator('nav a[href="/contenu/qualite"]').count() === 0,
+ok(await ad.locator('nav[aria-label="Navigation principale"] a[href="/contenu/a-relire"]').count() === 0 && await ad.locator('nav[aria-label="Navigation principale"] a[href="/contenu/qualite"]').count() === 0,
   'plus de « À relire » ni de « Qualité » dans le menu : une seule source de vérité');
 await ad.goto(T('feu-vert'));
 ok(await ad.locator('[data-tunnel] [data-stage]').count() === 5, 'cinq étapes : Feu vert, À commander, Chez Claude, À trancher, En ligne');
@@ -153,7 +153,7 @@ ok(nSubj >= 3 && (await ad.locator('h1').innerText()).includes(`${written} % du 
 console.log('6 quater. Rubrique Cours (trois vues) et filtres à cocher');
 await ad.goto(T('en-ligne'));
 const side = () => ad.locator('.side-link[aria-current="page"]').first().innerText();
-ok(await ad.locator('[data-cours-view]').count() === 3 && await ad.locator('[data-cours-view="avancement"][aria-current]').count() === 1, 'Avancement · Couverture du programme · Qualité en haut de la page');
+ok(await ad.locator('[data-cours-view]').count() === 4 && await ad.locator('[data-cours-view="avancement"][aria-current]').count() === 1, 'Avancement · Couverture du programme · Qualité · Leçons proposées en haut de la page');
 await ad.click('[data-cours-view="couverture"]'); await ad.waitForSelector('[data-couverture]');
 ok(new URL(ad.url()).searchParams.get('niveau') === L && (await side()).includes('Cours') && await ad.locator('[data-tunnel-level]').count() === 1,
   'Couverture : même niveau, « Cours » reste allumé dans le menu, niveau en liste comme l’Avancement');

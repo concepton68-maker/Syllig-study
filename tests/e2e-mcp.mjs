@@ -107,7 +107,7 @@ ok(await f.locator('select[name=task_correction] option[value="connecteur"]').co
 const free = (await call('liste_cours', { niveau: 'troisieme-generale', matiere: 'Mathématiques', statut: 'sans_contenu', limite: 5 })).content[0].text.split('\n').map(l => Number(l.match(/^#(\d+)/)?.[1])).filter(Boolean);
 const [c1, c2, c3] = free;
 const [{ t1title }] = await sql`select title as t1title from courses where id = ${c1}`;
-await ad.goto(`${BASE}/contenu`);
+await ad.goto(`${BASE}/contenu/catalogue`);
 await ad.locator('select[aria-label="Niveau"]').selectOption('troisieme-generale');
 await ad.fill('input[placeholder^="Rechercher"]', t1title);
 await ad.locator(`[data-cat-row][data-title="${t1title}"] button:has-text("Commander")`).click();
@@ -156,14 +156,13 @@ const proofs = await sql`select kind, ok from course_checks where version_id = (
 ok(['calculs', 'coherence', 'relecture_croisee'].every(k => proofs.some(p => p.kind === k && p.ok === true)), 'preuves enregistrées pour la version publiée : calculs, cohérence, seconde relecture');
 ok(!(await call('travail_en_attente', {})).content[0].text.includes(`#${c1} `), 'cours terminé : il sort du travail en attente');
 await ad.goto(`${BASE}/contenu/claude`);
-const r1row = ad.locator(`[data-pipe="publie"]:has-text("${t1title}")`);
-ok(await r1row.count() === 1 && (await r1row.locator('.pill').innerText()).trim() === 'Publié', 'Circuit : une ligne courte, une pastille « Publié »');
-await r1row.locator('a').click(); await ad.waitForSelector('[data-circuit-steps]');
+ok(await ad.locator('[data-circuit]').count() === 0 && await ad.locator('[data-tab="circuit"]').count() === 0 && await ad.locator('[data-tunnel-link] a[href="/contenu/tunnel"]').count() === 1, 'Connecteur Claude : plus d’onglet Circuit, renvoi vers Cours (une seule porte)');
+await ad.goto(`${BASE}/contenu/claude/circuit/${T1}`); await ad.waitForSelector('[data-circuit-steps]');
 ok(await ad.locator('[data-step]').count() === 9 && await ad.locator('details[data-step="relecture"]').count() === 2 && await ad.locator('[data-step="relecture_croisee"]').count() === 2 && await ad.locator('[data-step="controles"]').count() === 2,
   'détail : rédaction, contrôles, seconde relecture, relecture 1, correction, contrôles, seconde relecture, relecture 2, publication');
 
 console.log('   Blocage, arrêt, relance');
-await ad.goto(`${BASE}/contenu/claude`);
+await ad.goto(`${BASE}/contenu/tunnel/reglages`);
 await ad.locator('[data-circuit-settings] select[name=max_rounds]').selectOption('2');
 await ad.click('[data-circuit-settings] button:has-text("Enregistrer")');
 for (let i = 0; i < 40 && (await sql`select value from app_settings where key = 'circuit'`).length === 0; i++) await ad.waitForTimeout(100);
@@ -178,15 +177,17 @@ await call('deposer_relecture', { tache_id: T3, verdict: 'a_corriger', synthese:
 await call('deposer_relecture', { tache_id: T3, ...okReview });
 ok(await status(T3) === 'bloque', 'toujours un problème au dernier tour : « Bloqué »');
 const Tid = task(id);
-await ad.reload();
-const [{ tid }] = await sql`select title as tid from courses where id = ${id}`;
-await ad.locator(`[data-pipe="relecture"]:has-text("${tid}") input[data-bulk="bulk-circuit"]`).check();
-await ad.click('button:has-text("Arrêter (1)")'); await ad.click('[data-dialog-ok]');
+// une seule porte (RM-AFF-020) : arrêter et relancer se font dans Cours (Chez Claude, À trancher)
+const lvl = async cid => (await sql`select s.level_code from courses c join chapters ch on ch.id = c.chapter_id join subjects s on s.id = ch.subject_id where c.id = ${cid}`)[0].level_code;
+await ad.goto(`${BASE}/contenu/tunnel?niveau=${await lvl(id)}&etape=claude`);
+await ad.locator(`input[data-bulk="bulk-tunnel"][value="${id}"]`).check();
+await ad.click('form#bulk-tunnel button:has-text("Arrêter (1)")'); await ad.click('[data-dialog-ok]');
 for (let i = 0; i < 40 && (await sql`select status from course_pipelines where id = ${Tid}`)[0].status !== 'arrete'; i++) await ad.waitForTimeout(100);
 ok(!(await call('travail_en_attente', {})).content[0].text.includes(`#${id} `), 'arrêté : Claude ne le voit plus (et le brouillon n’est pas repris)');
-await ad.reload();
-await ad.locator('[data-pipe="bloque"] input[data-bulk="bulk-circuit"]').check();
-await ad.click('button:has-text("Relancer (1)")'); await ad.click('[data-dialog-ok]');
+await ad.goto(`${BASE}/contenu/tunnel?niveau=${await lvl(c3)}&etape=trancher`);
+ok((await sql`select count(*)::int as n from course_pipelines where course_id = ${c3} and status in ('redaction', 'relecture', 'verification', 'correction')`)[0].n === 0 && await ad.locator(`input[data-bulk="bulk-tunnel"][value="${c3}"]`).count() === 1, 'bloqué : reste « À trancher » au passage de Claude, même avec un ancien brouillon (pas de relance toute seule)');
+await ad.locator(`input[data-bulk="bulk-tunnel"][value="${c3}"]`).check();
+await ad.click('form#bulk-tunnel button:has-text("Relancer un tour (1)")'); await ad.click('[data-dialog-ok]');
 for (let i = 0; i < 40 && (await sql`select count(*)::int as n from course_pipelines where course_id = ${c3} and status = 'relecture'`)[0].n === 0; i++) await ad.waitForTimeout(100);
 ok((await call('travail_en_attente', {})).content[0].text.includes(`#${c3} `), 'relancé : une nouvelle relecture repart');
 console.log('   Sans deposer_relecture (ancienne liste d’outils)');

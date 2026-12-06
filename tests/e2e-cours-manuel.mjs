@@ -1,5 +1,5 @@
 // Création d'un cours SANS IA branchée, par export / import avec Claude (claude.ai) :
-// leçon de rattrapage → « Ajouter au catalogue » → « Préparer la consigne » → copier → (Claude) → Importer → À relire → Publier
+// leçon de rattrapage → « Ajouter aux cours » → « Préparer la consigne » → copier → (Claude) → Importer → À relire → Publier
 // → en tête du parcours de l'élève. Vérifie aussi que la consigne demande bien leçon + exercices + évaluation (2 sujets).
 // Prérequis : tests/reset-db.sh puis `node scripts/seed.mjs`. Usage : BASE=… DATABASE_URL=… node tests/e2e-cours-manuel.mjs
 import fs from 'node:fs';
@@ -30,7 +30,7 @@ let clicks = 0; const click = async sel => { clicks++; await ad.click(sel); };
 console.log('1. Leçons à créer → catalogue');
 await ad.goto(BASE + '/contenu/a-creer');
 await ad.locator('label:has-text("Tout sélectionner") input').first().check(); clicks++;
-await click('button:has-text("Ajouter au catalogue (1)")');
+await click('button:has-text("Ajouter aux cours (1)")');
 await ad.waitForSelector('text=1 leçon ajoutée au catalogue');
 const [c] = await sql`select c.id, c.code, ch.name as chapter from courses c join chapters ch on ch.id = c.chapter_id where c.title = 'Les fractions : simplifier et comparer'`;
 ok(c?.code === 'RN001' && c.chapter === 'Remise à niveau', 'leçon rangée au catalogue (Mathématiques 3e › Remise à niveau, code RN001)');

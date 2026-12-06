@@ -9,8 +9,9 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { aiOverview } from '@/lib/ai';
 import { AutoRefresh } from '@/components/AutoRefresh';
+import { CoursNav } from '@/components/CoursNav';
 
-export const metadata = { title: 'Leçons à créer' };
+export const metadata = { title: 'Leçons proposées' };
 export const dynamic = 'force-dynamic';
 
 type Row = { ids: string[]; title: string; subject: string; level: string; objective: string; priority: number; times: number; last: Date; status: string; course_id: number | null; job: string | null; job_error: string | null; draft: boolean; published: boolean };
@@ -102,11 +103,11 @@ export default async function ToCreate({ searchParams }: { searchParams: Promise
   const open = rows.filter(r => r.status === 'a_creer' || r.status === 'en_redaction'), closed = rows.filter(r => r.status === 'creee' || r.status === 'ecartee').slice(0, 40);
   const prio = (p: number) => p <= 1 ? 'Urgente' : p === 2 ? 'Importante' : 'Utile';
   return (
-    <Screen top={<PageTitle kicker="À créer" title={open.length ? `${open.length} leçon${open.length > 1 ? 's' : ''} de rattrapage à créer` : 'Aucune leçon à créer'}
-      sub="Proposées par les bilans pédagogiques de l’IA pour combler les lacunes repérées (souvent des notions des années précédentes). Aucun nom d’élève ici." />}>
+    <Screen top={<div className="flex flex-col gap-2"><CoursNav current="lecons" lessons={open.length} /><PageTitle kicker="Leçons proposées" title={open.length ? `${open.length} leçon${open.length > 1 ? 's' : ''} de rattrapage à créer` : 'Aucune leçon à créer'}
+      sub="Proposées par les bilans pédagogiques de l’IA pour combler les lacunes repérées (souvent des notions des années précédentes). Aucun nom d’élève ici." /></div>}>
       <AutoRefresh active={open.some(r => r.status === 'en_redaction' && r.job !== 'echec')} />
       {sp.lancees && <p role="status" className="m-0 rounded-xl bg-brand-soft text-brand-ink px-4 py-3 text-sm"><strong>{sp.lancees} leçon{Number(sp.lancees) > 1 ? 's' : ''} confiée{Number(sp.lancees) > 1 ? 's' : ''} à Claude.</strong> Elles passent par le circuit (rédaction, deux relectures, correction) et sont publiées si tout est vert. Une fois publiées, elles passent en tête du parcours des élèves concernés.</p>}
-      {sp.ajoutees && <p role="status" className="m-0 rounded-xl bg-brand-soft text-brand-ink px-4 py-3 text-sm"><strong>{sp.ajoutees} leçon{Number(sp.ajoutees) > 1 ? 's' : ''} ajoutée{Number(sp.ajoutees) > 1 ? 's' : ''} au catalogue</strong> (chapitre « Remise à niveau »). Cliquez sur « Préparer la consigne » sur chacune, collez-la dans Claude, puis importez le cours obtenu.</p>}
+      {sp.ajoutees && <p role="status" className="m-0 rounded-xl bg-brand-soft text-brand-ink px-4 py-3 text-sm"><strong>{sp.ajoutees} leçon{Number(sp.ajoutees) > 1 ? 's' : ''} ajoutée{Number(sp.ajoutees) > 1 ? 's' : ''} aux cours</strong> (chapitre « Remise à niveau »). Cliquez sur « Préparer la consigne » sur chacune, collez-la dans Claude, puis importez le cours obtenu.</p>}
       {sp.relues && <p role="status" data-sent-circuit className="m-0 rounded-xl bg-brand-soft text-brand-ink px-4 py-3 text-sm"><strong>{sp.relues} brouillon{Number(sp.relues) > 1 ? 's' : ''} confié{Number(sp.relues) > 1 ? 's' : ''} à Claude</strong> : relecture, correction, seconde relecture, puis publication si tout est vert.</p>}
       {sp.publiees && <p role="status" data-published className="m-0 rounded-xl bg-brand-soft text-brand-ink px-4 py-3 text-sm"><strong>{sp.publiees} leçon{Number(sp.publiees) > 1 ? 's' : ''} publiée{Number(sp.publiees) > 1 ? 's' : ''}</strong> : en tête du parcours des élèves concernés.</p>}
       {sp.erreur && <p role="alert" className="m-0 rounded-xl bg-warm-soft text-warm-dark px-4 py-3 text-sm">{sp.erreur}</p>}
@@ -115,7 +116,7 @@ export default async function ToCreate({ searchParams }: { searchParams: Promise
           <div className="mb-2"><BulkBar formId="bulk-a-creer" noun="leçon" feminine
             actions={[
               ...(aiReady ? [{ label: 'Faire rédiger par Claude', action: draftWithAi, tone: 'primary' as const, confirm: 'Faire rédiger {n} par Claude ? Chacune devient un cours « Remise à niveau », relu deux fois puis publié si tout est vert.' }] : []),
-              { label: 'Ajouter au catalogue', action: addToCatalogue, ...(aiReady ? {} : { tone: 'primary' as const }) },
+              { label: 'Ajouter aux cours', action: addToCatalogue, ...(aiReady ? {} : { tone: 'primary' as const }) },
               { label: 'Marquer comme créées', action: markDone }, { label: 'Écarter', action: dismiss, confirm: 'Écarter {n} ? Elles ne seront plus proposées dans cette liste.' }]} /></div>
           {open.map(r => (
             <div key={r.ids.join(',')} className="flex flex-wrap items-start gap-3 py-3 border-t border-soft text-sm">
@@ -134,7 +135,7 @@ export default async function ToCreate({ searchParams }: { searchParams: Promise
                 : <span className="pill bg-accent-soft text-ink-2">Chez Claude…</span>)}
             </div>
           ))}
-          <p className="muted text-xs mt-3 mb-0">{aiReady ? '« Faire rédiger par Claude » : la leçon devient un cours du chapitre « Remise à niveau » (au niveau de l’élève), rédigé, relu deux fois et corrigé par Claude. À la publication, elle passe en tête du parcours des élèves concernés.' : '« Ajouter au catalogue » range la leçon dans le chapitre « Remise à niveau » (au niveau de l’élève). Puis « Préparer la consigne », la coller dans Claude, et importer le cours obtenu (Contenu › Importer) : il arrive dans « À relire ». À la publication, il passe en tête du parcours des élèves concernés.'}</p>
+          <p className="muted text-xs mt-3 mb-0">{aiReady ? '« Faire rédiger par Claude » : la leçon devient un cours du chapitre « Remise à niveau » (au niveau de l’élève), rédigé, relu deux fois et corrigé par Claude. À la publication, elle passe en tête du parcours des élèves concernés.' : '« Ajouter aux cours » range la leçon dans le chapitre « Remise à niveau » (au niveau de l’élève). Puis « Préparer la consigne », la coller dans Claude, et importer le cours obtenu (Contenu › Importer) : il arrive dans « À relire ». À la publication, il passe en tête du parcours des élèves concernés.'}</p>
         </section>
       )}
       {closed.length > 0 && (

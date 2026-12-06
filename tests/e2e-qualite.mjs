@@ -58,7 +58,7 @@ const c0 = await call('consigne_cours', { cours_id: X.id });
 ok(c0.isError && /feu vert/.test(c0.content[0].text), 'MCP : pas de consigne pour un cours « à décider », raison claire');
 ok((await call('deposer_cours', { cours_id: X.id, document: sample })).isError, 'MCP : dépôt refusé');
 ok((await call('deposer_partie', { cours_id: X.id, partie: 'lecon', contenu: {} })).isError, 'MCP : dépôt en parties refusé');
-await ad.goto(`${BASE}/contenu`);
+await ad.goto(`${BASE}/contenu/catalogue`);
 await ad.locator('select[aria-label="Niveau"]').selectOption('troisieme-generale');
 await ad.fill('input[placeholder^="Rechercher"]', X.title);
 const xrow = ad.locator(`[data-cat-row][data-title="${X.title}"]`);
@@ -101,7 +101,7 @@ await until(async () => await approval(hid.id) === 'ecarte');
 ok(await approval(hid.id) === 'ecarte' && (await el.goto(`${BASE}/eleve/cours/${hid.id}`)).status() === 404, 'écarté par la barre groupée : l’élève ne le voit plus');
 
 console.log('1–4. Contrôles de la machine et deux relectures, à chaque dépôt');
-await ad.goto(`${BASE}/contenu`);
+await ad.goto(`${BASE}/contenu/catalogue`);
 await ad.locator('select[aria-label="Niveau"]').selectOption('troisieme-generale');
 await ad.fill('input[placeholder^="Rechercher"]', X.title);
 await xrow.locator('button:has-text("Commander")').click();

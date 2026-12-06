@@ -10,7 +10,7 @@ export default function FormatPage() {
   return (
     <Screen top={<>
       <PageTitle kicker="Format syllig-course/1" title="Générer un cours avec Claude"
-        sub={<>Le plus simple : dans le <a href="/contenu">catalogue</a>, cliquez sur « Préparer la consigne » à côté du cours voulu. Cette page garde la consigne générique et l’exemple, pour référence.</>}>
+        sub={<>Le plus simple : dans le menu « ⋯ » d’un cours (Cours), choisissez « Préparer la consigne ». Cette page garde la consigne générique et l’exemple, pour référence.</>}>
         <a className="btn" href="/api/contenu/exemple" download>Télécharger un cours d’exemple</a>
       </PageTitle>
     </>}>
