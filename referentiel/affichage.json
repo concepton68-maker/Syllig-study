@@ -63,7 +63,7 @@
     {
       "id": "RM-AFF-003",
       "titre": "Minimalisme : une ligne par élément, détail en infobulle",
-      "enonce": "Au premier abord, le minimum utile : une ligne par élément dans les listes (pas de sous-titre, date ni pavé de texte), pastilles courtes, détail en infobulle (data-tip), actions secondaires dans un menu « ⋯ », onglets plutôt que blocs empilés. Listes pensées pour des centaines de lignes et pour le téléphone ; cocher et décocher doit rester confortable. Une définition, une période ou une explication n'est jamais retirée : elle passe dans une infobulle (« ⓘ » ou le libellé lui-même), qui s'ouvre au survol, au clavier et au toucher sur téléphone.",
+      "enonce": "Au premier abord, le minimum utile : une ligne par élément dans les listes (pas de sous-titre, date ni pavé de texte), pastilles courtes, détail en infobulle (data-tip), actions secondaires dans un menu « ⋯ », onglets plutôt que blocs empilés. Listes pensées pour des centaines de lignes et pour le téléphone ; cocher et décocher doit rester confortable. Une définition, une période ou une explication n'est jamais retirée : elle passe dans une infobulle (« ⓘ » ou le libellé lui-même), qui s'ouvre au survol, au clavier et au toucher sur téléphone. Sur un élément coupé par « … » (ou qui masque ce qui dépasse), l'infobulle s'affiche au-dessus de la page, entière, jamais rognée ni réduite à son ombre.",
       "fondement": "choix",
       "source": "Décision du propriétaire.",
       "decidee": "29/11/2026, décision du propriétaire",
@@ -72,7 +72,8 @@
         "src/components/RowMenu.tsx",
         "src/components/Tabs.tsx",
         "src/components/Bulk.tsx",
-        "src/components/Info.tsx"
+        "src/components/Info.tsx",
+        "src/components/TipLayer.tsx"
       ],
       "ecrans": [
         "Contenu › Programmes",

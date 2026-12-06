@@ -53,6 +53,14 @@ ok(await ad.locator('[data-stage="feu-vert"]').getAttribute('aria-current') === 
 
 ok((await ad.locator('[data-stage-help]').innerText()).includes('Retenir : Claude l’écrit'), 'chaque étape dit en une phrase ce que l’on y fait');
 
+// infobulle d'un titre coupé par « … » : bulle entière au-dessus de la page, pas une ombre rognée dans la ligne
+const t1 = ad.locator('[data-tunnel-row] a').first();
+await t1.hover();
+const tipText = await ad.locator('.tip-float').innerText().catch(() => '');
+const afterDisp = await t1.evaluate(el => getComputedStyle(el, '::after').display);
+ok(tipText === await t1.getAttribute('data-tip') && afterDisp === 'none', 'survol d’un titre coupé : infobulle entière au-dessus de la page, aucune ombre dans la ligne');
+await ad.mouse.move(0, 0);
+
 console.log('2. Feu vert : retenir, écarter');
 const [a1, a2, a3] = undecided;
 const fv0 = await count('feu-vert'), cmd0 = await count('commander');

@@ -8,6 +8,7 @@ import 'katex/dist/katex.min.css';
 import './globals.css';
 import { DeployGuard } from '@/components/DeployGuard';
 import { DialogHost, FieldHints } from '@/components/Dialog';
+import { TipLayer } from '@/components/TipLayer';
 
 export const metadata: Metadata = {
   title: { default: 'Syllig Study', template: '%s · Syllig Study' },
@@ -21,7 +22,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, inte
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className="h-full">
-      <body className="h-full"><DeployGuard /><FieldHints />{children}<DialogHost /></body>
+      <body className="h-full"><DeployGuard /><FieldHints /><TipLayer />{children}<DialogHost /></body>
     </html>
   );
 }
