@@ -29,11 +29,13 @@ const typed: [string, string, string][] = [
   ['x^2 + 3', `x^2${T}+${T}3`, 'x^2 + 3'],
   ['31/9', '31/9', '31/9'],
   ['(2+3)×4', '(2+3) * 4', '(2+3)×4'],
+  ['√9 (touche √ puis « → »)', 'x^2+sqrt9-1', 'x^2+√9-1'],
+  ['√(2+1)', 'sqrt(2+1)', '√(2+1)'],
 ];
 for (const [what, ascii, plain] of typed) {
   const r = asciiToPlain(ascii);
   if (r !== plain) { fail++; console.error('ÉCHEC saisie', JSON.stringify(what), '→', JSON.stringify(r), 'attendu', JSON.stringify(plain)); }
-  if (plainToAscii(plain).replace(/ /g, '') !== plain.replace(/ /g, '¤').replace(/×/g, '*')) { fail++; console.error('ÉCHEC rechargement', JSON.stringify(plain)); }
+  if (plainToAscii(plain).replace(/ /g, '') !== plain.replace(/ /g, '¤').replace(/×/g, '*').replace(/√/g, 'sqrt')) { fail++; console.error('ÉCHEC rechargement', JSON.stringify(plain)); }
 }
 // la réponse enregistrée est corrigée comme une réponse tapée au clavier
 const short = (answer: string[]) => ({ id: 'q', type: 'short', prompt: '', answer, points: 1 }) as unknown as Parameters<typeof autoCorrect>[0];

@@ -247,11 +247,11 @@
     {
       "id": "RM-PAR-010",
       "titre": "« Faire refaire » une évaluation",
-      "enonce": "Le parent peut demander de refaire une copie notée (ou remise) s'il n'existe pas de tentative plus récente. La copie reste dans l'historique avec la mention « à refaire » mais ne compte plus (meilleure note, « acquis », délai entre tentatives). Le cours repasse « à faire en premier » ; l'élève refait une série d'exercices, puis l'évaluation à partir de demain matin (heure de Paris) ou du délai habituel, au choix du parent, avec une note de 300 caractères au plus. La nouvelle copie notée clôt la demande.",
+      "enonce": "Le parent peut demander de refaire une copie notée (ou remise) s'il n'existe pas de tentative plus récente. La copie reste dans l'historique avec la mention « à refaire » mais ne compte plus (meilleure note, « acquis », délai entre tentatives). Le cours repasse « à faire en premier » ; l'élève refait une série d'exercices, puis l'évaluation immédiatement après ces exercices, à partir de demain matin (heure de Paris) ou du délai habituel, au choix du parent (« dès demain » proposé par défaut), avec une note de 300 caractères au plus. La nouvelle copie notée clôt la demande.",
       "fondement": "science",
-      "source": "Effets d'espacement et de test : repasser aussitôt mesurerait surtout la correction qu'il vient de lire (commentaire de src/lib/redo.ts) ; choix des modalités : propriétaire.",
-      "decidee": "28/11/2026, validé par le propriétaire (migration 026)",
-      "reglage": "choix du parent à chaque demande : « demain » ou « délai habituel »",
+      "source": "Effets d'espacement et de test : repasser aussitôt mesurerait surtout la correction qu'il vient de lire (commentaire de src/lib/redo.ts) ; choix des modalités : propriétaire. Option « immédiatement » : choix du propriétaire (06/12/2026) ; l'attente reste conseillée dans l'infobulle.",
+      "decidee": "28/11/2026, validé par le propriétaire (migration 026) ; « immédiatement » ajouté le 06/12/2026 à sa demande",
+      "reglage": "choix du parent à chaque demande : « immédiatement », « demain » (par défaut) ou « délai habituel »",
       "code": [
         "src/lib/redo.ts",
         "src/lib/progress.ts",
@@ -263,7 +263,7 @@
       ],
       "test": {
         "fichier": "tests/e2e-refaire.mjs",
-        "verifie": "copie à refaire hors calcul, exercices puis évaluation sur l'autre sujet à la date choisie"
+        "verifie": "copie à refaire hors calcul, exercices puis évaluation sur l'autre sujet à la date choisie ; « immédiatement » : évaluation ouverte dès les exercices refaits"
       },
       "liees": [
         "RM-PAR-011",

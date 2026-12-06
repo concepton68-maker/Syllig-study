@@ -289,10 +289,10 @@
     {
       "id": "RM-AFF-012",
       "titre": "Sur téléphone, le clavier du téléphone et la barre de touches maths, jamais le clavier virtuel de MathLive",
-      "enonce": "Dans un champ maths, le téléphone ouvre son propre clavier (lettres, chiffres, barre d'espace) et l'élève dispose de la barre de touches de la plateforme (fraction, puissance, √, ×, ÷, −, ( ), π, ≤, ≥, °, effacer). Le grand clavier virtuel de MathLive ne s'ouvre jamais, son bouton et son menu sont masqués. La barre d'espace insère une espace, enregistrée comme une espace normale dans la réponse (« 3 cm ») ; les espaces que MathLive ajoute entre deux lettres ne sont pas gardées. Une réponse rechargée garde ses espaces.",
+      "enonce": "Dans un champ maths, le téléphone ouvre son propre clavier (lettres, chiffres, barre d'espace) et l'élève dispose de la barre de touches de la plateforme (fraction, puissance, √, ( ), ←, →, ×, ÷, −, π, ≤, ≥, °, effacer), sur deux lignes de 7 touches toutes visibles (jamais une ligne qui glisse sur le côté). Le clavier du téléphone n'ayant pas de flèches, « → » fait sortir d'une fraction, d'une puissance, d'une racine ou de parenthèses (« 3/4 + 1 » et non 3/(4+1)) et « ← » revient en arrière ; « → » est mise en avant (couleur pleine) tant que le curseur n'est pas au bout de la réponse. Le grand clavier virtuel de MathLive ne s'ouvre jamais, son bouton et son menu sont masqués. La barre d'espace insère une espace, enregistrée comme une espace normale dans la réponse (« 3 cm ») ; les espaces que MathLive ajoute entre deux lettres ne sont pas gardées. Une réponse rechargée garde ses espaces.",
       "fondement": "choix",
       "source": "Demande du propriétaire (touche espace inopérante, clavier qui cache l'écran sur téléphone).",
-      "decidee": "30/11/2026, demande du propriétaire",
+      "decidee": "30/11/2026, demande du propriétaire ; touches « ← » « → » et deux lignes de touches, 06/12/2026",
       "reglage": null,
       "code": [
         "src/components/MathAnswer.tsx",
@@ -306,7 +306,7 @@
       ],
       "test": {
         "fichier": "tests/e2e-telephone.mjs",
-        "verifie": "clavier virtuel de MathLive en mode manuel, champ caché en inputmode text, barre d'espace → « 3 cm » enregistré et corrigé, espace gardée au rechargement"
+        "verifie": "clavier virtuel de MathLive en mode manuel, champ caché en inputmode text, barre d'espace → « 3 cm » enregistré et corrigé, espace gardée au rechargement ; fraction puis « → » puis « +1 » enregistre 3/4+1 ; √9 enregistré « √9 » ; les 14 touches visibles clavier ouvert"
       },
       "liees": [
         "RM-CRS-008",

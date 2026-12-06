@@ -12,10 +12,13 @@ const KEYS: { label: string; aria: string; cmd: unknown }[] = [
   { label: '▭⁄▭', aria: 'Fraction', cmd: ['insert', '\\frac{#@}{#?}'] },
   { label: 'x²', aria: 'Puissance', cmd: ['insert', '#@^{#?}'] },
   { label: '√', aria: 'Racine carrée', cmd: ['insert', '\\sqrt{#?}'] },
+  { label: '( )', aria: 'Parenthèses', cmd: ['insert', '\\left(#?\\right)'] },
+  // le clavier du téléphone n'a pas de flèches : sans elles, on restait coincé dans un dénominateur, un exposant, une racine
+  { label: '←', aria: 'Reculer', cmd: 'moveToPreviousChar' },
+  { label: '→', aria: 'Avancer (sortir de la fraction, de la puissance…)', cmd: 'moveToNextChar' },
   { label: '×', aria: 'Multiplié par', cmd: ['insert', '\\times'] },
   { label: '÷', aria: 'Divisé par', cmd: ['insert', '\\div'] },
   { label: '−', aria: 'Moins', cmd: ['insert', '-'] },
-  { label: '( )', aria: 'Parenthèses', cmd: ['insert', '\\left(#?\\right)'] },
   { label: 'π', aria: 'Pi', cmd: ['insert', '\\pi'] },
   { label: '≤', aria: 'Inférieur ou égal', cmd: ['insert', '\\le'] },
   { label: '≥', aria: 'Supérieur ou égal', cmd: ['insert', '\\ge'] },
@@ -36,6 +39,8 @@ const load = () => loaded ??= import('mathlive').then(m => {
 export function MathAnswer({ id, value, onChange, disabled, label }: { id: string; value: string; onChange: (v: string) => void; disabled?: boolean; label: string }) {
   const ref = useRef<MF | null>(null);
   const [ready, setReady] = useState(false);
+  // curseur pas tout au bout (dans un dénominateur, un exposant…) : la touche « → » est mise en avant pour en sortir
+  const [inside, setInside] = useState(false);
   const last = useRef(value);
   useEffect(() => { let off = false; load().then(() => { if (!off) setReady(true); }); return () => { off = true; }; }, []);
   useEffect(() => {
@@ -52,10 +57,13 @@ export function MathAnswer({ id, value, onChange, disabled, label }: { id: strin
     nativeKeyboard();
     // réponse rechargée : les espaces tapées restent des espaces
     if (value) mf.setValue(asciiToLatex(plainToAscii(value)).split(SPACE_MARK).join(MATH_MODE_SPACE));
-    const onInput = () => { const v = asciiToPlain(mf.getValue('ascii-math')); last.current = v; onChange(v); };
+    const m = mf as MF & { position: number; lastOffset: number };
+    const onSel = () => setInside(m.position < m.lastOffset);
+    const onInput = () => { const v = asciiToPlain(mf.getValue('ascii-math')); last.current = v; onChange(v); onSel(); };
     mf.addEventListener('input', onInput);
     mf.addEventListener('focusin', nativeKeyboard);
-    return () => { mf.removeEventListener('input', onInput); mf.removeEventListener('focusin', nativeKeyboard); };
+    mf.addEventListener('selection-change', onSel);
+    return () => { mf.removeEventListener('input', onInput); mf.removeEventListener('focusin', nativeKeyboard); mf.removeEventListener('selection-change', onSel); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready]);
   return (
@@ -66,11 +74,11 @@ export function MathAnswer({ id, value, onChange, disabled, label }: { id: strin
       ) : <input className="field" value={value} onChange={e => onChange(e.target.value)} disabled={disabled} aria-label={label} />}
       {ready && !disabled && (
         <div className="flex flex-wrap gap-1.5 math-keys" role="toolbar" aria-label="Touches mathématiques">
-          {KEYS.map(k => <button key={k.aria} type="button" className="btn btn-sm min-w-11 text-base" aria-label={k.aria} data-math-key={k.aria}
+          {KEYS.map(k => <button key={k.aria} type="button" className={`btn btn-sm min-w-11 text-base ${k.cmd === 'moveToNextChar' && inside ? 'btn-primary' : ''}`} aria-label={k.aria} data-math-key={k.aria}
             onMouseDown={e => e.preventDefault()} onClick={() => { ref.current?.executeCommand(k.cmd); ref.current?.focus(); }}>{k.label}</button>)}
         </div>
       )}
-      {ready && !disabled && <span className="text-xs muted math-hint">Au clavier aussi : « / » fait une fraction, « ^ » une puissance, la barre d’espace une espace.</span>}
+      {ready && !disabled && <span className="text-xs muted math-hint">Astuce : « / » fait une fraction, « ^ » une puissance. « → » pour en sortir.</span>}
     </div>
   );
 }

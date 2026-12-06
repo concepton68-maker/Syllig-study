@@ -795,3 +795,8 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 ## 0.95 — 05/12/2026
 - Téléphone : le défilement au doigt marche de nouveau partout dans une évaluation, des exercices, une leçon et le test de positionnement. Avant, seul le bandeau « questions répondues » faisait défiler : la zone des questions se déclarait « zone qui défile » sans hauteur limitée et bloquait le geste. Elle ne défile plus d'elle-même que sur grand écran ; au changement d'onglet ou de page, le haut est ramené en vue sur téléphone aussi (`src/lib/scroll-top.ts`).
 - Test `e2e-telephone.mjs` : aucune zone piège au doigt, et un vrai geste du doigt sur une question de l'évaluation fait défiler (RM-AFF-001).
+
+## 0.96 — 06/12/2026
+- Clavier maths sur téléphone (RM-AFF-012) : touches « ← » et « → ». Le clavier du téléphone n'a pas de flèches : une fois dans une fraction, une puissance, une racine ou des parenthèses, on ne pouvait plus en sortir (« 3/4 + 1 » devenait 3/(4+1)). « → » est mise en avant tant que le curseur n'est pas au bout. Les 14 touches tiennent sur deux lignes, toutes visibles, au lieu d'une ligne qui glissait et cachait la fraction ou « → ».
+- Une racine d'un seul nombre (√9) était enregistrée « sqrt9 » : elle l'est maintenant « √9 », et se recharge correctement.
+- « Faire refaire » (RM-PAR-010) : nouveau choix « immédiatement » (demande du propriétaire). L'élève refait d'abord une série d'exercices, puis l'évaluation s'ouvre sans attendre ; « dès demain » reste proposé par défaut.

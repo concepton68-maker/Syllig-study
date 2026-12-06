@@ -115,7 +115,7 @@ export const MATH_MODE_SPACE = '\\unicode{"2009}';
 
 /** ASCII-math de MathLive → écriture « au clavier » de la plateforme (« 3 cm », « 31/9 », « √(2) », « x^2 »). */
 export function asciiToPlain(a: string) {
-  return a.replace(/\(([\w.,]+)\)/g, '$1').replace(/\*/g, '×').replace(/sqrt\(/g, '√(').replace(/\bpi\b/g, 'π').replace(/<=/g, '≤').replace(/>=/g, '≥')
+  return a.replace(/\(([\w.,]+)\)/g, '$1').replace(/\*/g, '×').replace(/sqrt\(/g, '√(').replace(/sqrt(?=[\w.])/g, '√').replace(/\bpi\b/g, 'π').replace(/<=/g, '≤').replace(/>=/g, '≥')
     .replace(/\^\((\d+)\)/g, '^$1')
     .replace(/[ \t\n]+/g, '')                     // séparateurs ajoutés par MathLive
     .replace(/\u2009+/g, ' ').trim();               // une espace tapée par l'élève = une espace normale
@@ -125,5 +125,5 @@ export function asciiToPlain(a: string) {
  *  (entourée d'espaces, que l'analyseur ASCII-math ignore), remplacée ensuite par `MATH_MODE_SPACE` dans le LaTeX obtenu. */
 export const SPACE_MARK = '¤';
 export function plainToAscii(v: string) {
-  return v.replace(/×/g, '*').replace(/√\(/g, 'sqrt(').trim().replace(/\s+/g, ` ${SPACE_MARK} `);
+  return v.replace(/×/g, '*').replace(/√/g, 'sqrt').trim().replace(/\s+/g, ` ${SPACE_MARK} `);
 }

@@ -122,7 +122,7 @@ export async function requestRedoAction(form: FormData) {
   const a = await getAttempt(id);
   if (!a) redirect('/parent');
   const st = await assertParentOf(u.id, a.student_id);
-  const when = form.get('when') === 'delai' ? 'delai' : 'demain';
+  const w = form.get('when'), when = w === 'delai' ? 'delai' : w === 'maintenant' ? 'maintenant' : 'demain';
   try { await requestRedo(id, u.id, when, st.settings.retry_delay_days, String(form.get('note') ?? '')); }
   catch (e) { redirect(`/parent/copies/${id}?refaire=${encodeURIComponent((e as Error).message)}#refaire`); }
   revalidatePath('/parent', 'layout'); revalidatePath('/eleve', 'layout');

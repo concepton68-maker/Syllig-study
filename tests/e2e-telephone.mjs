@@ -152,6 +152,24 @@ await el.keyboard.type('3 cm'); await el.waitForTimeout(1800);
 await el.reload(); await el.locator('[data-math-field]').first().waitFor(); await el.waitForTimeout(500);
 ok(await el.locator('[data-math-field]').first().evaluate(f => f.getValue('ascii-math').includes(' ')), 'réponse rechargée : l’espace est toujours là');
 
+// touches « ← » « → » (06/12/2026) : le clavier du téléphone n'a pas de flèches, on restait coincé dans un dénominateur
+const AV = '[data-math-answer] [data-math-key^="Avancer"]';
+const mk = n => el.locator(`[data-math-answer] [data-math-key^="${n}"]`).first().tap();
+const mf3 = el.locator('[data-math-field]').first();
+await mf3.evaluate(f => f.setValue('')); await mf3.tap(); await el.waitForTimeout(400);
+await el.keyboard.type('3'); await mk('Fraction'); await el.keyboard.type('4');
+ok(await el.locator(AV).first().evaluate(b => b.classList.contains('btn-primary')), 'dans la fraction : la touche « → » est mise en avant');
+await mk('Avancer'); await el.keyboard.type('+1'); await el.waitForTimeout(200);
+ok(!(await el.locator(AV).first().evaluate(b => b.classList.contains('btn-primary'))), 'sorti de la fraction : « → » redevient normale');
+await el.waitForTimeout(1800);
+[sub] = await sql`select answers from exercise_submissions where student_id = ${st.id} and course_id = ${ids.TG035}`;
+ok(sub.answers[qid] === '3/4+1', `fraction puis « → » puis « +1 » : « ${sub.answers[qid]} » (attendu « 3/4+1 », pas 3/(4+1))`);
+await mf3.evaluate(f => f.setValue('')); await mf3.tap(); await el.waitForTimeout(400);
+await el.keyboard.type('x'); await mk('Puissance'); await el.keyboard.type('2'); await mk('Avancer'); await el.keyboard.type('+'); await mk('Racine'); await el.keyboard.type('9'); await mk('Avancer'); await el.keyboard.type('-1');
+await el.waitForTimeout(1800);
+[sub] = await sql`select answers from exercise_submissions where student_id = ${st.id} and course_id = ${ids.TG035}`;
+ok(sub.answers[qid] === 'x^2+√(9)-1' || sub.answers[qid] === 'x^2+√9-1', `puissance et racine avec « → » : « ${sub.answers[qid]} »`);
+
 console.log('4. Clavier ouvert (écran réduit à 390 × 450, comme Android)');
 await el.setViewportSize({ width: 390, height: 450 });
 await el.locator('main').evaluate(m => { m.scrollTop = 0; });
@@ -164,6 +182,10 @@ const vis = await mf2.evaluate(f => {
     qTop: q.top, keysBottom: keys.bottom, h: innerHeight, stickyBottom: sticky ? sticky.bottom : 0 };
 });
 ok(vis.kb === '1' && vis.tab === 'none' && vis.bar === 'none', 'champ actif : barre d’onglets et barre du haut effacées');
+const keysIn = await mf2.evaluate(f => { const bar = f.closest('[data-math-answer]').querySelector('.math-keys').getBoundingClientRect();
+  return [...f.closest('[data-math-answer]').querySelectorAll('[data-math-key]')].map(k => k.getBoundingClientRect()).filter(r => r.left >= bar.left - 1 && r.right <= bar.right + 1 && r.width >= 36 && r.height >= 36).length; });
+const nKeys = await el.locator('[data-math-answer]').first().locator('[data-math-key]').count();
+ok(keysIn === nKeys && nKeys === 14, `clavier ouvert : les ${nKeys} touches maths toutes visibles (${keysIn}), au moins 36 px, rien de caché sur le côté`);
 ok(vis.qTop >= vis.stickyBottom - 1 && vis.keysBottom <= vis.h, `question (haut ${Math.round(vis.qTop)} px) et champ avec ses touches (bas ${Math.round(vis.keysBottom)} px) visibles au-dessus du clavier (${vis.h} px)`);
 await el.locator('main h2, main .lbl').first().evaluate(() => document.activeElement?.blur());
 await el.waitForTimeout(500);

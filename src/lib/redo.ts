@@ -7,7 +7,8 @@ import { noteEvaluation } from './review-targets';
 // « Faire refaire » une évaluation (validé par le propriétaire le 28/11/2026). La copie reste dans l'historique avec la mention
 // « à refaire », mais ne compte plus ni dans la meilleure note ni pour « acquis ». L'élève refait une série d'exercices, puis
 // l'évaluation (autre sujet), à partir de demain ou du délai habituel entre deux tentatives : repasser aussitôt mesurerait
-// surtout la correction qu'il vient de lire (effets d'espacement et de test).
+// surtout la correction qu'il vient de lire (effets d'espacement et de test). « Immédiatement » (demande du propriétaire,
+// 06/12/2026) reste possible au choix du parent : sans attente, mais toujours après la série d'exercices.
 
 export type RedoState = { canRequest: boolean; why: string | null; requested: { at: Date; after: Date | null; note: string | null; canCancel: boolean } | null };
 
@@ -26,12 +27,14 @@ export async function redoState(attemptId: string): Promise<RedoState> {
   return { canRequest: true, why: null, requested: null };
 }
 
-/** when : « demain » (à partir de demain matin) ou « delai » (délai habituel entre deux tentatives, réglage du parent). */
-export async function requestRedo(attemptId: string, actorId: string, when: 'demain' | 'delai', retryDelayDays: number, note: string) {
+export type RedoWhen = 'maintenant' | 'demain' | 'delai';
+/** when : « maintenant » (dès les exercices refaits), « demain » (à partir de demain matin) ou « delai » (délai habituel entre deux
+ *  tentatives, réglage du parent). */
+export async function requestRedo(attemptId: string, actorId: string, when: RedoWhen, retryDelayDays: number, note: string) {
   const st = await redoState(attemptId);
   if (!st.canRequest) throw new Error(st.why ?? 'Cette copie est déjà à refaire.');
   const clean = note.trim().replace(/\s+/g, ' ').slice(0, 300) || null;
-  const after = when === 'demain' ? sql`((now() at time zone 'Europe/Paris')::date + 1)::timestamp at time zone 'Europe/Paris'` : sql`now() + ${Math.max(0, retryDelayDays)} * interval '1 day'`;
+  const after = when === 'maintenant' ? sql`now()` : when === 'demain' ? sql`((now() at time zone 'Europe/Paris')::date + 1)::timestamp at time zone 'Europe/Paris'` : sql`now() + ${Math.max(0, retryDelayDays)} * interval '1 day'`;
   // copie pas encore notée : renvoyée sans note (« cancelled »), elle sort des copies à valider
   const [a] = await sql<{ student_id: string; course_id: number; attempt_no: number; final_score: string | null }[]>`
     update eval_attempts set redo_at = now(), redo_by = ${actorId}, redo_note = ${clean}, status = case when status = 'submitted' then 'cancelled' else status end

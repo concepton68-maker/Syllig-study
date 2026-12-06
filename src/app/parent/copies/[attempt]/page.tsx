@@ -74,7 +74,8 @@ export default async function CopyReview({ params, searchParams }: { params: Pro
           </summary>
           <form action={requestRedoAction} className="flex flex-col gap-3 pt-3" data-redo-form>
             <input type="hidden" name="attempt" value={a.id} />
-            <fieldset className="m-0 p-0 border-0 flex flex-wrap gap-x-5 gap-y-2 text-sm"><legend className="font-semibold mb-1">Nouvelle évaluation possible <Info label="Pourquoi pas le jour même" tip="Pas le jour même : repasser aussitôt mesure surtout la correction qu’on vient de lire. Réviser puis laisser passer au moins une nuit aide à retenir." /></legend>
+            <fieldset className="m-0 p-0 border-0 flex flex-wrap gap-x-5 gap-y-2 text-sm"><legend className="font-semibold mb-1">Nouvelle évaluation possible <Info label="Pourquoi attendre" tip="Conseillé : pas le jour même. Repasser aussitôt mesure surtout la correction qu’on vient de lire ; réviser puis laisser passer au moins une nuit aide à retenir. Dans tous les cas, une série d’exercices d’abord." /></legend>
+              <label className="flex items-center gap-2"><input type="radio" name="when" value="maintenant" />immédiatement</label>
               <label className="flex items-center gap-2"><input type="radio" name="when" value="demain" defaultChecked />dès demain</label>
               <label className="flex items-center gap-2"><input type="radio" name="when" value="delai" />dans {student.settings.retry_delay_days} jour{student.settings.retry_delay_days > 1 ? 's' : ''} (délai habituel)</label>
             </fieldset>
