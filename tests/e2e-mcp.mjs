@@ -7,14 +7,14 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const postgres = require('postgres');
-import { startFakeReviewer, configureCrossReview, settle, crossCalls } from './lib-croisee.mjs';
+
 const BASE = process.env.BASE ?? 'http://127.0.0.1:3100';
 const sql = postgres(process.env.DATABASE_URL, { max: 1, onnotice: () => {} });
 const ok = (c, m) => { if (!c) { console.error('ÉCHEC :', m); process.exit(1); } console.log('  ✓', m); };
 const REDIRECT = 'https://claude.ai/api/mcp/auth_callback';
-// seconde relecture (serveur) : faux Mistral sur FAKE_AI_PORT, sans problème par défaut (qualité des cours, RM-CRS-024)
-const fake = startFakeReviewer();
-await configureCrossReview(sql);
+// tout ce qui touche aux cours est fait par Claude (décision du propriétaire, 06/12/2026) : la seconde relecture est déposée
+// par un second agent (deposer_relecture sur la même tâche, qui ne montre plus la première relecture)
+const status = async id => (await sql`select status from course_pipelines where id = ${id}`)[0]?.status;
 
 console.log('1. Découverte et inscription');
 const meta = await (await fetch(`${BASE}/.well-known/oauth-authorization-server`)).json();
@@ -98,16 +98,12 @@ const [v] = await sql`select v.status, v.source_name, v.document->>'title' as ti
 ok(v.status === 'draft' && v.source_name.includes('Claude') && v.title === v.ctitle, 'en base : brouillon « À relire », rattaché au cours choisi (titre du catalogue)');
 ok((await call('lire_cours', { cours_id: id })).content[0].text.includes('brouillon'), 'lire_cours renvoie la dernière version');
 
-console.log('4. Circuit automatique : rédaction → relecture → correction → relecture → publication, un agent par étape');
+console.log('4. Circuit automatique : rédaction → relecture → seconde relecture → correction → … → publication, un agent par étape');
 await ad.goto(`${BASE}/contenu/ia`);
 const f = ad.locator('form[data-assign]');
-await f.locator('select[name=task_cours]').selectOption('connecteur');
-ok(await f.locator('[data-connector-note]').count() === 1 && (await f.locator('[data-task="cours"]').innerText()).includes('Cours (rédaction, relecture, correction)') && await f.locator('select[name=task_relecture]').count() === 0,
-  'Contenu › IA : une seule ligne « Cours (rédaction, relecture, correction) », « Claude (connecteur, ton abonnement) » proposé (sans clé)');
-ok(await f.locator('select[name=task_correction] option[value="connecteur"]').count() === 0, 'pas proposé pour la correction des copies (données d’élèves)');
-await f.locator('button:has-text("Enregistrer")').click(); await f.locator('[role=status]').waitFor();
-const [{ value: ia }] = await sql`select value from app_settings where key = 'ia'`;
-ok(ia.tasks.cours?.provider === 'connecteur' && ia.tasks.relecture?.provider === 'connecteur', 'enregistré : rédaction et relecture confiées ensemble à Claude');
+ok((await ad.locator('[data-task-claude]').innerText()).includes('Claude (connecteur)') && await f.locator('select[name=task_cours]').count() === 0 && await f.locator('select[name=task_relecture_croisee]').count() === 0,
+  'Contenu › IA : les cours (rédaction, relecture, seconde relecture, correction, programme) toujours par Claude, sans choix');
+ok(await f.locator('select[name=task_correction] option[value="connecteur"]').count() === 0, 'correction des copies (données d’élèves) : jamais le connecteur');
 const free = (await call('liste_cours', { niveau: 'troisieme-generale', matiere: 'Mathématiques', statut: 'sans_contenu', limite: 5 })).content[0].text.split('\n').map(l => Number(l.match(/^#(\d+)/)?.[1])).filter(Boolean);
 const [c1, c2, c3] = free;
 const [{ t1title }] = await sql`select title as t1title from courses where id = ${c1}`;
@@ -137,17 +133,22 @@ ok(m2.content[0].text.startsWith('Tu es l\'agent RELECTEUR') && m2.content[0].te
 const prob = { gravite: 'bloquant', ou: 'exercice ex1', constat: 'Corrigé faux de test', correction: 'Mettre la bonne réponse' };
 ok((await call('deposer_relecture', { tache_id: T1, verdict: 'publiable', synthese: 'x' })).isError, 'rapport incomplet : refusé, avec la forme attendue');
 const r1 = await call('deposer_relecture', { tache_id: T1, verdict: 'publiable', synthese: 'Un corrigé faux.', problemes: [prob], points_forts: [] });
-await settle(sql, T1);
+ok(!r1.isError && r1.content[0].text.includes('AUTRE agent') && await status(T1) === 'verification', 'première relecture déposée : la seconde est à faire par un autre agent');
+ok(new RegExp(`tâche ${T1} · SECOND RELECTEUR · cours #${c1} `).test((await call('travail_en_attente', {})).content[0].text), 'travail en attente : « SECOND RELECTEUR »');
+const mx = (await call('mission', { tache_id: T1 })).content[0].text;
+ok(mx.startsWith('Tu es l\'agent SECOND RELECTEUR') && !mx.includes('Corrigé faux de test') && mx.includes('"lesson"'), 'mission du second relecteur : le cours seul, sans la première relecture');
+const x1 = await call('deposer_relecture', { tache_id: T1, verdict: 'publiable', synthese: 'Rien à redire.', problemes: [], points_forts: [] });
 const [p1] = await sql`select status, round from course_pipelines where id = ${T1}`;
-ok(p1.status === 'correction' && p1.round === 2 && !r1.isError, 'un problème bloquant : « publiable » refusé, le circuit passe à la correction (tour 2)');
-ok(crossCalls.length >= 1 && !crossCalls.some(c => c.user.includes('Corrigé faux de test')), 'seconde relecture faite par l’IA du serveur, sans voir la première');
+ok(!x1.isError && p1.status === 'correction' && p1.round === 2, 'un problème bloquant dans la première : le circuit passe à la correction (tour 2)');
+ok((await sql`select count(*)::int as n from jobs where kind = 'relecture_croisee'`)[0].n === 0, 'aucune seconde relecture envoyée à l’IA du serveur');
 const m3 = await call('mission', { tache_id: T1 });
 ok(m3.content[0].text.startsWith('Tu es l\'agent CORRECTEUR') && m3.content[0].text.includes('[Relecture (Claude) · bloquant]') && m3.content[0].text.includes('Corrigé faux de test'), 'mission du correcteur : les problèmes relevés, avec leur source');
 const fixed = JSON.parse(JSON.stringify(sample)); fixed.exercises.instructions += ' Relis bien chaque réponse.';
 await call('deposer_cours', { cours_id: c1, document: fixed });
 ok((await sql`select status from course_pipelines where id = ${T1}`)[0].status === 'relecture', 'correction déposée : nouvelle relecture (par un nouvel agent)');
 const r2 = await call('deposer_relecture', { tache_id: T1, verdict: 'publiable', synthese: 'Correct.', problemes: [{ gravite: 'mineur', ou: 'partie 1', constat: 'virgule', correction: 'ajouter' }], points_forts: ['clair'] });
-await settle(sql, T1);
+ok(!r2.isError && (await sql`select status from course_versions where course_id = ${c1} order by version desc limit 1`)[0].status === 'draft', 'une seule relecture : pas encore publié');
+await call('deposer_relecture', { tache_id: T1, verdict: 'publiable', synthese: 'Correct aussi.', problemes: [], points_forts: [] });
 const pub = await sql`select version, status from course_versions where course_id = ${c1} order by version`;
 ok(!r2.isError && pub.at(-1).status === 'published' && pub.length === 2, `deux relectures et contrôles sans problème : publié tout seul (v${pub.at(-1).version})`);
 const proofs = await sql`select kind, ok from course_checks where version_id = (select id from course_versions where course_id = ${c1} and status = 'published')`;
@@ -168,11 +169,13 @@ for (let i = 0; i < 40 && (await sql`select value from app_settings where key = 
 await sql`delete from course_pipelines where course_id = ${c3}`;
 const T3 = Number((await sql`insert into course_pipelines (course_id, status, max_rounds) values (${c3}, 'redaction', 2) returning id`)[0].id);
 await call('mission', { tache_id: T3 }); await call('deposer_cours', { cours_id: c3, document: sample });
+const okReview = { verdict: 'publiable', synthese: 'ok', problemes: [], points_forts: [] };
 await call('deposer_relecture', { tache_id: T3, verdict: 'a_corriger', synthese: 'x', problemes: [prob], points_forts: [] });
-await settle(sql, T3);
+await call('deposer_relecture', { tache_id: T3, ...okReview });
 await call('deposer_cours', { cours_id: c3, document: fixed });
 await call('deposer_relecture', { tache_id: T3, verdict: 'a_corriger', synthese: 'x', problemes: [prob], points_forts: [] });
-ok(await settle(sql, T3) === 'bloque', 'toujours un problème au dernier tour : « Bloqué »');
+await call('deposer_relecture', { tache_id: T3, ...okReview });
+ok(await status(T3) === 'bloque', 'toujours un problème au dernier tour : « Bloqué »');
 const Tid = task(id);
 await ad.reload();
 const [{ tid }] = await sql`select title as tid from courses where id = ${id}`;
@@ -193,7 +196,9 @@ const dc = await call('deposer_cours', { cours_id: c3, document: fx });
 const [pb] = await sql`select status, round from course_pipelines where id = ${T3b}`;
 ok(!dc.isError && pb.status === 'relecture' && pb.round === r0 + 1 && dc.content[0].text.includes('un autre agent relira'), 'le relecteur dépose une version corrigée : un nouvel agent devra la relire');
 const tt = await call('terminer_tache', { tache_id: T3b, resultat: 'Rien à corriger.' });
-ok(!tt.isError && await settle(sql, T3b) === 'publie', 'terminer_tache sur une relecture sans problème : publié (après la seconde relecture et les contrôles)');
+ok(!tt.isError && await status(T3b) === 'verification', 'terminer_tache sur une relecture sans problème : la seconde relecture reste à faire');
+const tt2 = await call('terminer_tache', { tache_id: T3b, resultat: 'Rien à corriger non plus.' });
+ok(!tt2.isError && await status(T3b) === 'publie', 'terminer_tache du second relecteur : publié (deux relectures et contrôles sans problème)');
 
 console.log('   Thèmes exclus par le propriétaire');
 ok((await call('consigne_cours', { cours_id: c2 })).content[0].text.includes('Thèmes exclus'), 'la consigne de rédaction contient la règle des thèmes exclus');
@@ -215,5 +220,5 @@ await ad.locator('[data-mcp-conns] input[data-bulk="bulk-mcp"]').first().check()
 await ad.click('button:has-text("Couper l’accès (1)")'); await ad.click('[data-dialog-ok]');
 for (let i = 0; i < 40 && (await sql`select count(*)::int as n from oauth_tokens where revoked_at is null`)[0].n > 0; i++) await ad.waitForTimeout(100);
 ok((await rpc('tools/list', undefined, t2.access_token)).status === 401, 'accès coupé : le jeton ne fonctionne plus');
-await b.close(); await sql.end(); fake.close();
+await b.close(); await sql.end(); 
 console.log('OK');

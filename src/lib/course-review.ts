@@ -72,6 +72,11 @@ export async function runReviewJob(versionId: string, jobId: string | null) {
 
 export async function requestFix(reviewId: string, userId: string) {
   const [r] = await sql<{ course_id: number }[]>`select course_id from course_reviews where id = ${reviewId}`;
+  // cours confiés à Claude (décision du propriétaire, 06/12/2026) : la correction se fait dans le circuit (correction → relectures → publication)
+  if (r && (await (await import('./ai')).connectorTasks()).includes('relecture')) {
+    if (await (await import('./quality')).gate(r.course_id)) return null;
+    return (await import('./pipeline')).startPipeline(r.course_id, userId);
+  }
   return enqueue('cours_corrige', { reviewId, userId, courseId: r?.course_id }, `cours_corrige:${reviewId}`);
 }
 

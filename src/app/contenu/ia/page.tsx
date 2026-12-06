@@ -21,7 +21,9 @@ export default async function AiPage({ searchParams }: { searchParams: Promise<{
   const all = Object.values(o.catalog).map(info => ({ ...info, hint: o.providers[info.id]?.key_hint, models: o.providers[info.id]?.models ?? [] }));
   const providers = all.filter(p => p.hint);   // seuls les fournisseurs enregistrés sont affichés ; « + » pour en ajouter
   // fonctions attribuables : la liste centrale TASKS (une nouvelle fonction y apparaît d'elle-même)
-  const tasks = (Object.keys(TASKS) as Task[]).map(id => ({ id, ...TASKS[id] }));
+  // les cours (rédaction, relecture, seconde relecture, correction, programme) : toujours Claude par le connecteur (décision du
+  // propriétaire, 06/12/2026) ; ne se choisissent donc ici que les fonctions qui portent des données d'élèves
+  const tasks = (Object.keys(TASKS) as Task[]).filter(id => TASKS[id].studentData).map(id => ({ id, ...TASKS[id] }));
   const keyed = providers.map(p => ({ id: p.id, name: p.name, eu: p.eu, where: p.where, models: p.models,
     defaults: Object.fromEntries(tasks.map(t => [t.id, defaultModel(p, p.models, t.id)])) }));
   const jobs = await sql<{ id: string; kind: string; status: string; attempts: number; error: string | null; created_at: Date; finished_at: Date | null; started_at: Date | null; progress: string | null; label: string | null }[]>`
@@ -50,6 +52,10 @@ export default async function AiPage({ searchParams }: { searchParams: Promise<{
     </div>}>
       {tab === 'fonctions' && <section className="card max-w-[900px] !py-2" aria-label="Fonctions">
         <AssignTable tasks={tasks} providers={keyed} current={o.tasks} allowNonEu={o.allow_non_eu} problems={o.problems} />
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 py-2.5 border-t border-soft text-sm" data-task-claude>
+          <strong>Cours (rédaction, relecture, seconde relecture, correction, programme)</strong>
+          <span className="text-ink-2" data-tip="Aucune donnée d’élève. Chaque étape par un agent Claude séparé ; publication quand les deux relectures et les contrôles de la machine sont verts (Contenu › Connecteur Claude).">Claude (connecteur) · circuit automatique</span>
+        </div>
       </section>}
 
       {tab === 'cles' && <section className="card max-w-[900px] !py-2 flex flex-col" aria-labelledby="cles">

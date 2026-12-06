@@ -809,3 +809,10 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 ## 0.97 — 06/12/2026
 - Élève : revenir en arrière quand il veut (RM-PAR-001). Depuis les exercices, « Relire la leçon » ; avant de commencer l'évaluation, « ① Relire la leçon » et « ② Refaire des exercices » (petits boutons, aussi sur téléphone). Jamais pendant une évaluation commencée.
 - Objectif de la semaine (RM-TPS-008) : une fois dépassé, l'élève voit « Objectif de 5 h atteint ✓ (5 h 51) » au lieu de « 5 h 51 sur 5 h ». Un nouveau réglage du parent s'affiche aussitôt (vérifié par le test).
+
+## 0.99 — 06/12/2026
+- Cours entièrement par Claude (décision du propriétaire, RM-CRS-029) : rédaction, relecture, seconde relecture, correction et programme d'un niveau sont toujours faits par Claude (connecteur, circuit automatique). Mistral ne sert plus qu'aux corrections de copies et aux bilans, pour que les données des élèves restent en Europe. Dans Contenu › IA, une ligne fixe « Cours… · Claude (connecteur) » remplace le choix.
+- Seconde relecture (RM-CRS-024) : faite par un autre agent Claude, qui ne voit pas la première ; une relecture seule ne suffit jamais pour publier. Les anciennes secondes relectures en file sur le serveur sont closes (migration 036).
+- « À relire » : nouvelle action groupée « Faire relire par Claude » (les brouillons entrent dans le circuit, publiés si tout est vert).
+- Leçons à créer : « Faire rédiger par Claude » ; dans « Déjà traitées », les brouillons prêts se font relire par Claude ou se publient sur place (actions groupées), au lieu du seul « Remettre à créer ».
+- Page d'un cours : « Faire relire par Claude » et « Faire corriger par Claude » passent par le circuit. Programmes : la proposition d'un programme se fait par Claude seulement.

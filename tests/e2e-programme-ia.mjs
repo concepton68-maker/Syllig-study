@@ -58,7 +58,7 @@ ok((await ad.locator('[data-empty-level] a:has-text("Préparer le programme")').
 await ad.goto(BASE + '/contenu/programmes?niveau=premiere-generale');
 const card = ad.locator('[data-empty-programme="premiere-generale"]');
 ok((await card.innerText()).includes('Première générale n’a pas encore de programme'), 'Programmes : « Première générale n’a pas encore de programme »');
-ok((await ad.locator('[data-propose-ai]').innerText()).includes('configurer l’IA'), 'sans IA prête : le bouton IA est remplacé par le lien vers Contenu › IA');
+ok(await ad.locator('[data-propose-ai]').count() === 0, 'programme préparé par Claude seulement (décision du propriétaire, 06/12/2026) : pas de proposition par une IA du serveur');
 const [dl] = await Promise.all([ad.waitForEvent('download'), ad.click('[data-consigne]')]);
 const consigne = await (await import('node:fs')).promises.readFile(await dl.path(), 'utf8');
 ok(dl.suggestedFilename() === 'consigne-programme-premiere-generale.txt' && consigne.includes('Première générale') && consigne.includes('- Enseignement scientifique') && consigne.includes('"subjects"'),
@@ -102,31 +102,20 @@ await ad.goto(BASE + '/contenu');
 await ad.selectOption('select[aria-label="Niveau"]', 'premiere-generale');
 ok((await ad.locator('main').innerText()).includes('Les formes poétiques'), 'les cours sont dans le catalogue, à rédiger');
 
-console.log('3. Proposition par l’IA');
-await ad.goto(BASE + '/contenu/ia?onglet=cles');
-let f = ad.locator('form[data-provider="mistral"]');
-if (await ad.locator('[data-key-row="mistral"]').count()) {   // clé déjà là : « ⋯ › Changer la clé »
-  await ad.locator('[data-key-row="mistral"] [aria-label="Autres actions"]').click();
-  await ad.locator('[data-key-row="mistral"] [data-menu-open^="Changer la clé"]').click();
-}
-else {
-  if (!(await ad.locator('form[data-slot]').count())) await ad.click('button:has-text("Ajouter une clé")');
-  f = ad.locator('form[data-slot]').last(); await f.locator('select[name=preset]').selectOption('mistral');
-}
-await f.locator('input[name=key]').fill('cle');
-await f.locator('button:has-text("Vérifier et enregistrer")').click(); await ad.waitForSelector('text=vérifiée et enregistrée');
+console.log('3. Réponse de Claude avec une matière hors liste, puis une matière décochée');
 await ad.goto(BASE + '/contenu/programmes?niveau=terminale-generale');
-await ad.click('[data-propose-ai] button[type=submit]');
+ok(await ad.locator('[data-propose-ai]').count() === 0, 'même avec une clé Mistral possible : aucune proposition par l’IA du serveur');
+await ad.locator('[data-propose-claude] summary').click();
+await ad.fill('[data-import-reply] textarea', JSON.stringify(prog));
+await ad.click('[data-import-reply] button[type=submit]');
 await ad.waitForURL(/\/contenu\/programmes\/proposition\//, { timeout: 30_000 });
-ok(calls.length === 1 && calls[0].sys.includes('Terminale générale') && calls[0].sys.includes('- Philosophie') && !/lea|Léa|élève :/i.test(calls[0].sys + calls[0].user), 'l’IA reçoit le niveau et la liste des matières, aucune donnée d’élève');
-const [log] = await sql`select task, student_id from ai_requests where task = 'programme' order by created_at desc limit 1`;
-ok(log && log.student_id === null, 'envoi consigné (tâche « programme », sans élève)');
-ok((await ad.locator('main').innerText()).includes('2 matières · 3 chapitres · 6 cours · proposé par l’IA'), 'proposition de l’IA : 2 matières, 3 chapitres, 6 cours');
+ok((await ad.locator('main').innerText()).includes('2 matières · 3 chapitres · 6 cours · préparé par Claude'), 'proposition de Claude : 2 matières, 3 chapitres, 6 cours');
 ok((await ad.locator('[data-prop-ignored]').innerText()).includes('Cuisine moléculaire'), 'matière inventée écartée');
 await ad.locator('[data-prop-subject="Mathématiques"] > div input[type=checkbox]').uncheck();
 await ad.click('[data-prop-apply]'); await ad.waitForSelector('[data-done]');
 const [{ n, m }] = await sql`select count(*)::int as n, count(*) filter (where s.name = 'Mathématiques')::int as m from courses c join chapters ch on ch.id = c.chapter_id join subjects s on s.id = ch.subject_id where s.level_code = 'terminale-generale'`;
 ok(n === 4 && m === 0, 'Mathématiques décochée : seuls les 4 cours de Philosophie sont ajoutés');
+ok(calls.length === 0 && (await sql`select count(*)::int as n from ai_requests where task = 'programme'`)[0].n === 0, 'rien envoyé à une IA du serveur');
 ok(errs.length === 0, 'aucune erreur de page ni fenêtre native' + (errs.length ? ' : ' + errs.join(' | ') : ''));
 await b.close(); mock.close(); await sql.end();
 console.log('OK');

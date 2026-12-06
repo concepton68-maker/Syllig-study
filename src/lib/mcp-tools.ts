@@ -14,8 +14,8 @@ export type ToolResult = { content: { type: 'text'; text: string }[]; isError?: 
 const text = (t: string, isError = false): ToolResult => ({ content: [{ type: 'text', text: t }], ...(isError ? { isError } : {}) });
 
 export const MCP_INSTRUCTIONS = `Syllig Study est une plateforme française de suivi scolaire (collège, lycée). Ce connecteur sert à rédiger, relire et corriger les cours, en circuit automatique.
-Si on te demande « fais le travail en attente » : appelle travail_en_attente et suis sa méthode. Chaque tâche (rédaction, relecture, correction) est confiée à un AGENT SÉPARÉ (sous-agent, contexte neuf) qui appelle mission(tache_id) et suit sa mission jusqu'au dépôt ; tu ne fais pas les tâches toi-même. Rappelle travail_en_attente après chaque agent : le circuit crée l'étape suivante (relecture après rédaction, correction après relecture…) ; arrête-toi quand il n'y a plus rien.
-Seuls les cours retenus par le propriétaire entrent dans le circuit. Ils sont publiés automatiquement quand deux relecteurs indépendants (toi et l'IA du serveur) ne relèvent aucun problème bloquant ni important et que les contrôles de la machine (calculs, cohérence) passent. Aucune donnée d'élève.`;
+Si on te demande « fais le travail en attente » : appelle travail_en_attente et suis sa méthode. Chaque tâche (rédaction, relecture, seconde relecture, correction) est confiée à un AGENT SÉPARÉ (sous-agent, contexte neuf) qui appelle mission(tache_id) et suit sa mission jusqu'au dépôt ; tu ne fais pas les tâches toi-même. Rappelle travail_en_attente après chaque agent : le circuit crée l'étape suivante (relecture après rédaction, seconde relecture par un autre agent, correction…) ; arrête-toi quand il n'y a plus rien.
+Seuls les cours retenus par le propriétaire entrent dans le circuit. Ils sont publiés automatiquement quand deux relecteurs indépendants (deux agents Claude séparés, le second sans voir la première relecture) ne relèvent aucun problème bloquant ni important et que les contrôles de la machine (calculs, cohérence) passent. Aucune donnée d'élève.`;
 
 const LIMIT = { type: 'integer', minimum: 1, maximum: 200 };
 export const TOOLS = [
@@ -23,7 +23,7 @@ export const TOOLS = [
     inputSchema: { type: 'object', properties: {} } },
   { name: 'mission', description: 'Mission complète d’un agent pour une tâche du circuit (rédaction, relecture ou correction) : son rôle, le cours, ce qu’il doit déposer.',
     inputSchema: { type: 'object', properties: { tache_id: { type: 'integer' } }, required: ['tache_id'] } },
-  { name: 'deposer_relecture', description: 'Rapport de l’agent relecteur. Le circuit avance tout seul : après la seconde relecture et les contrôles du serveur, correction, publication ou blocage.',
+  { name: 'deposer_relecture', description: 'Rapport d’un agent relecteur (premier ou second). Le circuit avance tout seul : seconde relecture par un autre agent, puis, avec les contrôles de la machine, correction, publication ou blocage.',
     inputSchema: { type: 'object', properties: { tache_id: { type: 'integer' }, verdict: { type: 'string', enum: ['publiable', 'a_corriger', 'a_reecrire'] }, synthese: { type: 'string' },
       problemes: { type: 'array', items: { type: 'object', properties: { gravite: { type: 'string', enum: ['bloquant', 'important', 'mineur'] }, ou: { type: 'string' }, constat: { type: 'string' }, correction: { type: 'string' } }, required: ['gravite', 'ou', 'constat', 'correction'] } },
       points_forts: { type: 'array', items: { type: 'string' } } }, required: ['tache_id', 'verdict', 'synthese', 'problemes', 'points_forts'] } },
@@ -129,7 +129,7 @@ Si l'outil mission n'existe pas chez toi (liste d'outils ancienne : reconnecter 
       return text(String(r.done));
     }
     case 'terminer_tache': {
-      const pipe = await sql<{ id: string }[]>`select id::text from course_pipelines where id = ${Number(a.tache_id)} and status = 'relecture'`;
+      const pipe = await sql<{ id: string }[]>`select id::text from course_pipelines where id = ${Number(a.tache_id)} and status in ('relecture', 'verification')`;
       if (pipe.length) {
         const r = await depositReview(Number(a.tache_id), { verdict: 'publiable', synthese: String(a.resultat ?? 'Rien à corriger.').slice(0, 1000), problemes: [], points_forts: [] });
         if ('error' in r) return text(String(r.error), true);

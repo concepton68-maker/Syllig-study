@@ -8,7 +8,6 @@ import fs from 'node:fs';
 import { createHash, randomBytes } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fillAnswer } from './lib-answer.mjs';
-import { startFakeReviewer, configureCrossReview, settle, crossCalls, crossRules } from './lib-croisee.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const postgres = require('postgres');
@@ -17,13 +16,8 @@ const sql = postgres(process.env.DATABASE_URL, { max: 1, onnotice: () => {} });
 const ok = (c, m) => { if (!c) { console.error('ÉCHEC :', m); process.exit(1); } console.log('  ✓', m); };
 const until = async (fn, ms = 20_000) => { const t = Date.now(); for (;;) { const v = await fn(); if (v || Date.now() - t > ms) return v; await new Promise(r => setTimeout(r, 250)); } };
 
-// ── réglages : rédaction et relecture par le connecteur Claude ; seconde relecture par un faux Mistral
-const fake = startFakeReviewer();
-await configureCrossReview(sql);
-const setTasks = async patch => { const [{ value: v }] = await sql`select value from app_settings where key = 'ia'`; v.tasks = { ...v.tasks, ...patch };
-  for (const [k, x] of Object.entries(patch)) if (x === null) delete v.tasks[k];
-  await sql`update app_settings set value = ${sql.json(v)} where key = 'ia'`; };
-await setTasks({ cours: { provider: 'connecteur', model: 'claude.ai' }, relecture: { provider: 'connecteur', model: 'claude.ai' } });
+// ── tout par Claude (décision du propriétaire, 06/12/2026) : rédaction, relecture, seconde relecture (un second agent), correction
+const status = async id => (await sql`select status from course_pipelines where id = ${id}`)[0]?.status;
 // jeton du connecteur (même forme que src/lib/oauth.ts : haché en SHA-256)
 const [admin] = await sql`select id from users where login = 'admin@test.local'`;
 const token = randomBytes(24).toString('base64url');
@@ -123,41 +117,39 @@ const [k1] = await sql`select ok, detail from course_checks where course_id = ${
 ok(k1.ok === false && k1.detail.failures.some(f => f.ou === `Exercices · ${wq.id}`), `calculs refaits : le corrigé faux de ${wq.id} est relevé (${k1.detail.failures[0].constat.slice(-60)})`);
 const clean = { verdict: 'publiable', synthese: 'Rien à redire.', problemes: [], points_forts: ['clair'] };
 await call('deposer_relecture', { tache_id: T, ...clean });
-ok(await settle(sql, T) === 'correction' && !(await sql`select 1 from course_versions where course_id = ${X.id} and status = 'published'`).length, 'relecteur Claude d’accord, mais calcul faux : pas de publication, correction');
+await call('deposer_relecture', { tache_id: T, ...clean, synthese: 'Second avis : rien.' });
+ok(await status(T) === 'correction' && !(await sql`select 1 from course_versions where course_id = ${X.id} and status = 'published'`).length, 'relecteur Claude d’accord, mais calcul faux : pas de publication, correction');
 const m = (await call('mission', { tache_id: T })).content[0].text;
 ok(m.includes('[Calculs (machine) · bloquant]') && m.includes(wq.id), 'mission du correcteur : le calcul faux, avec sa source');
 // version juste, mais la seconde relecture n'est pas d'accord
-crossRules.problems = () => [{ gravite: 'bloquant', ou: 'Partie 1', constat: 'Règle des signes mal énoncée (test)', correction: 'Moins par moins donne plus.' }];
 await call('deposer_cours', { cours_id: X.id, document: sample });
 await call('deposer_relecture', { tache_id: T, ...clean });
-ok(await settle(sql, T) === 'correction', 'seconde relecture en désaccord : pas de publication');
+const ms = (await call('mission', { tache_id: T })).content[0].text;
+ok(ms.startsWith('Tu es l\'agent SECOND RELECTEUR') && !ms.includes('Rien à redire'), 'la seconde relecture (un autre agent Claude) ne voit jamais la première');
+await call('deposer_relecture', { tache_id: T, verdict: 'a_corriger', synthese: 'Un souci.', problemes: [{ gravite: 'bloquant', ou: 'Partie 1', constat: 'Règle des signes mal énoncée (test)', correction: 'Moins par moins donne plus.' }], points_forts: [] });
+ok(await status(T) === 'correction', 'seconde relecture en désaccord : pas de publication');
 const m2 = (await call('mission', { tache_id: T })).content[0].text;
 ok(m2.includes('[Seconde relecture · bloquant]') && m2.includes('Règle des signes mal énoncée'), 'mission du correcteur : le problème de la seconde relecture, avec sa source');
-ok(!crossCalls.some(c => c.user.includes('Rien à redire')), 'la seconde relecture ne voit jamais la première');
 // tout est vert : publié
-crossRules.problems = () => [];
 const fixed = JSON.parse(JSON.stringify(sample)); fixed.lesson.essential = (fixed.lesson.essential ?? '') + ' ';
 fixed.exercises.instructions = (fixed.exercises.instructions ?? '') + ' Relis chaque réponse.';
 await call('deposer_cours', { cours_id: X.id, document: fixed });
 await call('deposer_relecture', { tache_id: T, ...clean });
-ok(await settle(sql, T) === 'publie' && (await sql`select 1 from course_versions where course_id = ${X.id} and status = 'published'`).length === 1, 'deux relectures sans problème et contrôles verts : publié tout seul');
+await call('deposer_relecture', { tache_id: T, ...clean, synthese: 'Second avis : rien.' });
+ok(await status(T) === 'publie' && (await sql`select 1 from course_versions where course_id = ${X.id} and status = 'published'`).length === 1, 'deux relectures sans problème et contrôles verts : publié tout seul');
 await ad.goto(`${BASE}/contenu/claude/circuit/${T}`);
 ok(await ad.locator('[data-step="controles"]').count() === 3 && await ad.locator('[data-step="relecture_croisee"]').count() === 3, 'circuit : contrôles et seconde relecture affichés comme étapes, à chaque tour');
-// sans IA pour la seconde relecture : le cours attend, il n'est pas publié
+// une seule relecture ne suffit jamais : le cours attend la seconde (un autre agent Claude)
 const [{ id: Z }] = await sql`select id from courses where code = 'TG001'`;
-await setTasks({ relecture_croisee: null });
 await ad.goto(`${BASE}/contenu/qualite/${Z}`);
 await ad.click('button:has-text("Faire corriger (circuit)")'); await ad.click('[data-dialog-ok]');
 await done(ad, 'dans le circuit');
 const TZ = Number((await sql`select id from course_pipelines where course_id = ${Z} order by id desc limit 1`)[0].id);
-await until(async () => (await sql`select 1 from course_checks where course_id = ${Z} and kind = 'relecture_croisee'`).length);
 await call('deposer_relecture', { tache_id: TZ, ...clean });
-await new Promise(r => setTimeout(r, 1500));
-const [pz] = await sql`select status, error from course_pipelines where id = ${TZ}`;
-ok(pz.status === 'verification' && /non faite/.test(pz.error), `aucune IA pour la seconde relecture : « ${pz.error.slice(0, 70)}… », rien n’est publié`);
-await setTasks({ relecture_croisee: { provider: 'mistral', model: 'mistral-large-latest' } });
-await ad.goto(`${BASE}/contenu/qualite`);
-ok(await settle(sql, TZ) === 'publie', 'une IA choisie : la seconde relecture repart seule, puis le circuit aboutit');
+ok(await status(TZ) === 'verification' && (await call('travail_en_attente', {})).content[0].text.includes(`tâche ${TZ} · SECOND RELECTEUR`), 'une relecture faite : rien n’est publié, la seconde attend un autre agent');
+await call('deposer_relecture', { tache_id: TZ, ...clean, synthese: 'Second avis : rien.' });
+ok(await status(TZ) === 'publie', 'seconde relecture sans problème : le circuit aboutit');
+ok((await sql`select count(*)::int as n from jobs where kind = 'relecture_croisee'`)[0].n === 0, 'aucune seconde relecture envoyée à l’IA du serveur');
 
 console.log('6. Signaler une erreur (élève, parent)');
 const [tg] = await sql`select c.id, v.document as doc from courses c join course_versions v on v.course_id = c.id and v.status = 'published' where c.code = 'TG034'`;
@@ -213,10 +205,11 @@ await done(ad, 'dans le circuit');
 const TG = Number((await sql`select id from course_pipelines where course_id = ${tg.id} order by id desc limit 1`)[0].id);
 const mr = (await call('mission', { tache_id: TG })).content[0].text;
 ok(mr.includes('Signalements depuis la publication') && mr.includes(q0.id) && mr.includes('corrigé faux') && !mr.includes('Durandal') && !mr.includes('signe est faux'), 'mission du relecteur : la question et la raison, jamais le texte ni le nom');
-await until(async () => crossCalls.some(c => c.user.includes('Signalements depuis la publication')));
-ok(crossCalls.some(c => c.user.includes('Signalements depuis la publication')) && !crossCalls.some(c => c.user.includes('Durandal') || c.user.includes('signe est faux')), 'seconde relecture : idem, sans données personnelles');
 await call('deposer_relecture', { tache_id: TG, ...clean });
-ok(await settle(sql, TG) === 'publie' && !(await sql`select 1 from course_reports where course_id = ${tg.id} and status = 'ouvert'`).length, 'relu sans problème : signalements traités');
+const mr2 = (await call('mission', { tache_id: TG })).content[0].text;
+ok(mr2.startsWith('Tu es l\'agent SECOND RELECTEUR') && mr2.includes('Signalements depuis la publication') && !mr2.includes('Durandal') && !mr2.includes('signe est faux'), 'seconde relecture : idem, sans données personnelles');
+await call('deposer_relecture', { tache_id: TG, ...clean, synthese: 'Second avis : rien.' });
+ok(await status(TG) === 'publie' && !(await sql`select 1 from course_reports where course_id = ${tg.id} and status = 'ouvert'`).length, 'relu sans problème : signalements traités');
 await ad.goto(`${BASE}/contenu/qualite/${X.id}?onglet=calculs`);
 ok(await ad.locator('[data-calc-proof]').count() > 0 || (await ad.locator('[data-calculs]').innerText()).includes('calculs refaits'), 'dossier › Calculs : les calculs refaits par la machine');
 await ad.goto(`${BASE}/contenu/qualite/${X.id}?onglet=relectures`);
@@ -264,5 +257,5 @@ for (const u of ['/contenu/qualite', '/contenu/qualite/couverture?niveau=troisie
   ok(w <= 390, `téléphone : ${u} tient dans 390 px (${w})`);
 }
 ok(errs.length === 0, `aucune erreur JS ni fenêtre native (${errs.join(' | ')})`);
-await b.close(); await sql.end(); fake.close();
+await b.close(); await sql.end(); 
 console.log('\nQualité des cours : OK');

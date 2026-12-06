@@ -116,7 +116,7 @@ function Row({ c, showLevel, aiReady, reviewReady, claude }: { c: CatRow; showLe
           : <Link href={`/contenu/generer/${c.id}`} className="btn btn-sm">Préparer la consigne</Link>}
         <RowMenu>
           {hasContent && reviewReady && !running && c.approval === 'retenu' && <form action={reviewAction.bind(null, c.id)}><button role="menuitem" className="menu-item" type="submit">{claude.includes('relecture') ? 'Faire relire par Claude' : 'Relire avec l’IA'}</button></form>}
-          {hasContent && aiReady && !running && c.approval === 'retenu' && <form action={draftWithAiAction.bind(null, c.id)}><button role="menuitem" className="menu-item" type="submit">Nouvelle version par l’IA</button></form>}
+          {hasContent && aiReady && !running && c.approval === 'retenu' && <form action={draftWithAiAction.bind(null, c.id)}><button role="menuitem" className="menu-item" type="submit">Nouvelle version par Claude</button></form>}
           {(hasContent || aiReady) && <Link role="menuitem" className="menu-item" href={`/contenu/generer/${c.id}`}>{hasContent ? 'Nouvelle consigne pour Claude' : 'Préparer la consigne pour Claude'}</Link>}
           {hasContent && <Link role="menuitem" className="menu-item" href={`/contenu/cours/${c.id}`}>Voir le cours et ses versions</Link>}
         </RowMenu>

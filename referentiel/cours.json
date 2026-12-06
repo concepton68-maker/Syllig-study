@@ -216,12 +216,12 @@
     },
     {
       "id": "RM-CRS-009",
-      "titre": "Cours rédigés par l'IA : brouillon « À relire », sauf circuit automatique Claude",
-      "enonce": "Un cours rédigé par une IA du serveur (tâche « cours ») ou corrigé après une relecture arrive en brouillon « À relire », jamais publié seul ; la rédaction fait deux essais, le second reçoit les refus du validateur. Exception décidée par le propriétaire le 29/11/2026, précisée le 30/11/2026 (qualité des cours) : dans le circuit automatique Claude, un cours retenu par le propriétaire est publié seul quand la relecture de Claude ET la seconde relecture du serveur ne relèvent aucun problème bloquant ni important ET que les contrôles de la machine (calculs, cohérence) passent (réglage « à la fin : publier seul / prêt à publier »). Rien n'est rédigé ni relu pour un cours qui n'est pas retenu (RM-CRS-021).",
+      "titre": "Cours : tout par Claude, publication seulement au bout du circuit",
+      "enonce": "Depuis le 06/12/2026, les cours (rédaction, relecture, seconde relecture, correction, programme d'un niveau) sont faits uniquement par Claude, par le connecteur, dans le circuit automatique (RM-CRS-011) ; aucune IA du serveur n'est choisie pour eux et rien n'est envoyé à une IA du serveur pour un cours (RM-CRS-029). Un cours retenu par le propriétaire est publié seul quand les deux relectures (deux agents Claude séparés) ne relèvent aucun problème bloquant ni important ET que les contrôles de la machine passent (réglage « à la fin : publier seul / prêt à publier ») ; un brouillon importé à la main reste « À relire » et peut être envoyé dans le circuit (« Faire relire par Claude », groupé dans « À relire » et dans « Leçons à créer › Déjà traitées ») ou publié à la main. Rien n'est rédigé ni relu pour un cours qui n'est pas retenu (RM-CRS-021).",
       "fondement": "choix",
-      "source": "Décision du propriétaire (IA branchée, 24/11/2026).",
-      "decidee": "24/11/2026 ; exception du circuit automatique le 29/11/2026, conditions de publication précisées le 30/11/2026",
-      "reglage": "fournisseur : Contenu › IA (fonctions « Rédaction » et « Relecture »)",
+      "source": "Décision du propriétaire (IA branchée, 24/11/2026). Décision du propriétaire du 06/12/2026 : « les cours doivent être générés par Claude, qui vérifie, qui corrige et qui fasse tout ; Mistral, on va le garder simplement pour la correction d’élèves, pour ne pas envoyer des données aux États-Unis ».",
+      "decidee": "24/11/2026 ; exception du circuit automatique le 29/11/2026, conditions de publication précisées le 30/11/2026 ; tout par Claude le 06/12/2026",
+      "reglage": "Contenu › Connecteur Claude › Circuit (à la fin : publier seul / prêt à publier)",
       "code": [
         "src/lib/automation.ts",
         "src/lib/course-review.ts",
@@ -230,17 +230,20 @@
       ],
       "ecrans": [
         "Contenu › Catalogue",
-        "Contenu › À relire"
+        "Contenu › À relire",
+        "Contenu › Leçons à créer",
+        "Contenu › un cours"
       ],
       "test": {
         "fichier": "tests/e2e-automatismes.mjs",
-        "verifie": "essai refusé par le validateur puis corrigé, brouillon"
+        "verifie": "leçons de rattrapage, catalogue, page du cours, « À relire » et « Déjà traitées » : tout part dans le circuit de Claude, rien vers l'IA du serveur"
       },
       "liees": [
         "RM-CRS-010",
         "RM-CRS-012",
         "RM-CRS-021",
-        "RM-CRS-025"
+        "RM-CRS-025",
+        "RM-CRS-029"
       ],
       "couverture": "oui",
       "ecart": null
@@ -277,16 +280,17 @@
     {
       "id": "RM-CRS-011",
       "titre": "Circuit automatique : rédaction, relecture, correction, par des agents séparés",
-      "enonce": "Commandé au connecteur Claude, un cours retenu par le propriétaire (RM-CRS-021) entre dans un circuit : rédaction s'il n'a pas de contenu, sinon relecture de sa dernière version ; puis relecture → vérification → correction → relecture… Chaque étape de rédaction, relecture et correction est faite par un agent Claude séparé, qui ne voit que sa mission ; l'étape « vérification » attend la seconde relecture et les contrôles du serveur (aucun agent). À chaque version déposée, les calculs et la cohérence sont refaits par la machine et la seconde relecture est mise en file (RM-CRS-022 à RM-CRS-024). Un seul circuit ouvert par cours. Une étape prise sans dépôt depuis 90 minutes redevient libre. Claude passe toutes les heures.",
+      "enonce": "Commandé au connecteur Claude, un cours retenu par le propriétaire (RM-CRS-021) entre dans un circuit : rédaction s'il n'a pas de contenu, sinon relecture de sa dernière version ; puis relecture → vérification → correction → relecture… Chaque étape de rédaction, relecture et correction est faite par un agent Claude séparé, qui ne voit que sa mission ; à l'étape « vérification », un AUTRE agent Claude fait la seconde relecture (tâche « seconde relecture ») sans voir la première, puis le circuit décide. À chaque version déposée, les calculs et la cohérence sont refaits par la machine (RM-CRS-022 à RM-CRS-024). Un seul circuit ouvert par cours. Une étape prise sans dépôt depuis 90 minutes redevient libre. Claude passe toutes les heures.",
       "fondement": "choix",
       "source": "Décision du propriétaire.",
-      "decidee": "29/11/2026, maquette validée (migration 030) ; étapes de contrôle ajoutées le 30/11/2026 (migration 034)",
+      "decidee": "29/11/2026, maquette validée (migration 030) ; étapes de contrôle ajoutées le 30/11/2026 (migration 034) ; seconde relecture par un second agent Claude le 06/12/2026 (migration 036)",
       "reglage": "Contenu › Connecteur Claude › Circuit",
       "code": [
-        "src/lib/pipeline.ts",
+        "db/migrations/034_qualite_cours.sql",
+        "db/migrations/036_cours_par_claude.sql",
         "src/lib/mcp-tools.ts",
-        "src/lib/quality.ts",
-        "db/migrations/034_qualite_cours.sql"
+        "src/lib/pipeline.ts",
+        "src/lib/quality.ts"
       ],
       "ecrans": [
         "Contenu › Connecteur Claude › Circuit",
@@ -470,8 +474,8 @@
     },
     {
       "id": "RM-CRS-018",
-      "titre": "Programme d'un niveau proposé par l'IA ou Claude, vérifié à la main",
-      "enonce": "Pour un niveau sans programme, une proposition est demandée à l'IA (tâche « programme », aucune donnée d'élève, envoi consigné) ou à Claude (consigne téléchargée, réponse importée). L'administrateur coche ce qu'il garde avant l'ajout ; ce qui existe déjà n'est jamais modifié.",
+      "titre": "Programme d'un niveau préparé par Claude, vérifié à la main",
+      "enonce": "Pour un niveau sans programme, une proposition est demandée à Claude (consigne téléchargée, réponse importée) ; depuis le 06/12/2026, plus aucune proposition par une IA du serveur (RM-CRS-029). L'administrateur coche ce qu'il garde avant l'ajout ; ce qui existe déjà n'est jamais modifié.",
       "fondement": "choix",
       "source": "Décision du propriétaire.",
       "decidee": "28/11/2026, maquette validée (migration 025)",
@@ -486,7 +490,7 @@
       ],
       "test": {
         "fichier": "tests/e2e-programme-ia.mjs",
-        "verifie": "consigne, réponse importée (matière hors liste écartée), vérification à cocher, ajout"
+        "verifie": "consigne, réponse importée (matière hors liste écartée), vérification à cocher, ajout ; rien envoyé à une IA du serveur"
       },
       "liees": [
         "RM-CRS-017"
@@ -642,31 +646,31 @@
     },
     {
       "id": "RM-CRS-024",
-      "titre": "Deux relectures indépendantes : Claude et l’IA du serveur",
-      "enonce": "En plus de l'agent relecteur Claude, chaque version déposée est relue une seconde fois par l'IA du serveur choisie pour « Seconde relecture des cours (croisée) » (Contenu › IA ; sans choix, celle de la relecture, jamais le connecteur), avec la même consigne (SYSTEM_REVIEW, thèmes exclus compris) et le même format de rapport, sans voir la première relecture. Elle passe dans la file de tâches du serveur (« relecture_croisee »), jamais par le connecteur. Sans IA prête, la seconde relecture est enregistrée « non faite » avec la raison ; le cours n'est pas publié et attend (« Vérification »), puis repart seul dès qu'une IA est prête. Les signalements ouverts (question et raison, RM-DON-015) sont donnés aux deux relecteurs.",
+      "titre": "Deux relectures indépendantes : deux agents Claude séparés",
+      "enonce": "En plus de l'agent relecteur, chaque version déposée est relue une seconde fois par un AUTRE agent Claude (mission « SECOND RELECTEUR », tâche « relecture_croisee » du circuit, étape « vérification »), avec la même consigne (SYSTEM_REVIEW, thèmes exclus compris) et le même format de rapport, sans voir la première relecture ; son dépôt (deposer_relecture) est enregistré comme seconde relecture (course_reviews « croisee », preuve course_checks « relecture_croisee »). Une relecture seule ne suffit jamais : tant que la seconde manque, le cours attend en « Vérification ». Jusqu'au 06/12/2026, la seconde relecture était faite par l'IA du serveur (Mistral) ; les tâches de ce type encore en file ont été closes (migration 036). Les signalements ouverts (question et raison, RM-DON-015) sont donnés aux deux relecteurs.",
       "fondement": "choix",
-      "source": "Décision du propriétaire du 30/11/2026 : « on prétend à des cours de qualité, il faut s’en assurer : un système imparable anti-erreur, d’une précision chirurgicale, prouvé qu’il cadre le programme, avec possibilité de dégager les cours qu’on ne cautionne pas » ; « c’est moi qui donne le feu vert dès le départ ; ce que je ne retiens pas, on ne l’étudie ni ne le corrige : économie ».",
-      "decidee": "30/11/2026, décision du propriétaire (qualité des cours, maquette validée)",
-      "reglage": "Contenu › IA (« Seconde relecture des cours (croisée) »)",
+      "source": "Décision du propriétaire du 30/11/2026 : « on prétend à des cours de qualité, il faut s’en assurer : un système imparable anti-erreur, d’une précision chirurgicale, prouvé qu’il cadre le programme, avec possibilité de dégager les cours qu’on ne cautionne pas » ; « c’est moi qui donne le feu vert dès le départ ; ce que je ne retiens pas, on ne l’étudie ni ne le corrige : économie ». Décision du propriétaire du 06/12/2026 : « les cours doivent être générés par Claude, qui vérifie, qui corrige et qui fasse tout ; Mistral, on va le garder simplement pour la correction d’élèves, pour ne pas envoyer des données aux États-Unis ».",
+      "decidee": "30/11/2026 (qualité des cours, maquette validée) ; second agent Claude au lieu de l’IA du serveur le 06/12/2026",
+      "reglage": null,
       "code": [
         "src/lib/quality.ts",
-        "src/lib/ai.ts",
-        "src/lib/jobs.ts",
         "src/lib/pipeline.ts",
-        "src/app/contenu/ia/Form.tsx"
+        "src/lib/mcp-tools.ts",
+        "src/lib/jobs.ts",
+        "db/migrations/036_cours_par_claude.sql"
       ],
       "ecrans": [
-        "Contenu › IA",
         "Contenu › Connecteur Claude › un circuit",
         "Contenu › Qualité › dossier (Relectures)"
       ],
       "test": {
         "fichier": "tests/e2e-qualite.mjs",
-        "verifie": "seconde relecture par le faux fournisseur, sans voir la première ; désaccord bloquant ; sans IA, le cours attend puis repart"
+        "verifie": "seconde relecture déposée par un second agent, sans voir la première ; désaccord bloquant ; une relecture ne suffit jamais"
       },
       "liees": [
         "RM-CRS-012",
         "RM-CRS-025",
+        "RM-CRS-029",
         "RM-DON-008"
       ],
       "couverture": "oui",
@@ -675,7 +679,7 @@
     {
       "id": "RM-CRS-025",
       "titre": "Publication seulement si tout est vert",
-      "enonce": "Dans le circuit, une version n'est publiable que si (1) la relecture de Claude et (2) la seconde relecture n'ont aucun problème bloquant ni important, (3) aucun calcul n'est faux (« sans objet » accepté quand le cours n'a pas de calcul pur) et (4) la cohérence n'a aucun échec et (5) chaque attendu déclaré existe dans le texte officiel du niveau (RM-CRS-028). Sinon, les problèmes de toutes les sources sont réunis dans la mission du correcteur, chacun avec sa source. La publication reste automatique quand tout est vert : le propriétaire a donné son feu vert en amont (RM-CRS-021).",
+      "enonce": "Dans le circuit, une version n'est publiable que si (1) la relecture du premier agent Claude et (2) la seconde relecture (un autre agent Claude) n'ont aucun problème bloquant ni important, (3) aucun calcul n'est faux (« sans objet » accepté quand le cours n'a pas de calcul pur) et (4) la cohérence n'a aucun échec et (5) chaque attendu déclaré existe dans le texte officiel du niveau (RM-CRS-028). Sinon, les problèmes de toutes les sources sont réunis dans la mission du correcteur, chacun avec sa source. La publication reste automatique quand tout est vert : le propriétaire a donné son feu vert en amont (RM-CRS-021).",
       "fondement": "choix",
       "source": "Décision du propriétaire du 30/11/2026 : « on prétend à des cours de qualité, il faut s’en assurer : un système imparable anti-erreur, d’une précision chirurgicale, prouvé qu’il cadre le programme, avec possibilité de dégager les cours qu’on ne cautionne pas » ; « c’est moi qui donne le feu vert dès le départ ; ce que je ne retiens pas, on ne l’étudie ni ne le corrige : économie ».",
       "decidee": "30/11/2026, décision du propriétaire (qualité des cours, maquette validée)",
@@ -796,6 +800,42 @@
       ],
       "couverture": "partiel",
       "ecart": "Textes non encore recopiés : seconde (sauf histoire-géographie, accès refusé par le site officiel), langues vivantes de 4e et 3e ; sciences du cycle 4 recopiées au niveau du cycle seulement. Le rattachement des cours non rédigés est fait d'après leur titre et sa note officielle ; il est revérifié par les relecteurs quand le cours est rédigé."
+    },
+    {
+      "id": "RM-CRS-029",
+      "titre": "Cours par Claude seulement ; l'IA du serveur seulement pour les données d'élèves",
+      "enonce": "Les fonctions sans données d'élèves (rédaction, relecture, seconde relecture, correction des cours, programme d'un niveau) sont toujours confiées à Claude par le connecteur, quel que soit le réglage : elles ne se choisissent plus dans Contenu › IA (ligne fixe « Claude (connecteur) · circuit automatique »), une nouvelle clé ne les reçoit jamais, et le serveur ne prend jamais ces tâches. L'IA du serveur (Mistral, Union européenne) ne sert qu'aux fonctions avec données d'élèves : correction des copies et bilans, avec le consentement du parent (RM-DON-008 : le connecteur n'a aucune donnée d'élève).",
+      "fondement": "choix",
+      "source": "Décision du propriétaire du 06/12/2026 : « les cours doivent être générés par Claude, qui vérifie, qui corrige et qui fasse tout ; Mistral, on va le garder simplement pour la correction d’élèves, pour ne pas envoyer des données aux États-Unis ».",
+      "decidee": "06/12/2026, décision du propriétaire",
+      "reglage": null,
+      "code": [
+        "src/lib/ai.ts",
+        "src/lib/automation.ts",
+        "src/lib/course-review.ts",
+        "src/lib/jobs.ts",
+        "src/app/contenu/ia/page.tsx",
+        "src/app/contenu/ia/actions.ts",
+        "src/app/contenu/programmes/page.tsx"
+      ],
+      "ecrans": [
+        "Contenu › IA",
+        "Contenu › Programmes",
+        "Contenu › Catalogue",
+        "Contenu › Leçons à créer"
+      ],
+      "test": {
+        "fichier": "tests/e2e-automatismes.mjs",
+        "verifie": "Mistral reçoit les corrections, jamais les cours ; aucune demande de cours au faux serveur ; « Qui fait quoi » sans choix pour les cours"
+      },
+      "liees": [
+        "RM-CRS-009",
+        "RM-CRS-011",
+        "RM-CRS-024",
+        "RM-DON-008"
+      ],
+      "couverture": "oui",
+      "ecart": null
     }
   ]
 }

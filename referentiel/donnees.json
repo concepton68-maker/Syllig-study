@@ -186,7 +186,7 @@
     {
       "id": "RM-DON-008",
       "titre": "Connecteur Claude : aucune donnée d'élève",
-      "enonce": "Le connecteur Claude (MCP) n'accède qu'au catalogue, à la consigne et aux cours. Il ne peut être choisi que pour les fonctions sans données d'élèves (rédaction, relecture, programme) ; pour la correction ou le bilan, il est refusé.",
+      "enonce": "Le connecteur Claude (MCP) n'accède qu'au catalogue, à la consigne et aux cours. Il fait toutes les fonctions sans données d'élèves (rédaction, relecture, seconde relecture, correction des cours, programme ; RM-CRS-029) ; pour la correction des copies ou le bilan, il est refusé.",
       "fondement": "loi",
       "source": "RGPD art. 5, paragraphe 1, c) (minimisation) et chapitre V (Anthropic est hors UE) ; décision du propriétaire du 29/11/2026.",
       "decidee": "29/11/2026, décision du propriétaire",
@@ -373,7 +373,7 @@
     {
       "id": "RM-DON-015",
       "titre": "Signalements : jamais envoyés à une IA avec des données personnelles",
-      "enonce": "Un signalement garde qui l'a fait et son texte libre sur la plateforme seulement (dossier de preuve, administrateur). Aux relecteurs (agent Claude par le connecteur, IA du serveur) ne partent que la question (endroit et identifiant), la raison et le nombre de signalements, ainsi que les taux d'échec agrégés : ni nom, ni identifiant d'élève, ni texte libre. La seconde relecture ne reçoit que le cours et ces éléments (consignée dans ai_requests sans élève).",
+      "enonce": "Un signalement garde qui l'a fait et son texte libre sur la plateforme seulement (dossier de preuve, administrateur). Aux relecteurs (les deux agents Claude, par le connecteur) ne partent que la question (endroit et identifiant), la raison et le nombre de signalements, ainsi que les taux d'échec agrégés : ni nom, ni identifiant d'élève, ni texte libre.",
       "fondement": "loi",
       "source": "RGPD art. 5, paragraphe 1, c) (minimisation) ; décision du propriétaire du 30/11/2026.",
       "decidee": "30/11/2026, décision du propriétaire (qualité des cours, maquette validée)",
