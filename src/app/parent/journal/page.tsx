@@ -25,6 +25,7 @@ const ICON: Record<Kind, { letter: string; cls: string; label: string }> = {
 const FILTERS: { id: string; label: string; kind?: Kind }[] = [
   { id: '', label: 'Tout' }, { id: 'lecons', label: 'Leçons', kind: 'lesson' }, { id: 'exercices', label: 'Exercices', kind: 'exercises' }, { id: 'evaluations', label: 'Évaluations', kind: 'evaluation' }, { id: 'revisions', label: 'Révisions', kind: 'review' },
 ];
+const shortDay = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('fr-FR', { timeZone: 'UTC', day: 'numeric', month: 'short' });
 const dayName = (d: string) => { const s = new Date(`${d}T12:00:00Z`).toLocaleDateString('fr-FR', { timeZone: 'UTC', weekday: 'long', day: 'numeric' }); return s.charAt(0).toUpperCase() + s.slice(1); };
 
 type TDay = { day: string; minutes: number; items: { kind: string }[] };
@@ -98,10 +99,16 @@ export default async function Activite({ searchParams }: { searchParams: Promise
     <Screen top={<>
       <ChildPicker students={students} current={student} path="/parent/journal" />
       <PageTitle kicker="Activité" title={`La semaine de ${name}`}>
-        <nav aria-label="Changer de semaine" className="flex items-center gap-2">
-          <Link className="btn min-w-11" href={q(w.prev, filter.id)} aria-label="Semaine précédente">‹</Link>
-          <span className="pill bg-white border border-line text-ink min-h-11 px-4" data-week={w.start} tabIndex={0} data-tip={w.label} data-tip-pos="bottom">{w.isCurrent ? 'Cette semaine' : `Semaine du ${new Date(`${w.start}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' })}`}</span>
-          {w.next ? <Link className="btn min-w-11" href={q(w.next, filter.id)} aria-label="Semaine suivante">›</Link> : <span className="btn min-w-11 opacity-40" aria-hidden="true">›</span>}
+        {/* Changer de semaine : un seul petit sélecteur de taille fixe (‹ semaine ›), qui ne bouge pas d'une semaine à l'autre */}
+        <nav aria-label="Changer de semaine" className="inline-flex items-center h-10 rounded-full border border-line bg-white text-sm overflow-hidden" data-week-nav>
+          <Link className="w-10 h-full inline-flex items-center justify-center no-underline text-ink hover:bg-surface-2 border-r border-line" href={q(w.prev, filter.id)} aria-label="Semaine précédente">‹</Link>
+          {w.isCurrent
+            ? <span className="w-[150px] text-center font-semibold" data-week={w.start} tabIndex={0} data-tip={w.label} data-tip-pos="bottom">Cette semaine</span>
+            : <Link className="w-[150px] text-center font-semibold no-underline text-ink hover:bg-surface-2 h-full inline-flex items-center justify-center" href={q(null, filter.id)} data-week={w.start} data-tip={`${w.label} · revenir à cette semaine`} data-tip-pos="bottom">
+                {`${shortDay(w.start)} – ${shortDay(w.end)}`}</Link>}
+          {w.next
+            ? <Link className="w-10 h-full inline-flex items-center justify-center no-underline text-ink hover:bg-surface-2 border-l border-line" href={q(w.next, filter.id)} aria-label="Semaine suivante">›</Link>
+            : <span className="w-10 h-full inline-flex items-center justify-center text-muted opacity-40 border-l border-line" aria-hidden="true">›</span>}
         </nav>
       </PageTitle>
     </>}>
