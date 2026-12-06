@@ -58,6 +58,7 @@ export default async function ClaudeConnector({ searchParams }: { searchParams: 
     </>}>
       {tab === 'circuit' && <section className="card max-w-[860px] flex flex-col gap-2" data-circuit>
         <AutoRefresh active={open > 0} every={15000} />
+        <p className="m-0 text-sm" data-tunnel-link>Où en est chaque cours, et ce qu’il vous reste à faire : <Link href="/contenu/tunnel" className="font-semibold">Contenu › Cours</Link>. Ici : les réglages du circuit et son journal.</p>
         <form action={saveCircuitAction} className="flex flex-wrap items-center gap-2 text-sm" data-circuit-settings>
           <span className="muted" data-tip="Seulement les cours retenus. Rédaction, relecture et correction par des agents Claude séparés ; à chaque version, calculs et cohérence refaits par la machine et seconde relecture par l’IA du serveur ; publication quand tout est sans problème. Claude passe toutes les heures.">Circuit automatique ·</span>
           <label className="flex items-center gap-1.5">au plus <select name="max_rounds" defaultValue={String(settings.max_rounds)} className="input !w-auto !py-1">{[2, 3, 4].map(n => <option key={n} value={n}>{n} tours</option>)}</select></label>
@@ -83,7 +84,7 @@ export default async function ClaudeConnector({ searchParams }: { searchParams: 
           <li>Dans claude.ai : <strong>Réglages › Connecteurs › Ajouter un connecteur personnalisé</strong>, nom « Syllig Study », adresse :<div className="mt-1.5"><CopyUrl url={resourceUrl()} /></div></li>
           <li>Claude ouvre une page Syllig : connecte-toi avec ce compte administrateur et clique « Autoriser ».</li>
           <li>Dans Contenu › IA, choisis « Claude (connecteur, ton abonnement) » pour la rédaction et la relecture des cours.</li>
-          <li>Commande des cours dans le catalogue : Claude passe toutes les heures et fait tout le circuit. Le suivi est dans l’onglet Circuit.</li>
+          <li>Commande des cours dans Contenu › Cours : Claude passe toutes les heures et fait tout le circuit. Le suivi est dans Contenu › Cours.</li>
         </ol>
         <p className="m-0 text-sm muted">Claude lit le catalogue et la consigne, dépose chaque cours (en trois parties s’il est long) ; le validateur le vérifie comme un import. Aucune donnée d’élève n’est accessible.</p>
       </section>}

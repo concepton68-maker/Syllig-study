@@ -836,6 +836,38 @@
       ],
       "couverture": "oui",
       "ecart": null
+    },
+    {
+      "id": "RM-CRS-030",
+      "titre": "Tunnel des cours : une seule page dit où en est chaque cours et quoi faire",
+      "enonce": "Contenu › Cours range chaque cours d'un niveau dans UNE étape, calculée à un seul endroit (src/lib/tunnel.ts) : 1 Feu vert (à décider), 2 À commander (retenu, pas dans le circuit : sans contenu, brouillon repris au prochain passage de Claude, ou arrêté), 3 Chez Claude (circuit ouvert : rédaction, 1re relecture, 2e relecture, correction), 4 À trancher (dernier circuit bloqué ou prêt à publier), 5 En ligne (version publiée) ; les écartés à part. En haut, « À faire par vous », numéroté : feu vert à donner, cours retenus à commander (en un clic), cours à trancher, erreurs signalées ; le reste avance seul. Chaque ligne : la petite barre des étapes du circuit et une phrase « où il en est » ; à côté, le fil du cours (feu vert, étapes faites avec leur date, étape en cours, ce qui vient) et « À vous de décider » ou « Rien à faire de votre côté ». Actions groupées par étape : Retenir, Écarter, Commander à Claude, Arrêter, Publier, Relancer un tour, Faire relire par Claude. « À relire » et « Qualité » ne sont plus dans le menu (pages gardées, ouvertes depuis le tunnel) ; le badge du menu « Cours » compte ce qui attend le propriétaire (à trancher, signalés).",
+      "fondement": "choix",
+      "source": "Décision du propriétaire du 06/12/2026 : « il faut que le pipeline des cours soit clair, comme dans un tunnel. Qu'on n'ait pas à chercher ce qu'il faut faire, ce qui reste à faire, ce qui est fait, où est-ce que ça en est. Et que ce soit toujours une seule source de vérité » ; maquette validée (« go, développe le tunnel comme la maquette »).",
+      "decidee": "06/12/2026, maquette validée",
+      "reglage": null,
+      "code": [
+        "src/lib/tunnel.ts",
+        "src/app/contenu/tunnel/page.tsx",
+        "src/app/contenu/tunnel/actions.ts",
+        "src/app/contenu/layout.tsx",
+        "src/lib/pipeline.ts"
+      ],
+      "ecrans": [
+        "Contenu › Cours"
+      ],
+      "test": {
+        "fichier": "tests/e2e-tunnel.mjs",
+        "verifie": "cinq étapes comptées, « À faire par vous », retenir, écarter, commander en un clic, fil du cours, publier, relancer, arrêter, signalement, faire relire, téléphone"
+      },
+      "liees": [
+        "RM-CRS-011",
+        "RM-CRS-013",
+        "RM-CRS-021",
+        "RM-CRS-029",
+        "RM-AFF-003"
+      ],
+      "couverture": "oui",
+      "ecart": null
     }
   ]
 }

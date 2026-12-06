@@ -65,10 +65,10 @@ export function CourseFilter({ listId, subjects, states, q0 = '', subject0 = '',
           <option value="">Matière : toutes</option>
           {subjects.map(s => <option key={s} value={s}>Matière : {s}</option>)}
         </select>
-        <select aria-label="État" value={state} onChange={e => setState(e.target.value)} className={pill(!!state)} data-filter-state>
+        {states.length > 0 && <select aria-label="État" value={state} onChange={e => setState(e.target.value)} className={pill(!!state)} data-filter-state>
           <option value="">État : tous</option>
           {states.map(s => <option key={s.id} value={s.id}>État : {s.label}</option>)}
-        </select>
+        </select>}
         {active && <button type="button" className="h-8 px-2 text-[13px] font-semibold text-brand-dark" onClick={() => { setQ(''); setSubject(''); setState(''); }} data-filter-clear>Effacer</button>}
       </div>
       {n !== null && <span className="text-xs muted" data-filter-count>{n} {noun}{q.trim() ? ` pour « ${q.trim()} »` : ''}{subject ? ` · ${subject}` : ''}{stateLabel ? ` · ${stateLabel.toLowerCase()}` : ''}</span>}

@@ -294,3 +294,21 @@ export async function restorePrevious(courseId: number) {
     return prev.version;
   });
 }
+
+/** Tunnel › À trancher › Publier : la version examinée du dernier circuit (prêt ou bloqué) est publiée par l'administrateur. */
+export async function publishFromPipelines(courseIds: number[]) {
+  if (!courseIds.length) return 0;
+  const rows = await sql<{ id: string; round: number; version_id: string | null }[]>`select distinct on (course_id) id::text, round, version_id from course_pipelines
+    where course_id in ${sql(courseIds)} order by course_id, id desc`;
+  let n = 0;
+  for (const p of rows) {
+    const [cur] = await sql<{ status: string }[]>`select status from course_pipelines where id = ${Number(p.id)}`;
+    if (!p.version_id || !['pret', 'bloque'].includes(cur?.status ?? '')) continue;
+    const [v] = await sql<{ status: string; version: number }[]>`select status, version from course_versions where id = ${p.version_id}`;
+    if (v?.status === 'draft') await publishVersion(p.version_id);
+    await sql`update course_pipelines set status = 'publie', finished_at = now(), updated_at = now() where id = ${Number(p.id)}`;
+    await step(p.id, 'publication', p.round, `v${v?.version} publiée par l’administrateur`, { version: p.version_id });
+    n++;
+  }
+  return n;
+}

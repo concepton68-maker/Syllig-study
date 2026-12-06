@@ -816,3 +816,10 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 - « À relire » : nouvelle action groupée « Faire relire par Claude » (les brouillons entrent dans le circuit, publiés si tout est vert).
 - Leçons à créer : « Faire rédiger par Claude » ; dans « Déjà traitées », les brouillons prêts se font relire par Claude ou se publient sur place (actions groupées), au lieu du seul « Remettre à créer ».
 - Page d'un cours : « Faire relire par Claude » et « Faire corriger par Claude » passent par le circuit. Programmes : la proposition d'un programme se fait par Claude seulement.
+
+## 1.00 — 06/12/2026
+- Contenu › Cours : le tunnel des cours (maquette validée, RM-CRS-030). Une seule page dit où en est chaque cours d'un niveau, en cinq étapes : Feu vert → À commander → Chez Claude → À trancher → En ligne, chacune avec son nombre.
+- « À faire par vous », numéroté : feu vert à donner, cours retenus à commander (en un clic), cours bloqués ou prêts à trancher, erreurs signalées. Le reste avance seul.
+- Chaque cours : une ligne avec la petite barre des étapes (rédaction, 1re relecture, 2e relecture, correction, publication) et où il en est ; à côté, son fil complet et « À vous de décider » ou « Rien à faire de votre côté ».
+- Actions groupées selon l'étape : Retenir, Écarter, Commander à Claude, Arrêter, Publier, Relancer un tour, Faire relire par Claude.
+- Menu : « Cours » en tête (badge = ce qui attend votre décision) ; « À relire » et « Qualité » ne sont plus dans le menu, on les ouvre depuis le tunnel (Lire le cours, Preuves).

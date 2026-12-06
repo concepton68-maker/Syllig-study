@@ -1,0 +1,55 @@
+'use server';
+import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
+import { sql } from '@/lib/db';
+import { requireUser } from '@/lib/auth';
+
+// Actions du tunnel des cours (RM-CRS-030) : chacune porte sur les cours cochés (ids = identifiants de cours)
+const courseIds = (form: FormData) => form.getAll('ids').map(Number).filter(Number.isInteger);
+const back = (form: FormData, msg: Record<string, string>) => {
+  const p = new URLSearchParams({ niveau: String(form.get('niveau') ?? ''), etape: String(form.get('etape') ?? ''), ...msg });
+  revalidatePath('/contenu', 'layout'); revalidatePath('/eleve', 'layout');
+  redirect(`/contenu/tunnel?${p}`);
+};
+
+export async function retainAction(form: FormData) {
+  await requireUser('admin');
+  const { setApproval } = await import('@/lib/quality');
+  const n = await setApproval('course', courseIds(form), 'retenu');
+  back(form, { fait: `${n} cours retenu${n > 1 ? 's' : ''} : ils passent dans « À commander ».` });
+}
+export async function rejectAction(form: FormData) {
+  await requireUser('admin');
+  const { setApproval } = await import('@/lib/quality');
+  const n = await setApproval('course', courseIds(form), 'ecarte');
+  back(form, { fait: `${n} cours écarté${n > 1 ? 's' : ''} : ni rédigés, ni relus, invisibles des élèves.` });
+}
+/** Commander à Claude (À commander) ou faire relire par Claude (En ligne) : le cours entre dans le circuit. */
+export async function orderAction(form: FormData) {
+  const u = await requireUser('admin');
+  const { startPipeline } = await import('@/lib/pipeline');
+  let n = 0;
+  for (const id of courseIds(form)) if (await startPipeline(id, u.id)) n++;
+  back(form, { fait: `${n} cours confié${n > 1 ? 's' : ''} à Claude : ils sont dans « Chez Claude ».` });
+}
+export async function stopAction(form: FormData) {
+  await requireUser('admin');
+  const ids = courseIds(form);
+  const rows = ids.length ? await sql<{ id: string }[]>`select id::text from course_pipelines where course_id in ${sql(ids)} and status in ('redaction', 'relecture', 'verification', 'correction')` : [];
+  await (await import('@/lib/pipeline')).stopPipelines(rows.map(r => Number(r.id)));
+  back(form, { fait: `${rows.length} circuit${rows.length > 1 ? 's' : ''} arrêté${rows.length > 1 ? 's' : ''}.` });
+}
+/** À trancher : un tour de plus (nouvelle relecture de la dernière version). */
+export async function relaunchAction(form: FormData) {
+  const u = await requireUser('admin');
+  const ids = courseIds(form);
+  const rows = ids.length ? await sql<{ id: string }[]>`select distinct on (course_id) id::text from course_pipelines where course_id in ${sql(ids)} order by course_id, id desc` : [];
+  const n = await (await import('@/lib/pipeline')).relaunchPipelines(rows.map(r => Number(r.id)), u.id);
+  back(form, { fait: `${n} cours relancé${n > 1 ? 's' : ''} pour un tour de plus.` });
+}
+/** À trancher : publier la version examinée. */
+export async function publishAction(form: FormData) {
+  await requireUser('admin');
+  const n = await (await import('@/lib/pipeline')).publishFromPipelines(courseIds(form));
+  back(form, { fait: `${n} cours publié${n > 1 ? 's' : ''} : ils sont en ligne.` });
+}
