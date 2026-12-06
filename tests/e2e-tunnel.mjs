@@ -130,7 +130,7 @@ await ad.goto(T('feu-vert'));
 ok(await ad.locator('[data-when]').count() === 0 && await ad.locator('[data-sort-date]').count() === 0 && await ad.locator('[data-sort]').count() === 0,
   'Feu vert (rien d’écrit) : ni date ni bouton de classement');
 await ad.goto(T('en-ligne'));
-ok((await ad.locator('[data-sort-date]').innerText()).includes('Sorti le') && /\d/.test(await ad.locator('[data-tunnel-row] [data-when]').first().innerText()),
+ok((await ad.locator('[data-sort-date]').textContent()).includes('Sorti le') && /\d/.test(await ad.locator('[data-tunnel-row] [data-when]').first().innerText()),
   'En ligne : colonne « Sorti le », une date sur chaque cours');
 await ad.click('[data-sort-date]'); await ad.waitForURL(/tri=sortie/);
 const shownCodes = await ad.locator('[data-tunnel-row]').evaluateAll(els => els.map(e => e.getAttribute('data-tunnel-row')));
@@ -147,8 +147,8 @@ const written = parseInt(await ad.locator('[data-cov-written]').innerText());
 ok(parts.length === 4 && parts.reduce((a, b) => a + b, 0) === 100 && written === parts[0] + parts[1],
   `couverture sous le titre : ${written} % écrit = vérifié + en vérification, quatre parts qui font 100 %`);
 await ad.goto(`${BASE}/contenu/qualite/couverture?niveau=${L}`);
-const subj = await ad.locator('[data-cov-subject]').count();
-ok(subj >= 3 && (await ad.locator('h1').innerText()).includes(`${written} % du programme écrit`), `Couverture : une barre par matière (${subj}), le total du niveau dans le titre`);
+const nSubj = await ad.locator('[data-cov-subject]').count();
+ok(nSubj >= 3 && (await ad.locator('h1').innerText()).includes(`${written} % du programme écrit`), `Couverture : une barre par matière (${nSubj}), le total du niveau dans le titre`);
 
 console.log('6 quater. Rubrique Cours (trois vues) et filtres à cocher');
 await ad.goto(T('en-ligne'));
