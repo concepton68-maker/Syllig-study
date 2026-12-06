@@ -59,8 +59,9 @@ export async function expireIfNeeded(a: Attempt) {
 }
 
 // Peut-on commencer une évaluation ? (fonction serveur interne, pas une action)
-export async function evalAvailability(studentId: string, courseId: number, exercisesDone: boolean, retryDelayDays: number) {
-  if (!exercisesDone) return { ok: false as const, reason: 'Termine d’abord les exercices.' };
+// Leçon et exercices conseillés d'abord, jamais exigés (décision du propriétaire, 06/12/2026) ; restent : une copie en cours,
+// « Faire refaire » (exercices d'abord, puis la date), le délai entre deux tentatives, l'accord du parent (startEvaluation).
+export async function evalAvailability(studentId: string, courseId: number, retryDelayDays: number) {
   const [pending] = await sql<{ id: string; status: string }[]>`select id, status from eval_attempts where student_id = ${studentId} and course_id = ${courseId}
     and status in ('requested','approved','in_progress','submitted') order by attempt_no desc limit 1`;
   if (pending) return { ok: false as const, pending };

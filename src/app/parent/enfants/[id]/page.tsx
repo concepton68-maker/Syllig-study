@@ -8,7 +8,10 @@ import { MasteryPill } from '@/components/Mastery';
 import { ResetCourse, ResetStudent } from './ResetForms';
 import { RulesForm } from './RulesForm';
 import { ResetForm } from '../Forms';
-import { setForcedAction, resetCoursesBulkAction, setForcedBulkAction } from './actions';
+import { setForcedAction, resetCoursesBulkAction, setForcedBulkAction, forcedNowBulkAction, forcedLaterBulkAction, forcedNormalBulkAction } from './actions';
+import { CourseFilter } from '@/components/CourseFilter';
+import { PARENT_STATES, parentStates } from '@/lib/course-states';
+import { parcours, type ParcoursItem } from '@/lib/progress';
 import { BulkBar, BulkCheck } from '@/components/Bulk';
 import { AutoSubmitSelect } from '@/components/AutoSubmitSelect';
 import { YearCard } from '@/components/Dossier';
@@ -18,7 +21,7 @@ import { duree } from '@/lib/duration';
 import { MASTERY } from '@/lib/settings';
 import { Tabs } from '@/components/Tabs';
 import { Info } from '@/components/Info';
-import { RowMenu, MenuPanel } from '@/components/RowMenu';
+import { RowMenu, MenuPanel, MenuAction } from '@/components/RowMenu';
 
 export const metadata = { title: 'Fiche enfant' };
 export const dynamic = 'force-dynamic';
@@ -40,8 +43,18 @@ const TABS = [
   { id: 'zero', label: 'Repartir de zéro' },
 ] as const;
 
+// état court d'un cours pour le parent : note si évalué, sinon l'étape atteinte
+function ParentPill({ c, started }: { c: ParcoursItem; started: boolean }) {
+  if (!c.published) return <span className="pill bg-soft text-muted">Bientôt</span>;
+  if (c.mastery >= 4) return <span className="pill bg-brand-mid text-brand-ink">✓ {c.best ? `${Number(c.best).toLocaleString('fr-FR')}/20` : 'Acquis'}</span>;
+  if (c.best) return <span className="pill bg-warm-soft text-warm-dark">Éval. {Number(c.best).toLocaleString('fr-FR')}/20</span>;
+  if (c.exercises_done) return <span className="pill bg-warm-soft text-warm-dark">Exercices</span>;
+  if (c.lesson_done || c.lesson_started || started) return <span className="pill bg-soft text-ink-2">Leçon</span>;
+  return <span className="pill bg-white border border-line text-muted">—</span>;
+}
+
 // Fiche d'un enfant : tout ce que le parent règle pour lui, au même endroit
-export default async function ChildSheet({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ onglet?: string; partie?: string; reinitialise?: string; t?: string; p?: string; groupe?: string; refus?: string; niveau?: string }> }) {
+export default async function ChildSheet({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ onglet?: string; q?: string; matiere?: string; etat?: string; partie?: string; reinitialise?: string; t?: string; p?: string; groupe?: string; refus?: string; niveau?: string }> }) {
   const { id } = await params;
   const sp = await searchParams;
   const { onglet } = sp;
@@ -72,28 +85,48 @@ export default async function ChildSheet({ params, searchParams }: { params: Pro
       join course_versions v on v.course_id = c.id and v.status = 'published'
       left join course_progress p on p.student_id = ${s.id} and p.course_id = c.id
       where sj.level_code = ${s.level_code} order by sj.position, c.position`;
+    const all = (await parcours(s.id, s.level_code)).sort((a, b) => a.position - b.position);
+    const rowOf = new Map(rows.map(r => [r.course_id, r]));
+    const touched = new Set(rows.map(r => r.course_id));
     const [resetTitle] = sp.reinitialise ? await sql<{ title: string }[]>`select title from courses where id = ${Number(sp.reinitialise) || 0}` : [];
     body = (
       <>
         {sp.groupe !== undefined && <p role="status" className="m-0 rounded-xl bg-brand-soft text-brand-ink px-4 py-3 text-sm"><strong>{Number(sp.groupe) || 0} cours remis à zéro.</strong> {Number(sp.t) || 0} tentative(s) d’évaluation et {Number(sp.p) || 0} gain(s) de points effacés.{Number(sp.refus) ? ` ${Number(sp.refus)} cours non réinitialisé(s) : une évaluation y est en cours.` : ''}</p>}
         {resetTitle && <p role="status" className="m-0 rounded-xl bg-brand-soft text-brand-ink px-4 py-3 text-sm"><strong>« {resetTitle.title} » est remis à zéro.</strong> {Number(sp.t) || 0} tentative(s) d’évaluation et {Number(sp.p) || 0} gain(s) de points effacés ; le cours redevient « Pas encore commencé ».</p>}
-        {tab === 'cours' && <section className="card flex flex-col">
-          <h2 className="text-lg font-semibold mb-2">Cours commencés <Info label="À savoir" tip="Réinitialiser un cours (menu « ⋯ » de la ligne) efface ses tentatives et ses notes : elles ne comptent plus nulle part (moyenne, niveaux, points)." /></h2>
-          {rows.length === 0 && <span className="muted text-sm">Aucun cours commencé pour l’instant.</span>}
-          {rows.length > 1 && <div className="mb-2"><BulkBar compact formId="bulk-reset" noun="cours" hidden={{ student: s.id }}
-            actions={[{ label: 'Réinitialiser la sélection', action: resetCoursesBulkAction, tone: 'danger', confirm: 'Remettre à zéro {n} ? Tentatives, notes, exercices et points de ces cours seront effacés.' }]}>
-            <label className="flex items-center gap-2"><input type="checkbox" name="sessions" defaultChecked className="w-4 h-4" /> avec le temps de travail</label>
-          </BulkBar></div>}
-          {rows.map(r => (
-            <div key={r.course_id} className="flex items-center gap-x-3 py-2 border-t border-soft text-sm" data-started-course={r.course_id}>
-              {rows.length > 1 && <BulkCheck formId="bulk-reset" value={r.course_id} label={r.title} />}
-              <span className="flex-1 min-w-0" tabIndex={0} data-tip={`${r.title} · ${r.subject} · ${MASTERY.labels[r.mastery]} · ${r.attempts} tentative${r.attempts > 1 ? 's' : ''} d’évaluation · ${duree(r.minutes)} de travail`}><strong className="block truncate">{r.title}</strong></span>
-              <span className="hidden sm:inline-flex"><MasteryPill level={r.mastery} /></span>
-              <span className="tabular-nums whitespace-nowrap">{r.best ? `${Number(r.best).toLocaleString('fr-FR')}/20` : <span className="muted">—</span>}</span>
-              <span className="hidden sm:inline w-12 text-right muted tabular-nums">{duree(r.minutes)}</span>
-              <RowMenu width={340}><MenuPanel label="Réinitialiser…" tone="danger"><ResetCourse studentId={s.id} courseId={r.course_id} title={r.title} startOpen /></MenuPanel></RowMenu>
-            </div>
-          ))}
+        {tab === 'cours' && <section className="card flex flex-col gap-2">
+          {/* tous les cours, même recherche que l'élève (maquette validée le 06/12/2026) ; ouvert sur « Commencés » */}
+          <CourseFilter listId="cours-enfant" subjects={[...new Set(all.map(c => c.subject))]} states={PARENT_STATES}
+            q0={sp.q ?? ''} subject0={sp.matiere ?? ''} state0={sp.etat ?? (touched.size ? 'commences' : '')} />
+          <BulkBar compact formId="bulk-cours" noun="cours" hidden={{ student: s.id, sessions: 'on' }}
+            actions={[{ label: 'À faire en premier', action: forcedNowBulkAction, tone: 'primary' }, { label: 'Plus tard', action: forcedLaterBulkAction },
+              { label: 'Ordre normal', action: forcedNormalBulkAction },
+              { label: 'Réinitialiser la sélection', action: resetCoursesBulkAction, tone: 'danger', confirm: 'Remettre à zéro {n} ? Tentatives, notes, exercices, points et temps de travail de ces cours seront effacés.' }]} />
+          <div id="cours-enfant" className="flex flex-col">
+            {[...new Set(all.map(c => c.subject))].map(subj => (
+              <div key={subj} data-course-group className="flex flex-col">
+                <h3 className="text-xs font-bold uppercase tracking-wide text-muted mt-3 mb-0.5">{subj} · <span data-group-count>{all.filter(c => c.subject === subj).length}</span></h3>
+                {all.filter(c => c.subject === subj).map(c => {
+                  const r = rowOf.get(c.course_id);
+                  const st = parentStates(c, touched.has(c.course_id));
+                  return (
+                    <div key={c.course_id} data-course-item data-text={[c.title, c.chapter, c.subject, c.code ?? ''].join(' ')} data-subject={c.subject} data-states={st.join(' ')}
+                      className="flex items-center gap-x-2.5 min-h-11 border-t border-soft text-sm" {...(r ? { 'data-started-course': c.course_id } : {})}>
+                      <BulkCheck formId="bulk-cours" value={c.course_id} label={c.title} />
+                      <span className="flex-1 min-w-0" tabIndex={0} data-tip={`${c.title} · ${c.chapter} · ${MASTERY.labels[c.mastery]}${r ? ` · ${r.attempts} tentative${r.attempts > 1 ? 's' : ''} d’évaluation · ${duree(r.minutes)} de travail` : ''}`}><span className="block truncate font-medium">{c.title}</span></span>
+                      {c.forced && <span className="pill border border-brand text-brand-dark bg-white" data-forced={c.forced}>{c.forced === 'now' ? '▲ En premier' : 'Plus tard'}</span>}
+                      <ParentPill c={c} started={touched.has(c.course_id)} />
+                      <RowMenu width={r ? 340 : 240}>
+                        {c.forced !== 'now' && <MenuAction action={setForcedAction} fields={{ student: s.id, course: c.course_id, forced: 'now' }} label="À faire en premier" />}
+                        {c.forced !== 'later' && <MenuAction action={setForcedAction} fields={{ student: s.id, course: c.course_id, forced: 'later' }} label="Plus tard" />}
+                        {c.forced && <MenuAction action={setForcedAction} fields={{ student: s.id, course: c.course_id, forced: '' }} label="Ordre normal" />}
+                        {r && <MenuPanel label="Réinitialiser…" tone="danger"><ResetCourse studentId={s.id} courseId={c.course_id} title={c.title} startOpen /></MenuPanel>}
+                      </RowMenu>
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
         </section>}
         {tab === 'ordre' && <section className="card flex flex-col">
           <h2 className="text-lg font-semibold mb-2">Ordre du parcours <Info label="À savoir" tip="Par défaut, le parcours suit les priorités du programme en alternant les matières. Faites passer un cours en premier, ou repoussez-le : le choix est enregistré aussitôt." /></h2>

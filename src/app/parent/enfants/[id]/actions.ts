@@ -90,6 +90,12 @@ export async function setForcedAction(form: FormData) {
 }
 
 // ───────── Actions groupées ─────────
+// place dans le parcours, depuis la liste « Cours » (une action par bouton de la barre groupée)
+async function forcedBulk(form: FormData, v: string) { form.set('forced', v); await setForcedBulkAction(form); }
+export async function forcedNowBulkAction(form: FormData) { await forcedBulk(form, 'now'); }
+export async function forcedLaterBulkAction(form: FormData) { await forcedBulk(form, 'later'); }
+export async function forcedNormalBulkAction(form: FormData) { await forcedBulk(form, ''); }
+
 const idsOf = (form: FormData) => form.getAll('ids').map(Number).filter(Number.isInteger);
 
 // Réinitialiser plusieurs cours d'un coup (chaque cours reste tracé séparément dans le journal)

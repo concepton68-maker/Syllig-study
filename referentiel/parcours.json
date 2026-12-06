@@ -4,16 +4,18 @@
   "regles": [
     {
       "id": "RM-PAR-001",
-      "titre": "Un cours se fait en trois étapes : leçon, exercices, évaluation",
-      "enonce": "Pour chaque cours publié, l'étape proposée est la leçon tant qu'elle n'est pas terminée, puis les exercices, puis l'évaluation. Un cours sans version publiée apparaît « Bientôt disponible ». Un cours au niveau « acquis » (4) est affiché « Acquis » ; sinon une nouvelle tentative est proposée après le délai réglé. Revenir en arrière reste toujours possible (06/12/2026, demande du propriétaire) : depuis les exercices, « Relire la leçon » ; avant de commencer l'évaluation, « ① Relire la leçon » et « ② Refaire des exercices » ; jamais pendant une évaluation commencée.",
+      "titre": "Un cours se fait en trois étapes : leçon, exercices, évaluation, toujours ouvertes",
+      "enonce": "Pour chaque cours publié, l'étape conseillée est la leçon tant qu'elle n'est pas terminée, puis les exercices, puis l'évaluation : c'est elle que proposent l'accueil et le bouton principal de la page du cours. Les trois étapes restent toujours ouvertes (06/12/2026, décision du propriétaire) : l'élève peut ouvrir les exercices ou l'évaluation sans avoir fini l'étape d'avant ; la leçon non faite porte « conseillé d'abord ». Revenir en arrière reste toujours possible : depuis les exercices, « Relire la leçon » (« Lire la leçon d'abord » si elle n'est pas faite) ; avant de commencer l'évaluation, « ① Relire la leçon » et « ② Refaire des exercices » ; jamais pendant une évaluation commencée. Un cours sans version publiée apparaît « Bientôt » ; un cours au niveau « acquis » (4) est affiché « Acquis » ; sinon une nouvelle tentative est proposée après le délai réglé.",
       "fondement": "choix",
       "source": "Décision du propriétaire (cadrage initial du socle).",
-      "decidee": "22/11/2026, cadrage initial (socle v1) ; retour en arrière, 06/12/2026",
+      "decidee": "22/11/2026, cadrage initial (socle v1) ; retour en arrière et étapes toujours ouvertes, 06/12/2026",
       "reglage": null,
       "code": [
         "src/lib/progress.ts",
+        "src/app/eleve/cours/[id]/page.tsx",
         "src/app/eleve/cours/[id]/exercices/page.tsx",
-        "src/app/eleve/cours/[id]/evaluation/page.tsx"
+        "src/app/eleve/cours/[id]/evaluation/page.tsx",
+        "src/app/eleve/page.tsx"
       ],
       "ecrans": [
         "Élève › Aujourd'hui",
@@ -21,13 +23,15 @@
         "Élève › Cours"
       ],
       "test": {
-        "fichier": "tests/e2e-parcours.mjs",
-        "verifie": "import, publication, puis leçon, exercices et évaluation dans cet ordre"
+        "fichier": "tests/e2e-trouver-cours.mjs",
+        "verifie": "trois étapes en haut de la page du cours, « conseillé d'abord » sur la leçon, exercices et évaluation ouverts sans l'étape d'avant, étapes touchables sur l'accueil ; e2e-parcours : leçon, exercices et évaluation dans l'ordre conseillé"
       },
       "liees": [
         "RM-PAR-002",
         "RM-PAR-005",
-        "RM-PAR-007"
+        "RM-PAR-007",
+        "RM-EVA-001",
+        "RM-PAR-018"
       ],
       "couverture": "oui",
       "ecart": null
@@ -453,6 +457,37 @@
         "verifie": "correction du niveau, matières suivies, passage dans une nouvelle année"
       },
       "liees": [],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-PAR-018",
+      "titre": "Mes cours : tous les cours en ligne, une recherche et deux filtres",
+      "enonce": "« Mes cours » (élève) liste tous les cours du niveau visibles des élèves, pas seulement les conseillés, une ligne par cours regroupée par matière, avec un état court : Nouveau, ★ Conseillé (priorité « prioritaire »), Commencé, Passée, ✓ Acquis, Bientôt. Une recherche (titre, chapitre, matière, code ; sans tenir compte des majuscules ni des accents, tous les mots) et deux filtres, Matière et État (À faire, Commencés, ★ Conseillés, Acquis, Bientôt), réduisent la liste aussitôt ; ils sont gardés dans l'adresse (retour arrière). Tout cours en ligne s'ouvre et se commence. La fiche de l'enfant (parent, onglet Cours) a la même recherche sur tous les cours, ouverte sur « Commencés » (au moins une trace de travail), avec les états Pas commencés, Acquis, À faire en premier, Plus tard, Bientôt, les actions groupées (À faire en premier, Plus tard, Ordre normal, Réinitialiser) sur les seules lignes affichées et le menu « ⋯ » de chaque ligne. L'ordre conseillé reste celui de l'accueil (RM-PAR-002, RM-PAR-003).",
+      "fondement": "choix",
+      "source": "Demande du propriétaire, maquette validée le 06/12/2026.",
+      "decidee": "06/12/2026, maquette « Trouver et reprendre un cours »",
+      "reglage": null,
+      "code": [
+        "src/app/eleve/parcours/page.tsx",
+        "src/components/CourseFilter.tsx",
+        "src/lib/course-states.ts",
+        "src/app/parent/enfants/[id]/page.tsx",
+        "src/components/Bulk.tsx"
+      ],
+      "ecrans": [
+        "Élève › Cours",
+        "Parent › Enfants › Cours"
+      ],
+      "test": {
+        "fichier": "tests/e2e-trouver-cours.mjs",
+        "verifie": "tous les cours en ligne listés, recherche en majuscules, filtres Matière et État, « Effacer », petites pastilles au téléphone, parent ouvert sur « Commencés », action groupée limitée aux lignes affichées, menu ⋯"
+      },
+      "liees": [
+        "RM-PAR-001",
+        "RM-PAR-002",
+        "RM-PAR-003"
+      ],
       "couverture": "oui",
       "ecart": null
     }

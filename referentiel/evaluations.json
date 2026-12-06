@@ -4,11 +4,11 @@
   "regles": [
     {
       "id": "RM-EVA-001",
-      "titre": "Évaluation ouverte après les exercices, une seule copie ouverte à la fois",
-      "enonce": "L'évaluation d'un cours ne peut commencer qu'une fois les exercices terminés, et seulement s'il n'y a pas déjà une copie demandée, autorisée, en cours ou en correction pour ce cours. La vérification est refaite sous verrou au démarrage (double clic, deux onglets).",
+      "titre": "Évaluation ouverte à tout moment, une seule copie ouverte à la fois",
+      "enonce": "L'évaluation d'un cours peut commencer sans avoir fini la leçon ni les exercices (conseillés d'abord, jamais exigés : décision du propriétaire, 06/12/2026), seulement s'il n'y a pas déjà une copie demandée, autorisée, en cours ou en correction pour ce cours. Restent exigés : après « Faire refaire », une série d'exercices puis la date prévue (RM-PAR-010) ; le délai entre deux tentatives ; l'accord du parent s'il est demandé. La vérification est refaite sous verrou au démarrage (double clic, deux onglets).",
       "fondement": "choix",
       "source": "Décision du propriétaire (cadrage initial du socle).",
-      "decidee": "22/11/2026, cadrage initial (socle v1)",
+      "decidee": "22/11/2026, cadrage initial (socle v1) ; sans exiger leçon ni exercices, 06/12/2026",
       "reglage": null,
       "code": [
         "src/lib/evaluation.ts",
@@ -18,8 +18,8 @@
         "Élève › Cours › Évaluation"
       ],
       "test": {
-        "fichier": "tests/e2e-parcours.mjs",
-        "verifie": "évaluation passée après la leçon et les exercices"
+        "fichier": "tests/e2e-trouver-cours.mjs",
+        "verifie": "évaluation proposée sans leçon ni exercices ; après « Faire refaire », exercices d'abord ; e2e-parcours : évaluation passée après la leçon et les exercices"
       },
       "liees": [
         "RM-PAR-001",

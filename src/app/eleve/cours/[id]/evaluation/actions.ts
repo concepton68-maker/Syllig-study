@@ -9,8 +9,8 @@ import { logEvent } from '@/lib/activity';
 import { evalAvailability } from '@/lib/evaluation';
 
 export async function startEvaluation(courseIdParam: string) {
-  const { student, course, version, doc, progress } = await loadCourse(courseIdParam);
-  const av = await evalAvailability(student.id, course.id, !!progress.exercises_done_at, student.settings.retry_delay_days);
+  const { student, course, version, doc } = await loadCourse(courseIdParam);
+  const av = await evalAvailability(student.id, course.id, student.settings.retry_delay_days);
   let approvedId: string | null = null;
   if (!av.ok) {
     if ('pending' in av && av.pending?.status === 'approved') approvedId = av.pending.id;

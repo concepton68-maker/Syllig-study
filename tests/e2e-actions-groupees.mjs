@@ -48,12 +48,12 @@ ok(forced[0].n === 2, '2 cours passés « À faire en premier »');
 console.log('Parent · réinitialiser plusieurs cours');
 // marquer les 2 cours comme commencés (leçon faite)
 await sql`update course_progress set lesson_done_at = now(), mastery = 1 where student_id = ${st.id} and course_id in ${sql(others.map(o => o.id))}`;
-await pa.goto(`${BASE}/parent/enfants/${st.id}?onglet=cours`);
-await pa.locator('form#bulk-reset').getByLabel('Tout sélectionner').check();
+await pa.goto(`${BASE}/parent/enfants/${st.id}?onglet=cours`); await pa.waitForSelector('[data-filter-count]');   // ouvert sur « Commencés »
+await pa.locator('form#bulk-cours').getByLabel('Tout sélectionner').check();
 await pa.getByRole('button', { name: /Réinitialiser la sélection \(3\)/ }).click();
 await pa.click('[data-dialog-ok]');   // fenêtre de confirmation de l’application
 await pa.waitForURL(/groupe=3/);
-ok(await pa.getByText("3 cours remis à zéro.").isVisible(), 'message « 3 cours remis à zéro » (C001 + les 2 nouveaux)');
+ok(await pa.getByText("3 cours remis à zéro.").waitFor({ timeout: 10000 }).then(() => true, () => false), 'message « 3 cours remis à zéro » (C001 + les 2 nouveaux)');
 const left = await sql`select count(*)::int as n from eval_attempts where student_id = ${st.id}`;
 ok(left[0].n === 0, 'plus aucune tentative d’évaluation comptée');
 
