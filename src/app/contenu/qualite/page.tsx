@@ -10,7 +10,7 @@ import { RowMenu, MenuAction, MenuPanel } from '@/components/RowMenu';
 import { AutoRefresh } from '@/components/AutoRefresh';
 import { qualityRows, retryCrossReviews, FLAG_DAYS, type QualityRow, type QualityStatus } from '@/lib/quality';
 import { recheckAction, relaunchAction, retireAction, schemasAction } from './actions';
-import { SCHEMAS_ACTION } from '@/lib/schemas-text';
+import { SCHEMAS_ACTION, REVIEW_DETAILS, REVIEW_NOTE } from '@/lib/schemas-text';
 
 export const metadata = { title: 'Qualité' };
 export const dynamic = 'force-dynamic';
@@ -129,7 +129,7 @@ export default async function Qualite({ searchParams }: { searchParams: Promise<
             actions={tab === 'retire' ? [] : [
               { label: 'Refaire les contrôles', action: recheckAction, tone: 'primary' },
               { ...SCHEMAS_ACTION, action: schemasAction },
-              { label: 'Faire corriger', action: relaunchAction, confirm: 'Faire corriger {n} par le circuit ? Relecture de la version actuelle (signalements compris), seconde relecture et contrôles, puis correction si besoin.' },
+              { label: 'Faire corriger', action: relaunchAction, confirm: 'Faire corriger {n} par le circuit ? Relecture de la version actuelle, signalements compris.', details: REVIEW_DETAILS, ...REVIEW_NOTE },
               { label: 'Retirer', action: retireAction, tone: 'danger', confirm: 'Retirer {n} ? Ils ne seront plus visibles pour les élèves, et plus rien ne se rédige ni ne se relit.' },
             ]} />
         </div>

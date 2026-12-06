@@ -7,7 +7,7 @@ import { requireUser } from '@/lib/auth';
 // Actions du tunnel des cours (RM-CRS-030) : chacune porte sur les cours cochés (ids = identifiants de cours)
 const courseIds = (form: FormData) => form.getAll('ids').map(Number).filter(Number.isInteger);
 const back = (form: FormData, msg: Record<string, string>) => {
-  const p = new URLSearchParams({ niveau: String(form.get('niveau') ?? ''), etape: String(form.get('etape') ?? ''), ...msg });
+  const p = new URLSearchParams({ niveau: String(form.get('niveau') ?? ''), etape: String(form.get('etape') ?? ''), ...(form.get('cours') ? { cours: String(form.get('cours')) } : {}), ...msg });
   revalidatePath('/contenu', 'layout'); revalidatePath('/eleve', 'layout');
   redirect(`/contenu/tunnel?${p}`);
 };
@@ -28,9 +28,10 @@ export async function rejectAction(form: FormData) {
 export async function orderAction(form: FormData) {
   const u = await requireUser('admin');
   const { startPipeline } = await import('@/lib/pipeline');
+  const note = String(form.get('note') ?? '');   // précision du propriétaire (RM-CRS-034)
   let n = 0;
-  for (const id of courseIds(form)) if (await startPipeline(id, u.id)) n++;
-  back(form, { fait: `${n} cours confié${n > 1 ? 's' : ''} à Claude : ils sont dans « Chez Claude ».` });
+  for (const id of courseIds(form)) if (await startPipeline(id, u.id, note)) n++;
+  back(form, { fait: `${n} cours confié${n > 1 ? 's' : ''} à Claude${note.trim() ? ', avec votre précision' : ''} : ${n > 1 ? 'ils sont' : 'il est'} dans « Chez Claude ».` });
 }
 export async function stopAction(form: FormData) {
   await requireUser('admin');

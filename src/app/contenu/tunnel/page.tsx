@@ -13,8 +13,9 @@ import { ConfirmButton } from '@/components/ConfirmButton';
 import { AutoRefresh } from '@/components/AutoRefresh';
 import { STAGES, STEPS, tunnelRows, courseThread, type Stage, type TunnelRow } from '@/lib/tunnel';
 import { LevelSelect } from './LevelSelect';
+import { NoteField } from '@/components/NoteField';
 import { retainAction, rejectAction, orderAction, stopAction, relaunchAction, publishAction, schemasAction } from './actions';
-import { SCHEMAS_ACTION } from '@/lib/schemas-text';
+import { SCHEMAS_ACTION, REVIEW_DETAILS, REVIEW_NOTE } from '@/lib/schemas-text';
 import type { BulkAction } from '@/components/Bulk';
 
 export const metadata = { title: 'Cours' };
@@ -35,7 +36,7 @@ const ACTIONS: Record<View, BulkAction[]> = {
   trancher: [{ label: 'Publier', action: publishAction, tone: 'primary', confirm: 'Publier {n} ? Les élèves les verront aussitôt.' },
     { label: 'Relancer un tour', action: relaunchAction, confirm: 'Relancer {n} pour un tour de plus (nouvelle relecture par Claude) ?' },
     { label: 'Écarter', action: rejectAction, tone: 'danger', confirm: 'Écarter {n} ? Ils ne seront plus montrés aux élèves.' }],
-  'en-ligne': [{ ...SCHEMAS_ACTION, action: schemasAction }, { label: 'Faire relire par Claude', action: orderAction, confirm: 'Faire relire {n} par Claude ? Deux relectures, correction si besoin ; la version en ligne reste visible pendant ce temps.' }],
+  'en-ligne': [{ ...SCHEMAS_ACTION, action: schemasAction }, { label: 'Faire relire par Claude', action: orderAction, confirm: 'Faire relire {n} par Claude ?', details: REVIEW_DETAILS, ...REVIEW_NOTE }],
   ecarte: [{ label: 'Retenir', action: retainAction, tone: 'primary' }],
 };
 
@@ -214,6 +215,11 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
                 </li>
               ))}
             </ol>
+            {sel.stage === 'en-ligne' && <form action={orderAction} className="flex flex-col gap-2 rounded-xl bg-surface-2 p-2.5" data-review-note>
+              <input type="hidden" name="ids" value={sel.id} /><input type="hidden" name="niveau" value={level.code} /><input type="hidden" name="etape" value={stage} /><input type="hidden" name="cours" value={sel.id} />
+              <NoteField id={`note-${sel.id}`} placeholder="ex. « Exercice 6 : prendre le rat au lieu du cheval »" />
+              <button className="btn btn-sm btn-primary self-start" type="submit" data-review-send>Faire relire par Claude</button>
+            </form>}
             <div className="flex flex-wrap gap-2">
               {(sel.published || sel.draft) && <Link className="btn btn-sm" href={`/contenu/cours/${sel.id}`}>Lire le cours</Link>}
               <Link className="btn btn-sm" href={`/contenu/qualite/${sel.id}`}>Preuves</Link>

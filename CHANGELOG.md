@@ -855,3 +855,8 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
   - Circuit court : un agent Claude ajoute les schémas ; la machine refuse tout dépôt qui touche à autre chose (texte, exercices, évaluation, barème) ; deux relecteurs indépendants ne jugent que les schémas ; la nouvelle version sort seule si tout est vert, sinon « À trancher ». Le cours reste en ligne pendant ce temps.
   - Fil du cours avec ces étapes ; « Comparer » ne montre que les schémas ajoutés, en vert, tels que l'élève les verra. L'ancienne version est gardée.
 - Connecteur Claude : `lire_cours` ne fait plus que lire. Avant, un correcteur qui relisait son dépôt recevait la relecture suivante, qui restait marquée « prise » 90 minutes. Nouvel outil `liberer_tache` pour rendre une tâche qu'on ne doit pas faire ; `travail_en_attente` dit à quelle heure une tâche prise redevient libre. Les tâches verrouillées sont libérées à la mise en ligne.
+
+## 1.06 — 06/12/2026
+- Dire à Claude ce qu'il doit revoir (maquette validée, RM-CRS-034) : « Faire relire par Claude » (Avancement › En ligne, dans le fil du cours ou en groupe) et « Faire corriger » (Qualité) acceptent une précision facultative, par exemple « Exercice 6 : prendre le rat au lieu du cheval ».
+  - Le circuit reste le même (relecture complète, deux relecteurs indépendants, publication seule si tout est vert) ; chaque relecteur vérifie les points signalés un par un, et un point non réglé empêche la publication.
+  - La précision apparaît dans le fil du cours (« Relecture demandée ») ; le cours reste en ligne pendant ce temps.

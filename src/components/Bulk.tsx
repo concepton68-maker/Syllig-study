@@ -13,6 +13,8 @@ export type BulkAction = {
   tone?: 'primary' | 'danger';
   details?: string[];   // une phrase par garantie, listées dans la fenêtre de confirmation
   note?: string;        // précision facultative tapée dans la fenêtre (exemple en texte d'aide), envoyée en « note »
+  noteLabel?: string;   // titre de la zone (« {n} » = nombre d'éléments) ; par défaut « Une précision pour Claude (facultatif) »
+  noteMax?: number;
 };
 
 // seules les lignes visibles comptent (une ligne écartée par un filtre porte [hidden] et n'est jamais cochée par « Tout »)
@@ -63,8 +65,8 @@ export function BulkBar({ formId, actions, hidden, children, noun = 'élément',
               const message = a.details || a.note ? <div className="flex flex-col gap-2.5" data-bulk-details>
                 {q.message && <span>{q.message}</span>}
                 {a.details && <ul className="m-0 pl-5 flex flex-col gap-1">{a.details.map(d => <li key={d}>{d}</li>)}</ul>}
-                {a.note && <label className="flex flex-col gap-1 text-ink text-sm font-semibold">Une précision pour Claude (facultatif)
-                  <textarea className="field text-sm font-normal min-h-[64px]" maxLength={500} placeholder={a.note} data-bulk-note
+                {a.note && <label className="flex flex-col gap-1 text-ink text-sm font-semibold">{(a.noteLabel ?? 'Une précision pour Claude (facultatif)').replace('{n}', plural(n))}
+                  <textarea className="field text-sm font-normal min-h-[64px]" maxLength={a.noteMax ?? 500} placeholder={a.note} data-bulk-note
                     onChange={ev => { if (noteRef.current) noteRef.current.value = ev.target.value; }} /></label>}
               </div> : q.message;
               confirmSubmit(e, { title: q.title, message, confirmLabel: a.details ? `Commander (${n})` : `${a.label} (${n})`, tone: a.tone === 'danger' ? 'danger' : 'primary' });

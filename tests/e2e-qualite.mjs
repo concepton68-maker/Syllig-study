@@ -142,7 +142,7 @@ ok(await ad.locator('[data-step="controles"]').count() === 3 && await ad.locator
 // une seule relecture ne suffit jamais : le cours attend la seconde (un autre agent Claude)
 const [{ id: Z }] = await sql`select id from courses where code = 'TG001'`;
 await ad.goto(`${BASE}/contenu/qualite/${Z}`);
-await ad.click('button:has-text("Faire corriger (circuit)")'); await ad.click('[data-dialog-ok]');
+await ad.click("[data-review-panel] > summary"); await ad.click("[data-review-send]");
 await done(ad, 'dans le circuit');
 const TZ = Number((await sql`select id from course_pipelines where course_id = ${Z} order by id desc limit 1`)[0].id);
 await call('deposer_relecture', { tache_id: TZ, ...clean });
@@ -200,7 +200,7 @@ ok((await sql`select count(*)::int as n from course_checks where course_id = ${c
 // dossier du cours signalé : Faire corriger → les relecteurs reçoivent les signalements, sans texte libre ni nom
 await ad.goto(`${BASE}/contenu/qualite/${tg.id}?onglet=usage`);
 ok(await ad.locator('[data-report="ouvert"]').count() === 2, 'dossier › Usage : les deux signalements, une ligne chacun');
-await ad.click('button:has-text("Faire corriger (circuit)")'); await ad.click('[data-dialog-ok]');
+await ad.click("[data-review-panel] > summary"); await ad.click("[data-review-send]");
 await done(ad, 'dans le circuit');
 const TG = Number((await sql`select id from course_pipelines where course_id = ${tg.id} order by id desc limit 1`)[0].id);
 const mr = (await call('mission', { tache_id: TG })).content[0].text;
