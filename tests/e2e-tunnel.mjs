@@ -48,8 +48,10 @@ await ad.goto(T('feu-vert'));
 ok(await ad.locator('[data-tunnel] [data-stage]').count() === 5, 'cinq étapes : Feu vert, À commander, Chez Claude, À trancher, En ligne');
 ok(await count('feu-vert') === all.filter(c => c.approval === 'a_decider').length && await count('en-ligne') === online.length,
   'chaque étape compte ses cours (feu vert à décider, en ligne = publiés)');
-ok((await ad.locator('[data-todo-item="feu-vert"]').innerText()).includes(`Donner le feu vert à ${await count('feu-vert')} cours`), '« À faire par vous » : donner le feu vert');
+ok((await ad.locator('[data-todo-item="feu-vert"]').innerText()).includes(`Choisir les cours à faire écrire : ${await count('feu-vert')} en attente`) && (await ad.locator('[data-todo-item="feu-vert"] a').innerText()).trim() === 'Choisir', '« À faire par vous » : donner le feu vert');
 ok(await ad.locator('[data-stage="feu-vert"]').getAttribute('aria-current') === 'step', 'l’étape ouverte est marquée');
+
+ok((await ad.locator('[data-stage-help]').innerText()).includes('Retenir : Claude l’écrit'), 'chaque étape dit en une phrase ce que l’on y fait');
 
 console.log('2. Feu vert : retenir, écarter');
 const [a1, a2, a3] = undecided;
@@ -63,7 +65,7 @@ ok((await sql`select approval from courses where id = ${a3.id}`)[0].approval ===
 ok((await ad.locator('#liste ~ a[data-stage="ecarte"], [data-stage="ecarte"]').first().innerText()).includes('écarté'), 'les écartés restent accessibles en bas de la liste');
 
 console.log('3. À commander → Chez Claude, en un clic depuis « À faire »');
-ok((await ad.locator('[data-todo-item="commander"]').innerText()).includes('Commander 2 cours retenus'), '« À faire » : commander les 2 cours retenus');
+ok((await ad.locator('[data-todo-item="commander"]').innerText()).includes('Envoyer à Claude 2 cours retenus'), '« À faire » : commander les 2 cours retenus');
 await after(async () => { await ad.locator('[data-todo-item="commander"] button').click(); await ad.click('[data-dialog-ok]'); });
 const pipes = await sql`select course_id, status from course_pipelines where course_id in ${sql([a1.id, a2.id])}`;
 ok(pipes.length === 2 && pipes.every(p => p.status === 'redaction'), 'les deux cours sont dans le circuit (rédaction)');
@@ -112,6 +114,27 @@ ok(await ad.locator('[data-tunnel-row]').count() === 1 && (await ad.locator(`[da
   'le lien ne montre que le cours signalé');
 await tick([sig.id]); await bulk('Faire relire par Claude');
 ok((await sql`select status from course_pipelines where course_id = ${sig.id}`)[0]?.status === 'relecture', 'Faire relire par Claude : le cours repart dans le circuit, toujours en ligne');
+
+console.log('6 bis. Versions horodatées, classer par « Récents »');
+const [pv] = await sql`select published_at, archived_at from course_versions where course_id = ${a2.id} and status = 'published'`;
+ok(!!pv.published_at, 'la version publiée garde sa date de mise en ligne');
+await ad.goto(T('en-ligne', '&tri=recent'));
+ok(await ad.locator('[data-sort-by="recent"][aria-current]').count() === 1, '« Récents » choisi');
+const first = ad.locator('[data-tunnel-row]').first();
+// le plus récent : le cours repassé chez Claude s'il est encore listé ici, sinon a2 (publié à l'étape 4)
+const expect1 = await ad.locator(`[data-tunnel-row="${sig.code}"]`).count() ? sig.code : a2.code;
+ok(await first.getAttribute('data-tunnel-row') === expect1 && /\d/.test(await first.locator('[data-when]').innerText()), `le cours qui vient de changer (${expect1}) est en tête, avec sa date`);
+await ad.goto(T('en-ligne', `&cours=${online[2].id}`));
+ok((await ad.locator('[data-thread]').innerText()).includes('En ligne · version'), 'fil du cours : « En ligne · version … » avec sa date');
+await ad.goto(T('en-ligne', '&tri=recent'));
+await ad.locator('[data-tunnel-row]').nth(1).locator('a').first().click();
+ok(new URL(ad.url()).searchParams.get('tri') === 'recent', 'ouvrir un cours garde le classement');
+
+console.log('6 ter. Grand écran');
+const wide = await page({ viewport: { width: 1920, height: 1000 } });
+await wide.goto(T('en-ligne'));
+const mw = await wide.evaluate(() => document.querySelector('.main-inner').getBoundingClientRect().width);
+ok(mw > 1320 && await wide.locator('[data-where-col]').first().isVisible(), `grand écran : la page s’élargit (${Math.round(mw)} px) et montre matière · chapitre`);
 
 console.log('7. Téléphone');
 const ph = await page({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });

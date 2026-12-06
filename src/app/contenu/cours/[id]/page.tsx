@@ -18,7 +18,7 @@ import { FigureView } from '@/components/Figure';
 import { MathText } from '@/components/MathText';
 import { shortOptions } from '@/lib/math-text';
 
-type V = { id: string; version: number; status: string; document: CourseDocument; imported_at: Date; source_name: string | null; published_at: Date | null };
+type V = { id: string; version: number; status: string; document: CourseDocument; imported_at: Date; source_name: string | null; published_at: Date | null; archived_at: Date | null };
 
 function QuestionAdmin({ q }: { q: Question }) {
   return (
@@ -45,7 +45,7 @@ export default async function CoursePreview({ params, searchParams }: { params: 
   const sp = await searchParams;
   const courseId = Number(id);
   if (!Number.isInteger(courseId)) notFound();
-  const versions = await sql<V[]>`select id, version, status, document, imported_at, source_name, published_at from course_versions where course_id = ${courseId} order by version desc`;
+  const versions = await sql<V[]>`select id, version, status, document, imported_at, source_name, published_at, archived_at from course_versions where course_id = ${courseId} order by version desc`;
   const [lvl] = await sql<{ name: string }[]>`select l.name from courses c join chapters ch on ch.id = c.chapter_id join subjects s on s.id = ch.subject_id join levels l on l.code = s.level_code where c.id = ${courseId}`;
   if (!versions.length) notFound();
   const tab = ['lecon', 'exercices', 'evaluation'].includes(sp.onglet ?? '') ? sp.onglet! : 'lecon';
@@ -81,7 +81,7 @@ export default async function CoursePreview({ params, searchParams }: { params: 
   return (
     <Screen top={<>
       <PageTitle kicker={`${lvl?.name ?? doc.level} · ${doc.subject} · ${doc.code}`} title={doc.title}
-        sub={`Version ${v.version} · ${({ draft: 'brouillon', published: 'publiée', archived: 'archivée' } as Record<string, string>)[v.status]} · importée le ${v.imported_at.toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })}${v.source_name ? ` depuis ${v.source_name}` : ''}`}>
+        sub={`Version ${v.version} · ${({ draft: 'brouillon', published: 'publiée', archived: 'archivée' } as Record<string, string>)[v.status]} · arrivée le ${v.imported_at.toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })}${v.source_name ? ` depuis ${v.source_name}` : ''}${v.published_at ? ` · mise en ligne le ${v.published_at.toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })}` : ''}${v.archived_at ? ` · retirée le ${v.archived_at.toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })}` : ''}`}>
         <Link className="btn" href={v.status === 'draft' ? '/contenu/a-relire' : '/contenu'}>‹ {v.status === 'draft' ? 'À relire' : 'Catalogue'}</Link>
         {v.status === 'draft' && (
           <form action={discardAction}>

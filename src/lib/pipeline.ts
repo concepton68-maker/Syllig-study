@@ -289,8 +289,8 @@ export async function restorePrevious(courseId: number) {
     const [prev] = await tx<{ id: string; version: number }[]>`select id, version from course_versions where course_id = ${courseId} and status = 'archived'
       and published_at is not null and version < ${cur.version} order by version desc limit 1`;
     if (!prev) return null;
-    await tx`update course_versions set status = 'archived' where id = ${cur.id}`;
-    await tx`update course_versions set status = 'published' where id = ${prev.id}`;
+    await tx`update course_versions set status = 'archived', archived_at = now() where id = ${cur.id}`;
+    await tx`update course_versions set status = 'published', published_at = now(), archived_at = null where id = ${prev.id}`;   // remise en ligne datée (RM-CRS-031)
     return prev.version;
   });
 }

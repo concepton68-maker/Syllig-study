@@ -833,3 +833,9 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 - Le temps qui manque à une séance passe à la séance suivante de la semaine (30 min de plus au maximum), si le parent le veut. Exceptions : un jour sans séance ou des vacances, retirées en groupe.
 - Élève : carte « Ta séance » sur l'accueil (à venir, « C'est l'heure ! », minutes faites, « Séance faite » et la prochaine) et barre « Séance X / Y min » pendant le travail.
 - Parent : dans l'Activité, « Séances faites », « Commencées à l'heure » et le tableau des séances (prévue, commencée, faite, état, reports, hors séances) ; une séance pas commencée 15 min après l'heure est signalée à l'Accueil et dans « En direct ». Uniquement des heures et des durées mesurées.
+
+## 1.03 — 06/12/2026
+- Versions des cours horodatées (RM-CRS-031) : arrivée, mise en ligne, retrait (nouveau), et une remise en ligne reprend la date du jour. Les retraits passés ne sont pas connus : laissés vides.
+- Contenu › Cours : bouton « Programme | Récents » ; « Récents » classe les cours par dernier changement (version, étape chez Claude) et affiche la date, le classement est gardé en ouvrant un cours. Le fil du cours montre « En ligne · version n » avec sa date.
+- Grand écran (RM-AFF-017) : à partir de 1600 px, les pages parent et contenu s'élargissent jusqu'à 1840 px (l'espace élève ne change pas) ; la liste du tunnel montre en plus la matière et le chapitre.
+- Contenu › Cours, textes métier clairs : « Choisir les cours à faire écrire : n en attente » (bouton « Choisir ») au lieu de « Donner le feu vert… Décider », et une phrase sous chaque étape qui dit ce qu'on y fait (Retenir = Claude l'écrit, Écarter = jamais montré aux élèves…).
