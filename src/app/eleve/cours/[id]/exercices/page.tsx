@@ -19,7 +19,6 @@ export const dynamic = 'force-dynamic';
 export default async function ExercisesPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { student, course, version, progress } = await loadCourse(id);
-  if (!progress.lesson_done_at) redirect(`/eleve/cours/${course.id}/lecon`);
   let [sub] = await sql<{ id: string; version_id: string; answers: Record<string, string>; auto_results: Record<string, boolean> | null; self_check: Record<string, boolean> | null; submitted_at: Date | null; checked_at: Date | null }[]>`
     select id, version_id, answers, auto_results, self_check, submitted_at, checked_at from exercise_submissions
     where student_id = ${student.id} and course_id = ${course.id} order by created_at desc limit 1`;
@@ -46,7 +45,7 @@ export default async function ExercisesPage({ params }: { params: Promise<{ id: 
     }>
       <ExercisesPlayer pointsJustEarned={fresh} key={sub.id} courseId={id} mathIds={mathQuestionIds(course.subject, ex.items)} submissionId={sub.id} scratch={await scratchOf('exercises', sub.id)} items={ex.items.map(publicQuestion)} texts={ex.texts} initial={sub.answers} submitted={!!sub.submitted_at}
         solved={solved} checked={!!sub.checked_at} initialSelf={sub.self_check ?? {}} threshold={ex.pass_threshold}
-        instructions={<>{ex.instructions ? `${ex.instructions} ` : ''}Ici, pas de note : tu t’entraînes. <Link href={`/eleve/cours/${course.id}/lecon?debut=1`} className="font-semibold" data-step-back="lecon">Relire la leçon</Link></>}
+        instructions={<>{ex.instructions ? `${ex.instructions} ` : ''}Ici, pas de note : tu t’entraînes. <Link href={`/eleve/cours/${course.id}/lecon${progress.lesson_done_at ? '?debut=1' : ''}`} className="font-semibold" data-step-back="lecon">{progress.lesson_done_at ? 'Relire la leçon' : 'Lire la leçon d’abord'}</Link></>}
         after={
           <div className="flex flex-wrap gap-3 pt-2">
             <Link className="btn btn-primary" href={`/eleve/cours/${course.id}/evaluation`}>③ Passer à l’évaluation</Link>

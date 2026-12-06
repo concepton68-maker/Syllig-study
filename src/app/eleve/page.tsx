@@ -133,14 +133,15 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
               </div>
               <ol className="list-none m-0 p-0 grid grid-cols-1 min-[420px]:grid-cols-3 gap-2.5 order-2 sm:order-none" aria-label="Étapes du cours">
                 {[
-                  { n: '①', name: 'Leçon', done: next.lesson_done, cur: step.kind === 'lesson', meta: `${next.durations?.lesson} min · points de contrôle` },
-                  { n: '②', name: 'Exercices', done: next.exercises_done, cur: step.kind === 'exercises', meta: `${next.durations?.exercises} min · ★ ★★ ★★★` },
-                  { n: '③', name: 'Évaluation', done: next.graded_count > 0, cur: step.kind === 'evaluation' || step.kind === 'retry', meta: `${next.durations?.evaluation} min chronométrées · sur 20` },
+                  { n: '①', name: 'Leçon', href: `lecon${next.lesson_done ? '?debut=1' : ''}`, done: next.lesson_done, cur: step.kind === 'lesson', meta: `${next.durations?.lesson} min · points de contrôle` },
+                  { n: '②', name: 'Exercices', href: 'exercices', done: next.exercises_done, cur: step.kind === 'exercises', meta: `${next.durations?.exercises} min · ★ ★★ ★★★` },
+                  { n: '③', name: 'Évaluation', href: 'evaluation', done: next.graded_count > 0, cur: step.kind === 'evaluation' || step.kind === 'retry', meta: `${next.durations?.evaluation} min chronométrées · sur 20` },
                 ].map(x => (
-                  <li key={x.n} className={`p-3.5 rounded-xl ${x.cur ? 'bg-brand text-white' : x.done ? 'bg-brand-soft text-brand-ink' : 'bg-soft text-muted'}`}>
+                  // chaque étape s'ouvre quand on veut (décision du propriétaire, 06/12/2026)
+                  <li key={x.n}><Link href={`/eleve/cours/${next.course_id}/${x.href}`} data-home-step className={`block h-full p-3.5 rounded-xl no-underline border ${x.cur ? 'bg-brand text-white border-brand' : x.done ? 'bg-brand-soft text-brand-ink border-brand-mid' : 'bg-white text-ink border-line'} hover:border-brand`}>
                     <div className="text-sm font-bold">{x.n} · {x.name}{x.done && !x.cur ? ' ✓' : ''}</div>
                     <div className="text-sm mt-1">{x.meta}</div>
-                  </li>
+                  </Link></li>
                 ))}
               </ol>
               <div className="flex flex-wrap items-center gap-4 order-1 sm:order-none">

@@ -20,8 +20,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function EvaluationPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { student, course, doc, progress } = await loadCourse(id);
-  if (!progress.lesson_done_at) redirect(`/eleve/cours/${course.id}/lecon`);
+  const { student, course, doc } = await loadCourse(id);
   const [cur] = await sql<{ id: string }[]>`select id from eval_attempts where student_id = ${student.id} and course_id = ${course.id}
     and status in ('requested','approved','in_progress','submitted') order by attempt_no desc limit 1`;
   let attempt = cur ? await getAttempt(cur.id) : null;
@@ -50,7 +49,7 @@ export default async function EvaluationPage({ params }: { params: Promise<{ id:
     );
   }
 
-  const av = await evalAvailability(student.id, course.id, !!progress.exercises_done_at, student.settings.retry_delay_days);
+  const av = await evalAvailability(student.id, course.id, student.settings.retry_delay_days);
   const [{ graded }] = await sql<{ graded: number }[]>`select count(*)::int as graded from eval_attempts where student_id = ${student.id} and course_id = ${course.id} and status = 'graded'`;
   return (
     <Screen top={header}>

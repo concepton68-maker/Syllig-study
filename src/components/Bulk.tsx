@@ -13,7 +13,8 @@ export type BulkAction = {
   tone?: 'primary' | 'danger';
 };
 
-const boxes = (formId: string) => Array.from(document.querySelectorAll<HTMLInputElement>(`input[data-bulk="${formId}"]`));
+// seules les lignes visibles comptent (une ligne écartée par un filtre porte [hidden] et n'est jamais cochée par « Tout »)
+const boxes = (formId: string) => Array.from(document.querySelectorAll<HTMLInputElement>(`input[data-bulk="${formId}"]`)).filter(x => !x.closest('[hidden]'));
 
 export function BulkCheck({ formId, value, label, name = 'ids' }: { formId: string; value: string | number; label: string; name?: string }) {
   return <input type="checkbox" name={name} value={value} form={formId} data-bulk={formId} aria-label={`Sélectionner ${label}`} className="w-5 h-5 shrink-0 accent-[var(--color-brand)] cursor-pointer" />;
@@ -32,7 +33,7 @@ export function BulkBar({ formId, actions, hidden, children, noun = 'élément',
     const onChange = (e: Event) => { if ((e.target as HTMLElement).dataset?.bulk === formId) count(); };
     document.addEventListener('change', onChange);
     const mo = new MutationObserver(count); // lignes filtrées ou rechargées
-    mo.observe(document.body, { childList: true, subtree: true });
+    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
     return () => { document.removeEventListener('change', onChange); mo.disconnect(); };
   }, [formId]);
   const all = total > 0 && n === total;

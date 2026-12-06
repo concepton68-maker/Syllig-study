@@ -68,8 +68,7 @@ export async function validateExercises(courseIdParam: string, selfCheck: Record
 }
 
 export async function restartExercises(courseIdParam: string) {
-  const { student, course, version, progress } = await loadCourse(courseIdParam);
-  if (!progress.lesson_done_at) return;
+  const { student, course, version } = await loadCourse(courseIdParam);
   const s = await current(student.id, course.id);
   if (s && !s.checked_at) return;
   await sql`insert into exercise_submissions (student_id, course_id, version_id) values (${student.id}, ${course.id}, ${version.id})`;

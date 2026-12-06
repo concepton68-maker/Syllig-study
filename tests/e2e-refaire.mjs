@@ -70,7 +70,7 @@ console.log('3. L’élève');
 await el.goto(`${BASE}/eleve/cours/${c.id}`);
 const banner = await el.locator('[data-redo-banner]').innerText();
 ok(banner.includes('Ton parent te demande de refaire ce test') && banner.includes('Prends ton temps') && banner.includes('D’abord une série d’exercices'), 'page du cours : demande du parent, son mot, exercices d’abord');
-ok((await el.locator('main a.btn-primary').first().innerText()).includes('② Exercices'), 'action principale : ② Exercices');
+ok((await el.locator('[data-main-step]').innerText()).includes('les exercices'), 'action principale : les exercices');
 await el.goto(`${BASE}/eleve/cours/${c.id}/evaluation`);
 ok((await el.locator('main').innerText()).includes('Refais d’abord une série d’exercices'), 'évaluation fermée avant les exercices');
 await el.goto(`${BASE}/eleve/cours/${c.id}/exercices`);

@@ -801,6 +801,11 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 - Une racine d'un seul nombre (√9) était enregistrée « sqrt9 » : elle l'est maintenant « √9 », et se recharge correctement.
 - « Faire refaire » (RM-PAR-010) : nouveau choix « immédiatement » (demande du propriétaire). L'élève refait d'abord une série d'exercices, puis l'évaluation s'ouvre sans attendre ; « dès demain » reste proposé par défaut.
 
+## 0.98 — 06/12/2026
+- Élève › Mes cours (maquette validée, RM-PAR-018) : tous les cours en ligne, pas seulement les conseillés ; une recherche (titre, chapitre, matière, code) et deux petits filtres, Matière et État ; une ligne par cours, regroupée par matière, avec un état court (Nouveau, ★ Conseillé, Commencé, ✓ Acquis, Bientôt). N'importe quel cours se commence.
+- Page d'un cours : les trois étapes en haut, toujours touchables ; la leçon pas faite porte « conseillé d'abord » ; exercices et évaluation s'ouvrent sans avoir fini l'étape d'avant (RM-PAR-001, RM-EVA-001). Restent exigés : une série d'exercices après « Faire refaire », le délai entre deux tentatives, l'accord du parent. Objectifs repliés dans « Ce que je vais savoir ». Sur l'accueil, les trois étapes du cours proposé se touchent aussi.
+- Parent › fiche de l'enfant › Cours : la même recherche sur tous les cours, ouverte sur « Commencés » ; actions groupées À faire en premier, Plus tard, Ordre normal, Réinitialiser (sur les seules lignes affichées) et menu « ⋯ » par ligne.
+
 ## 0.97 — 06/12/2026
 - Élève : revenir en arrière quand il veut (RM-PAR-001). Depuis les exercices, « Relire la leçon » ; avant de commencer l'évaluation, « ① Relire la leçon » et « ② Refaire des exercices » (petits boutons, aussi sur téléphone). Jamais pendant une évaluation commencée.
 - Objectif de la semaine (RM-TPS-008) : une fois dépassé, l'élève voit « Objectif de 5 h atteint ✓ (5 h 51) » au lieu de « 5 h 51 sur 5 h ». Un nouveau réglage du parent s'affiche aussitôt (vérifié par le test).
