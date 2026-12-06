@@ -12,9 +12,10 @@ const ICONS: Record<string, LucideIcon> = {
   home: LayoutDashboard, todo: Inbox, activity: Activity, children: Users,
   review: FileCheck2, catalogue: Library, import: Upload, accounts: UserCog, record: FolderOpen, programmes: GraduationCap, ai: Bot, connector: Plug, mail: Mail, report: Compass, tocreate: ClipboardList, live: Radio, rules: Scale, quality: ShieldCheck,
 };
-export type NavItem = { href: string; label: string; short?: string; icon?: string; badge?: number; exact?: boolean };
+export type NavItem = { href: string; label: string; short?: string; icon?: string; badge?: number; exact?: boolean; also?: string[] };   // also : autres pages de la même rubrique
 
-const isOn = (path: string, n: NavItem) => n.exact ? path === n.href : path === n.href || path.startsWith(n.href + '/');
+const under = (path: string, h: string) => path === h || path.startsWith(h + '/');
+const isOn = (path: string, n: NavItem) => (n.exact ? path === n.href : under(path, n.href)) || !!n.also?.some(h => under(path, h));
 
 // Navigation verticale (barre latérale, grand écran)
 export function NavLinks({ items }: { items: NavItem[] }) {

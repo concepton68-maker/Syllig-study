@@ -190,7 +190,7 @@ await ad.goto(`${BASE}/contenu/qualite?onglet=cautionne`);
 const crow = ad.locator(`[data-quality-row="${X.id}"]`);
 ok(await crow.count() === 1 && (await crow.locator('[data-col="calc"] span').innerText()) === '✓' && (await crow.locator('[data-col="rel"] span').innerText()) === '2/2', 'onglet « Cautionnés » : le cours publié par le circuit, Calc. ✓, Relec. 2/2');
 await ad.goto(`${BASE}/contenu/qualite?onglet=examiner&q=${encodeURIComponent('TG002')}`);
-ok(await ad.locator('[data-quality-row]').count() === 1, 'recherche');
+ok(await ad.locator('[data-quality-row]:visible').count() === 1, 'recherche');
 // Refaire les contrôles (barre groupée)
 const [{ id: c2id }] = await sql`select id from courses where code = 'TG002'`;
 await ad.locator(`[data-quality-row="${c2id}"] input[data-bulk="bulk-qualite"]`).check();
@@ -230,14 +230,14 @@ ok(xr.approval === 'ecarte' && xr.approval_note === 'Hors programme (test)', 'Re
 await ad.goto(`${BASE}/contenu/qualite?onglet=retire`);
 ok(await ad.locator(`[data-quality-row="${X.id}"]`).count() === 1, 'onglet « Retirés »');
 console.log('5. Programme officiel : rattachement et couverture');
-for (const t of ['examiner', 'cautionne', 'signale']) { await ad.goto(`${BASE}/contenu/qualite?onglet=${t}&q=TG034`); if (await ad.locator('[data-quality-row]').count()) break; }
-const progCell = ad.locator('[data-quality-row] [data-col="prog"] [data-l]').first();
+for (const t of ['examiner', 'cautionne', 'signale']) { await ad.goto(`${BASE}/contenu/qualite?onglet=${t}&q=TG034`); if (await ad.locator('[data-quality-row]:visible').count()) break; }
+const progCell = ad.locator('[data-quality-row]:visible [data-col="prog"] [data-l]').first();
 ok((await progCell.textContent())?.trim() === '✓', 'colonne Prog. : TG034 rattaché au programme');
 const [tg34] = await sql`select id from courses where code = 'TG034'`;
 await ad.goto(`${BASE}/contenu/qualite/${tg34.id}?onglet=programme`);
 ok(await ad.locator('[data-attendu]').count() >= 1, 'dossier : attendus officiels listés avec leur id');
 await ad.goto(`${BASE}/contenu/qualite`);
-await ad.click('[data-couverture-link]');
+await ad.click('[data-cours-view="couverture"]');
 await ad.waitForSelector('[data-couverture]');
 await ad.goto(`${BASE}/contenu/qualite/couverture?niveau=troisieme-generale&matiere=Math%C3%A9matiques`);
 const rows = await ad.locator('[data-cov-row]').count();

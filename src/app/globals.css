@@ -659,6 +659,10 @@ section.card > h2, section.card > div > h2, section.card h2.text-xl { font-size:
   background: #1b1f3b; color: #fff; font-size: 12.5px; font-weight: 600; line-height: 1.35; padding: 6px 10px; border-radius: 8px;
   width: max-content; max-width: 260px; white-space: normal; text-align: center; box-shadow: 0 8px 20px -6px rgb(0 0 0 / .35); animation: dlg-fade .12s ease-out; }
 [data-tip][data-tip-pos="bottom"]:hover::after, [data-tip][data-tip-pos="bottom"]:focus-visible::after { bottom: auto; top: calc(100% + 8px); }
+/* élément qui rogne ce qui dépasse (titre coupé par « … ») : bulle posée au-dessus de la page par TipLayer, jamais une ombre rognée */
+.truncate[data-tip]:hover::after, [data-tip][data-tip-fixed]:hover::after { display: none; }
+.tip-float { position: fixed; z-index: 90; pointer-events: none; background: #1b1f3b; color: #fff; font-size: 12.5px; font-weight: 600; line-height: 1.35;
+  padding: 6px 10px; border-radius: 8px; max-width: 260px; text-align: center; box-shadow: 0 8px 20px -6px rgb(0 0 0 / .35); animation: dlg-fade .12s ease-out; }
 @media (hover: none) {
   [data-tip]:hover::after { display: none; }
   /* téléphone : toucher un élément qui porte une infobulle (tabIndex=0) l'affiche (règle Minimalisme : le détail reste accessible) */

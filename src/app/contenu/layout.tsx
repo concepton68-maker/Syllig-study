@@ -11,7 +11,7 @@ export default async function ContentLayout({ children }: { children: React.Reac
   const [{ c }] = await sql<{ c: number }[]>`select count(distinct (lower(trim(title)), lower(trim(level))))::int as c from lesson_suggestions where status in ('a_creer', 'en_redaction')`;
   return (
     <Shell showVersion={u.roles.includes('admin')} role="Contenu" spaces={spacesFor(u, 'admin')} nav={[
-      { href: '/contenu/tunnel', label: 'Cours', short: 'Cours', icon: 'review', badge: t },
+      { href: '/contenu/tunnel', label: 'Cours', short: 'Cours', icon: 'review', badge: t, also: ['/contenu/qualite'] },
       { href: '/contenu/a-creer', label: 'Leçons à créer', short: 'À créer', icon: 'tocreate', badge: c },
       { href: '/contenu', label: 'Catalogue', short: 'Catalogue', icon: 'catalogue', exact: true },
       { href: '/contenu/importer', label: 'Importer', icon: 'import' },

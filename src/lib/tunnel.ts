@@ -20,7 +20,8 @@ export type TunnelRow = {
   id: number; code: string | null; title: string; subject: string; chapter: string; approval: 'retenu' | 'ecarte' | 'a_decider';
   published: number | null; draft: number | null; pipe_id: string | null; pipe_status: string | null; round: number | null; max_rounds: number | null;
   claimed: boolean | null; cross_done: boolean | null; pipe_error: string | null; last_id: string | null; last_status: string | null; reports: number;
-  published_at: Date | null; last_at: Date | null;   // mise en ligne de la version publiée ; dernier changement (version arrivée, publiée, retirée, étape du circuit) — RM-CRS-031
+  published_at: Date | null; draft_at: Date | null;   // sortie de la version en ligne ; dépôt du dernier brouillon — RM-CRS-031
+  history: { v: number; pub: string; arch: string | null }[] | null;   // versions déjà sorties, de la plus récente à la plus ancienne
   stage: Stage | 'ecarte'; now: string; step: number; mine: boolean; empty: boolean;
 };
 
@@ -28,8 +29,9 @@ export async function tunnelRows(level: string): Promise<TunnelRow[]> {
   const rows = await sql<Omit<TunnelRow, 'stage' | 'now' | 'step' | 'mine' | 'empty'>[]>`
     select c.id, c.code, c.title, s.name as subject, ch.name as chapter, a.approval,
       pv.version as published, pv.published_at,
-      greatest((select max(greatest(v.imported_at, v.published_at, v.archived_at)) from course_versions v where v.course_id = c.id),
-        (select max(st.at) from pipeline_steps st join course_pipelines cp on cp.id = st.pipeline_id where cp.course_id = c.id)) as last_at,
+      (select v.imported_at from course_versions v where v.course_id = c.id and v.status = 'draft' order by v.version desc limit 1) as draft_at,
+      (select json_agg(json_build_object('v', v.version, 'pub', v.published_at, 'arch', v.archived_at) order by v.version desc)
+        from course_versions v where v.course_id = c.id and v.published_at is not null) as history,
       (select max(v.version) from course_versions v where v.course_id = c.id and v.status = 'draft' and v.version > coalesce(pv.version, 0)) as draft,
       op.id::text as pipe_id, op.status as pipe_status, op.round, op.max_rounds, op.claimed_at > now() - interval '90 minutes' as claimed, op.error as pipe_error,
       case when op.status = 'verification' then exists (select 1 from course_checks k where k.version_id = op.version_id and k.kind = 'relecture_croisee'

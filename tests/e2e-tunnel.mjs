@@ -53,6 +53,14 @@ ok(await ad.locator('[data-stage="feu-vert"]').getAttribute('aria-current') === 
 
 ok((await ad.locator('[data-stage-help]').innerText()).includes('Retenir : Claude l’écrit'), 'chaque étape dit en une phrase ce que l’on y fait');
 
+// infobulle d'un titre coupé par « … » : bulle entière au-dessus de la page, pas une ombre rognée dans la ligne
+const t1 = ad.locator('[data-tunnel-row] a').first();
+await t1.hover();
+const tipText = await ad.locator('.tip-float').innerText().catch(() => '');
+const afterDisp = await t1.evaluate(el => getComputedStyle(el, '::after').display);
+ok(tipText === await t1.getAttribute('data-tip') && afterDisp === 'none', 'survol d’un titre coupé : infobulle entière au-dessus de la page, aucune ombre dans la ligne');
+await ad.mouse.move(0, 0);
+
 console.log('2. Feu vert : retenir, écarter');
 const [a1, a2, a3] = undecided;
 const fv0 = await count('feu-vert'), cmd0 = await count('commander');
@@ -115,20 +123,59 @@ ok(await ad.locator('[data-tunnel-row]').count() === 1 && (await ad.locator(`[da
 await tick([sig.id]); await bulk('Faire relire par Claude');
 ok((await sql`select status from course_pipelines where course_id = ${sig.id}`)[0]?.status === 'relecture', 'Faire relire par Claude : le cours repart dans le circuit, toujours en ligne');
 
-console.log('6 bis. Versions horodatées, classer par « Récents »');
+console.log('6 bis. Date de sortie des cours écrits (RM-CRS-031), couverture du programme (RM-CRS-032)');
 const [pv] = await sql`select published_at, archived_at from course_versions where course_id = ${a2.id} and status = 'published'`;
 ok(!!pv.published_at, 'la version publiée garde sa date de mise en ligne');
-await ad.goto(T('en-ligne', '&tri=recent'));
-ok(await ad.locator('[data-sort-by="recent"][aria-current]').count() === 1, '« Récents » choisi');
-const first = ad.locator('[data-tunnel-row]').first();
-// le plus récent : le cours repassé chez Claude s'il est encore listé ici, sinon a2 (publié à l'étape 4)
-const expect1 = await ad.locator(`[data-tunnel-row="${sig.code}"]`).count() ? sig.code : a2.code;
-ok(await first.getAttribute('data-tunnel-row') === expect1 && /\d/.test(await first.locator('[data-when]').innerText()), `le cours qui vient de changer (${expect1}) est en tête, avec sa date`);
+await ad.goto(T('feu-vert'));
+ok(await ad.locator('[data-when]').count() === 0 && await ad.locator('[data-sort-date]').count() === 0 && await ad.locator('[data-sort]').count() === 0,
+  'Feu vert (rien d’écrit) : ni date ni bouton de classement');
+await ad.goto(T('en-ligne'));
+ok((await ad.locator('[data-sort-date]').textContent()).includes('Sorti le') && /\d/.test(await ad.locator('[data-tunnel-row] [data-when]').first().innerText()),
+  'En ligne : colonne « Sorti le », une date sur chaque cours');
+await ad.click('[data-sort-date]'); await ad.waitForURL(/tri=sortie/);
+const shownCodes = await ad.locator('[data-tunnel-row]').evaluateAll(els => els.map(e => e.getAttribute('data-tunnel-row')));
+const [latest] = await sql`select c.code from course_versions v join courses c on c.id = v.course_id where v.status = 'published' and c.code = any(${shownCodes}) order by v.published_at desc limit 1`;
+ok(shownCodes[0] === latest.code, `« Sorti le » : du plus récent au plus ancien (${latest.code} en tête)`);
+await ad.locator('[data-tunnel-row]').nth(1).locator('a').first().click();
+ok(new URL(ad.url()).searchParams.get('tri') === 'sortie', 'ouvrir un cours garde le classement');
+await ad.click('[data-sort-date]'); await ad.waitForURL(u => !new URL(u).searchParams.get('tri'));
+ok(true, 'second clic : retour à l’ordre du programme');
 await ad.goto(T('en-ligne', `&cours=${online[2].id}`));
 ok((await ad.locator('[data-thread]').innerText()).includes('En ligne · version'), 'fil du cours : « En ligne · version … » avec sa date');
-await ad.goto(T('en-ligne', '&tri=recent'));
-await ad.locator('[data-tunnel-row]').nth(1).locator('a').first().click();
-ok(new URL(ad.url()).searchParams.get('tri') === 'recent', 'ouvrir un cours garde le classement');
+const parts = await ad.locator('[data-coverage] [data-cov-part]').evaluateAll(els => els.map(e => parseInt(e.textContent)));
+const written = parseInt(await ad.locator('[data-cov-written]').innerText());
+ok(parts.length === 4 && parts.reduce((a, b) => a + b, 0) === 100 && written === parts[0] + parts[1],
+  `couverture sous le titre : ${written} % écrit = vérifié + en vérification, quatre parts qui font 100 %`);
+await ad.goto(`${BASE}/contenu/qualite/couverture?niveau=${L}`);
+const nSubj = await ad.locator('[data-cov-subject]').count();
+ok(nSubj >= 3 && (await ad.locator('h1').innerText()).includes(`${written} % du programme écrit`), `Couverture : une barre par matière (${nSubj}), le total du niveau dans le titre`);
+
+console.log('6 quater. Rubrique Cours (trois vues) et filtres à cocher');
+await ad.goto(T('en-ligne'));
+const side = () => ad.locator('.side-link[aria-current="page"]').first().innerText();
+ok(await ad.locator('[data-cours-view]').count() === 3 && await ad.locator('[data-cours-view="avancement"][aria-current]').count() === 1, 'Avancement · Couverture du programme · Qualité en haut de la page');
+await ad.click('[data-cours-view="couverture"]'); await ad.waitForSelector('[data-couverture]');
+ok(new URL(ad.url()).searchParams.get('niveau') === L && (await side()).includes('Cours') && await ad.locator('[data-tunnel-level]').count() === 1,
+  'Couverture : même niveau, « Cours » reste allumé dans le menu, niveau en liste comme l’Avancement');
+await ad.click('[data-cours-view="qualite"]'); await ad.waitForSelector('[data-qualite]');
+ok((await side()).includes('Cours') && await ad.locator('[data-cours-view="qualite"][aria-current]').count() === 1, 'Qualité : une vue de « Cours », plus une page cachée');
+await ad.goto(T('en-ligne'));
+const vis = () => ad.locator('[data-tunnel-row]:visible');
+const n0 = await vis().count();
+await ad.click('[data-facet="matiere"]');
+const opts = ad.locator('[data-facet-panel="matiere"] [data-facet-option]');
+const [m1, m2] = [await opts.nth(0).getAttribute('data-facet-option'), await opts.nth(1).getAttribute('data-facet-option')];
+await opts.nth(0).check();
+const subj = async () => [...new Set(await vis().evaluateAll(els => els.map(e => e.getAttribute('data-f-matiere'))))].sort();
+ok(JSON.stringify(await subj()) === JSON.stringify([m1]) && new URL(ad.url()).searchParams.get('f_matiere') === m1 && await ad.locator('[data-filter-chips] button').count() === 1,
+  `une case cochée (${m1}) : seules ses lignes, gardée dans l’adresse, rappelée en pastille`);
+await opts.nth(1).check();
+ok(JSON.stringify(await subj()) === JSON.stringify([m1, m2].sort()), 'deux cases dans le même critère : les deux matières (OU)');
+await ad.keyboard.press('Escape');
+await ad.fill('[data-filter-search]', 'zzzz-introuvable');
+ok(await vis().count() === 0 && (await ad.locator('[data-filter-count]').innerText()).startsWith('0'), 'recherche à la frappe, combinée aux cases (ET)');
+await ad.click('[data-filter-clear]');
+ok(await vis().count() === n0 && !new URL(ad.url()).searchParams.get('f_matiere'), '« Effacer » : toutes les lignes reviennent');
 
 console.log('6 ter. Grand écran');
 const wide = await page({ viewport: { width: 1920, height: 1000 } });
