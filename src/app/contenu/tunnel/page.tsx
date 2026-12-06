@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { CoursNav } from '@/components/CoursNav';
+import { CoverageBar, CoverageLegend } from '@/components/CoverageBar';
+import { levelCoverage } from '@/lib/coverage-stats';
 import { sql } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
 import { PageTitle } from '@/components/Shell';
@@ -56,20 +58,23 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
   const level = levels.find(l => l.code === sp.niveau) ?? levels[0];
   if (!level) return <Screen top={<PageTitle kicker="Cours" title="Aucun cours" />}><p className="muted">Ajoutez d’abord un niveau dans Programmes.</p></Screen>;
   const rows = await tunnelRows(level.code);
+  const cov = await levelCoverage(level.code);
   const by = (s: View) => rows.filter(r => r.stage === s);
   const count = Object.fromEntries([...STAGES.map(s => s.id), 'ecarte'].map(s => [s, by(s as View).length])) as Record<View, number>;
   const views: View[] = [...STAGES.map(s => s.id), 'ecarte'];
   const stage: View = views.includes(sp.etape as View) ? sp.etape as View
     : count.trancher ? 'trancher' : count['feu-vert'] ? 'feu-vert' : count.claude ? 'claude' : count.commander ? 'commander' : 'en-ligne';
-  // classement : ordre du programme, ou les plus récents d'abord (dernier changement daté, RM-CRS-031)
-  const recent = sp.tri === 'recent';
+  // date de sortie (RM-CRS-031) : seulement sur les cours écrits — En ligne « Sorti le » (version visible), À trancher « Déposé le » (brouillon)
+  const dated = stage === 'en-ligne' || stage === 'trancher';
+  const dateOf = (r: TunnelRow) => stage === 'en-ligne' ? r.published_at : r.draft_at;
+  const recent = dated && sp.tri === 'sortie';
   const list = by(stage).filter(r => !(stage === 'en-ligne' && sp.signales) || r.reports > 0)
-    .sort((a, b) => recent ? (b.last_at?.getTime() ?? 0) - (a.last_at?.getTime() ?? 0) : 0);
+    .sort((a, b) => recent ? (dateOf(b)?.getTime() ?? 0) - (dateOf(a)?.getTime() ?? 0) : 0);
   const sel: TunnelRow | undefined = rows.find(r => String(r.id) === sp.cours) ?? list[0];
   const thread = sel ? await courseThread(sel) : [];
   const toOrder = rows.filter(r => r.stage === 'commander' && r.empty);
   const reported = rows.filter(r => r.stage === 'en-ligne' && r.reports > 0);
-  const href = (p: Record<string, string>) => `/contenu/tunnel?${new URLSearchParams({ niveau: level.code, etape: stage, ...(recent ? { tri: 'recent' } : {}), ...p })}`;
+  const href = (p: Record<string, string>) => `/contenu/tunnel?${new URLSearchParams({ niveau: level.code, etape: stage, ...(recent ? { tri: 'sortie' } : {}), ...p })}`;
   const todo = [
     count['feu-vert'] > 0 && { id: 'feu-vert', title: `Choisir les cours à faire écrire : ${count['feu-vert']} en attente`, sub: 'retenir = Claude l’écrit, écarter = jamais montré aux élèves ; sans choix, rien ne bouge', go: href({ etape: 'feu-vert' }), label: 'Choisir' },
     toOrder.length > 0 && { id: 'commander', title: `Envoyer à Claude ${toOrder.length} cours retenu${toOrder.length > 1 ? 's' : ''}`, sub: 'retenus mais pas encore écrits', order: toOrder.map(r => r.id) },
@@ -94,6 +99,17 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
         <LevelSelect levels={levels} current={level.code} stage={stage} />
       </PageTitle>
     </div>}>
+      {cov && <section aria-label="Couverture du programme" className="card !py-3 grid sm:grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2 items-center" data-coverage>
+        <Link href={`/contenu/qualite/couverture?niveau=${level.code}`} className="no-underline text-ink flex flex-col">
+          <strong className="text-[40px] leading-none tracking-tight tabular-nums" data-cov-written>{cov.total.ecrit} %</strong>
+          <span className="text-[14px] font-semibold muted mt-1">du programme écrit</span>
+        </Link>
+        <div className="flex flex-col gap-1.5 min-w-0">
+          <CoverageBar s={cov.total} label={`Couverture du programme de ${level.name}`} />
+          <CoverageLegend s={cov.total} />
+        </div>
+        <span className="sm:col-span-2 text-xs muted">Part des {cov.total.total} attendus officiels de {level.name} (textes officiels recopiés) traités par au moins un cours. Mesuré à l’instant ; les thèmes écartés ne comptent pas. Détail par matière : Couverture du programme.</span>
+      </section>}
       <AutoRefresh active={count.claude > 0} every={15000} />
       <nav aria-label="Étapes du tunnel" className="grid grid-cols-5 gap-1 sm:gap-1.5" data-tunnel>
         {STAGES.map((s, i) => {
@@ -134,12 +150,6 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 id="liste" className="text-base font-bold m-0" data-stage-title>{num > 0 ? `${num} · ` : ''}{stageName} · {list.length} cours{stage === 'en-ligne' && sp.signales ? ' signalés' : ''}</h2>
             {stage === 'en-ligne' && sp.signales && <Link className="text-sm" href={href({ etape: 'en-ligne' })}>Tous les cours en ligne</Link>}
-            {list.length > 1 && <nav aria-label="Classer" className="inline-flex h-8 rounded-full border border-line bg-white overflow-hidden text-xs font-semibold" data-sort>
-              {([['programme', 'Programme'], ['recent', 'Récents']] as const).map(([id, label]) => (
-                <Link key={id} href={`/contenu/tunnel?${new URLSearchParams({ niveau: level.code, etape: stage, ...(id === 'recent' ? { tri: 'recent' } : {}), ...(sp.signales ? { signales: '1' } : {}) })}`}
-                  aria-current={(id === 'recent') === recent ? 'true' : undefined} data-sort-by={id}
-                  className={`px-3 inline-flex items-center no-underline ${(id === 'recent') === recent ? 'bg-brand text-white' : 'text-ink hover:bg-surface-2'}`}>{label}</Link>))}
-            </nav>}
           </div>
           <p className="m-0 text-[13px] text-ink-2" data-stage-help>{HELP[stage]}</p>
           {list.length > 1 && <ListFilter key={stage} listId="tunnel-list" noun="cours" placeholder="Titre, chapitre, code" q0={sp.q ?? ''} sel0={{ matiere: sp.f_matiere ?? '', chapitre: sp.f_chapitre ?? '', situation: sp.f_situation ?? '' }}
@@ -149,6 +159,14 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
           {list.length === 0
             ? <p className="m-0 muted text-sm py-3">Aucun cours ici.</p>
             : <ul id="tunnel-list" className="m-0 p-0 list-none flex flex-col">
+                {dated && <li className="flex items-center gap-2.5 px-1.5 pb-1 text-[11px] font-bold uppercase tracking-wide muted" data-list-head>
+                  <span className="w-5 shrink-0" /><span className="w-12 shrink-0 hidden sm:block">Code</span><span className="flex-[1_1_160px] min-w-[120px]">Cours</span>
+                  <span className="hidden min-[1600px]:block flex-[0_100_28%] max-w-[340px] min-w-0" />
+                  <Link href={`/contenu/tunnel?${new URLSearchParams({ niveau: level.code, etape: stage, ...(recent ? {} : { tri: 'sortie' }), ...(sp.signales ? { signales: '1' } : {}) })}`}
+                    className={`w-[96px] shrink-0 text-right no-underline ${recent ? 'text-brand-dark' : 'text-ink-2'}`} aria-current={recent ? 'true' : undefined} data-sort-date
+                    data-tip={recent ? 'Revenir à l’ordre du programme' : 'Du plus récent au plus ancien'}>{stage === 'en-ligne' ? 'Sorti le' : 'Déposé le'} {recent ? '↓' : '↕'}</Link>
+                  <span className="w-[98px] shrink-0 hidden sm:block" /><span className="w-[38%] sm:w-[190px] shrink-0" /><span className="w-9 shrink-0" />
+                </li>}
                 {list.map(r => (
                   <li key={r.id} data-course-item data-tunnel-row={r.code ?? r.id} data-text={`${r.code ?? ''} ${r.title} ${r.chapter} ${r.subject}`} data-subject={r.subject} data-f-matiere={r.subject} data-f-chapitre={r.chapter} data-f-situation={situation(r.now)}
                     className={`flex items-center gap-2.5 px-1.5 py-2 border-t border-soft rounded-lg min-w-0 ${sel?.id === r.id ? 'bg-brand-soft/60' : ''}`}>
@@ -156,8 +174,9 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
                     <span className="w-12 shrink-0 text-xs muted tabular-nums hidden sm:block">{r.code}</span>
                     <Link href={href({ cours: String(r.id) })} scroll={false} className="flex-[1_1_160px] min-w-[120px] truncate font-semibold text-[14px] no-underline text-ink" data-tip={`${r.subject} · ${r.chapter}`}>{r.title}</Link>
                     <span className="hidden min-[1600px]:block flex-[0_100_28%] max-w-[340px] min-w-0 truncate text-xs muted" data-tip={`${r.subject} · ${r.chapter}`} data-where-col>{r.subject} · {r.chapter}</span>
-                    {recent && <span className="w-[86px] shrink-0 text-xs muted tabular-nums text-right" data-when tabIndex={0}
-                      data-tip={r.last_at ? `Dernier changement : ${full(r.last_at)}` : 'Aucune date'}>{r.last_at ? short(r.last_at) : '—'}</span>}
+                    {dated && <span className="w-[96px] shrink-0 text-xs tabular-nums text-right whitespace-nowrap" data-when tabIndex={0}
+                      data-tip={stage === 'en-ligne' ? (r.history ?? []).map(h => `v${h.v} sortie le ${full(new Date(h.pub))}${h.arch ? `, retirée le ${full(new Date(h.arch))}` : ''}`).join(' · ') || 'Date inconnue'
+                        : dateOf(r) ? `Version déposée le ${full(dateOf(r)!)}` : 'Date inconnue'}>{dateOf(r) ? short(dateOf(r)!) : '—'}</span>}
                     <Dots step={r.step} />
                     <span className={`w-[38%] sm:w-[190px] shrink-0 truncate text-xs font-semibold ${r.mine ? 'text-warm-dark' : /attend|Pas encore|prochain/.test(r.now) ? 'muted' : 'text-brand-dark'}`} data-tip={r.now} data-now>{r.now}</span>
                     <RowMenu>

@@ -7,8 +7,9 @@ import { sql } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
 import { Tabs } from '@/components/Tabs';
 import { PaneScreen } from '@/components/Layout';
-import { qualityRows } from '@/lib/quality';
-import { coverage, levelSubjects, loadLevel, type CoverageRow, type CoverageCourse } from '@/lib/attendus';
+import { levelCourses, levelCoverage } from '@/lib/coverage-stats';
+import { CoverageBar, CoverageLegend } from '@/components/CoverageBar';
+import { coverage, levelSubjects, loadLevel, type CoverageRow } from '@/lib/attendus';
 
 export const metadata = { title: 'Couverture du programme' };
 export const dynamic = 'force-dynamic';
@@ -35,20 +36,12 @@ export default async function Couverture({ searchParams }: { searchParams: Promi
   const href = (niveau: string, matiere?: string) => `/contenu/qualite/couverture?${new URLSearchParams({ niveau, ...(matiere ? { matiere } : {}) })}`;
 
   let cov: ReturnType<typeof coverage> = null;
+  const all = level ? await levelCourses(level.code) : [];
+  const stats = level ? await levelCoverage(level.code, all) : null;
   if (level && subject) {
-    const courses = await sql<{ id: number; code: string | null; title: string; title_src: string; subject: string; approval: string; declared: unknown; has_content: boolean }[]>`
-      select c.id, c.code, c.title, coalesce(c.source_title, c.title) as title_src, coalesce(s.source_name, s.name) as subject, a.approval,
-        (select v.document->'attendus' from course_versions v where v.course_id = c.id and v.status in ('published', 'draft') order by v.status = 'published' desc, v.version desc limit 1) as declared,
-        exists (select 1 from course_versions v where v.course_id = c.id and v.status in ('published', 'draft')) as has_content
-      from courses c join course_approval a on a.id = c.id join chapters ch on ch.id = c.chapter_id join subjects s on s.id = ch.subject_id
-      where s.level_code = ${level.code} and c.removed_at is null order by s.position, ch.position, c.position`;
-    const status = new Map((await qualityRows()).map(r => [r.id, r.status]));
-    cov = coverage(level.code, subject.matiere, courses.map(c => ({
-      id: c.id, code: c.code, title: c.title_src, subject: c.subject, declared: c.declared,
-      state: (c.approval === 'ecarte' ? 'ecarte' : status.get(c.id) === 'cautionne' ? 'cautionne' : c.has_content ? 'controle' : c.approval === 'retenu' ? 'a_rediger' : 'a_decider') as CoverageCourse['state'],
-    })));
+    cov = coverage(level.code, subject.matiere, all);
     // le titre affiché est le titre actuel du cours
-    const shown = new Map(courses.map(c => [c.id, c.title]));
+    const shown = new Map(all.map(c => [c.id, c.shown]));
     if (cov) { for (const r of cov.rows) r.courses = r.courses.map(c => ({ ...c, title: shown.get(c.id) ?? c.title })); for (const h of cov.hors) h.title = shown.get(h.id) ?? h.title; }
   }
   const themes = cov ? [...new Set(cov.rows.map(r => r.attendu.theme))] : [];
@@ -57,9 +50,21 @@ export default async function Couverture({ searchParams }: { searchParams: Promi
   return (
     <PaneScreen top={<div className="flex flex-col gap-2" data-couverture>
       <CoursNav current="couverture" niveau={level?.code} />
-      <PageTitle kicker="Cours" title={level ? `${level.name} · couverture du programme` : 'Couverture du programme'}>
+      <PageTitle kicker="Cours" title={level ? (stats ? `${level.name} · ${stats.total.ecrit} % du programme écrit` : `${level.name} · couverture du programme`) : 'Couverture du programme'}>
         {level && <LevelSelect levels={levels} current={level.code} path="/contenu/qualite/couverture" />}
       </PageTitle>
+      {level && stats && <details className="card !py-2.5 !px-4" open={!sp.matiere} data-cov-subjects>
+        <summary className="cursor-pointer text-sm font-semibold">Par matière <span className="muted font-normal">· {stats.total.total} attendus officiels, mesurés à l’instant</span></summary>
+        <div className="grid grid-cols-[minmax(0,150px)_minmax(0,1fr)_52px] gap-x-3 gap-y-1.5 items-center text-[13px] pt-2.5">
+          {stats.subjects.map(x => <Link key={x.matiere} href={href(level.code, x.matiere)} className="contents no-underline text-ink" data-cov-subject={x.matiere}>
+            <span className={`truncate ${x.matiere === subject?.matiere ? 'font-bold text-brand-dark' : ''}`}>{x.matiere}</span>
+            <CoverageBar s={x.s} h="h-2.5" label={`${x.matiere} : ${x.s.ecrit} % écrit`} />
+            <span className="text-right font-bold tabular-nums" data-tip={`${x.s.total} attendus`}>{x.s.ecrit} %</span>
+          </Link>)}
+        </div>
+        <div className="pt-2.5"><CoverageLegend s={stats.total} /></div>
+        <span className="block text-xs muted pt-1.5">Écrit = traité par au moins un cours en ligne et vérifié, ou écrit et en vérification. Trié de la matière la plus avancée à la moins avancée ; les thèmes écartés ne comptent pas.</span>
+      </details>}
       {level && <Tabs label="Matières" current={subject?.matiere ?? ''} href={m => href(level.code, m)}
         tabs={subjects.map(s => ({ id: s.matiere, label: s.matiere }))} />}
       {cov && <div className="flex flex-wrap gap-1.5 text-[13px]" data-cov-counts>

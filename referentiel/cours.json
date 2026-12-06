@@ -871,8 +871,8 @@
     },
     {
       "id": "RM-CRS-031",
-      "titre": "Versions des cours horodatées ; tunnel classé par les plus récents",
-      "enonce": "Chaque version d'un cours garde trois dates (heure de Paris) : arrivée (rédaction, dépôt ou import), dernière mise en ligne (publication ou remise en ligne après « Restaurer ») et retrait (remplacée, restaurée ou brouillon écarté). Les retraits antérieurs au 06/12/2026 ne sont pas connus et restent vides. Dans le tunnel, « Programme » (ordre du programme) ou « Récents » : les cours dont le dernier changement daté (version arrivée, publiée, retirée, ou étape du circuit) est le plus récent d'abord, avec la date ; ouvrir un cours garde le classement. Le fil d'un cours en ligne montre « En ligne · version n » et sa date ; la page du cours montre les trois dates de chaque version.",
+      "titre": "Versions des cours horodatées ; date de sortie des cours écrits",
+      "enonce": "Chaque version d'un cours garde sa date d'arrivée (imported_at), de mise en ligne (published_at, reprise à la remise en ligne) et de retrait (archived_at ; les retraits antérieurs au 06/12/2026 ne sont pas connus et restent vides). Dans Contenu › Cours › Avancement, une date n'apparaît que sur un cours écrit : En ligne, colonne « Sorti le » = mise en ligne de la version visible (leçon, exercices et évaluation ensemble), l'historique des versions en infobulle ; À trancher, « Déposé le » = arrivée du dernier brouillon. Un clic sur l'en-tête classe du plus récent au plus ancien (?tri=sortie), un second revient à l'ordre du programme. Rien sur Feu vert, À commander, Chez Claude.",
       "fondement": "choix",
       "source": "Demande du propriétaire.",
       "decidee": "06/12/2026",
@@ -891,10 +891,40 @@
       ],
       "test": {
         "fichier": "tests/e2e-tunnel.mjs",
-        "verifie": "date de mise en ligne enregistrée, « Récents » met en tête le cours qui vient de changer, date dans la liste et dans le fil"
+        "verifie": "pas de date sur Feu vert, « Sorti le » sur chaque cours en ligne, tri du plus récent au plus ancien gardé en ouvrant un cours, second clic = ordre du programme"
       },
       "liees": [
         "RM-CRS-030"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-CRS-032",
+      "titre": "Couverture du programme en pourcentage",
+      "enonce": "Sous le titre de Contenu › Cours › Avancement : « x % du programme écrit » et une barre en quatre parts. Unité : un attendu du programme officiel recopié (content/<niveau>/attendus.json), hors attendus écartés (thèmes exclus). Parts : en ligne et vérifié (traité par un cours publié dont tous les contrôles sont verts), écrit en vérification (traité par un cours rédigé pas encore entièrement vert), prévu pas encore écrit (un cours retenu ou à décider le traitera), sans cours. « Écrit » = les deux premières parts. Pourcentages entiers répartis au plus grand reste (les quatre font 100). Mesuré à l'instant ; définition affichée sous la barre. La vue Couverture du programme donne la même barre par matière, de la plus avancée à la moins avancée, et le total du niveau dans son titre. Aucun texte officiel recopié pour un niveau : pas de carte.",
+      "fondement": "choix",
+      "source": "Demande du propriétaire (« statistiques de couverture du programme… combien il reste en pourcentage »), maquette validée le 06/12/2026.",
+      "decidee": "06/12/2026",
+      "reglage": null,
+      "code": [
+        "src/lib/coverage-core.ts",
+        "src/lib/coverage-stats.ts",
+        "src/components/CoverageBar.tsx",
+        "src/app/contenu/tunnel/page.tsx",
+        "src/app/contenu/qualite/couverture/page.tsx"
+      ],
+      "ecrans": [
+        "Contenu"
+      ],
+      "test": {
+        "fichier": "tests/unit-couverture.ts",
+        "verifie": "53 attendus (1, 5, 41, 6) : 2 + 10 + 77 + 11 = 100, écrit 12 % ; e2e-tunnel : écrit = vérifié + en vérification, quatre parts = 100, une barre par matière"
+      },
+      "liees": [
+        "RM-CRS-028",
+        "RM-CRS-030",
+        "RM-AFF-019"
       ],
       "couverture": "oui",
       "ecart": null
