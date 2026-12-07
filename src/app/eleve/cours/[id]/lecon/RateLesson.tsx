@@ -10,7 +10,7 @@ const Star = ({ on }: { on: boolean }) => (
   <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z" fill={on ? '#E8A317' : 'var(--color-line-strong, #cfd5e3)'} /></svg>
 );
 
-export function RateLesson({ courseId, exercisesHref, ask, children }: { courseId: string; exercisesHref: string; ask: boolean; children: React.ReactNode }) {
+export function RateLesson({ courseId, exercisesHref, ask, points = false, children }: { courseId: string; exercisesHref: string; ask: boolean; points?: boolean; children: React.ReactNode }) {
   const router = useRouter();
   const [stars, setStars] = useState(0);
   const [hover, setHover] = useState(0);
@@ -22,6 +22,7 @@ export function RateLesson({ courseId, exercisesHref, ask, children }: { courseI
   const send = () => start(async () => { await rateLesson(courseId, stars, stars <= 3 ? why : []); router.push(exercisesHref); });
   return (
     <section className="rounded-2xl border-2 border-brand px-5 py-5 flex flex-col items-center gap-3 text-center" aria-labelledby="rate-q" data-rate>
+      <p className="m-0 text-[15px]" data-rate-done><strong>Leçon terminée, bravo !</strong>{points && <strong className="text-brand-dark"> +50 points de progrès.</strong>}</p>
       <h3 id="rate-q" className="text-xl font-bold m-0">Tu as compris cette leçon ?</h3>
       <div role="radiogroup" aria-label="Note de 1 à 5 étoiles" className="flex gap-1" onPointerLeave={() => setHover(0)}>
         {STAR_LABELS.map((l, i) => (

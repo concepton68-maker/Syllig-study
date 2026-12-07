@@ -75,6 +75,7 @@ try {
     await st.click(part < doc.lesson.parts.length - 1 ? 'button:has-text("Page suivante ›")' : 'button:has-text("Voir la fiche mémo")');
   }
   await st.waitForSelector('text=Leçon terminée, bravo');
+  if (await st.locator('[data-rate]').count()) await st.click('[data-rate-later]');   // avis des élèves (RM-CRS-038) : « Plus tard »
   ok(true, 'leçon terminée page par page (5 points de contrôle, dont une erreur sans pénalité)');
   await shot(st, '04-lecon-terminee');
 

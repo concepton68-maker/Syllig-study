@@ -104,7 +104,7 @@ export function LessonBook({ courseId, pages, startPage, current, checkpoint, to
               <span className="lbl spark">Fiche mémo</span>
               <h2 className="text-[28px] font-bold">À retenir en un coup d’œil</h2>
               <table className="tbl"><tbody>{p.memo.map((m, i) => <tr key={i}><td className="font-semibold w-48">{m.label}</td><td><RichText text={m.text} /></td></tr>)}</tbody></table>
-              {lessonDone ? (<RateLesson courseId={courseId} exercisesHref={exercisesHref} ask={askRating}>
+              {lessonDone ? (<RateLesson courseId={courseId} exercisesHref={exercisesHref} ask={askRating} points={pointsJustEarned}>
                 <div className="rounded-xl bg-brand-soft border border-brand-mid px-5 py-4 flex flex-wrap justify-between items-center gap-3">
                   <span><strong>Leçon terminée, bravo !</strong> {pointsJustEarned && <strong className="text-brand-dark">+50 points de progrès. </strong>}Prochaine étape : t’entraîner.</span>
                   <Link className="btn btn-primary" href={exercisesHref}>② Faire les exercices</Link>
