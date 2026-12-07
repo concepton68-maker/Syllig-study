@@ -46,7 +46,7 @@ export default async function Rules({ searchParams }: { searchParams: Promise<{ 
             className={`pill shrink-0 inline-flex items-center no-underline font-semibold ${f.id === filtre ? 'bg-brand text-white' : 'bg-soft text-ink-2'}`}>{f.label}</Link>)}
         </nav>
       </div>}>
-      <section className="card !p-0 flex flex-col lg:flex-1 lg:min-h-0 overflow-hidden max-w-[1000px] w-full" aria-label={dom ? `Règles : ${dom.nom}` : 'Règles'}>
+      <section className="card !p-0 flex flex-col lg:flex-1 lg:min-h-0 overflow-hidden w-full" aria-label={dom ? `Règles : ${dom.nom}` : 'Règles'}>
         <div className="hidden sm:grid grid-cols-[104px_minmax(0,1fr)_64px_64px_52px] gap-3 px-3 py-1.5 border-b border-line text-[11px] font-bold uppercase tracking-wide muted shrink-0" aria-hidden="true">
           <span>N°</span><span>Règle</span><span data-tip="Fondée sur : loi, science ou choix du propriétaire">Fondée</span><span>Code</span><span>Test</span>
         </div>

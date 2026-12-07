@@ -104,7 +104,9 @@
   .app-header { background: var(--header-bg); }
   .spark::before { content: var(--spark); color: var(--color-brand); margin-right: 6px; font-size: 0.8em; }
   .card { background: #fff; border: 1px solid var(--color-line); border-radius: 14px; padding: 20px; }
-  [data-theme="rose"] .card { border-radius: 18px; box-shadow: 0 1px 2px rgba(194, 37, 92, 0.06); }
+  [data-theme="rose"] /* RM-AFF-022 : un long texte à lire garde environ 70 caractères par ligne, même dans le cadre large */
+.read { max-width: 72ch; }
+.card { border-radius: 18px; box-shadow: 0 1px 2px rgba(194, 37, 92, 0.06); }
   .lbl { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--color-muted); }
   .muted { color: var(--color-muted); }
   .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }

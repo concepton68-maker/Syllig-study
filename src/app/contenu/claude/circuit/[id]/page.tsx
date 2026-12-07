@@ -37,7 +37,7 @@ export default async function CircuitDetail({ params }: { params: Promise<{ id: 
       {p.status === 'publie' && canRestore.n > 0 && <form action={restorePreviousAction}><input type="hidden" name="course" value={p.course_id} />
         <ConfirmButton className="btn" message="Revenir à la version publiée d’avant ? Les élèves verront de nouveau l’ancienne version." confirmLabel="Revenir">Revenir à la version d’avant</ConfirmButton></form>}
     </PageTitle>}>
-      <section className="card max-w-[860px] flex flex-col" data-circuit-steps>
+      <section className="card flex flex-col" data-circuit-steps>
         <div className="text-sm pb-2" data-circuit-status><strong>{STATUS_LABEL[p.status]}</strong>{open && p.status !== 'redaction' ? ` · tour ${p.round}/${p.max_rounds}` : ''}{p.error ? <span className="text-warm-dark" data-tip={p.error}> · ⚠ dépôt refusé</span> : ''}</div>
         {steps.length === 0 && <span className="text-sm muted py-1">Aucune étape terminée pour l’instant.</span>}
         {steps.map(s => {

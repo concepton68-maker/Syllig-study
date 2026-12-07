@@ -48,14 +48,15 @@ await ad.goto(T('feu-vert'));
 ok(await ad.locator('[data-tunnel] [data-stage]').count() === 5, 'cinq étapes : Feu vert, À commander, Chez Claude, À trancher, En ligne');
 ok(await count('feu-vert') === all.filter(c => c.approval === 'a_decider').length && await count('en-ligne') === online.length,
   'chaque étape compte ses cours (feu vert à décider, en ligne = publiés)');
-ok((await ad.locator('[data-todo-item="feu-vert"]').innerText()).includes(`Choisir les cours à faire écrire : ${await count('feu-vert')} en attente`) && (await ad.locator('[data-todo-item="feu-vert"] a').innerText()).trim() === 'Choisir', '« À faire par vous » : donner le feu vert');
+ok((await ad.locator('[data-todo-item="feu-vert"]').innerText()).includes(`${await count('feu-vert')} cours à décider`) && (await ad.locator('[data-todo-item="feu-vert"] [data-todo-here]').innerText()).includes('liste ci-dessous'),
+  '« À faire par vous » : N cours à décider, « ↓ liste ci-dessous » quand la liste est déjà affichée (RM-CRS-035)');
 ok(await ad.locator('[data-stage="feu-vert"]').getAttribute('aria-current') === 'step', 'l’étape ouverte est marquée');
 
-ok((await ad.locator('[data-stage-help]').innerText()).includes('Retenir : Claude l’écrit'), 'chaque étape dit en une phrase ce que l’on y fait');
+ok((await ad.locator('[data-stage-help]').innerText()).includes('« Faire écrire par Claude »'), 'chaque étape dit en une phrase ce que l’on y fait');
 
 // infobulle d'un titre coupé par « … » : bulle entière au-dessus de la page, pas une ombre rognée dans la ligne
 const t1 = ad.locator('[data-tunnel-row] a').first();
-await t1.hover();
+await t1.scrollIntoViewIfNeeded(); await ad.waitForTimeout(300); await t1.hover();
 const tipText = await ad.locator('.tip-float').innerText().catch(() => '');
 const afterDisp = await t1.evaluate(el => getComputedStyle(el, '::after').display);
 ok(tipText === await t1.getAttribute('data-tip') && afterDisp === 'none', 'survol d’un titre coupé : infobulle entière au-dessus de la page, aucune ombre dans la ligne');
@@ -64,7 +65,7 @@ await ad.mouse.move(0, 0);
 console.log('2. Feu vert : retenir, écarter');
 const [a1, a2, a3] = undecided;
 const fv0 = await count('feu-vert'), cmd0 = await count('commander');
-await tick([a1.id, a2.id]); await bulk('Retenir', false);
+await tick([a1.id, a2.id]); await bulk('Retenir sans commander', false);
 ok((await ad.locator('[data-done]').innerText()).includes('2 cours retenus'), 'deux cours retenus d’un geste');
 ok(await count('feu-vert') === fv0 - 2 && await count('commander') === cmd0 + 2, 'ils quittent « Feu vert » et arrivent dans « À commander »');
 await ad.goto(T('feu-vert'));
@@ -72,12 +73,14 @@ await tick([a3.id]); await bulk('Écarter');
 ok((await sql`select approval from courses where id = ${a3.id}`)[0].approval === 'ecarte', 'Écarter : le cours est écarté');
 ok((await ad.locator('#liste ~ a[data-stage="ecarte"], [data-stage="ecarte"]').first().innerText()).includes('écarté'), 'les écartés restent accessibles en bas de la liste');
 
-console.log('3. À commander → Chez Claude, en un clic depuis « À faire »');
-ok((await ad.locator('[data-todo-item="commander"]').innerText()).includes('Envoyer à Claude 2 cours retenus'), '« À faire » : commander les 2 cours retenus');
-await after(async () => { await ad.locator('[data-todo-item="commander"] button').click(); await ad.click('[data-dialog-ok]'); });
+console.log('3. À commander → Chez Claude : on coche ceux à faire écrire (plus d’envoi en masse depuis « À faire »)');
+ok((await ad.locator('[data-todo-item="commander"]').innerText()).includes('2 cours retenus, pas encore commandés') && await ad.locator('[data-todo-item="commander"] button, [data-todo-item="commander"] form').count() === 0,
+  '« À faire » : 2 cours retenus pas encore commandés, sans bouton qui commande tout');
+await ad.locator('[data-todo-item="commander"] [data-todo-go]').click(); await ad.waitForURL(/etape=commander/);
+await tick([a1.id, a2.id]); await bulk('Faire écrire par Claude');
 const pipes = await sql`select course_id, status from course_pipelines where course_id in ${sql([a1.id, a2.id])}`;
 ok(pipes.length === 2 && pipes.every(p => p.status === 'redaction'), 'les deux cours sont dans le circuit (rédaction)');
-ok(new URL(ad.url()).searchParams.get('etape') === 'claude' && await count('claude') >= 2, 'la page montre « Chez Claude »');
+ok(await count('claude') >= 2 && (await ad.locator('[data-done]').innerText()).includes('2 cours confiés à Claude'), 'ils passent « Chez Claude »');
 const row1 = ad.locator(`[data-tunnel-row="${a1.code}"]`);
 ok((await row1.locator('[data-now]').innerText()).includes('Rédaction : attend Claude'), 'chaque ligne dit où en est le cours (« Rédaction : attend Claude »)');
 await row1.locator('a').first().click();
@@ -172,10 +175,9 @@ ok(JSON.stringify(await subj()) === JSON.stringify([m1]) && new URL(ad.url()).se
 await opts.nth(1).check();
 ok(JSON.stringify(await subj()) === JSON.stringify([m1, m2].sort()), 'deux cases dans le même critère : les deux matières (OU)');
 await ad.keyboard.press('Escape');
-await ad.fill('[data-filter-search]', 'zzzz-introuvable');
-ok(await vis().count() === 0 && (await ad.locator('[data-filter-count]').innerText()).startsWith('0'), 'recherche à la frappe, combinée aux cases (ET)');
 await ad.click('[data-filter-clear]');
 ok(await vis().count() === n0 && !new URL(ad.url()).searchParams.get('f_matiere'), '« Effacer » : toutes les lignes reviennent');
+ok(await ad.locator('[data-filter-search]').count() === 0 && await ad.locator('[data-level-search]').count() === 1, 'une seule recherche : celle de tout le niveau');
 
 console.log('6 ter. Grand écran');
 const wide = await page({ viewport: { width: 1920, height: 1000 } });

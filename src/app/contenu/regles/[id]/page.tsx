@@ -35,7 +35,7 @@ export default async function RulePage({ params }: { params: Promise<{ id: strin
         <ChevronLeft size={16} aria-hidden="true" />{dom?.nom ?? r.domaine}</Link>
       <h1 className="m-0 text-[22px] font-bold leading-tight"><code className="text-[0.8em] muted mr-2" data-rule-id>{r.id}</code>{r.titre}</h1>
     </div>}>
-      <section className="card max-w-[860px] w-full" data-rule-sheet={r.id}>
+      <section className="card w-full" data-rule-sheet={r.id}>
         <dl className="m-0">
           <Line label="Énoncé" k="enonce">{r.enonce}</Line>
           <Line label="Fondée sur" k="fondement"><span className="inline-flex align-middle mr-2"><FondementPill f={r.fondement} /></span>

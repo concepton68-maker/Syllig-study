@@ -25,7 +25,7 @@ export default async function Placement({ params }: { params: Promise<{ id: stri
 
   if (t.status === 'propose') return (
     <Screen top={<PageTitle kicker="Test de positionnement" title="On fait le point sur tes bases" />}>
-      <section className="card max-w-[720px] flex flex-col gap-4">
+      <section className="card flex flex-col gap-4">
         <span className="kpi-icon tone-brand !w-12 !h-12" aria-hidden="true"><Compass size={24} /></span>
         <p className="m-0 text-[16px] leading-relaxed"><RichText text={t.questions.consigne || 'Ce test repère ce que tu maîtrises déjà des années précédentes.'} /></p>
         <ul className="m-0 pl-5 list-disc text-[15px] flex flex-col gap-1">

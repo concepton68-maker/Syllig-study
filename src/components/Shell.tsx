@@ -72,7 +72,7 @@ export function Shell({ role, nav, theme, spaces, user, showVersion = false, nam
         </header>
         <main className="flex-1 min-h-0 overflow-y-auto pane px-4 sm:px-6 lg:px-10 pt-6 lg:pt-8 lg:pb-8">
           {/* sur téléphone, réserve la hauteur de la barre d'onglets sous le contenu */}
-          <div className={`main-inner ${role === 'Élève' ? 'max-w-[1320px]' : 'max-w-[1320px] min-[1600px]:max-w-[1840px]'} mx-auto lg:h-full flex flex-col gap-6 pb-[calc(96px+env(safe-area-inset-bottom))] lg:pb-0`}>{children}</div>
+          <div className={`main-inner max-w-[1840px] mx-auto lg:h-full flex flex-col gap-6 pb-[calc(96px+env(safe-area-inset-bottom))] lg:pb-0`}>{children}</div>
         </main>
         <TabBar items={nav} />
         <PhoneKeyboard />

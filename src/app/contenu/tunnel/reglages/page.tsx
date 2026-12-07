@@ -16,7 +16,7 @@ export default async function CircuitSettings({ searchParams }: { searchParams: 
   return (
     <Screen top={<PageTitle kicker="Cours" title="Réglages du circuit"><Link className="btn" href="/contenu/tunnel">‹ Cours</Link></PageTitle>}>
       {sp.enregistre && <p role="status" className="m-0 rounded-xl bg-brand-soft text-brand-ink px-4 py-3 text-sm" data-saved>Réglages enregistrés. Ils valent pour les prochains circuits.</p>}
-      <section className="card max-w-[760px] flex flex-col gap-3">
+      <section className="card flex flex-col gap-3">
         <p className="m-0 text-sm">Pour chaque cours retenu : rédaction, deux relectures par deux agents Claude séparés, correction, contrôles de la machine. Claude passe toutes les heures.</p>
         <form action={saveCircuitAction} className="flex flex-col gap-3 text-sm" data-circuit-settings>
           <label className="flex flex-wrap items-center gap-2"><span className="font-semibold w-48">Nombre de tours au plus</span>

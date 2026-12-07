@@ -997,6 +997,88 @@
       ],
       "couverture": "oui",
       "ecart": null
+    },
+    {
+      "id": "RM-CRS-035",
+      "titre": "Faire écrire un seul cours ; remettre à décider",
+      "enonce": "« Faire écrire par Claude » retient le cours et le confie au circuit en un geste, pour les cours choisis seulement (panneau du cours, menu « ⋯ » de la ligne, action groupée) ; un cours déjà en ligne ou déjà chez Claude n'est pas touché. Le cadre « À faire » n'envoie plus rien en masse : chaque point mène à sa liste (« ↓ liste ci-dessous » quand elle est déjà affichée). « Remettre à décider » (matière, chapitre ou cours dans Programmes ; sélection dans Cours) enlève le feu vert sans rien désactiver ni supprimer ; un cours déjà écrit (une version) ou chez Claude reste retenu, aucun circuit n'est arrêté, rien n'est retiré aux élèves ; les autres cours de la matière gardent leur état. Le menu « ⋯ » de Cours a trois entrées.",
+      "code": [
+        "src/app/contenu/tunnel/actions.ts",
+        "src/app/contenu/tunnel/page.tsx",
+        "src/lib/quality.ts",
+        "src/app/contenu/programmes/actions.ts",
+        "src/app/contenu/programmes/page.tsx"
+      ],
+      "ecrans": [
+        "Contenu › Cours",
+        "Contenu › Programmes"
+      ],
+      "test": {
+        "fichier": "tests/e2e-un-cours.mjs",
+        "verifie": "un seul cours part chez Claude (panneau et menu de ligne), les autres retenus restent ; Mathématiques retenue puis remise à décider : cours non écrits à décider, cours en ligne ou chez Claude toujours retenus, rien de désactivé ni supprimé, circuit non arrêté"
+      },
+      "liees": [
+        "RM-CRS-021",
+        "RM-CRS-030"
+      ],
+      "fondement": "choix",
+      "source": "Demande du propriétaire (07/12/2026 : faire écrire un seul cours, « déretenir » une matière sans la désactiver ni la supprimer, niveau peu visible) ; maquette validée le 07/12/2026.",
+      "decidee": "07/12/2026",
+      "reglage": null,
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-CRS-036",
+      "titre": "Chercher un cours dans tout le niveau",
+      "enonce": "Une seule recherche dans Contenu › Cours : elle porte sur tout le niveau et toutes les étapes (écartés compris), par code, titre, chapitre et matière, sans tenir compte des accents ; chaque ligne trouvée dit son étape et où en est le cours. Effacer la recherche ramène à l'étape d'où l'on venait ; une action faite depuis la recherche la garde.",
+      "code": [
+        "src/app/contenu/tunnel/LevelSelect.tsx",
+        "src/app/contenu/tunnel/page.tsx"
+      ],
+      "ecrans": [
+        "Contenu › Cours"
+      ],
+      "test": {
+        "fichier": "tests/e2e-un-cours.mjs",
+        "verifie": "depuis « En ligne », « fonctions lin » trouve TG056 (à décider) ; « calcul » mêle cours en ligne et à décider ; effacer revient à l'étape"
+      },
+      "liees": [
+        "RM-CRS-030",
+        "RM-AFF-018"
+      ],
+      "fondement": "choix",
+      "source": "Demande du propriétaire (07/12/2026 : faire écrire un seul cours, « déretenir » une matière sans la désactiver ni la supprimer, niveau peu visible) ; maquette validée le 07/12/2026.",
+      "decidee": "07/12/2026",
+      "reglage": null,
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-CRS-037",
+      "titre": "Niveaux en onglets, dernier niveau gardé",
+      "enonce": "Les niveaux de Contenu › Cours sont des onglets, chacun avec son nombre de cours non écartés. La page rouvre sur le dernier niveau choisi (cookie de l'appareil, un an), aussi depuis la Couverture du programme ; sans choix, le premier niveau.",
+      "code": [
+        "src/app/contenu/tunnel/LevelSelect.tsx",
+        "src/app/contenu/tunnel/level-cookie.ts",
+        "src/app/contenu/tunnel/page.tsx"
+      ],
+      "ecrans": [
+        "Contenu › Cours"
+      ],
+      "test": {
+        "fichier": "tests/e2e-un-cours.mjs",
+        "verifie": "après un clic sur l'onglet 3e, /contenu/tunnel sans niveau rouvre la 3e"
+      },
+      "liees": [
+        "RM-CRS-030"
+      ],
+      "fondement": "choix",
+      "source": "Demande du propriétaire (07/12/2026 : faire écrire un seul cours, « déretenir » une matière sans la désactiver ni la supprimer, niveau peu visible) ; maquette validée le 07/12/2026.",
+      "decidee": "07/12/2026",
+      "reglage": null,
+      "couverture": "oui",
+      "ecart": null
     }
   ]
 }
