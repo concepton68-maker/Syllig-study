@@ -85,6 +85,7 @@ ok(true, 'nouvelle question après l’explication, réussie : la leçon continu
 ok(!(await sql`select 1 from points_ledger where student_id = ${st.id} and reason ilike '%autrement%'`).length, 'rien n’est compté contre l’élève (aucun point retiré, aucune note)');
 
 console.log('3. Parent : Activité factuelle');
+await sql`update work_sessions set open_seconds = greatest(open_seconds, 240), active_seconds = greatest(active_seconds, 180) where student_id = ${st.id} and kind = 'lesson'`;   // le test va plus vite qu'un élève : une séance sans seconde active n'est pas une activité
 const pa = await page('parent@test.local', 'parent-test-1234');
 await pa.goto(`${BASE}/parent/journal`);
 ok(((await pa.locator('main').textContent()) ?? '').includes('autre explication ouverte (1 partie)'), 'Activité : « leçon · autre explication ouverte (1 partie) »');
