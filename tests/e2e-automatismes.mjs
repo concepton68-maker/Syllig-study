@@ -163,7 +163,7 @@ const el = await page('lea', 'lea-test-1234', true);
 const c1 = await courseOf('TG001');
 await sql`insert into course_progress (student_id, course_id, lesson_done_at, exercises_done_at, exercises_score) values (${st.id}, ${c1.id}, now(), now(), 9)
   on conflict (student_id, course_id) do update set lesson_done_at = now(), exercises_done_at = now()`;
-await el.goto(`${BASE}/eleve/cours/${c1.id}/evaluation`); await el.click('button:has-text("Commencer")'); await el.waitForSelector('[role=timer]');
+await el.goto(`${BASE}/eleve/cours/${c1.id}/evaluation`); await el.click('[data-eval-start]'); await el.click('[data-dialog-ok]'); await el.waitForSelector('[role=timer]');
 const [att] = await sql`select id, variant from eval_attempts where student_id = ${st.id} and course_id = ${c1.id} order by attempt_no desc limit 1`;
 for (const s of c1.doc.evaluation.variants[att.variant].sections) {
   await el.click(`[role=tab]:has-text("${s.label.split(' (')[0].slice(0, 30)}")`);

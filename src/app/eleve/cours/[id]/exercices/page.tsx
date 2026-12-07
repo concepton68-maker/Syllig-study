@@ -1,3 +1,4 @@
+import { redirectIfEvalRunning } from '@/lib/eval-lock';
 import { ConfirmButton } from '@/components/ConfirmButton';
 import { todayInfo } from '@/lib/goal';
 import { strictClosed } from '@/lib/planning';
@@ -20,6 +21,7 @@ export const dynamic = 'force-dynamic';
 export default async function ExercisesPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { student, course, version, progress } = await loadCourse(id);
+  await redirectIfEvalRunning(student.id);   // RM-EVA-017
   // planning en Strict : hors séance, seules les révisions sont ouvertes (RM-TPS-018)
   if (await strictClosed(student.id, student.settings)) redirect('/eleve?hors=1');
   const { guard, ...ti } = await todayInfo(student.id, student.settings);

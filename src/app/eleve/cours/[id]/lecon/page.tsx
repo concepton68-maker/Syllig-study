@@ -1,3 +1,4 @@
+import { redirectIfEvalRunning } from '@/lib/eval-lock';
 import { redirect } from 'next/navigation';
 import { sql } from '@/lib/db';
 import { todayInfo } from '@/lib/goal';
@@ -18,6 +19,7 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   const { id } = await params;
   const { debut } = await searchParams;
   const { student, course, version, doc, progress } = await loadCourse(id);
+  await redirectIfEvalRunning(student.id);   // RM-EVA-017
   // planning en Strict : hors séance, seules les révisions sont ouvertes (RM-TPS-018)
   if (await strictClosed(student.id, student.settings)) redirect('/eleve?hors=1');
   const { guard, ...ti } = await todayInfo(student.id, student.settings);

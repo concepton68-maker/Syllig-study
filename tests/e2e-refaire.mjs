@@ -81,7 +81,7 @@ await el.goto(`${BASE}/eleve/cours/${c.id}/evaluation`);
 ok((await el.locator('main').innerText()).includes('Nouvelle tentative possible à partir du'), 'exercices refaits : l’évaluation attend la date choisie');
 await sql`update course_progress set redo_after = now() - interval '1 minute' where student_id = ${st.id} and course_id = ${c.id}`;
 await el.goto(`${BASE}/eleve/cours/${c.id}/evaluation`);
-await el.click('button:has-text("Commencer")'); await el.waitForSelector('[role=timer]');
+await el.click('[data-eval-start]'); await el.click('[data-dialog-ok]'); await el.waitForSelector('[role=timer]');
 const [n] = await sql`select variant, status from eval_attempts where student_id = ${st.id} and course_id = ${c.id} and attempt_no = 2`;
 ok(n && n.status === 'in_progress' && (c.nv < 2 || n.variant !== 0), 'la date venue : nouvelle évaluation, sur l’autre sujet');
 await pa.goto(`${BASE}/parent/copies/${att.id}`);

@@ -82,7 +82,7 @@ for (const code of ['TG001', 'TG034']) {
   const c = await course(code);
   await sql`insert into course_progress (student_id, course_id, lesson_done_at, exercises_done_at, exercises_score) values (${st.id}, ${c.id}, now(), now(), 9)
     on conflict (student_id, course_id) do update set lesson_done_at = now(), exercises_done_at = now(), exercises_score = 9`;
-  await el.goto(`${BASE}/eleve/cours/${c.id}/evaluation`); await el.click('button:has-text("Commencer")'); await el.waitForSelector('[role=timer]');
+  await el.goto(`${BASE}/eleve/cours/${c.id}/evaluation`); await el.click('[data-eval-start]'); await el.click('[data-dialog-ok]'); await el.waitForSelector('[role=timer]');
   const [att] = await sql`select id, variant from eval_attempts where student_id = ${st.id} and course_id = ${c.id} order by attempt_no desc limit 1`;
   const variant = c.doc.evaluation.variants[att.variant];
   for (const s of variant.sections) {

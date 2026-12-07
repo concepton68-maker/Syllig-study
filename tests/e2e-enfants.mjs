@@ -82,7 +82,7 @@ const el = await page('lea', 'lea-test-1234');
 await el.goto(`${BASE}/eleve/cours/${c.id}/evaluation`);
 const expect = Math.ceil(Number(c.d) * 4 / 3);
 ok((await el.locator('body').innerText()).includes(`Commencer · ${expect} min (tiers-temps)`), `bouton : ${expect} min au lieu de ${c.d}`);
-await el.click('button:has-text("Commencer")');
+await el.click('[data-eval-start]'); await el.click('[data-dialog-ok]');
 await el.waitForSelector('text=Temps restant');
 const [att] = await sql`select extract(epoch from deadline_at - started_at)::int as s from eval_attempts where student_id = ${lea.id} and course_id = ${c.id} and status = 'in_progress'`;
 ok(Math.abs(att.s - expect * 60) < 5, `durée accordée par le serveur : ${Math.round(att.s / 60)} min`);

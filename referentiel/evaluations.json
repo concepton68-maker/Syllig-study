@@ -375,6 +375,122 @@
       ],
       "couverture": "oui",
       "ecart": null
+    },
+    {
+      "id": "RM-EVA-015",
+      "titre": "Le chrono ne part qu'après confirmation",
+      "enonce": "« Commencer » ouvre une fenêtre : « On commence ? Le chrono part maintenant : N min. La leçon et les exercices seront fermés jusqu'à la fin. » Le chrono et la tentative ne commencent qu'après « Commencer » ; « Pas maintenant » ne lance rien et ne compte rien. Ouvrir la page de l'évaluation ne lance jamais le chrono (écran « Avant de commencer »).",
+      "fondement": "science",
+      "source": "Docimologie : conditions d'examen identiques et sujet non exposé avant l'épreuve (sécurité des items, contrôle de l'exposition en théorie des tests) ; ergonomie : prévenir l'erreur avant une action irréversible et permettre de l'annuler (critères de Bastien et Scapin, « protection contre les erreurs » ; Nielsen, « contrôle et liberté de l'utilisateur »).",
+      "decidee": "07/12/2026 (propriétaire : « réponds-y métier, avec la science »)",
+      "reglage": null,
+      "code": [
+        "src/app/eleve/cours/[id]/evaluation/page.tsx",
+        "src/components/ConfirmButton.tsx"
+      ],
+      "ecrans": [
+        "Élève › Cours › Évaluation"
+      ],
+      "test": {
+        "fichier": "tests/e2e-mauvais-clic.mjs",
+        "verifie": "« Pas maintenant » ne crée aucune tentative ; « Commencer » confirmé lance le chrono"
+      },
+      "liees": [
+        "RM-EVA-001",
+        "RM-EVA-004",
+        "RM-EVA-016"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-EVA-016",
+      "titre": "Mauvais clic : arrêter sans que ça compte pendant la première minute",
+      "enonce": "Pendant les 60 premières secondes, tant qu'aucune réponse ni aucun brouillon n'est écrit, « Mauvais clic ? Arrêter » retire l'évaluation : pas de note, pas de délai avant un nouvel essai, numéro de tentative non consommé. Le sujet a été vu : le prochain essai donne le sujet suivant (s'il y en a plusieurs). L'arrêt est gardé (table eval_aborts) et montré au parent dans l'Activité (« évaluation arrêtée au bout de N s (mauvais clic) · ne compte pas ») ; le temps passé reste du temps de travail. Le serveur accepte l'arrêt jusqu'à 70 s (10 s de marge réseau).",
+      "fondement": "science",
+      "source": "Docimologie : conditions d'examen identiques et sujet non exposé avant l'épreuve (sécurité des items, contrôle de l'exposition en théorie des tests) ; ergonomie : prévenir l'erreur avant une action irréversible et permettre de l'annuler (critères de Bastien et Scapin, « protection contre les erreurs » ; Nielsen, « contrôle et liberté de l'utilisateur »). Une minute suffit à se rendre compte d'une erreur de clic sans permettre de lire tout le sujet.",
+      "decidee": "07/12/2026",
+      "reglage": "ABORT_SECONDS = 60 (src/lib/evaluation.ts)",
+      "code": [
+        "src/lib/evaluation.ts",
+        "src/app/eleve/cours/[id]/evaluation/actions.ts",
+        "src/app/eleve/cours/[id]/evaluation/Runner.tsx",
+        "src/lib/review.ts",
+        "db/migrations/041_mauvais_clic.sql"
+      ],
+      "ecrans": [
+        "Élève › Cours › Évaluation",
+        "Parent › Activité"
+      ],
+      "test": {
+        "fichier": "tests/e2e-mauvais-clic.mjs",
+        "verifie": "arrêt dans la minute : copie retirée, aucune note ni délai, sujet suivant au prochain essai, ligne dans l'Activité ; refusé après une réponse"
+      },
+      "liees": [
+        "RM-EVA-002",
+        "RM-EVA-015"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-EVA-017",
+      "titre": "Pendant une évaluation, les pages de travail sont fermées",
+      "enonce": "Tant qu'une évaluation est en cours (pause comprise), la leçon, les exercices, l'entraînement, le petit entraînement et la révision du jour, de tous les cours, renvoient vers l'évaluation. Ils rouvrent dès la remise de la copie.",
+      "fondement": "science",
+      "source": "Docimologie : une épreuve « sans la leçon » doit l'être réellement pour que la note mesure ce qui est retenu (validité de la mesure, égalité des conditions).",
+      "decidee": "07/12/2026",
+      "reglage": null,
+      "code": [
+        "src/lib/eval-lock.ts",
+        "src/lib/evaluation.ts"
+      ],
+      "ecrans": [
+        "Élève › Cours › Leçon",
+        "Élève › Cours › Exercices",
+        "Élève › Révision"
+      ],
+      "test": {
+        "fichier": "tests/e2e-mauvais-clic.mjs",
+        "verifie": "la leçon et les exercices renvoient vers l'évaluation en cours, puis rouvrent après la remise"
+      },
+      "liees": [
+        "RM-EVA-001",
+        "RM-EVA-018"
+      ],
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-EVA-018",
+      "titre": "Partir pendant une évaluation : prévenir que le chrono continue",
+      "enonce": "Pendant une évaluation, tout lien qui quitte la page (menu, onglets, accueil) ouvre une fenêtre : « Ton évaluation continue. Le chrono ne s'arrête pas si tu pars. » (avec le rappel de la pause quand le parent l'autorise), boutons « Rester » et « Partir quand même ». Ailleurs dans l'espace élève, un bandeau « Évaluation en cours · N min · Reprendre » reste en haut. Si l'échéance passe en l'absence de l'élève, la copie est remise telle quelle (RM-EVA-006) et le parent lit « remise automatiquement après la fin du temps » avec le temps réellement passé sur la page (colonne Temps).",
+      "fondement": "science",
+      "source": "Ergonomie : prévenir avant une action aux conséquences irréversibles, visibilité de l'état du système (Nielsen) ; mesurer ce qui est sûr (temps de présence mesuré, jamais supposé).",
+      "decidee": "07/12/2026",
+      "reglage": "pause : settings.eval_pause",
+      "code": [
+        "src/app/eleve/cours/[id]/evaluation/Runner.tsx",
+        "src/components/EvalBanner.tsx",
+        "src/app/eleve/layout.tsx",
+        "src/lib/review.ts"
+      ],
+      "ecrans": [
+        "Élève › Cours › Évaluation",
+        "Élève (toutes pages)",
+        "Parent › Activité"
+      ],
+      "test": {
+        "fichier": "tests/e2e-mauvais-clic.mjs",
+        "verifie": "fenêtre au départ (Rester / Partir quand même), bandeau « Reprendre » ailleurs"
+      },
+      "liees": [
+        "RM-EVA-006",
+        "RM-EVA-012",
+        "RM-EVA-017"
+      ],
+      "couverture": "oui",
+      "ecart": null
     }
   ]
 }

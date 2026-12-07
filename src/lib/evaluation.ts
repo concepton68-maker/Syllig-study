@@ -5,6 +5,7 @@ import { versionById, gradeAttemptFinal } from './progress';
 import { logEvent } from './activity';
 
 export const GRACE_SECONDS = 30; // marge réseau après l'échéance
+export const ABORT_SECONDS = 60; // « Mauvais clic ? Arrêter » : pendant la première minute, tant que rien n'est écrit (RM-EVA-016)
 
 export type Attempt = {
   id: string; student_id: string; course_id: number; version_id: string; attempt_no: number; variant: number; status: string;
@@ -47,6 +48,26 @@ export async function submitAttempt(a: Attempt, opts: { auto?: boolean } = {}) {
 async function studentUser(studentId: string) {
   const [s] = await sql<{ user_id: string }[]>`select user_id from students where id = ${studentId}`;
   return s.user_id;
+}
+
+/** Évaluation en cours de l'élève (tous cours confondus), après remise des copies dont le temps est écoulé (RM-EVA-017). */
+export async function runningEval(studentId: string): Promise<{ courseId: number; deadline: Date | null; paused: boolean } | null> {
+  const [r] = await sql<{ id: string }[]>`select id from eval_attempts where student_id = ${studentId} and status = 'in_progress' order by started_at desc limit 1`;
+  if (!r) return null;
+  const a = await expireIfNeeded((await getAttempt(r.id))!);
+  if (a.status !== 'in_progress') return null;
+  const [p] = await sql`select 1 from student_pauses where attempt_id = ${a.id} and ended_at is null`;
+  return { courseId: a.course_id, deadline: a.deadline_at, paused: !!p };
+}
+
+/** Secondes restantes pour « Mauvais clic ? Arrêter » : 0 si la minute est passée, une réponse ou un brouillon écrits. */
+export async function abortLeft(a: Attempt): Promise<number> {
+  if (a.status !== 'in_progress' || !a.started_at) return 0;
+  const left = ABORT_SECONDS - Math.floor((Date.now() - a.started_at.getTime()) / 1000);
+  if (left <= 0) return 0;
+  if (Object.values(a.answers ?? {}).some(v => String(v).trim() !== '')) return 0;
+  const [s] = await sql`select 1 from scratch_notes where attempt_id = ${a.id} and (coalesce(trim(text), '') <> '' or coalesce(jsonb_array_length(strokes), 0) > 0) limit 1`;
+  return s ? 0 : left;
 }
 
 // Remise automatique d'une copie dont le temps est écoulé (appelée à chaque consultation)
