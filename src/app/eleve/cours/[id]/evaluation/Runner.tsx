@@ -126,8 +126,9 @@ export function EvalRunner({ courseId, attemptId, remaining, sections, texts, in
   useEffect(() => {
     if (abortLeft <= 0) return;
     const on = (e: Event) => { if ((e.target as Element | null)?.closest?.(e.type === 'input' ? '[data-scratch]' : '[data-scratch-canvas]')) setWrote(true); };
-    document.addEventListener('input', on, true); document.addEventListener('pointerdown', on, true);
-    return () => { document.removeEventListener('input', on, true); document.removeEventListener('pointerdown', on, true); };
+    // à la remontée seulement, après le gestionnaire de React : un changement d'état avant lui ferait perdre la frappe (champ contrôlé)
+    document.addEventListener('input', on); document.addEventListener('pointerdown', on);
+    return () => { document.removeEventListener('input', on); document.removeEventListener('pointerdown', on); };
   }, [abortLeft]);
   const showOops = oops > 0 && !wrote && answered === 0 && !submitted.current;
   const abort = () => askConfirm({ title: 'Arrêter l’évaluation ?', message: 'Elle ne comptera pas : pas de note, pas d’attente. Tu la recommenceras quand tu voudras.', confirmLabel: 'Oui, arrêter', cancelLabel: 'Non, continuer' })
