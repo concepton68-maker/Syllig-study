@@ -409,7 +409,8 @@ section.card > h2, section.card > div > h2, section.card h2.text-xl { font-size:
 .auth-headline { font-family: var(--font-serif); font-weight: 700; color: #fff; margin: 0; font-size: 19px; line-height: 1.25; letter-spacing: -0.01em; }
 .auth-stroke { display: none; }
 .auth-hero .flex.items-center > svg { width: 34px; height: 34px; }
-.auth-side { padding: 24px 16px; }
+.auth-side { padding: 24px 16px; overflow-x: hidden; }
+.auth-dots { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }   /* disques coupés : jamais de défilement de côté (RM-AFF-021) */
 .auth-dot { position: absolute; border-radius: 50%; background-color: #F7ECE3; pointer-events: none; }
 .auth-dot-1 { width: 260px; height: 260px; right: -110px; top: -120px; }
 .auth-dot-2 { width: 300px; height: 300px; right: -150px; bottom: -190px; }
