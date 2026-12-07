@@ -555,6 +555,33 @@
       ],
       "couverture": "oui",
       "ecart": null
+    },
+    {
+      "id": "RM-AFF-021",
+      "titre": "Au téléphone, aucune zone ne défile de côté",
+      "enonce": "Sur téléphone, ni la page ni aucune de ses zones ne défile horizontalement, pages d'accès comprises (connexion, mot de passe oublié, nouveau mot de passe) : les décors qui dépassent du bord (disques) sont coupés, jamais défilables. Seuls défilent de côté, dans leur cadre, ce qui est large par nature (tableaux, formules longues, barre d'onglets). L'accroche « Comprendre. S'entraîner. Progresser. » ne laisse jamais son point final seul sur une ligne.",
+      "fondement": "choix",
+      "source": "Demande du propriétaire (capture du 07/12/2026 : défilement horizontal sur la page de connexion au téléphone).",
+      "decidee": "07/12/2026",
+      "reglage": null,
+      "code": [
+        "src/app/globals.css",
+        "src/app/connexion/AuthSplit.tsx"
+      ],
+      "ecrans": [
+        "Connexion",
+        "Mot de passe oublié",
+        "Nouveau mot de passe"
+      ],
+      "test": {
+        "fichier": "tests/e2e-connexion.mjs",
+        "verifie": "à 390 px, sur les trois pages d'accès : aucune zone défilable plus large que son cadre, point final de l'accroche sur la même ligne"
+      },
+      "liees": [
+        "RM-AFF-013"
+      ],
+      "couverture": "oui",
+      "ecart": null
     }
   ]
 }

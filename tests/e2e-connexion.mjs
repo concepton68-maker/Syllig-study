@@ -83,18 +83,28 @@ await ev.goto(BASE + '/connexion?suite=' + encodeURIComponent('https://evil.exam
 ok(await ev.locator('input[name=suite]').count() === 0, 'une adresse de retour extérieure est ignorée');
 
 console.log('7. Téléphone (390 px) et page « Mot de passe oublié »');
-for (const path of ['/connexion', '/connexion/oubli']) {
+for (const path of ['/connexion', '/connexion/oubli', '/connexion/nouveau?token=x']) {
   const t = await page({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await t.goto(BASE + path);
   const m = await t.evaluate(() => {
     const over = [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > innerWidth + 0.5 || r.left < -0.5) && !e.closest('[aria-hidden=true]') && !e.classList.contains('auth-dot') && !e.classList.contains('auth-blob'); });
     const inp = [...document.querySelectorAll('input:not([type=hidden]):not([type=checkbox])')].map(i => ({ h: i.getBoundingClientRect().height, f: parseFloat(getComputedStyle(i).fontSize) }));
-    return { sw: document.documentElement.scrollWidth, sh: document.documentElement.scrollHeight, over: over.map(e => e.tagName + '.' + e.className).slice(0, 3), inp,
+    // RM-AFF-021 : aucune zone ne défile de côté (les disques décoratifs qui dépassent sont coupés, pas défilables)
+    const side = [...document.querySelectorAll('body *')].filter(e => e.scrollWidth > e.clientWidth + 1 && (st => /(auto|scroll)/.test(st.overflowX) || /(auto|scroll)/.test(st.overflowY))(getComputedStyle(e)))   // zone que le doigt peut faire défiler.map(e => e.className.toString().slice(0, 40) + ' ' + e.scrollWidth + '>' + e.clientWidth);
+    // l'accroche ne laisse jamais son point final seul sur une ligne
+    const h = document.querySelector('[data-headline]'), last = h?.lastElementChild;
+    const dotAlone = !!last && last.getClientRects().length > 1;
+    const pane = document.querySelector('.auth-side'); if (pane) pane.scrollLeft = 500;
+    const shifted = pane ? pane.scrollLeft : 0;
+    return { side, dotAlone, shifted, sw: document.documentElement.scrollWidth, sh: document.documentElement.scrollHeight, over: over.map(e => e.tagName + '.' + e.className).slice(0, 3), inp,
       head: !!document.querySelector('[data-headline]')?.getBoundingClientRect().height, lead: document.querySelector('.auth-lead')?.getBoundingClientRect().height ?? 0 };
   });
   ok(m.sw <= 390 && m.over.length === 0, `${path} : rien ne déborde à 390 px` + (m.over.length ? ' : ' + m.over.join(', ') : ''));
+  ok(m.shifted === 0, `${path} : la zone du formulaire ne peut pas être décalée de côté`);
+  ok(m.side.length === 0, `${path} : aucune zone ne défile de côté` + (m.side.length ? ' : ' + m.side.join(', ') : ''));
+  ok(!m.dotAlone, `${path} : « Progresser. » reste sur une ligne`);
   ok(m.sh <= 844, `${path} : la page entière ne défile pas`);
-  ok(m.inp.length > 0 && m.inp.every(i => i.h >= 48 && i.f >= 16), `${path} : champs d’au moins 48 px, texte en 16 px`);
+  if (!path.includes('nouveau')) ok(m.inp.length > 0 && m.inp.every(i => i.h >= 48 && i.f >= 16), `${path} : champs d’au moins 48 px, texte en 16 px`);
   ok(m.head && m.lead === 0, `${path} : bandeau compact (accroche seule)`);
 }
 

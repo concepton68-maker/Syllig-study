@@ -878,3 +878,6 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
   - Quitter une évaluation en cours ouvre une fenêtre (« Le chrono ne s'arrête pas si tu pars » : Rester / Partir quand même) ; ailleurs, un bandeau « Évaluation en cours · N min · Reprendre ».
   - Une copie remise par le serveur après la fin du temps est signalée au parent comme « remise automatiquement après la fin du temps ».
   - Changer très vite de page ne fait plus perdre les dernières secondes de la page quittée, et rien n'est compté deux fois.
+
+## 1.09 — 07/12/2026
+- Téléphone : plus de défilement horizontal sur les pages de connexion, de mot de passe oublié et de nouveau mot de passe (les disques décoratifs dépassaient à droite et rendaient la zone du formulaire défilable de côté). L'accroche « Progresser. » ne laisse plus son point seul sur une ligne (RM-AFF-021).

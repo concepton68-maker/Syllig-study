@@ -42,11 +42,11 @@ export function AuthSplit({ title, sub, children, back }: { title: string; sub: 
           <span className="auth-logo"><Logo onDark size="lg" id="logo-auth" /></span>
           <p className="auth-headline" data-headline>
             <span>Comprendre.</span> <span>S’entraîner.</span>{' '}
-            <span className="relative inline-block">Progresser
+            <span className="whitespace-nowrap"><span className="relative inline-block">Progresser
               <svg className="auth-stroke" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M4 12 C40 4 70 3 100 7 C130 10 160 6 196 5" stroke="#F4B6C8" strokeWidth="5" strokeLinecap="round" fill="none" />
               </svg>
-            </span>.
+            </span>.</span>
           </p>
           <div className="auth-more hidden lg:flex flex-col">
             <p className="auth-lead">Un accompagnement scolaire personnalisé, du collège au lycée, en complément des cours et dans le respect des programmes officiels.</p>
@@ -65,8 +65,8 @@ export function AuthSplit({ title, sub, children, back }: { title: string; sub: 
       </section>
 
       <section className="auth-side pane relative flex-1 min-h-0 overflow-y-auto flex">
-        <span className="auth-dot auth-dot-1" aria-hidden="true" />
-        <span className="auth-dot auth-dot-2" aria-hidden="true" />
+        {/* décor coupé dans son propre cadre : il n'élargit jamais la zone qui défile (RM-AFF-021) */}
+        <span className="auth-dots" aria-hidden="true"><span className="auth-dot auth-dot-1" /><span className="auth-dot auth-dot-2" /></span>
         <div className="auth-form relative w-full flex flex-col lg:my-auto">
           <h1 className="auth-title">{title}</h1>
           <p className="auth-sub">{sub}</p>
