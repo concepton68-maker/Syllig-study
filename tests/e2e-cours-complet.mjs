@@ -57,6 +57,7 @@ for (const code of CODES) {
     await el.click(part < doc.lesson.parts.length - 1 ? 'button:has-text("Page suivante ›")' : 'button:has-text("Voir la fiche mémo")');
   }
   await el.waitForSelector('text=Leçon terminée, bravo');
+  if (await el.locator('[data-rate]').count()) await el.click('[data-rate-later]');   // avis des élèves (RM-CRS-038) : « Plus tard »
   ok(true, `leçon : ${doc.lesson.parts.length} points de contrôle réussis`);
 
   // ── Exercices ──

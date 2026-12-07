@@ -1079,6 +1079,89 @@
       "reglage": null,
       "couverture": "oui",
       "ecart": null
+    },
+    {
+      "id": "RM-CRS-038",
+      "titre": "Avis des élèves en étoiles, croisés avec la réussite au 1er essai",
+      "enonce": "En fin de leçon, l'élève dit s'il a compris en 1 à 5 étoiles, une seule fois par version en ligne ; à 3 étoiles ou moins, raisons facultatives (Trop long, Mots difficiles, Il manque des étapes, Exemples pas clairs), sans texte libre ; « Plus tard » possible. Côté Contenu, avis (moyenne, 60 derniers jours) et réussite au 1er essai (premières réponses de chaque élève à chaque question corrigée par la plateforme : exercices, révisions, évaluations, réponse vide = fausse ; 1er essai cherché sur toute la période puis 60 derniers jours) donnent quatre cas sur les valeurs affichées : avis ≤ 2,5 et réussite < 50 % = peu clair ; avis > 2,5 et < 50 % = trompeusement facile ; avis ≤ 2,5 et ≥ 50 % = exigeant ; sinon modèle. Rien n'est conclu sous 8 élèves différents (avis et résultats) ; sous 30, « estimation fragile ». Une nouvelle version repart de zéro. Peu clairs et trompeurs vont dans « À faire » avec une précision préremplie (chiffres, raisons, questions les plus ratées, aucune donnée d'élève) ; rien ne part seul chez Claude. Le parent peut désactiver la question ; l'Activité montre « notée ★★☆☆☆ ».",
+      "code": [
+        "src/lib/ratings-core.ts",
+        "src/lib/ratings.ts",
+        "src/lib/quality.ts",
+        "src/app/eleve/cours/[id]/lecon/RateLesson.tsx",
+        "src/app/eleve/cours/[id]/lecon/actions.ts",
+        "src/app/contenu/tunnel/page.tsx",
+        "src/lib/review.ts",
+        "db/migrations/042_avis_eleves.sql"
+      ],
+      "ecrans": [
+        "Élève › Leçon",
+        "Contenu › Cours",
+        "Parent › Réglages › Évaluations",
+        "Parent › Activité"
+      ],
+      "test": {
+        "fichier": "tests/e2e-avis.mjs",
+        "verifie": "étoiles et raisons au téléphone, une seule fois, « Plus tard », réglage du parent, Activité ; trop tôt à 7 élèves, peu clair au 8e avec précision préremplie ; calculs dans tests/unit-avis.ts"
+      },
+      "liees": [
+        "RM-CRS-027",
+        "RM-CRS-030",
+        "RM-CRS-034"
+      ],
+      "fondement": "choix",
+      "source": "Demande du propriétaire (07/12/2026 : notation par l'élève, en étoiles, conclusions seulement après plusieurs élèves différents) ; maquette validée le 07/12/2026 ; calculs vérifiés par l'agent de conformité.",
+      "decidee": "07/12/2026",
+      "reglage": "settings.course_rating (parent, par enfant, actif par défaut)",
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-CRS-039",
+      "titre": "Cours modèles donnés en exemple au rédacteur",
+      "enonce": "À la rédaction d'un cours, au plus deux cours « modèles » (RM-CRS-038) de la même matière sont cités au rédacteur, à lire avec lire_cours sans en copier le contenu ; triés par réussite au 1er essai, puis avis, puis nombre d'élèves (aucune somme).",
+      "code": [
+        "src/lib/ratings.ts",
+        "src/lib/pipeline.ts"
+      ],
+      "ecrans": [],
+      "test": {
+        "fichier": "tests/unit-avis.ts",
+        "verifie": "classement « modèle » (avis > 2,5 et réussite ≥ 50 %, au moins 8 élèves)"
+      },
+      "liees": [
+        "RM-CRS-038",
+        "RM-CRS-029"
+      ],
+      "fondement": "choix",
+      "source": "Demande du propriétaire (07/12/2026 : notation par l'élève, en étoiles, conclusions seulement après plusieurs élèves différents) ; maquette validée le 07/12/2026 ; calculs vérifiés par l'agent de conformité.",
+      "decidee": "07/12/2026",
+      "reglage": null,
+      "couverture": "partiel",
+      "ecart": "Le choix des cours cités n'est pas vérifié de bout en bout (il faut 8 élèves sur un cours en ligne de la matière)."
+    },
+    {
+      "id": "RM-CRS-040",
+      "titre": "Étapes numérotées par des lettres",
+      "enonce": "Dans tout cours (leçon, exemples, méthodes, corrigés), les étapes et listes ordonnées sont notées a), b), c), jamais 1., 2., 3. ni 1), 2) : un numéro d'étape suivi d'un nombre (« 1. 3 pizzas ») se confond avec le calcul. La règle est donnée au rédacteur, aux deux relecteurs, au correcteur, à la consigne par fichier et au connecteur ; les relecteurs signalent toute liste numérotée par des chiffres. Les cours déjà en ligne sont mis à jour à leur prochaine relecture.",
+      "code": [
+        "src/lib/prompt-builder.ts"
+      ],
+      "ecrans": [],
+      "test": {
+        "fichier": "tests/unit-math.ts",
+        "verifie": "la règle des étapes en lettres ouvre la règle d'écriture mathématique, donnée dans toutes les consignes"
+      },
+      "liees": [
+        "RM-CRS-021",
+        "RM-CRS-029"
+      ],
+      "fondement": "choix",
+      "source": "Décision du propriétaire (07/12/2026), en relisant la maquette « Explique-moi autrement » : « plutôt a, b, c ici pour ne pas confondre les nombres », étendue à tous les cours.",
+      "decidee": "07/12/2026",
+      "reglage": null,
+      "couverture": "partiel",
+      "ecart": "Aucun contrôle automatique : la règle repose sur le rédacteur et les relecteurs ; les cours déjà en ligne gardent leurs chiffres jusqu'à leur prochaine relecture."
     }
   ]
 }

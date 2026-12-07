@@ -1,6 +1,7 @@
 // Écriture mathématique au clavier → LaTeX (src/lib/math-text.ts). Usage : npx tsx tests/unit-math.ts
 import { mathSegments, asciiToPlain, plainToAscii } from '../src/lib/math-text';
 import { autoCorrect } from '../src/lib/course-format';
+import { MATH_RULE, STEPS_RULE } from '../src/lib/prompt-builder';
 const show = (t: string) => mathSegments(t).map(s => s.t === 'math' ? `[${s.latex}]` : s.v).join('');
 const cases: [string, string][] = [
   ['Calcule 4 - 5/9.', 'Calcule 4 - [\\dfrac{5}{9}].'],
@@ -49,5 +50,7 @@ const corr: [Parameters<typeof autoCorrect>[0], string, boolean][] = [
   [short(['31/9']), asciiToPlain('31/9'), true],
 ];
 for (const [q, a, want] of corr) if (autoCorrect(q, a) !== want) { fail++; console.error('ÉCHEC correction', JSON.stringify(a), 'attendu', want); }
+// RM-CRS-040 : étapes en lettres, données avec la règle d'écriture mathématique (rédacteur, relecteurs, correcteur, lot, connecteur)
+if (!MATH_RULE.startsWith(STEPS_RULE) || !/« a\) », « b\) »/.test(STEPS_RULE) || !STEPS_RULE.includes('jamais « 1. »')) { fail++; console.error('ÉCHEC règle des étapes en lettres'); }
 console.log(fail ? `${fail} échec(s)` : `${cases.length} cas d’affichage, ${typed.length} saisies et ${corr.length} corrections OK`);
 process.exit(fail ? 1 : 0);

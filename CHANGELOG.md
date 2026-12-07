@@ -882,6 +882,15 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 ## 1.09 — 07/12/2026
 - Téléphone : plus de défilement horizontal sur les pages de connexion, de mot de passe oublié et de nouveau mot de passe (les disques décoratifs dépassaient à droite et rendaient la zone du formulaire défilable de côté). L'accroche « Progresser. » ne laisse plus son point seul sur une ligne (RM-AFF-021).
 
+## 1.11 — 07/12/2026
+Avis des élèves sur les cours (maquette validée le 07/12/2026).
+- Fin de leçon : « Tu as compris cette leçon ? » en 5 étoiles, une fois par version en ligne ; à 3 étoiles ou moins, quatre raisons à toucher ; « Plus tard » possible.
+- Contenu › Cours : avis et réussite au 1er essai de la version en ligne ; quatre cas (modèle, peu clair, trompeusement facile, exigeant) seulement à partir de 8 élèves différents ; « estimation fragile » sous 30.
+- « À faire » : cours peu clairs et trompeusement faciles, avec une précision déjà écrite pour « Faire relire par Claude » (chiffres et questions les plus ratées, aucune donnée d'élève). Rien ne part seul.
+- Les cours modèles d'une matière sont donnés en exemple à Claude quand il rédige un cours de la même matière.
+- Parent : « notée ★★★★☆ » dans l'Activité ; la question se désactive dans Réglages › Évaluations.
+Cours : les étapes sont numérotées a), b), c), jamais 1., 2., 3., pour ne pas confondre un numéro avec un nombre (règle donnée à Claude pour tous les cours).
+
 ## 1.10 — 07/12/2026
 Contenu › Cours : faire écrire un seul cours (maquette validée le 07/12/2026).
 - « Faire écrire ce cours par Claude » : retient et commande en un geste, ce cours seulement (panneau du cours, menu « ⋯ » de la ligne, action groupée). Un cours déjà en ligne ou chez Claude n'est pas touché.

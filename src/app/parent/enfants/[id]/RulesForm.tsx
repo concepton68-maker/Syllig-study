@@ -136,6 +136,10 @@ export function RulesForm({ studentId, s, levels, level, part, name = 'l’élè
           <input type="checkbox" name="eval_pause" defaultChecked={s.eval_pause} className="mt-1 w-5 h-5" />
           <span><strong>Pause possible pendant une évaluation</strong> <Info label="À savoir" tip="L’élève peut cliquer « Pause » en disant pourquoi : les questions sont cachées et le chrono s’arrête. Chaque pause apparaît sur la copie." /></span>
         </label>
+        <label className="flex items-start gap-3 text-[15px]">
+          <input type="checkbox" name="course_rating" defaultChecked={s.course_rating} className="mt-1 w-5 h-5" data-course-rating />
+          <span><strong>Demander son avis à la fin de chaque leçon</strong> <Info label="À savoir" tip="« Tu as compris cette leçon ? » en étoiles, une fois par cours. L’avis ne note jamais votre enfant : il sert à repérer les cours peu clairs, sans son prénom." /></span>
+        </label>
         <label className="flex flex-col gap-1.5 text-sm font-semibold"><span>Délai avant une nouvelle tentative <Info label="À savoir" tip="Laisser passer quelques jours permet de vérifier que c’est bien retenu. « Faire refaire » une copie se fait depuis la copie." /></span>
           <span className="flex items-center gap-2 font-normal"><input className="field w-20 text-right tabular-nums" type="number" inputMode="numeric" min={1} max={30} name="retry" defaultValue={Math.max(1, s.retry_delay_days)} aria-label="Délai en jours" />jour(s)</span></label>
       </>}

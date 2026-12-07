@@ -251,11 +251,18 @@ export async function blockingProblems(versionId: string, claudeReviewId: string
 // ───────── 6. Surveillance : questions au taux d'échec anormal (définition et seuils : src/lib/usage-flags.ts) ─────────
 /** Mêmes sources que les compétences mesurées (src/lib/skills-data.ts), tous élèves confondus, version publiée seulement. */
 export async function questionFlags(courseIds?: number[]): Promise<Map<number, Flag[]>> {
+  return flagsFrom(await publishedAnswers(courseIds));
+}
+/** Réponses aux questions corrigées par la plateforme, version publiée seulement. Par défaut (RM-CRS-027) : 60 derniers jours, réponses
+ *  vides d'évaluation ignorées. Les avis (RM-CRS-038) demandent toute la période (`days: null`, le 1er essai est cherché partout puis
+ *  filtré) et comptent une réponse vide d'évaluation comme fausse (`emptyWrong`). */
+export async function publishedAnswers(courseIds?: number[], opts: { days?: number | null; emptyWrong?: boolean } = {}): Promise<FirstTry[]> {
+  const days = opts.days === undefined ? FLAG_DAYS : opts.days;
   const only = courseIds ? sql`and v.course_id in ${sql(courseIds.length ? courseIds : [0])}` : sql``;
-  const since = sql`now() - ${FLAG_DAYS} * interval '24 hours'`;
+  const since = days === null ? sql`'-infinity'::timestamptz` : sql`now() - ${days} * interval '24 hours'`;
   const { autoCorrect } = await import('./course-format');
   const pub = await sql<{ id: string; course_id: number; document: CourseDocument }[]>`select v.id, v.course_id, v.document from course_versions v where v.status = 'published' ${only}`;
-  if (!pub.length) return new Map();
+  if (!pub.length) return [];
   const byVersion = new Map(pub.map(p => [p.id, p]));
   const ids = pub.map(p => p.id);
   const answers: FirstTry[] = [];
@@ -273,11 +280,11 @@ export async function questionFlags(courseIds?: number[]): Promise<Map<number, F
     const d = byVersion.get(e.version_id)!;
     for (const q of evalQuestions(d.document, e.variant)) {
       const r = autoCorrect(q, e.answers?.[q.id]);
-      if (r === null || !(e.answers?.[q.id] ?? '').trim()) continue;
+      if (r === null || (!opts.emptyWrong && !(e.answers?.[q.id] ?? '').trim())) continue;
       answers.push({ course_id: d.course_id, place: 'evaluation', qid: `${e.variant + 1}·${q.id}`, student: e.student_id, correct: r, at: e.submitted_at });
     }
   }
-  return flagsFrom(answers);
+  return answers;
 }
 
 // ───────── Écran Qualité ─────────
