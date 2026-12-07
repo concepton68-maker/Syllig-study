@@ -37,8 +37,8 @@ export async function weekTimeline(studentId: string, monday: string): Promise<T
     join courses c on c.id = e.course_id join chapters ch on ch.id = c.chapter_id join subjects sj on sj.id = ch.subject_id
     where e.student_id = ${studentId} and e.submitted_at >= ${start} and e.submitted_at < ${end} order by e.submitted_at`;
   const atts = await sql<{ id: string; course_id: number; version_id: string; variant: number; status: string; answers: Record<string, string>; final_score: string | null;
-    started_at: Date | null; submitted_at: Date; deadline_at: Date | null; redo_at: Date | null; paused_seconds: number; title: string; subject: string }[]>`
-    select a.id, a.course_id, a.version_id, a.variant, a.status, a.answers, a.final_score, a.started_at, a.submitted_at, a.deadline_at, a.redo_at, a.paused_seconds, c.title, sj.name as subject
+    started_at: Date | null; submitted_at: Date; deadline_at: Date | null; redo_at: Date | null; paused_seconds: number; late: boolean; title: string; subject: string }[]>`
+    select a.id, a.course_id, a.version_id, a.variant, a.status, a.answers, a.final_score, a.started_at, a.submitted_at, a.deadline_at, a.redo_at, a.paused_seconds, a.late, c.title, sj.name as subject
     from eval_attempts a join courses c on c.id = a.course_id join chapters ch on ch.id = c.chapter_id join subjects sj on sj.id = ch.subject_id
     where a.student_id = ${studentId} and (a.status in ('submitted', 'graded') or (a.status = 'cancelled' and a.redo_at is not null)) and a.submitted_at >= ${start} and a.submitted_at < ${end} order by a.submitted_at`;
   // contrôles de leçon : premier essai de chaque partie, compté le jour où il a été fait
@@ -89,8 +89,19 @@ export async function weekTimeline(studentId: string, monday: string): Promise<T
     const start0 = a.started_at ?? a.submitted_at;
     const m = last ? take(day, a.course_id, 'evaluation') : null;
     items.push({ key: `ev-${a.id}`, courseId: a.course_id, redo: !!a.redo_at, attemptId: a.id, at: start0.getTime(), time: hhmm(start0), kind: 'evaluation', title: a.title, subject: a.subject,
-      what: `évaluation ${tm.atEnd ? `rendue à la fin du temps (${duree(allowed)})` : `rendue en ${duree(used)} sur ${duree(allowed)}`}${blank ? ` · ${blank} sans réponse` : ''}`, minutes: m === null ? null : m,
+      what: `évaluation ${a.late ? `remise automatiquement après la fin du temps (${duree(allowed)})` : tm.atEnd ? `rendue à la fin du temps (${duree(allowed)})` : `rendue en ${duree(used)} sur ${duree(allowed)}`}${blank ? ` · ${blank} sans réponse` : ''}`, minutes: m === null ? null : m,
       result: a.status === 'graded' && a.final_score !== null ? `${fr(Number(a.final_score))}/20` : a.status === 'cancelled' ? 'non notée' : 'en correction', warn: blank > 0, href: `/parent/revoir/copie/${a.id}` });
+  }
+  // évaluations arrêtées au départ (« Mauvais clic », RM-EVA-016) : ne comptent pas ; le temps passé reste sur la ligne
+  const aborts = await sql<{ id: string; course_id: number; started_at: Date; seconds: number; title: string; subject: string }[]>`
+    select x.id::text, x.course_id, x.started_at, x.seconds, c.title, sj.name as subject from eval_aborts x join courses c on c.id = x.course_id
+    join chapters ch on ch.id = c.chapter_id join subjects sj on sj.id = ch.subject_id
+    where x.student_id = ${studentId} and x.started_at >= ${start} and x.started_at < ${end} order by x.started_at`;
+  for (const [i, x] of aborts.entries()) {
+    const day = dayOf(x.started_at);
+    const last = !aborts.slice(i + 1).some(y => y.course_id === x.course_id && dayOf(y.started_at) === day) && !atts.some(a => a.course_id === x.course_id && dayOf(a.submitted_at) === day);
+    items.push({ key: `ab-${x.id}`, courseId: x.course_id, at: x.started_at.getTime(), time: hhmm(x.started_at), kind: 'evaluation', title: x.title, subject: x.subject,
+      what: `évaluation arrêtée au bout de ${x.seconds} s (mauvais clic)`, minutes: last ? take(day, x.course_id, 'evaluation') : null, result: 'ne compte pas', warn: false, href: null });
   }
   // le reste : leçons, exercices non remis, évaluations non remises, autres pages
   // révisions espacées : un résultat par cours ; le temps passé reste sur la ligne « Révision du jour » (une séance peut mêler deux cours)

@@ -65,7 +65,16 @@ export async function POST(req: Request) {
 
   if (body.action === 'start') {
     // une seule séance ouverte à la fois : on clôt les précédentes
-    const open = await sql<{ id: string }[]>`select id from work_sessions where student_id = ${st.id} and ended_at is null`;
+    // RM-TPS-022 : la page quittée compte jusqu'à son dernier instant, même si sa fermeture arrive après l'ouverture de celle-ci
+    // (secondes depuis son dernier signal, 30 s au plus, actives si elle l'était) ; sa fermeture tardive ne compte alors plus rien
+    await sql`insert into activity_beats (session_id, student_id, active, seconds, gesture, paused)
+      select id, student_id, was_active, least(greatest(extract(epoch from now() - last_beat_at), 0), ${MAX_GAP})::int, false, false
+      from work_sessions where student_id = ${st.id} and ended_at is null and last_beat_at < now()`;
+    const open = await sql<{ id: string }[]>`update work_sessions set
+        open_seconds = open_seconds + least(greatest(extract(epoch from now() - last_beat_at), 0), ${MAX_GAP})::int,
+        active_seconds = active_seconds + case when was_active then least(greatest(extract(epoch from now() - last_beat_at), 0), ${MAX_GAP})::int else 0 end,
+        last_beat_at = now()
+      where student_id = ${st.id} and ended_at is null returning id`;
     for (const o of open) await closeSession(o.id, st.id);
     const [s] = await sql<{ id: string }[]>`insert into work_sessions (student_id, course_id, kind) values (${st.id}, ${body.courseId}, ${body.kind}) returning id`;
     // pause demandée encore ouverte : sur la même page (rechargement), elle continue ; ailleurs, elle s'arrête au dernier signal reçu

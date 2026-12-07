@@ -1,3 +1,4 @@
+import { redirectIfEvalRunning } from '@/lib/eval-lock';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { todayInfo } from '@/lib/goal';
@@ -16,6 +17,7 @@ export default async function PracticePage({ params, searchParams }: { params: P
   const { id } = await params;
   const { competence } = await searchParams;
   const { student, course } = await loadCourse(id);
+  await redirectIfEvalRunning(student.id);   // RM-EVA-017
   const s = competence ? await openPractice(student.id, course.id, competence, student.level_code) : null;
   if (!s) redirect('/eleve');
   const view = await sessionView(s);

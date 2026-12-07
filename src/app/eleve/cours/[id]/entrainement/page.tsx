@@ -1,3 +1,4 @@
+import { redirectIfEvalRunning } from '@/lib/eval-lock';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { todayInfo } from '@/lib/goal';
@@ -14,6 +15,7 @@ export const dynamic = 'force-dynamic';
 export default async function TrainingPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { student, course } = await loadCourse(id);
+  await redirectIfEvalRunning(student.id);   // RM-EVA-017
   const s = await openTraining(student.id, course.id, student.level_code);
   if (!s) redirect(`/eleve/cours/${course.id}`);
   const view = await sessionView(s);

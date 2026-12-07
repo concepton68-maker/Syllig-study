@@ -110,7 +110,7 @@ try {
   await st.click('text=③ Passer à l’évaluation');
   await st.waitForURL(/evaluation/);
   await shot(st, '06-evaluation-consignes');
-  await st.click('button:has-text("Commencer")');
+  await st.click('[data-eval-start]'); await st.click('[data-dialog-ok]');
   await st.waitForSelector('[role=timer]');
   ok(!(await st.content()).includes(doc.evaluation.variants[0].sections[0].questions[0].solution.slice(0, 40)), 'aucun corrigé envoyé pendant l’évaluation');
   for (const s of doc.evaluation.variants[0].sections) {

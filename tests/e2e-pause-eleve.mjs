@@ -50,7 +50,7 @@ ok(p.ended_at && (await sql`select 1 from activity_log where student_id = ${st.i
 
 console.log('2. Pause pendant l’évaluation : chrono arrêté');
 await el.goto(`${BASE}/eleve/cours/${c.id}/evaluation`);
-await el.click('button:has-text("Commencer")'); await el.waitForSelector('[role=timer]');
+await el.click('[data-eval-start]'); await el.click('[data-dialog-ok]'); await el.waitForSelector('[role=timer]');
 await el.waitForTimeout(1500);
 const [a0] = await sql`select id, extract(epoch from deadline_at - now())::int as left from eval_attempts where student_id = ${st.id} and course_id = ${c.id} and status = 'in_progress'`;
 await el.click('[data-pause-open]');
@@ -97,8 +97,11 @@ const [c2] = await sql`select c.id from courses c join course_versions v on v.co
 await sql`insert into course_progress (student_id, course_id, lesson_done_at, exercises_done_at, exercises_score) values (${st.id}, ${c2.id}, now(), now(), 8)
   on conflict (student_id, course_id) do update set lesson_done_at = now(), exercises_done_at = now()`;
 await el.goto(`${BASE}/eleve/cours/${c2.id}/evaluation`);
-await el.click('button:has-text("Commencer")'); await el.waitForSelector('[role=timer]');
+await el.click('[data-eval-start]'); await el.click('[data-dialog-ok]'); await el.waitForSelector('[role=timer]');
 ok(await el.locator('[data-pause-open]').count() === 0, 'évaluation : pas de bouton Pause');
+await el.goto(`${BASE}/eleve/cours/${c2.id}/lecon`);
+ok(new URL(el.url()).pathname.endsWith('/evaluation'), 'pendant l’évaluation, la leçon renvoie vers elle (RM-EVA-017)');
+await sql`delete from eval_attempts where student_id = ${st.id} and status = 'in_progress'`;
 await el.goto(`${BASE}/eleve/cours/${c2.id}/lecon`);
 ok(await el.locator('[data-pause-open]').count() === 1, 'leçon : la pause reste possible');
 ok(errs.length === 0, 'aucune erreur de page ni fenêtre native' + (errs.length ? ' : ' + errs.join(' | ') : ''));

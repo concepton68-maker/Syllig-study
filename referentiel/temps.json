@@ -580,6 +580,33 @@
       ],
       "couverture": "oui",
       "ecart": null
+    },
+    {
+      "id": "RM-TPS-022",
+      "titre": "Changer de page : aucune seconde perdue ni comptée deux fois",
+      "enonce": "Une seule séance ouverte à la fois. Quand l'élève ouvre une page de travail, la séance encore ouverte est close en comptant les secondes depuis son dernier signal (30 s au plus, actives si elle l'était), même si le message de fermeture de l'ancienne page arrive après ; ce message tardif ne compte alors plus rien. Une visite de quelques secondes (clic par mégarde) compte ces quelques secondes, qui sont du temps réel. Aller et venir entre leçon, exercices et évaluation ne remet rien à zéro et ne compte rien deux fois.",
+      "fondement": "choix",
+      "source": "Mesurer ce qui est sûr (décision du propriétaire, 25/11/2026) ; constat du 07/12/2026 : jusqu'à 15 s pouvaient se perdre quand l'ouverture de la page suivante arrivait avant la fermeture de la précédente.",
+      "decidee": "07/12/2026",
+      "reglage": null,
+      "code": [
+        "src/app/api/activity/route.ts",
+        "src/components/ActivityTracker.tsx"
+      ],
+      "ecrans": [
+        "Parent › Activité",
+        "Parent › En direct"
+      ],
+      "test": {
+        "fichier": "tests/e2e-mauvais-clic.mjs",
+        "verifie": "ouverture d'une page avant la fermeture de la précédente : les secondes de l'ancienne page sont comptées une seule fois"
+      },
+      "liees": [
+        "RM-TPS-001",
+        "RM-TPS-003"
+      ],
+      "couverture": "oui",
+      "ecart": null
     }
   ]
 }

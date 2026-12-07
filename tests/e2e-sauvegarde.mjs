@@ -63,7 +63,7 @@ ok(true, '« Refaire les exercices » : questionnaire vide (0 / 10), plus d’an
 console.log('Évaluation');
 await sql`update course_progress set exercises_done_at = now(), exercises_score = 9 where student_id = ${st.id} and course_id = ${c.id}`;
 await p.goto(`${BASE}/eleve/cours/${c.id}/evaluation`);
-await p.click('button:has-text("Commencer")');
+await p.click('[data-eval-start]'); await p.click('[data-dialog-ok]');
 await p.waitForSelector('[role=timer]');
 const [att] = await sql`select id, variant from eval_attempts where student_id = ${st.id} and course_id = ${c.id} order by attempt_no desc limit 1`;
 const secs = c.doc.evaluation.variants[att.variant].sections;

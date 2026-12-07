@@ -27,7 +27,7 @@ const el = await login('lea', 'lea-test-1234');
 
 console.log('1. Évaluation : champ maths');
 await el.goto(`${BASE}/eleve/cours/${c.id}/evaluation`);
-await el.click('button:has-text("Commencer")'); await el.waitForSelector('[role=timer]');
+await el.click('[data-eval-start]'); await el.click('[data-dialog-ok]'); await el.waitForSelector('[role=timer]');
 const [att] = await sql`select id, variant from eval_attempts where student_id = ${st.id} and course_id = ${c.id} and status = 'in_progress'`;
 const qs = c.doc.evaluation.variants[att.variant].sections.flatMap(s => s.questions.map(q => ({ ...q, section: s.label })));
 const frac = qs.find(q => q.type === 'short' && (q.answer ?? []).some(x => /^\d+\/\d+$/.test(x)));

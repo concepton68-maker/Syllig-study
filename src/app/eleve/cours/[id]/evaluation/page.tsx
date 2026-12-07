@@ -7,7 +7,7 @@ import { sql } from '@/lib/db';
 import { loadCourse } from '../data';
 import { publicQuestion } from '@/lib/course-format';
 import { versionById } from '@/lib/progress';
-import { getAttempt, expireIfNeeded } from '@/lib/evaluation';
+import { getAttempt, expireIfNeeded, abortLeft } from '@/lib/evaluation';
 import { ActivityTracker } from '@/components/ActivityTracker';
 import { WorkHeader } from '@/components/WorkHeader';
 import { Screen, PaneScreen } from '@/components/Layout';
@@ -44,7 +44,7 @@ export default async function EvaluationPage({ params }: { params: Promise<{ id:
     const variant = v.variants[attempt.variant % v.variants.length];
     return (
       <PaneScreen top={header}>
-          <EvalRunner mathIds={mathQuestionIds(course.subject, variant.sections.flatMap(x => x.questions))} scratch={await scratchOf('eval', attempt.id)} courseId={id} attemptId={attempt.id} remaining={Math.max(0, Math.round((attempt.deadline_at!.getTime() - Date.now()) / 1000))}
+          <EvalRunner mathIds={mathQuestionIds(course.subject, variant.sections.flatMap(x => x.questions))} scratch={await scratchOf('eval', attempt.id)} courseId={id} attemptId={attempt.id} abortLeft={await abortLeft(attempt)} canPause={student.settings.eval_pause} remaining={Math.max(0, Math.round((attempt.deadline_at!.getTime() - Date.now()) / 1000))}
             sections={variant.sections.map(s => ({ label: s.label, questions: s.questions.map(publicQuestion) }))} texts={variant.texts}
             initial={attempt.answers} total={v.total_points} />
       </PaneScreen>
@@ -65,7 +65,12 @@ export default async function EvaluationPage({ params }: { params: Promise<{ id:
           <li>{graded ? 'C’est ta meilleure note qui compte.' : 'Tu pourras retenter plus tard : c’est ta meilleure note qui compte.'}</li>
         </ul>
         {av.ok || (('pending' in av) && av.pending?.status === 'approved') ? (
-          <form action={startEvaluation.bind(null, id)}><ConfirmButton className="btn btn-primary min-h-[52px] px-7">{student.settings.eval_requires_approval && !('pending' in av) ? 'Demander à passer l’évaluation' : `Commencer · ${evalMinutes(doc.evaluation.duration_min, student.settings)} min${student.settings.extra_time ? ' (tiers-temps)' : ''}`}</ConfirmButton></form>
+          <form action={startEvaluation.bind(null, id)}>{student.settings.eval_requires_approval && !('pending' in av)
+            ? <ConfirmButton className="btn btn-primary min-h-[52px] px-7">Demander à passer l’évaluation</ConfirmButton>
+            // RM-EVA-015 : le chrono ne part qu'après confirmation (un mauvais clic ne lance rien)
+            : <ConfirmButton className="btn btn-primary min-h-[52px] px-7" data-eval-start
+                message={`On commence ? Le chrono part maintenant : ${evalMinutes(doc.evaluation.duration_min, student.settings)} min. La leçon et les exercices seront fermés jusqu’à la fin.`}
+                confirmLabel="Commencer" cancelLabel="Pas maintenant">{`Commencer · ${evalMinutes(doc.evaluation.duration_min, student.settings)} min${student.settings.extra_time ? ' (tiers-temps)' : ''}`}</ConfirmButton>}</form>
         ) : 'pending' in av && av.pending?.status === 'requested' ? (
           <p className="m-0 rounded-xl bg-soft px-4 py-3">Ta demande est envoyée à ton parent. L’évaluation s’ouvrira dès son accord.</p>
         ) : 'readyAt' in av && av.readyAt ? (

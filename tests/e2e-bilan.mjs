@@ -86,7 +86,7 @@ const page = async (l, pw, mobile) => { const p = await (await b.newContext(mobi
   await p.waitForURL(u => !u.pathname.startsWith('/connexion')); return p; };
 
 const el = await page('lea', 'lea-test-1234', true);
-await el.goto(`${BASE}/eleve/cours/${c.id}/evaluation`); await el.click('button:has-text("Commencer")'); await el.waitForSelector('[role=timer]');
+await el.goto(`${BASE}/eleve/cours/${c.id}/evaluation`); await el.click('[data-eval-start]'); await el.click('[data-dialog-ok]'); await el.waitForSelector('[role=timer]');
 const [att] = await sql`select id, variant from eval_attempts where student_id = ${st.id} and course_id = ${c.id} order by attempt_no desc limit 1`;
 const q0 = c.doc.evaluation.variants[att.variant].sections[0].questions.find(q => q.type !== 'qcm');
 await fillAnswer(el, q0.id, '12');

@@ -17,6 +17,7 @@ async function wipe(tx: typeof sql, studentId: string, courseId: number | null, 
     points: await n(tx`delete from points_ledger where student_id = ${studentId} and ${byCourse} returning 1`),
     seances: withSessions ? await n(tx`delete from work_sessions where student_id = ${studentId} and ${byCourse} returning 1`) : 0,
   };
+  await tx`delete from eval_aborts where student_id = ${studentId} and ${byCourse}`;
   await tx`delete from course_progress where student_id = ${studentId} and ${byCourse}`;
   // révisions espacées : résultats, réponses, calendrier ; séances en cours (elles peuvent mêler plusieurs cours)
   await tx`delete from review_results where student_id = ${studentId} and ${byCourse}`;

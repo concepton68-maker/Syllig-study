@@ -869,3 +869,12 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
   - Connecteur Claude ne garde que le branchement : Relier Claude, Connexions, Journal.
   - Les anciennes tâches en échec et les anciennes relectures de l'IA du serveur ne s'affichent plus dans les listes (rien n'est supprimé).
 - Correction : un cours « bloqué » qui avait plusieurs brouillons repartait tout seul dans le circuit au passage suivant de Claude, au lieu d'attendre votre décision dans « À trancher ». Seul le dernier brouillon est désormais repris.
+
+## 1.08 — 07/12/2026
+- Temps juste entre leçon, exercices et évaluation (RM-EVA-015 à 018, RM-TPS-022) :
+  - « Commencer » l'évaluation demande une confirmation (« On commence ? Le chrono part maintenant ») : un mauvais clic ne lance plus rien.
+  - « Mauvais clic ? Arrêter » pendant la première minute, tant que rien n'est écrit : l'évaluation ne compte pas (ni note, ni délai, ni numéro de tentative), le prochain essai donne l'autre sujet ; le parent le voit dans l'Activité.
+  - Pendant une évaluation, la leçon, les exercices, les entraînements et la révision du jour sont fermés et renvoient vers l'évaluation.
+  - Quitter une évaluation en cours ouvre une fenêtre (« Le chrono ne s'arrête pas si tu pars » : Rester / Partir quand même) ; ailleurs, un bandeau « Évaluation en cours · N min · Reprendre ».
+  - Une copie remise par le serveur après la fin du temps est signalée au parent comme « remise automatiquement après la fin du temps ».
+  - Changer très vite de page ne fait plus perdre les dernières secondes de la page quittée, et rien n'est compté deux fois.

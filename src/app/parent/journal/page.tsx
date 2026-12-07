@@ -60,8 +60,8 @@ function courseRows(items: TimelineItem[]): Row[] {
       : l.some(i => i.what === 'leçon terminée') ? { value: 'terminée' } : l.some(i => i.what.startsWith('passée')) ? { value: 'passée' } : l.length ? { value: 'commencée' } : null;
     const ex = all('exercises'), exDone = [...ex].reverse().find(i => i.href);
     r.exercises = exDone ? { value: exDone.result ?? 'remis', href: exDone.href, sub: ex.filter(i => i.href).length > 1 ? `${ex.filter(i => i.href).length} séries` : undefined } : ex.length ? { value: 'commencés' } : null;
-    const ev = last('evaluation');
-    r.evaluation = ev ? (ev.href ? { value: ev.result ?? 'remise', href: ev.href, warn: ev.warn, redo: ev.redo } : { value: 'commencée' }) : null;
+    const evs = all('evaluation'), ev = [...evs].reverse().find(i => i.href) ?? last('evaluation');   // une copie remise l'emporte sur un arrêt (mauvais clic)
+    r.evaluation = ev ? (ev.href ? { value: ev.result ?? 'remise', href: ev.href, warn: ev.warn, redo: ev.redo } : { value: ev.result === 'ne compte pas' ? 'arrêtée' : 'commencée' }) : null;
     const rv = last('review');
     r.review = rv ? { value: rv.result ?? '—', sub: rv.what.startsWith('entraînement') ? 'entraînement' : rv.what.startsWith('petit entraînement') ? 'petit entraînement' : undefined, warn: rv.warn } : null;
   }

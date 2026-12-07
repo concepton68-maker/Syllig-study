@@ -1,3 +1,4 @@
+import { redirectIfEvalRunning } from '@/lib/eval-lock';
 import Link from 'next/link';
 import { todayInfo } from '@/lib/goal';
 import { requireStudent } from '@/lib/access';
@@ -12,6 +13,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function RevisionPage() {
   const { student } = await requireStudent();
+  await redirectIfEvalRunning(student.id);   // RM-EVA-017
   const s = await openSession(student.id, student.level_code);
   if (!s) {
     const next = await nextReviews(student.id, student.level_code);
