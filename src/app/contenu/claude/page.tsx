@@ -41,7 +41,7 @@ export default async function ClaudeConnector({ searchParams }: { searchParams: 
       </nav>
       <p className="m-0 text-sm" data-tunnel-link>Le suivi des cours (ce que Claude écrit, relit, corrige) et les réglages du circuit sont dans <Link href="/contenu/tunnel" className="font-semibold">Cours</Link>.</p>
     </>}>
-      {tab === 'relier' && <section className="card max-w-[860px] flex flex-col gap-3" data-mcp-setup>
+      {tab === 'relier' && <section className="card flex flex-col gap-3" data-mcp-setup>
         <h2 className="text-lg font-semibold m-0">Relier Claude, une seule fois</h2>
         <ol className="m-0 pl-5 flex flex-col gap-2 text-[15px]">
           <li>Dans claude.ai : <strong>Réglages › Connecteurs › Ajouter un connecteur personnalisé</strong>, nom « Syllig Study », adresse :<div className="mt-1.5"><CopyUrl url={resourceUrl()} /></div></li>
@@ -51,7 +51,7 @@ export default async function ClaudeConnector({ searchParams }: { searchParams: 
         </ol>
         <p className="m-0 text-sm muted">Claude lit le catalogue et la consigne, dépose chaque cours (en trois parties s’il est long) ; le validateur le vérifie comme un import. Aucune donnée d’élève n’est accessible.</p>
       </section>}
-      {tab === 'connexions' && <section className="card max-w-[860px] flex flex-col gap-2" data-mcp-conns>
+      {tab === 'connexions' && <section className="card flex flex-col gap-2" data-mcp-conns>
         <h2 className="text-lg font-semibold m-0">Connexions actives</h2>
         {conns.length === 0 ? <span className="text-sm muted">Aucune.</span> : <>
           {conns.map(c => <div key={c.client_id} className="flex items-center gap-3 py-2 border-t border-soft text-sm first:border-t-0">
@@ -60,7 +60,7 @@ export default async function ClaudeConnector({ searchParams }: { searchParams: 
           <BulkBar formId="bulk-mcp" noun="connexion" feminine actions={[{ label: 'Couper l’accès', action: revokeAction, tone: 'danger', confirm: 'Couper l’accès de {n} ? Il faudra autoriser Claude de nouveau.' }]} />
         </>}
       </section>}
-      {tab === 'journal' && <section className="card max-w-[860px] flex flex-col" data-mcp-log>
+      {tab === 'journal' && <section className="card flex flex-col" data-mcp-log>
         <h2 className="text-lg font-semibold m-0 mb-2">Ce que Claude a fait</h2>
         {logs.length === 0 ? <span className="text-sm muted">Rien pour l’instant.</span> : logs.map(l => (
           <div key={l.id} className="flex flex-wrap items-baseline gap-x-3 py-2 border-t border-soft text-sm first:border-t-0">

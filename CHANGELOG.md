@@ -881,3 +881,13 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 
 ## 1.09 — 07/12/2026
 - Téléphone : plus de défilement horizontal sur les pages de connexion, de mot de passe oublié et de nouveau mot de passe (les disques décoratifs dépassaient à droite et rendaient la zone du formulaire défilable de côté). L'accroche « Progresser. » ne laisse plus son point seul sur une ligne (RM-AFF-021).
+
+## 1.10 — 07/12/2026
+Contenu › Cours : faire écrire un seul cours (maquette validée le 07/12/2026).
+- « Faire écrire ce cours par Claude » : retient et commande en un geste, ce cours seulement (panneau du cours, menu « ⋯ » de la ligne, action groupée). Un cours déjà en ligne ou chez Claude n'est pas touché.
+- Recherche sur tout le niveau et toutes les étapes ; chaque ligne dit où en est le cours.
+- Niveaux en onglets avec leur nombre de cours ; la page rouvre sur le dernier niveau choisi.
+- « Remettre à décider » pour une matière, un chapitre ou un cours (Programmes) et pour une sélection (Cours) : rien n'est désactivé ni supprimé, les cours déjà écrits ou chez Claude restent retenus.
+- Cadre « À faire » sans envoi en masse : chaque point mène à sa liste (« ↓ liste ci-dessous » quand elle est déjà affichée).
+- Menu « ⋯ » de Cours à trois entrées : Réglages du circuit, Programme du niveau, Travailler sans le connecteur (fichiers).
+Grand écran : une seule largeur pour élève, parent et contenu (jusqu'à 1840 px) ; plus aucune page rétrécie ; les longs textes gardent environ 70 caractères par ligne ; planning de travail en deux colonnes.

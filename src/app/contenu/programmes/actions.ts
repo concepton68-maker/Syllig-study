@@ -118,3 +118,11 @@ async function approve(f: FormData, value: 'retenu' | 'ecarte') {
 }
 export async function retainAction(f: FormData) { await approve(f, 'retenu'); }
 export async function excludeAction(f: FormData) { await approve(f, 'ecarte'); }
+/** « Remettre à décider » (RM-CRS-035) : ni désactivé ni supprimé ; un cours déjà écrit ou chez Claude reste retenu. */
+export async function undecideAction(f: FormData) {
+  await requireUser('admin'); const k = kindOf(f);
+  if (k === 'level') return back(f, 'Le feu vert se donne par matière, chapitre ou cours.', true);
+  const { unretain } = await import('@/lib/quality');
+  const r = await unretain(k, ids(f).map(Number).filter(Number.isInteger));
+  back(f, `${r.n} cours remis à décider${r.kept ? ` ; ${r.kept} déjà écrit${r.kept > 1 ? 's' : ''} ou chez Claude, gardé${r.kept > 1 ? 's' : ''} retenu${r.kept > 1 ? 's' : ''} (rien n’est retiré aux élèves)` : ''}. Rien n’est désactivé ni supprimé.`);
+}

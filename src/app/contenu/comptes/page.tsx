@@ -72,7 +72,7 @@ export default async function Accounts({ searchParams }: { searchParams: Promise
       {sp.ok && <p role="status" className="m-0 rounded-xl bg-brand-soft text-brand-ink px-4 py-2 text-sm">{sp.ok}</p>}
       {sp.erreur && <p role="alert" className="m-0 rounded-xl bg-warm-soft text-warm-dark px-4 py-2 text-sm">{sp.erreur}</p>}
     </div>}>
-      <div className="flex flex-col gap-3 max-w-[1000px] w-full lg:flex-1 lg:min-h-0">
+      <div className="flex flex-col gap-3 w-full lg:flex-1 lg:min-h-0">
         {tab === 'familles' && <Families me={me.id} families={families} page={Number(sp.page) || 1} q={q} />}
 
         {tab === 'contenu' && <>

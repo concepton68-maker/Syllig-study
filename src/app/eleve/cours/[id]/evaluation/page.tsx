@@ -55,10 +55,10 @@ export default async function EvaluationPage({ params }: { params: Promise<{ id:
   const [{ graded }] = await sql<{ graded: number }[]>`select count(*)::int as graded from eval_attempts where student_id = ${student.id} and course_id = ${course.id} and status = 'graded'`;
   return (
     <Screen top={header}>
-      <section className="card p-7 max-w-[760px] w-full mx-auto flex flex-col gap-4">
+      <section className="card p-7 w-full flex flex-col gap-4">
         <h1 className="text-2xl font-bold">{graded ? 'Nouvelle tentative' : 'Avant de commencer l’évaluation'}</h1>
-        {doc.evaluation.conditions && <p className="m-0">{doc.evaluation.conditions}</p>}
-        <ul className="m-0 pl-5 list-disc flex flex-col gap-1.5 text-[15px]">
+        {doc.evaluation.conditions && <p className="m-0 read">{doc.evaluation.conditions}</p>}
+        <ul className="m-0 pl-5 list-disc flex flex-col gap-1.5 text-[15px] read">
           <li><strong>{evalMinutes(doc.evaluation.duration_min, student.settings)} minutes</strong>{student.settings.extra_time ? ' (temps majoré d’un tiers)' : ''}, chrono tenu par le serveur. À la fin du temps, ta copie est remise automatiquement.</li>
           <li>Sans la leçon ni les corrigés. Le collage de texte est désactivé.</li>
           <li>Reste sur cette page jusqu’à la fin. Astuce : active « Ne pas déranger » avant de commencer.</li>

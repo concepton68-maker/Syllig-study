@@ -103,7 +103,7 @@ export default async function Dossier({ params, searchParams }: { params: Promis
       {sp.erreur && <p role="alert" className="m-0 rounded-xl bg-warm-soft text-warm-dark px-4 py-2 text-sm">{sp.erreur}</p>}
       <Tabs label="Contrôles" current={tab} href={t => `/contenu/qualite/${id}?onglet=${t}`} tabs={TABS.map(t => ({ id: t.id, label: t.label }))} />
     </div>}>
-      <div className="max-w-[1000px] w-full flex flex-col gap-3" data-dossier={tab}>
+      <div className="w-full flex flex-col gap-3" data-dossier={tab}>
         {tab === 'programme' && <section className="card !p-3 text-sm" data-programme>
           {prog && <Line tip={prog.detail}><Verdict ok={prog.ok} none={prog.motif === 'source non lue' ? 'texte non lu' : 'non rattaché'} />
             <span className="truncate">{prog.ok === true ? `${prog.attendus.length} attendu${prog.attendus.length > 1 ? 's' : ''} du programme officiel` : prog.detail}</span>

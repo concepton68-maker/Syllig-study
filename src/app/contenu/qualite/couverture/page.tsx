@@ -4,6 +4,8 @@ import { lessonsToCreate } from '@/lib/lesson-count';
 import { PageTitle } from '@/components/Shell';
 import { ListFilter } from '@/components/ListFilter';
 import { LevelSelect } from '../../tunnel/LevelSelect';
+import { LEVEL_COOKIE } from '../../tunnel/level-cookie';
+import { cookies } from 'next/headers';
 import { sql } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
 import { Tabs } from '@/components/Tabs';
@@ -31,7 +33,8 @@ export default async function Couverture({ searchParams }: { searchParams: Promi
   await requireUser('admin');
   const sp = await searchParams;
   const levels = (await sql<{ code: string; name: string }[]>`select code, name from levels where removed_at is null order by position`).filter(l => loadLevel(l.code));
-  const level = levels.find(l => l.code === sp.niveau) ?? levels.find(l => l.code === 'quatrieme') ?? levels[0];
+  const saved = (await cookies()).get(LEVEL_COOKIE)?.value;   // dernier niveau choisi (RM-CRS-037)
+  const level = levels.find(l => l.code === sp.niveau) ?? levels.find(l => l.code === saved) ?? levels.find(l => l.code === 'quatrieme') ?? levels[0];
   const subjects = level ? levelSubjects(level.code) : [];
   const subject = subjects.find(s => s.matiere === sp.matiere) ?? subjects[0];
   const href = (niveau: string, matiere?: string) => `/contenu/qualite/couverture?${new URLSearchParams({ niveau, ...(matiere ? { matiere } : {}) })}`;
@@ -75,7 +78,7 @@ export default async function Couverture({ searchParams }: { searchParams: Promi
         {src && <a className="text-xs self-center ml-1" href={src.url} target="_blank" rel="noreferrer" data-tip={`${src.titre} · ${src.reference} · lu le ${src.lu_le.split('-').reverse().join('/')}`}>source officielle</a>}
       </div>}
     </div>}>
-      <section className="card !p-0 flex flex-col lg:flex-1 lg:min-h-0 overflow-hidden max-w-[1100px] w-full" aria-label="Attendus" data-cov-list>
+      <section className="card !p-0 flex flex-col lg:flex-1 lg:min-h-0 overflow-hidden w-full" aria-label="Attendus" data-cov-list>
         {cov && cov.rows.length + cov.hors.length > 1 && <div className="px-3 pt-3 pb-2 shrink-0">
           <ListFilter key={`${level?.code}-${subject?.matiere}`} listId="cov-list" noun="lignes" placeholder="Mot de l’attendu, titre d’un cours" q0={sp.q ?? ''} sel0={{ theme: sp.f_theme ?? '', etat: sp.f_etat ?? '' }}
             facets={[{ key: 'theme', label: 'Thème', options: [...themes, ...(cov.hors.length ? ['Hors programme officiel'] : [])].map(id => ({ id })) },

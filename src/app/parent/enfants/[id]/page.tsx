@@ -29,7 +29,7 @@ import { addPlanOffAction, removePlanOffAction } from './actions';
 const dayFr = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('fr-FR', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' });
 function PlanOffCard({ studentId, list }: { studentId: string; list: PlanOff[] }) {
   return (
-    <section className="card max-w-[760px] flex flex-col gap-3" data-plan-off>
+    <section className="card flex flex-col gap-3" data-plan-off>
       <h2 className="text-base font-semibold m-0">5. Exceptions</h2>
       <form action={addPlanOffAction} className="flex flex-wrap items-end gap-2 text-sm">
         <input type="hidden" name="student" value={studentId} />
@@ -214,7 +214,7 @@ export default async function ChildSheet({ params, searchParams }: { params: Pro
             {PARTS.map(p => <Link key={p.id} href={`/parent/enfants/${s.id}?onglet=regles&partie=${p.id}`} aria-current={p.id === part ? 'page' : undefined} data-part-link={p.id}
               data-tip={p.sub} data-tip-pos="bottom" className={`btn btn-sm shrink-0 rounded-full !min-h-9 px-3 text-[13px] no-underline ${p.id === part ? 'btn-primary' : ''}`}>{p.label}</Link>)}
           </nav>
-          <section className="card max-w-[760px]"><RulesForm key={part} part={part} name={s.first_name} studentId={s.id} s={s.settings} level={s.level_code} levels={(await allLevels()).map(l => ({ code: l.code, name: l.name }))} /></section>
+          <section className="card"><RulesForm key={part} part={part} name={s.first_name} studentId={s.id} s={s.settings} level={s.level_code} levels={(await allLevels()).map(l => ({ code: l.code, name: l.name }))} /></section>
           {part === 'temps' && planOn(s.settings) && <PlanOffCard studentId={s.id} list={await planOffList(s.id)} />}
         </div>
         <p className="m-0 text-[13px] muted">Ce que Syllig Study ne fait jamais <Info label="Ce que Syllig Study ne fait jamais" tip="Filmer, enregistrer le micro ou l’écran ; lire ce que l’élève fait hors de Syllig Study ; comparer l’élève à d’autres ou afficher un classement." /></p>
@@ -222,7 +222,7 @@ export default async function ChildSheet({ params, searchParams }: { params: Pro
     );
   } else if (tab === 'compte') {
     body = (
-      <section className="card max-w-[900px] flex flex-col gap-4">
+      <section className="card flex flex-col gap-4">
         <div><span className="lbl">Identifiant de connexion</span><p className="m-0 mt-1 text-lg font-semibold">{acc?.login}</p>
           <span className="muted text-sm">{acc?.last_login_at ? `Dernière connexion le ${acc.last_login_at.toLocaleString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}` : 'Aucune connexion pour l’instant'}</span></div>
         <div><span className="lbl">Changer son mot de passe</span><div className="mt-2"><ResetForm studentId={s.id} /></div></div>
@@ -230,7 +230,7 @@ export default async function ChildSheet({ params, searchParams }: { params: Pro
     );
   } else {
     body = (
-      <section className="card max-w-[900px] flex flex-col gap-2 border-warm-mid">
+      <section className="card flex flex-col gap-2 border-warm-mid">
         <h2 className="text-xl font-semibold text-warm-dark">Repartir de zéro</h2>
         <ResetStudent studentId={s.id} firstName={s.first_name} />
       </section>

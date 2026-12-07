@@ -56,6 +56,49 @@ export async function setApproval(k: ApprovalKind, ids: number[], value: 'retenu
   return n;
 }
 
+/** « Remettre à décider » (RM-CRS-035) : enlève le feu vert sans rien désactiver ni supprimer. Un cours déjà écrit (une version)
+ *  ou chez Claude (circuit en cours) reste retenu : rien n'est retiré aux élèves ni arrêté. Pour une matière ou un chapitre, seuls
+ *  ses cours retenus reviennent « à décider » (les écartés restent écartés) ; pour un cours, il revient « à décider » quel que soit
+ *  son état. Les autres cours de la matière gardent exactement leur état : il est d'abord fixé sur chaque cours, puis la chaîne visée
+ *  (matière, chapitre) est remise « à décider ». */
+export async function unretain(k: ApprovalKind, ids: number[]): Promise<{ n: number; kept: number }> {
+  if (!ids.length) return { n: 0, kept: 0 };
+  return sql.begin(async tx => {
+    const targets = new Set((await tx<{ id: number }[]>`${coursesUnder(k, ids)}`).map(r => Number(r.id)));
+    const subjectIds = (await tx<{ id: number }[]>`select distinct ch.subject_id as id from courses c join chapters ch on ch.id = c.chapter_id
+      where c.id in ${tx([...targets, 0])}`).map(r => r.id);
+    const sid = k === 'subject' ? [...new Set([...subjectIds, ...ids])] : subjectIds;
+    if (!sid.length) return { n: 0, kept: 0 };
+    const all = await tx<{ id: number; approval: Approval; protected: boolean }[]>`select c.id, a.approval,
+        (exists (select 1 from course_versions v where v.course_id = c.id)
+          or exists (select 1 from course_pipelines p where p.course_id = c.id and p.status in ('redaction', 'relecture', 'verification', 'correction'))) as protected
+      from courses c join chapters ch on ch.id = c.chapter_id join course_approval a on a.id = c.id where ch.subject_id in ${tx(sid)}`;
+    let kept = 0;
+    const reset: number[] = [];
+    for (const c of all) {
+      const aimed = targets.has(c.id) && (k === 'course' ? c.approval !== 'a_decider' : c.approval === 'retenu');
+      if (aimed && c.protected) kept++;
+      if (aimed && !c.protected) reset.push(c.id);
+      // chaque cours de la matière porte désormais son état (fixé), la chaîne au-dessus peut changer sans rien entraîner
+      if (!(aimed && !c.protected)) await tx`update courses set approval = ${c.approval} where id = ${c.id}`;
+    }
+    if (reset.length) await tx`update courses set approval = 'a_decider', approval_at = now(), approval_note = null where id in ${tx(reset)}`;
+    if (k === 'subject') {
+      await tx`update subjects set approval = 'a_decider' where id in ${tx(ids)}`;
+      await tx`update chapters set approval = 'a_decider' where subject_id in ${tx(ids)}`;
+    } else if (reset.length || k === 'chapter') {
+      // chapitre ou cours : leurs chapitres et leur matière reviennent « à décider » ; les chapitres frères gardent leur état (fixé)
+      const chs = k === 'chapter' ? ids : (await tx<{ id: number }[]>`select distinct chapter_id as id from courses where id in ${tx(reset)}`).map(r => r.id);
+      const subs = (await tx<{ id: number }[]>`select distinct subject_id as id from chapters where id in ${tx(chs)}`).map(r => r.id);
+      await tx`update chapters ch set approval = s.approval from subjects s where s.id = ch.subject_id and ch.subject_id in ${tx(subs)}
+        and ch.approval = 'a_decider' and ch.id not in ${tx(chs)}`;
+      await tx`update chapters set approval = 'a_decider' where id in ${tx(chs)}`;
+      await tx`update subjects set approval = 'a_decider' where id in ${tx(subs)}`;
+    }
+    return { n: reset.length, kept };
+  });
+}
+
 // ───────── 1–2. Contrôles de la machine ─────────
 export type StoredCheck = { kind: 'calculs' | 'coherence' | 'relecture_croisee'; ok: boolean | null; detail: Record<string, unknown>; at: Date };
 const fmtCalc = (r: CheckResult) => r.ok === null ? 'calculs : sans objet' : r.ok ? `calculs : ${r.counts.verifies} vérifiés` : `calculs : ${r.counts.faux} faux`;

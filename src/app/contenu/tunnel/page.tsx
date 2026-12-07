@@ -8,14 +8,16 @@ import { requireUser } from '@/lib/auth';
 import { PageTitle } from '@/components/Shell';
 import { Screen } from '@/components/Layout';
 import { BulkBar, BulkCheck } from '@/components/Bulk';
-import { RowMenu } from '@/components/RowMenu';
+import { RowMenu, MenuAction } from '@/components/RowMenu';
+import { cookies } from 'next/headers';
 import { ListFilter } from '@/components/ListFilter';
 import { ConfirmButton } from '@/components/ConfirmButton';
 import { AutoRefresh } from '@/components/AutoRefresh';
 import { STAGES, STEPS, tunnelRows, courseThread, type Stage, type TunnelRow } from '@/lib/tunnel';
-import { LevelSelect } from './LevelSelect';
+import { LevelTabs, LevelSearch } from './LevelSelect';
+import { LEVEL_COOKIE } from './level-cookie';
 import { NoteField } from '@/components/NoteField';
-import { retainAction, rejectAction, orderAction, stopAction, relaunchAction, publishAction, schemasAction } from './actions';
+import { retainAction, rejectAction, orderAction, writeAction, undecideAction, stopAction, relaunchAction, publishAction, schemasAction } from './actions';
 import { SCHEMAS_ACTION, REVIEW_DETAILS, REVIEW_NOTE } from '@/lib/schemas-text';
 import type { BulkAction } from '@/components/Bulk';
 
@@ -28,18 +30,23 @@ type View = Stage | 'ecarte';
 const uniq = (v: string[]) => [...new Set(v.filter(Boolean))].map(id => ({ id }));
 // situation d'un cours sans les numéros (version, nombre d'erreurs), pour le filtre
 const situation = (now: string) => now.replace(/ · v\d+/g, '').replace(/ \(tour \d+\)/g, '').replace(/\b\d+ /g, '').trim();
+// RM-CRS-035 : faire écrire en un geste (retenir + commander), et revenir sur un « Retenir » sans rien désactiver ni supprimer
+const WRITE: BulkAction = { label: 'Faire écrire par Claude', action: writeAction, tone: 'primary', confirm: 'Faire écrire {n} par Claude ? Ils sont retenus, puis rédaction, deux relectures, correction et publication si tout est vert. Rien d’autre n’est commandé.' };
+const UNDECIDE: BulkAction = { label: 'Remettre à décider', action: undecideAction, confirm: 'Remettre {n} à décider ? Rien n’est désactivé ni supprimé ; un cours déjà écrit ou chez Claude reste retenu.' };
+const REJECT: BulkAction = { label: 'Écarter', action: rejectAction, tone: 'danger', confirm: 'Écarter {n} ? Ils ne seront ni rédigés, ni relus, ni montrés aux élèves.' };
+const SEARCH_ACTIONS: BulkAction[] = [WRITE, UNDECIDE, REJECT];
 const ACTIONS: Record<View, BulkAction[]> = {
-  'feu-vert': [{ label: 'Retenir', action: retainAction, tone: 'primary' },
-    { label: 'Écarter', action: rejectAction, tone: 'danger', confirm: 'Écarter {n} ? Ils ne seront ni rédigés, ni relus, ni montrés aux élèves.' }],
-  commander: [{ label: 'Commander à Claude', action: orderAction, tone: 'primary', confirm: 'Commander {n} à Claude ? Rédaction, deux relectures, correction, puis publication si tout est vert.' },
-    { label: 'Écarter', action: rejectAction, tone: 'danger', confirm: 'Écarter {n} ? Ils ne seront ni rédigés, ni relus, ni montrés aux élèves.' }],
+  'feu-vert': [WRITE, { label: 'Retenir sans commander', action: retainAction }, REJECT],
+  commander: [WRITE, UNDECIDE, REJECT],
   claude: [{ label: 'Arrêter', action: stopAction, tone: 'danger', confirm: 'Arrêter le circuit de {n} ? Claude n’y travaillera plus.' }],
   trancher: [{ label: 'Publier', action: publishAction, tone: 'primary', confirm: 'Publier {n} ? Les élèves les verront aussitôt.' },
     { label: 'Relancer un tour', action: relaunchAction, confirm: 'Relancer {n} pour un tour de plus (nouvelle relecture par Claude) ?' },
     { label: 'Écarter', action: rejectAction, tone: 'danger', confirm: 'Écarter {n} ? Ils ne seront plus montrés aux élèves.' }],
   'en-ligne': [{ ...SCHEMAS_ACTION, action: schemasAction }, { label: 'Faire relire par Claude', action: orderAction, confirm: 'Faire relire {n} par Claude ?', details: REVIEW_DETAILS, ...REVIEW_NOTE }],
-  ecarte: [{ label: 'Retenir', action: retainAction, tone: 'primary' }],
+  ecarte: [{ label: 'Retenir', action: retainAction, tone: 'primary' }, UNDECIDE],
 };
+const STAGE_NAME: Record<View, string> = { ...Object.fromEntries(STAGES.map(x => [x.id, x.label])) as Record<Stage, string>, ecarte: 'Écarté' };
+const norm = (v: string) => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 // dates à l'heure de Paris : courte dans la liste, entière en infobulle
 const short = (d: Date) => d.toLocaleString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -53,13 +60,24 @@ function Dots({ step }: { step: number }) {
   );
 }
 
+// « Faire écrire par Claude » : pas encore en ligne ni chez Claude (À décider, retenu pas commandé, écarté)
+const writable = (r: TunnelRow) => r.stage === 'feu-vert' || (r.stage === 'commander' && r.empty) || (r.stage === 'ecarte' && !r.published);
+const Hidden = ({ h }: { h: Record<string, string | number> }) => <>{Object.entries(h).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}</>;
+
 export default async function Tunnel({ searchParams }: { searchParams: Promise<{ niveau?: string; etape?: string; cours?: string; signales?: string; fait?: string; erreur?: string; tri?: string; q?: string; f_matiere?: string; f_chapitre?: string; f_situation?: string }> }) {
   await requireUser('admin');
   const sp = await searchParams;
-  const levels = await sql<{ code: string; name: string }[]>`select l.code, l.name from levels l where l.removed_at is null
+  // niveaux en onglets, chacun avec son nombre de cours (non écartés) ; la page rouvre sur le dernier niveau choisi (RM-CRS-037)
+  const levels = await sql<{ code: string; name: string; n: number }[]>`select l.code, l.name,
+      (select count(*)::int from subjects s join chapters ch on ch.subject_id = s.id join courses c on c.chapter_id = ch.id join course_approval a on a.id = c.id
+        where s.level_code = l.code and c.removed_at is null and ch.removed_at is null and s.removed_at is null and a.approval <> 'ecarte') as n
+    from levels l where l.removed_at is null
     and exists (select 1 from subjects s join chapters ch on ch.subject_id = s.id join courses c on c.chapter_id = ch.id where s.level_code = l.code and c.removed_at is null)
     order by l.position, l.name`;
-  const level = levels.find(l => l.code === sp.niveau) ?? levels[0];
+  const saved = (await cookies()).get(LEVEL_COOKIE)?.value;
+  const level = levels.find(l => l.code === sp.niveau) ?? levels.find(l => l.code === saved) ?? levels[0];
+  const q = (sp.q ?? '').trim();
+  const searching = q.length > 0;   // recherche sur tout le niveau, toutes les étapes (RM-CRS-036)
   if (!level) return <Screen top={<PageTitle kicker="Cours" title="Aucun cours" />}><p className="muted">Ajoutez d’abord un niveau dans Programmes.</p></Screen>;
   const rows = await tunnelRows(level.code);
   const cov = await levelCoverage(level.code);
@@ -69,30 +87,37 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
   const stage: View = views.includes(sp.etape as View) ? sp.etape as View
     : count.trancher ? 'trancher' : count['feu-vert'] ? 'feu-vert' : count.claude ? 'claude' : count.commander ? 'commander' : 'en-ligne';
   // date de sortie (RM-CRS-031) : seulement sur les cours écrits — En ligne « Sorti le » (version visible), À trancher « Déposé le » (brouillon)
-  const dated = stage === 'en-ligne' || stage === 'trancher';
+  const dated = !searching && (stage === 'en-ligne' || stage === 'trancher');
   const dateOf = (r: TunnelRow) => stage === 'en-ligne' ? r.published_at : r.draft_at;
   const recent = dated && sp.tri === 'sortie';
-  const list = by(stage).filter(r => !(stage === 'en-ligne' && sp.signales) || r.reports > 0)
+  const words = norm(q).split(/\s+/).filter(Boolean);
+  const list = (searching ? rows.filter(r => words.every(w => norm(`${r.code ?? ''} ${r.title} ${r.chapter} ${r.subject}`).includes(w)))
+    : by(stage).filter(r => !(stage === 'en-ligne' && sp.signales) || r.reports > 0))
     .sort((a, b) => recent ? (dateOf(b)?.getTime() ?? 0) - (dateOf(a)?.getTime() ?? 0) : 0);
   const sel: TunnelRow | undefined = rows.find(r => String(r.id) === sp.cours) ?? list[0];
   const thread = sel ? await courseThread(sel) : [];
   const toOrder = rows.filter(r => r.stage === 'commander' && r.empty);
   const reported = rows.filter(r => r.stage === 'en-ligne' && r.reports > 0);
-  const href = (p: Record<string, string>) => `/contenu/tunnel?${new URLSearchParams({ niveau: level.code, etape: stage, ...(recent ? { tri: 'sortie' } : {}), ...p })}`;
+  const href = (p: Record<string, string>) => `/contenu/tunnel?${new URLSearchParams({ niveau: level.code, etape: stage, ...(searching ? { q } : {}), ...(recent ? { tri: 'sortie' } : {}), ...p })}`;
+  const stageHref = (p: Record<string, string>) => `/contenu/tunnel?${new URLSearchParams({ niveau: level.code, ...p })}`;
+  const here = (etape: string) => !searching && stage === etape;
+  const formHidden = { niveau: level.code, etape: stage, ...(searching ? { q } : {}) };
+  // cadre « À faire » (RM-CRS-035) : chaque point mène à sa liste, où l'on coche ce qu'on veut ; plus aucun envoi en masse en un clic
   const todo = [
-    count['feu-vert'] > 0 && { id: 'feu-vert', title: `Choisir les cours à faire écrire : ${count['feu-vert']} en attente`, sub: 'retenir = Claude l’écrit, écarter = jamais montré aux élèves ; sans choix, rien ne bouge', go: href({ etape: 'feu-vert' }), label: 'Choisir' },
-    toOrder.length > 0 && { id: 'commander', title: `Envoyer à Claude ${toOrder.length} cours retenu${toOrder.length > 1 ? 's' : ''}`, sub: 'retenus mais pas encore écrits', order: toOrder.map(r => r.id) },
-    count.trancher > 0 && { id: 'trancher', title: `Trancher ${count.trancher} cours`, sub: 'prêts à publier, ou encore des erreurs après plusieurs tours : publier, relancer ou écarter', go: href({ etape: 'trancher' }), label: 'Voir' },
-    reported.length > 0 && { id: 'signales', title: `${reported.length} cours avec une erreur signalée`, sub: 'par un élève ou un parent : à faire relire', go: href({ etape: 'en-ligne', signales: '1' }), label: 'Voir' },
-  ].filter(Boolean) as { id: string; title: string; sub: string; go?: string; label?: string; order?: number[] }[];
+    count['feu-vert'] > 0 && { id: 'feu-vert', title: `${count['feu-vert']} cours à décider`, sub: 'retenir ou écarter', go: stageHref({ etape: 'feu-vert' }), on: here('feu-vert') },
+    toOrder.length > 0 && { id: 'commander', title: `${toOrder.length} cours retenu${toOrder.length > 1 ? 's' : ''}, pas encore commandé${toOrder.length > 1 ? 's' : ''}`, sub: 'cochez ceux à faire écrire', go: stageHref({ etape: 'commander' }), on: here('commander') },
+    count.trancher > 0 && { id: 'trancher', title: `Trancher ${count.trancher} cours`, sub: 'prêts à publier, ou encore des erreurs après plusieurs tours : publier, relancer ou écarter', go: stageHref({ etape: 'trancher' }), on: here('trancher') },
+    reported.length > 0 && { id: 'signales', title: `${reported.length} cours avec une erreur signalée`, sub: 'par un élève ou un parent : à faire relire', go: stageHref({ etape: 'en-ligne', signales: '1' }), on: here('en-ligne') && !!sp.signales },
+  ].filter(Boolean) as { id: string; title: string; sub: string; go: string; on: boolean }[];
   const HELP: Record<View, string> = {
-    'feu-vert': 'Cochez des cours. Retenir : Claude l’écrit, le fait relire deux fois et le met en ligne si tout est bon. Écarter : jamais écrit ni montré aux élèves.',
-    commander: 'Retenus, pas encore écrits. « Commander à Claude » lance l’écriture.',
+    'feu-vert': 'Cochez des cours. « Faire écrire par Claude » : il l’écrit, le fait relire deux fois et le met en ligne si tout est bon. Écarter : jamais écrit ni montré aux élèves.',
+    commander: 'Retenus, pas encore écrits. Cochez ceux à faire écrire : seuls ceux-là partent chez Claude.',
     claude: 'Claude écrit, relit et corrige seul, à chaque passage (toutes les heures). Rien à faire.',
     trancher: 'Prêt à publier : les deux relectures sont bonnes, publiez. Bloqué : encore des erreurs après plusieurs tours, relancez un tour ou écartez.',
     'en-ligne': 'Ce que voient les élèves. Une erreur signalée : « Faire relire par Claude », le cours reste visible pendant ce temps.',
     ecarte: 'Jamais écrits ni montrés aux élèves. « Retenir » les remet dans le circuit.',
   };
+  const SEARCH_HELP = 'Recherche dans tout le niveau, toutes les étapes. Chaque ligne dit où en est le cours.';
   const stageName = stage === 'ecarte' ? 'Écartés' : STAGES.find(s => s.id === stage)!.label;
   const num = STAGES.findIndex(s => s.id === stage) + 1;
 
@@ -100,17 +125,14 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
     <Screen top={<div className="flex flex-col gap-3">
       <CoursNav lessons={await lessonsToCreate()} current="avancement" niveau={level.code} />
       <PageTitle kicker="Cours" title={`${level.name} · ${rows.length - count.ecarte} cours`}>
-        <span className="flex items-center gap-2">
-          <LevelSelect levels={levels} current={level.code} stage={stage} />
-          {/* une seule porte (RM-AFF-020) : ce qui sert rarement, rangé dans le « ⋯ » de la page */}
-          <RowMenu label="Autres actions sur les cours" width={260}>
-            <Link role="menuitem" className="menu-item" href="/contenu/tunnel/reglages" data-page-menu="reglages">Réglages du circuit</Link>
-            <Link role="menuitem" className="menu-item" href="/contenu/importer" data-page-menu="importer">Importer un cours (fichier)</Link>
-            <Link role="menuitem" className="menu-item" href="/contenu/catalogue" data-page-menu="catalogue">Export et import manuels</Link>
-            <Link role="menuitem" className="menu-item" href={`/contenu/programmes?niveau=${level.code}`} data-page-menu="programmes">Programme du niveau</Link>
-          </RowMenu>
-        </span>
+        {/* une seule porte (RM-AFF-020) : ce qui sert rarement, rangé dans le « ⋯ » de la page (3 entrées) */}
+        <RowMenu label="Autres actions sur les cours" width={300}>
+          <Link role="menuitem" className="menu-item" href="/contenu/tunnel/reglages" data-page-menu="reglages">Réglages du circuit</Link>
+          <Link role="menuitem" className="menu-item" href={`/contenu/programmes?niveau=${level.code}`} data-page-menu="programmes">Programme de la {level.name} (retenir, écarter, remettre à décider)</Link>
+          <Link role="menuitem" className="menu-item" href="/contenu/catalogue" data-page-menu="catalogue">Travailler sans le connecteur (fichiers)</Link>
+        </RowMenu>
       </PageTitle>
+      {levels.length > 1 && <LevelTabs levels={levels} current={level.code} />}
     </div>}>
       {cov && <section aria-label="Couverture du programme" className="card !py-3 grid sm:grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2 items-center" data-coverage>
         <Link href={`/contenu/qualite/couverture?niveau=${level.code}`} className="no-underline text-ink flex flex-col">
@@ -126,9 +148,9 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
       <AutoRefresh active={count.claude > 0} every={15000} />
       <nav aria-label="Étapes du tunnel" className="grid grid-cols-5 gap-1 sm:gap-1.5" data-tunnel>
         {STAGES.map((s, i) => {
-          const on = s.id === stage;
+          const on = !searching && s.id === stage;
           return (
-            <Link key={s.id} href={href({ etape: s.id })} aria-current={on ? 'step' : undefined} data-stage={s.id}
+            <Link key={s.id} href={stageHref({ etape: s.id })} aria-current={on ? 'step' : undefined} data-stage={s.id}
               className={`no-underline rounded-xl sm:rounded-2xl px-1.5 sm:px-3.5 py-1.5 sm:py-2.5 flex flex-col gap-0.5 border-2 min-w-0 ${on ? 'bg-brand text-white border-brand' : s.mine && count[s.id] ? 'bg-white border-warm text-ink' : 'bg-white border-soft text-ink'}`}>
               <span className="text-[10px] sm:text-xs font-semibold opacity-80 truncate"><span className="hidden sm:inline">{i + 1} · {s.label}</span><span className="sm:hidden">{s.short}</span></span>
               <span className="text-lg sm:text-2xl font-bold leading-tight tabular-nums" data-stage-count>{count[s.id]}</span>
@@ -144,13 +166,9 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
           <div key={t.id} className="flex flex-wrap items-center gap-3 py-2 border-t border-soft text-sm" data-todo-item={t.id}>
             <span className="w-6 h-6 rounded-full bg-brand text-white text-xs font-bold inline-flex items-center justify-center shrink-0">{i + 1}</span>
             <span className="flex-[1_1_260px] min-w-0"><strong>{t.title}</strong> <span className="muted">· {t.sub}</span></span>
-            {t.order
-              ? <form action={orderAction}>
-                  <input type="hidden" name="niveau" value={level.code} /><input type="hidden" name="etape" value="claude" />
-                  {t.order.map(id => <input key={id} type="hidden" name="ids" value={id} />)}
-                  <ConfirmButton className="btn btn-sm btn-primary" confirmLabel="Commander" message={`Commander ces ${t.order.length} cours à Claude ? Rédaction, deux relectures, correction, puis publication si tout est vert.`}>Commander</ConfirmButton>
-                </form>
-              : <Link className={`btn btn-sm ${i === 0 ? 'btn-primary' : ''}`} href={t.go!}>{t.label}</Link>}
+            {t.on
+              ? <a className="text-sm font-semibold text-brand-dark no-underline" href="#liste" data-todo-here>↓ liste ci-dessous</a>
+              : <Link className={`btn btn-sm ${i === 0 ? 'btn-primary' : ''}`} href={t.go} data-todo-go>Voir</Link>}
           </div>
         ))}
         <p className="m-0 text-[13px] muted pt-1">{count.claude ? `Le reste avance seul : Claude repasse toutes les heures (${count.claude} cours chez lui).` : 'Le reste avance seul : Claude repasse toutes les heures.'}</p>
@@ -162,16 +180,19 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
       <div className="flex flex-wrap gap-4 items-start">
         <section aria-labelledby="liste" className="card !py-3 flex flex-col gap-2 flex-[999_1_520px] min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 id="liste" className="text-base font-bold m-0" data-stage-title>{num > 0 ? `${num} · ` : ''}{stageName} · {list.length} cours{stage === 'en-ligne' && sp.signales ? ' signalés' : ''}</h2>
-            {stage === 'en-ligne' && sp.signales && <Link className="text-sm" href={href({ etape: 'en-ligne' })}>Tous les cours en ligne</Link>}
+            <h2 id="liste" className="text-base font-bold m-0" data-stage-title>{searching
+              ? `${list.length} cours trouvé${list.length > 1 ? 's' : ''} en ${level.name}`
+              : <>{num > 0 ? `${num} · ` : ''}{stageName} · {list.length} cours{stage === 'en-ligne' && sp.signales ? ' signalés' : ''}</>}</h2>
+            {!searching && stage === 'en-ligne' && sp.signales && <Link className="text-sm" href={stageHref({ etape: 'en-ligne' })}>Tous les cours en ligne</Link>}
           </div>
-          <p className="m-0 text-[13px] text-ink-2" data-stage-help>{HELP[stage]}</p>
-          {list.length > 1 && <ListFilter key={stage} listId="tunnel-list" noun="cours" placeholder="Titre, chapitre, code" q0={sp.q ?? ''} sel0={{ matiere: sp.f_matiere ?? '', chapitre: sp.f_chapitre ?? '', situation: sp.f_situation ?? '' }}
+          <LevelSearch key={level.code} niveau={level.code} q0={q} stage={stage} />
+          <p className="m-0 text-[13px] text-ink-2" data-stage-help>{searching ? SEARCH_HELP : HELP[stage]}</p>
+          {list.length > 1 && <ListFilter key={searching ? `q:${q}` : stage} listId="tunnel-list" noun="cours" noText sel0={{ matiere: sp.f_matiere ?? '', chapitre: sp.f_chapitre ?? '', situation: sp.f_situation ?? '' }}
             facets={[{ key: 'matiere', label: 'Matière', options: uniq(list.map(r => r.subject)) }, { key: 'chapitre', label: 'Chapitre', options: uniq(list.map(r => r.chapter)) },
               { key: 'situation', label: 'Situation', options: uniq(list.map(r => situation(r.now))) }]} />}
-          {list.length > 0 && <BulkBar formId="bulk-tunnel" noun="cours" compact hidden={{ niveau: level.code, etape: stage }} actions={ACTIONS[stage]} />}
+          {list.length > 0 && <BulkBar formId="bulk-tunnel" noun="cours" compact hidden={formHidden} actions={searching ? SEARCH_ACTIONS : ACTIONS[stage]} />}
           {list.length === 0
-            ? <p className="m-0 muted text-sm py-3">Aucun cours ici.</p>
+            ? <p className="m-0 muted text-sm py-3" data-empty>{searching ? `Aucun cours de ${level.name} ne contient « ${q} ».` : 'Aucun cours ici.'}</p>
             : <ul id="tunnel-list" className="m-0 p-0 list-none flex flex-col">
                 {dated && <li className="flex items-center gap-2.5 px-1.5 pb-1 text-[11px] font-bold uppercase tracking-wide muted" data-list-head>
                   <span className="w-5 shrink-0" /><span className="w-12 shrink-0 hidden sm:block">Code</span><span className="flex-[1_1_160px] min-w-[120px]">Cours</span>
@@ -191,18 +212,21 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
                     {dated && <span className="w-[96px] shrink-0 text-xs tabular-nums text-right whitespace-nowrap" data-when tabIndex={0}
                       data-tip={stage === 'en-ligne' ? (r.history ?? []).map(h => `v${h.v} sortie le ${full(new Date(h.pub))}${h.arch ? `, retirée le ${full(new Date(h.arch))}` : ''}`).join(' · ') || 'Date inconnue'
                         : dateOf(r) ? `Version déposée le ${full(dateOf(r)!)}` : 'Date inconnue'}>{dateOf(r) ? short(dateOf(r)!) : '—'}</span>}
+                    {searching && <span className="pill-xs bg-soft text-ink-2 shrink-0 hidden sm:inline-block" data-row-stage={r.stage}>{STAGE_NAME[r.stage]}</span>}
                     <Dots step={r.step} />
                     <span className={`w-[38%] sm:w-[190px] shrink-0 truncate text-xs font-semibold ${r.mine ? 'text-warm-dark' : /attend|Pas encore|prochain/.test(r.now) ? 'muted' : 'text-brand-dark'}`} data-tip={r.now} data-now>{r.now}</span>
                     <RowMenu>
                       <Link role="menuitem" className="menu-item" href={`/contenu/cours/${r.id}`}>Lire le cours</Link>
                       <Link role="menuitem" className="menu-item" href={`/contenu/qualite/${r.id}`}>Preuves</Link>
                       {(r.pipe_id ?? r.last_id) && <Link role="menuitem" className="menu-item" href={`/contenu/claude/circuit/${r.pipe_id ?? r.last_id}`}>Circuit en détail</Link>}
+                      {writable(r) && <MenuAction action={writeAction} fields={{ ...formHidden, ids: r.id, cours: r.id }} label="Faire écrire par Claude"
+                        confirm={`Faire écrire « ${r.title} » par Claude ? Seul ce cours part chez Claude.`} />}
                       {r.approval === 'retenu' && <Link role="menuitem" className="menu-item" href={`/contenu/generer/${r.id}`} data-row-consigne>Préparer la consigne</Link>}
                     </RowMenu>
                   </li>
                 ))}
               </ul>}
-          {count.ecarte > 0 && stage !== 'ecarte' && <Link className="text-xs muted self-start" href={href({ etape: 'ecarte' })} data-stage="ecarte">{count.ecarte} cours écarté{count.ecarte > 1 ? 's' : ''}</Link>}
+          {count.ecarte > 0 && (searching || stage !== 'ecarte') && <Link className="text-xs muted self-start" href={stageHref({ etape: 'ecarte' })} data-stage="ecarte">{count.ecarte} cours écarté{count.ecarte > 1 ? 's' : ''}</Link>}
         </section>
 
         {sel && (
@@ -226,6 +250,15 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
                 </li>
               ))}
             </ol>
+            {(writable(sel) || sel.stage === 'commander' || sel.stage === 'ecarte') && <div className="flex flex-wrap gap-2" data-panel-actions>
+              {writable(sel) && <form action={writeAction}><Hidden h={{ ...formHidden, ids: sel.id, cours: sel.id }} />
+                <button className="btn btn-sm btn-primary" type="submit" data-write-one>Faire écrire ce cours par Claude</button></form>}
+              {sel.stage === 'ecarte' && <form action={retainAction}><Hidden h={{ ...formHidden, ids: sel.id, cours: sel.id }} /><button className="btn btn-sm" type="submit">Retenir</button></form>}
+              {(sel.stage === 'commander' || sel.stage === 'ecarte') && sel.approval !== 'a_decider' && !sel.published && !sel.draft && <form action={undecideAction}><Hidden h={{ ...formHidden, ids: sel.id, cours: sel.id }} />
+                <button className="btn btn-sm" type="submit" data-undecide-one>Remettre à décider</button></form>}
+              {sel.stage !== 'ecarte' && <form action={rejectAction}><Hidden h={{ ...formHidden, ids: sel.id, cours: sel.id }} />
+                <ConfirmButton className="btn btn-sm text-warm-dark" confirmLabel="Écarter" danger message={`Écarter « ${sel.title} » ? Il ne sera ni rédigé, ni relu, ni montré aux élèves.`}>Écarter</ConfirmButton></form>}
+            </div>}
             {sel.stage === 'en-ligne' && <form action={orderAction} className="flex flex-col gap-2 rounded-xl bg-surface-2 p-2.5" data-review-note>
               <input type="hidden" name="ids" value={sel.id} /><input type="hidden" name="niveau" value={level.code} /><input type="hidden" name="etape" value={stage} /><input type="hidden" name="cours" value={sel.id} />
               <NoteField id={`note-${sel.id}`} placeholder="ex. « Exercice 6 : prendre le rat au lieu du cheval »" />

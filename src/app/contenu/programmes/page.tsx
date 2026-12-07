@@ -6,7 +6,7 @@ import { LEVEL_CATALOG, subjectsFor } from '@/lib/levels-catalog';
 import { PickList } from '@/components/PickList';
 import { RowMenu, MenuPanel, MenuAction } from '@/components/RowMenu';
 import { ChevronRight } from 'lucide-react';
-import { retainAction, excludeAction, activateAction, proposeImportAction, deactivateAction, removeAction, addLevelAction, addSubjectAction, addChapterAction, addCourseAction, renameAction, importProgrammeAction } from './actions';
+import { retainAction, excludeAction, undecideAction, activateAction, proposeImportAction, deactivateAction, removeAction, addLevelAction, addSubjectAction, addChapterAction, addCourseAction, renameAction, importProgrammeAction } from './actions';
 
 export const metadata = { title: 'Programmes' };
 export const dynamic = 'force-dynamic';
@@ -27,9 +27,12 @@ const BULK = (feminine = false) => [
 const plural = (n: number, w: string) => `${n} ${w}${n > 1 ? 's' : ''}`;
 // feu vert du propriétaire (RM-CRS-021) : une pastille courte par ligne, Retenir / Écarter dans « ⋯ » et dans la barre groupée
 const EXCLUDE = 'Écarter {n} ? Ni rédigé, ni relu, ni corrigé, ni montré aux élèves (réversible : Retenir).';
+// RM-CRS-035 : enlever le feu vert sans désactiver ni supprimer
+const UNDECIDE = 'Remettre {n} à décider ? Rien n’est désactivé ni supprimé ; les cours déjà écrits ou chez Claude restent retenus.';
 const APPROVE = [
   { label: 'Retenir', action: retainAction, tone: 'primary' as const },
   { label: 'Écarter', action: excludeAction, confirm: EXCLUDE },
+  { label: 'Remettre à décider', action: undecideAction, confirm: UNDECIDE },
 ];
 const APPR: Record<Appr, [string, string]> = { retenu: ['retenu', 'bg-[#E7F8EE] text-[#1B5E3A]'], ecarte: ['écarté', 'bg-soft text-ink-2'], a_decider: ['à décider', 'bg-warm-soft text-warm-dark'] };
 const ApprPill = ({ a, inherited }: { a: Appr; inherited?: string }) =>
@@ -76,6 +79,7 @@ export default async function Programmes({ searchParams }: { searchParams: Promi
       <RowMenu>
         {approval && approval !== 'retenu' && <MenuAction action={retainAction} fields={fields} label="Retenir" />}
         {approval && approval !== 'ecarte' && <MenuAction action={excludeAction} fields={fields} label="Écarter" confirm={EXCLUDE.replace('{n}', `« ${name} »`)} />}
+        {approval && approval !== 'a_decider' && <MenuAction action={undecideAction} fields={fields} label="Remettre à décider" confirm={UNDECIDE.replace('{n}', `« ${name} »`)} />}
         <MenuPanel label="Renommer">
           <form action={renameAction} className="gap-1.5 items-center">
             <input type="hidden" name="kind" value={kind} /><input type="hidden" name="id" value={id} /><input type="hidden" name="niveau" value={niv} />
@@ -207,6 +211,7 @@ export default async function Programmes({ searchParams }: { searchParams: Promi
                               <RowMenu>
                                 {c.approval !== 'retenu' && <MenuAction action={retainAction} fields={{ kind: 'course', niveau: niv, ids: c.id }} label="Retenir" />}
                                 {c.approval !== 'ecarte' && <MenuAction action={excludeAction} fields={{ kind: 'course', niveau: niv, ids: c.id }} label="Écarter" confirm={EXCLUDE.replace('{n}', `« ${c.title} »`)} />}
+                                {c.approval !== 'a_decider' && <MenuAction action={undecideAction} fields={{ kind: 'course', niveau: niv, ids: c.id }} label="Remettre à décider" confirm={UNDECIDE.replace('{n}', `« ${c.title} »`)} />}
                                 <MenuAction action={removeAction} fields={{ kind: 'course', niveau: niv, ids: c.id }} label="Retirer du programme" danger confirm={`Retirer « ${c.title} » du programme ? Il ne sera plus proposé aux élèves ; l’historique de ceux qui l’ont fait est gardé.`} />
                               </RowMenu></li>)}
                           </ul>

@@ -12,8 +12,9 @@ export type Facet = { key: string; label: string; options: { id: string; label?:
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const useIso = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
-export function ListFilter({ listId, facets, placeholder = 'Chercher', noun = 'lignes', q0 = '', sel0 = {} }: {
+export function ListFilter({ listId, facets, placeholder = 'Chercher', noun = 'lignes', q0 = '', sel0 = {}, noText = false }: {
   listId: string; facets: Facet[]; placeholder?: string; noun?: string; q0?: string; sel0?: Record<string, string>;
+  noText?: boolean;   // la recherche par mots est faite ailleurs (ex. Contenu › Cours : tout le niveau, par le serveur) ; ?q= n'est pas touché
 }) {
   const shown = facets.filter(f => f.options.length > 1);
   const [q, setQ] = useState(q0);
@@ -59,7 +60,7 @@ export function ListFilter({ listId, facets, placeholder = 'Chercher', noun = 'l
     setN(total);
     if (first.current) { first.current = false; return; }
     const u = new URL(window.location.href);
-    if (q.trim()) u.searchParams.set('q', q.trim()); else u.searchParams.delete('q');
+    if (!noText) { if (q.trim()) u.searchParams.set('q', q.trim()); else u.searchParams.delete('q'); }
     for (const f of shown) { const v = sel[f.key] ?? []; if (v.length) u.searchParams.set(`f_${f.key}`, v.join(',')); else u.searchParams.delete(`f_${f.key}`); }
     window.history.replaceState(window.history.state, '', u);
   }, [q, sel, listId]);
@@ -80,12 +81,12 @@ export function ListFilter({ listId, facets, placeholder = 'Chercher', noun = 'l
   return (
     <div className="flex flex-col gap-2" data-list-filter ref={box}>
       <div className="flex flex-wrap items-center gap-2">
-        <label className="relative block flex-[1_1_220px] min-w-0">
+        {!noText && <label className="relative block flex-[1_1_220px] min-w-0">
           <span className="sr-only">{placeholder}</span>
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="absolute left-3 top-[9px] text-muted"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
           <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder={placeholder} enterKeyHint="search"
             className="field !min-h-9 !py-1 !pl-[38px] text-sm" data-filter-search />
-        </label>
+        </label>}
         {shown.map(f => {
           const k = sel[f.key]?.length ?? 0;
           return (

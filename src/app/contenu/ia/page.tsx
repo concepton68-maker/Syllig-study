@@ -50,7 +50,7 @@ export default async function AiPage({ searchParams }: { searchParams: Promise<{
       </div>
       <Tabs tabs={TABS} current={tab} href={id => `/contenu/ia?onglet=${id}`} />
     </div>}>
-      {tab === 'fonctions' && <section className="card max-w-[900px] !py-2" aria-label="Fonctions">
+      {tab === 'fonctions' && <section className="card !py-2" aria-label="Fonctions">
         <AssignTable tasks={tasks} providers={keyed} current={o.tasks} allowNonEu={o.allow_non_eu} problems={o.problems} />
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 py-2.5 border-t border-soft text-sm" data-task-claude>
           <strong>Cours (rédaction, relecture, seconde relecture, correction, programme)</strong>
@@ -58,7 +58,7 @@ export default async function AiPage({ searchParams }: { searchParams: Promise<{
         </div>
       </section>}
 
-      {tab === 'cles' && <section className="card max-w-[900px] !py-2 flex flex-col" aria-labelledby="cles">
+      {tab === 'cles' && <section className="card !py-2 flex flex-col" aria-labelledby="cles">
         <h2 id="cles" className="sr-only">Clés</h2>
         {providers.map(p => {
           const used = tasks.filter(t => o.tasks[t.id]?.provider === p.id).map(t => t.label).join(' · ') || 'aucune fonction';
@@ -79,7 +79,7 @@ export default async function AiPage({ searchParams }: { searchParams: Promise<{
         <div className={providers.length ? 'pt-2 border-t border-soft' : ''}><AddKey configured={providers.map(p => p.id)} open={providers.length === 0} /></div>
       </section>}
 
-      {tab === 'taches' && <section className="card max-w-[900px] !py-2 flex flex-col gap-2" aria-label="Tâches en arrière-plan" data-jobs>
+      {tab === 'taches' && <section className="card !py-2 flex flex-col gap-2" aria-label="Tâches en arrière-plan" data-jobs>
         <AutoRefresh active={running > 0} />
         <div className="flex flex-wrap items-center gap-2"><RunAutoButton /></div>
         {jobs.length === 0 ? <span className="text-sm muted py-2">Aucune tâche pour l’instant.</span> : <>
@@ -98,11 +98,11 @@ export default async function AiPage({ searchParams }: { searchParams: Promise<{
       </section>}
 
       {tab === 'reglages' && <>
-        <section className="card max-w-[900px] !py-2" aria-labelledby="reglages">
+        <section className="card !py-2" aria-labelledby="reglages">
           <h2 id="reglages" className="sr-only">Réglages</h2>
           <TaskForm enabled={o.enabled} allowNonEu={o.allow_non_eu} retention={o.retention_days} autoCours={o.auto_cours} />
         </section>
-        <section className="card max-w-[900px] !py-3 flex flex-col gap-1 text-[13.5px]" aria-label="Protection des données">
+        <section className="card !py-3 flex flex-col gap-1 text-[13.5px]" aria-label="Protection des données">
           <strong>Protection des données</strong>
           <span>Accord du parent pour chaque enfant · jamais de nom envoyé · chaque envoi consigné.</span>
           <span data-tip="Les offres gratuites peuvent réutiliser les données.">Offres payantes seulement · clés chiffrées, jamais réaffichées.</span>

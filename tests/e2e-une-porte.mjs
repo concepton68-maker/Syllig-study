@@ -37,7 +37,8 @@ ok(await ad.locator('[data-cours-view="lecons"][aria-current="page"]').count() =
 console.log('3. Menu « ⋯ » de la page : réglages, import, export manuel, programme');
 await ad.goto(BASE + '/contenu/tunnel?niveau=troisieme-generale');
 await ad.click('button[aria-label="Autres actions sur les cours"]');
-for (const k of ['reglages', 'importer', 'catalogue', 'programmes']) ok(await ad.locator(`[data-page-menu="${k}"]`).isVisible(), `menu « ⋯ » : ${k}`);
+ok(await ad.locator('[data-page-menu]').count() === 3, 'menu « ⋯ » de la page : trois entrées (RM-CRS-035)');
+for (const k of ['reglages', 'catalogue', 'programmes']) ok(await ad.locator(`[data-page-menu="${k}"]`).isVisible(), `menu « ⋯ » : ${k}`);
 await ad.click('[data-page-menu="reglages"]'); await ad.waitForURL(/reglages/);
 await ad.selectOption('[data-circuit-settings] select[name=max_rounds]', '4');
 await ad.selectOption('[data-circuit-settings] select[name=auto_publish]', '0');
@@ -60,6 +61,7 @@ const [c] = await sql`select c.id from courses c join course_approval a on a.id 
   and exists (select 1 from course_versions v where v.course_id = c.id and v.status = 'published') order by c.code limit 1`;
 await ad.goto(`${BASE}/contenu/tunnel?niveau=troisieme-generale&etape=en-ligne`);
 const row = ad.locator(`[data-course-item]:has(input[value="${c.id}"])`);
+await row.scrollIntoViewIfNeeded(); await ad.waitForTimeout(300);
 await row.locator('button[aria-label="Autres actions"]').click();
 ok(await ad.locator(`a[role=menuitem][href="/contenu/cours/${c.id}"]`).isVisible() && await ad.locator(`a[role=menuitem][href="/contenu/qualite/${c.id}"]`).isVisible(), 'lire le cours et ses preuves');
 await ad.click(`a[role=menuitem][href="/contenu/generer/${c.id}"]`); await ad.waitForURL(/generer/);

@@ -71,7 +71,7 @@ export default async function Qualite({ searchParams }: { searchParams: Promise<
       <Tabs label="États" current={tab} href={id => `/contenu/qualite?${new URLSearchParams({ onglet: id })}`}
         tabs={TABS.map(t => ({ id: t.id, label: <>{t.label} <span className="font-normal muted" data-tab-count>{count(t.id)}</span></> }))} />
     </div>}>
-      <section className="card !p-0 flex flex-col lg:flex-1 lg:min-h-0 overflow-hidden max-w-[1100px] w-full" aria-label="Cours" data-quality-list>
+      <section className="card !p-0 flex flex-col lg:flex-1 lg:min-h-0 overflow-hidden w-full" aria-label="Cours" data-quality-list>
         {rows.length > 1 && <div className="px-3 pt-3 pb-2 shrink-0 border-b border-line">
           <ListFilter key={tab} listId="quality-list" noun="cours" placeholder="Titre, code" q0={q} sel0={{ niveau: sp.f_niveau ?? '', matiere: sp.f_matiere ?? '', probleme: sp.f_probleme ?? '', schemas: sp.f_schemas ?? '' }}
             facets={[{ key: 'niveau', label: 'Niveau', options: [...new Set(rows.map(r => r.level))].map(id => ({ id })) },

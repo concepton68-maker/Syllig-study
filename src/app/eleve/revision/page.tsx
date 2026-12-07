@@ -19,7 +19,7 @@ export default async function RevisionPage() {
     const next = await nextReviews(student.id, student.level_code);
     return (
       <Screen>
-        <section className="card flex flex-col gap-3 max-w-xl" data-no-review>
+        <section className="card flex flex-col gap-3" data-no-review>
           <h1 className="text-2xl font-bold m-0">Pas de révision aujourd’hui</h1>
           {next.length > 0 && <ul className="list-none m-0 p-0 flex flex-col gap-1 text-sm">{next.map(n => <li key={n.course_id} className="flex justify-between gap-3"><span>{n.title}</span><span className="muted">{n.days === 0 ? 'aujourd’hui' : n.days === 1 ? 'demain' : `dans ${n.days} jours`}</span></li>)}</ul>}
           <Link className="btn self-start" href="/eleve">Retour</Link>
@@ -33,7 +33,7 @@ export default async function RevisionPage() {
   const plural = (n: number, w: string) => `${n} ${w}${n > 1 ? 's' : ''}`;
   return (
     <Screen top={<div className="flex items-center justify-between gap-3"><Link className="btn" href="/eleve">‹ Quitter</Link><div className="flex items-center gap-2.5"><ActivityTracker kind="review" courseId={null} idleSeconds={student.settings.idle_seconds} {...(await todayInfo(student.id, student.settings))} /></div></div>}>
-      <section className="card !py-3 flex flex-col gap-0.5 max-w-xl text-sm" data-review-plan>
+      <section className="card !py-3 flex flex-col gap-0.5 text-sm" data-review-plan>
         <span className="lbl">Aujourd’hui</span>
         {nT > 0 && <span data-plan-targets><strong>{plural(nT, 'question')} à revoir</strong> <span className="muted">· ratées récemment</span></span>}
         {nU > 0 && <span data-plan-upkeep><strong>{plural(nU, 'question')} d’entretien</strong> <span className="muted">· pour ne pas oublier</span></span>}

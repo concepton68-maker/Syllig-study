@@ -51,7 +51,7 @@ export default async function Children({ searchParams }: { searchParams: Promise
           );
         })}
       </section>}
-      {tab === 'ajouter' && <section className="card flex flex-col gap-3 max-w-[760px]"><h2 className="text-lg font-semibold">Ajouter un enfant</h2><AddChildForm levels={levels} /></section>}
+      {tab === 'ajouter' && <section className="card flex flex-col gap-3"><h2 className="text-lg font-semibold">Ajouter un enfant</h2><AddChildForm levels={levels} /></section>}
     </Screen>
   );
 }

@@ -23,7 +23,7 @@ function PlanningFields({ s, name }: { s: StudentSettings; name: string }) {
     const next = slots.map(x => x.dow === dow ? { ...x, ...patch } : x); setSlots(next); setTotal(next.reduce((n, x) => n + x.minutes, 0)); };
   const per = slots.length ? split(total, slots.length) : [];
   return (
-    <div className="flex flex-col gap-5" data-plan-form>
+    <div className="grid gap-5 xl:grid-cols-2 xl:gap-x-10 items-start" data-plan-form>
       <fieldset className="flex flex-col gap-3 border-0 p-0 m-0">
         <legend className="text-sm font-semibold mb-1.5">1. Combien, quels jours</legend>
         <span className="flex items-center gap-2 text-sm flex-wrap">

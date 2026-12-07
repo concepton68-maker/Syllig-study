@@ -39,7 +39,7 @@ export function ReviewRunner({ sessionId, questions, answered: initial, training
     const parts = [...new Set(missed.map(a => a.part).filter((p): p is number => p !== null))].sort((a, b) => a - b);
     const short = (t: string) => { const x = t.replace(/[*_#>`]/g, '').replace(/\s+/g, ' ').trim(); return x.length > 60 ? x.slice(0, 57) + '…' : x; };
     return (
-      <section className="card flex flex-col gap-4 max-w-xl" data-training-done>
+      <section className="card flex flex-col gap-4" data-training-done>
         <span className="lbl">{training.practice ? `Petit entraînement terminé · ${training.title}` : `Entraînement terminé · ${training.title}`}</span>
         <span className="text-[30px] font-bold leading-none" data-review-score>{ok} juste{ok > 1 ? 's' : ''} sur {questions.length}</span>
         <ol className="list-none m-0 p-0 flex flex-col">
@@ -58,7 +58,7 @@ export function ReviewRunner({ sessionId, questions, answered: initial, training
   }
   if (cur === -1 || (!q && summary)) {
     return (
-      <section className="card flex flex-col gap-4 max-w-xl" data-review-done>
+      <section className="card flex flex-col gap-4" data-review-done>
         <h1 className="text-2xl font-bold m-0">Révision faite</h1>
         <span className="text-[32px] font-bold leading-none" data-review-score>{ok} / {questions.length}</span>
         {summary && <ul className="list-none m-0 p-0 flex flex-col gap-2">
@@ -74,7 +74,7 @@ export function ReviewRunner({ sessionId, questions, answered: initial, training
   }
   const opts = q.options ?? [];
   return (
-    <section className="card flex flex-col gap-4 max-w-xl" data-review-q={q.idx}>
+    <section className="card flex flex-col gap-4" data-review-q={q.idx}>
       <div className="flex justify-between items-center gap-3 text-sm"><span className="muted min-w-0 truncate">{q.course}</span><strong className="whitespace-nowrap">Question {answered.length + (res ? 0 : 1)} sur {questions.length}</strong></div>
       {q.cible && <span className="pill bg-warm-soft text-warm-dark font-semibold self-start max-w-full truncate" data-target-pill tabIndex={0}
         data-tip={`Ratée récemment${q.skill ? ` · ${q.skill}` : ''}. Deux bonnes réponses de suite et elle n’est plus à revoir.`}>À revoir{q.skill ? ` · ${short(q.skill, 34)}` : ''}</span>}
