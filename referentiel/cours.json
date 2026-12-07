@@ -1139,6 +1139,29 @@
       "reglage": null,
       "couverture": "partiel",
       "ecart": "Le choix des cours cités n'est pas vérifié de bout en bout (il faut 8 élèves sur un cours en ligne de la matière)."
+    },
+    {
+      "id": "RM-CRS-040",
+      "titre": "Étapes numérotées par des lettres",
+      "enonce": "Dans tout cours (leçon, exemples, méthodes, corrigés), les étapes et listes ordonnées sont notées a), b), c), jamais 1., 2., 3. ni 1), 2) : un numéro d'étape suivi d'un nombre (« 1. 3 pizzas ») se confond avec le calcul. La règle est donnée au rédacteur, aux deux relecteurs, au correcteur, à la consigne par fichier et au connecteur ; les relecteurs signalent toute liste numérotée par des chiffres. Les cours déjà en ligne sont mis à jour à leur prochaine relecture.",
+      "code": [
+        "src/lib/prompt-builder.ts"
+      ],
+      "ecrans": [],
+      "test": {
+        "fichier": "tests/unit-math.ts",
+        "verifie": "la règle des étapes en lettres ouvre la règle d'écriture mathématique, donnée dans toutes les consignes"
+      },
+      "liees": [
+        "RM-CRS-021",
+        "RM-CRS-029"
+      ],
+      "fondement": "choix",
+      "source": "Décision du propriétaire (07/12/2026), en relisant la maquette « Explique-moi autrement » : « plutôt a, b, c ici pour ne pas confondre les nombres », étendue à tous les cours.",
+      "decidee": "07/12/2026",
+      "reglage": null,
+      "couverture": "partiel",
+      "ecart": "Aucun contrôle automatique : la règle repose sur le rédacteur et les relecteurs ; les cours déjà en ligne gardent leurs chiffres jusqu'à leur prochaine relecture."
     }
   ]
 }

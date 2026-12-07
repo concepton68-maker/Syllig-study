@@ -889,6 +889,7 @@ Avis des élèves sur les cours (maquette validée le 07/12/2026).
 - « À faire » : cours peu clairs et trompeusement faciles, avec une précision déjà écrite pour « Faire relire par Claude » (chiffres et questions les plus ratées, aucune donnée d'élève). Rien ne part seul.
 - Les cours modèles d'une matière sont donnés en exemple à Claude quand il rédige un cours de la même matière.
 - Parent : « notée ★★★★☆ » dans l'Activité ; la question se désactive dans Réglages › Évaluations.
+Cours : les étapes sont numérotées a), b), c), jamais 1., 2., 3., pour ne pas confondre un numéro avec un nombre (règle donnée à Claude pour tous les cours).
 
 ## 1.10 — 07/12/2026
 Contenu › Cours : faire écrire un seul cours (maquette validée le 07/12/2026).
