@@ -231,7 +231,7 @@ ok(xr.approval === 'ecarte' && xr.approval_note === 'Hors programme (test)', 'Re
 await ad.goto(`${BASE}/contenu/qualite?onglet=retire`);
 ok(await ad.locator(`[data-quality-row="${X.id}"]`).count() === 1, 'onglet « Retirés »');
 console.log('5. Programme officiel : rattachement et couverture');
-for (const t of ['examiner', 'cautionne', 'signale']) { await ad.goto(`${BASE}/contenu/qualite?onglet=${t}&q=TG034`); if (await ad.locator('[data-quality-row]:visible').count()) break; }
+for (const t of ['examiner', 'cautionne', 'signale']) { await ad.goto(`${BASE}/contenu/qualite?onglet=${t}&q=TG034`); await ad.waitForSelector('[data-filter-count]'); if (await ad.locator('[data-quality-row]:visible').count()) break; }   // compter après le filtre
 const progCell = ad.locator('[data-quality-row]:visible [data-col="prog"] [data-l]').first();
 ok((await progCell.textContent())?.trim() === '✓', 'colonne Prog. : TG034 rattaché au programme');
 const [tg34] = await sql`select id from courses where code = 'TG034'`;
