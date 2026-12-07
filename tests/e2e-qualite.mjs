@@ -190,6 +190,7 @@ await ad.goto(`${BASE}/contenu/qualite?onglet=cautionne`);
 const crow = ad.locator(`[data-quality-row="${X.id}"]`);
 ok(await crow.count() === 1 && (await crow.locator('[data-col="calc"] span').innerText()) === '✓' && (await crow.locator('[data-col="rel"] span').innerText()) === '2/2', 'onglet « Cautionnés » : le cours publié par le circuit, Calc. ✓, Relec. 2/2');
 await ad.goto(`${BASE}/contenu/qualite?onglet=examiner&q=${encodeURIComponent('TG002')}`);
+await ad.waitForSelector('[data-filter-count]');   // filtre appliqué (sinon toutes les lignes sont encore visibles)
 ok(await ad.locator('[data-quality-row]:visible').count() === 1, 'recherche');
 // Refaire les contrôles (barre groupée)
 const [{ id: c2id }] = await sql`select id from courses where code = 'TG002'`;
