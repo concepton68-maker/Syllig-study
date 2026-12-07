@@ -59,11 +59,12 @@ export function place(r: Omit<TunnelRow, 'stage' | 'now' | 'step' | 'mine' | 'em
     const tour = (r.round ?? 1) > 1 ? ` (tour ${r.round}/${r.max_rounds})` : '';
     const err = r.pipe_error ? ' · ⚠ dépôt refusé, Claude recommence' : '';
     const s = r.pipe_status;
-    if (r.pipe_purpose === 'schemas') {
+    if (r.pipe_purpose === 'schemas' || r.pipe_purpose === 'autrement') {
+      const W = r.pipe_purpose === 'schemas' ? 'Schémas' : 'Autrement';
       const errS = r.pipe_error ? ' · ⚠ dépôt refusé, Claude recommence' : '';
-      if (s === 'relecture') return { stage: 'claude', now: `Schémas · 1re relecture${tour} : ${wait}`, step: 1, mine: false, empty };
-      if (s === 'verification') return { stage: 'claude', now: r.cross_done ? `Schémas · décision du circuit${tour}` : `Schémas · 2e relecture${tour} : ${wait}`, step: 2, mine: false, empty };
-      return { stage: 'claude', now: `Schémas${tour} : ${wait}${errS}`, step: 3, mine: false, empty };
+      if (s === 'relecture') return { stage: 'claude', now: `${W} · 1re relecture${tour} : ${wait}`, step: 1, mine: false, empty };
+      if (s === 'verification') return { stage: 'claude', now: r.cross_done ? `${W} · décision du circuit${tour}` : `${W} · 2e relecture${tour} : ${wait}`, step: 2, mine: false, empty };
+      return { stage: 'claude', now: `${W}${tour} : ${wait}${errS}`, step: 3, mine: false, empty };
     }
     if (s === 'redaction') return { stage: 'claude', now: `Rédaction : ${wait}${err}`, step: 0, mine: false, empty };
     if (s === 'relecture') return { stage: 'claude', now: `1re relecture${tour} : ${wait}${err}`, step: 1, mine: false, empty };
@@ -71,6 +72,8 @@ export function place(r: Omit<TunnelRow, 'stage' | 'now' | 'step' | 'mine' | 'em
     return { stage: 'claude', now: `Correction${tour} : ${wait}${err}`, step: 3, mine: false, empty };
   }
   if (r.last_purpose === 'schemas' && r.last_status === 'bloque') return { stage: 'trancher', now: 'Schémas bloqués : à vous (le cours reste en ligne)', step: 4, mine: true, empty };
+  if (r.last_purpose === 'autrement' && r.last_status === 'bloque') return { stage: 'trancher', now: 'Explications « autrement » bloquées : à vous (le cours reste en ligne)', step: 4, mine: true, empty };
+  if (r.last_purpose === 'autrement' && r.last_status === 'pret') return { stage: 'trancher', now: 'Explications « autrement » prêtes à publier : à vous', step: 4, mine: true, empty };
   if (r.last_purpose === 'schemas' && r.last_status === 'pret') return { stage: 'trancher', now: 'Schémas prêts à publier : à vous', step: 4, mine: true, empty };
   if (r.last_status === 'bloque') return { stage: 'trancher', now: 'Bloqué : les relecteurs ne sont pas d’accord', step: 4, mine: true, empty };
   if (r.last_status === 'pret') return { stage: 'trancher', now: 'Prêt à publier : à vous', step: 4, mine: true, empty };
@@ -82,7 +85,8 @@ export function place(r: Omit<TunnelRow, 'stage' | 'now' | 'step' | 'mine' | 'em
 
 export type Moment = { label: string; detail: string; at: Date | null; state: 'fait' | 'en-cours' | 'a-venir' | 'alerte' };
 const STEP_LABEL: Record<string, string> = { redaction: 'Rédaction', relecture: '1re relecture', relecture_croisee: '2e relecture', controles: 'Contrôles de la machine', correction: 'Correction', publication: 'Publication', bloque: 'Bloqué', refus: 'Arrêté',
-  schemas_demande: 'Schémas demandés', schemas: 'Schémas déposés par Claude', schemas_refus: 'Dépôt refusé : pas seulement des schémas', demande: 'Relecture demandée' };
+  schemas_demande: 'Schémas demandés', schemas: 'Schémas déposés par Claude', schemas_refus: 'Dépôt refusé : pas seulement des schémas', demande: 'Relecture demandée',
+  autrement_demande: 'Explications « autrement » demandées', autrement: 'Explications « autrement » déposées par Claude', autrement_refus: 'Dépôt refusé : pas seulement des explications « autrement »' };
 
 /** Le fil d'un cours : tout ce qui lui est arrivé, du feu vert à la mise en ligne, puis ce qui vient. */
 export async function courseThread(r: TunnelRow): Promise<Moment[]> {
@@ -92,18 +96,20 @@ export async function courseThread(r: TunnelRow): Promise<Moment[]> {
     ? { label: 'Feu vert', detail: 'À décider : retenir ou écarter', at: null, state: 'en-cours' }
     : { label: 'Feu vert', detail: r.approval === 'ecarte' ? `Écarté${c?.approval_note ? ` : ${c.approval_note}` : ''}` : 'Retenu', at: c?.approval_at ?? null, state: r.approval === 'ecarte' ? 'alerte' : 'fait' });
   if (r.approval !== 'retenu') return out;
-  if (r.published && (r.pipe_purpose === 'schemas' || (r.stage === 'trancher' && r.last_purpose === 'schemas')))
-    out.push({ label: `En ligne · version ${r.published}`, detail: 'Version visible des élèves pendant tout l’ajout de schémas', at: r.published_at, state: 'fait' });
+  const short = r.pipe_purpose === 'schemas' || r.pipe_purpose === 'autrement' ? r.pipe_purpose : r.stage === 'trancher' && (r.last_purpose === 'schemas' || r.last_purpose === 'autrement') ? r.last_purpose : null;
+  const added = short === 'autrement' ? 'des explications « autrement »' : 'des schémas';
+  if (r.published && short)
+    out.push({ label: `En ligne · version ${r.published}`, detail: `Version visible des élèves pendant tout l’ajout ${short === 'autrement' ? 'des explications « autrement »' : 'de schémas'}`, at: r.published_at, state: 'fait' });
   const pid = r.pipe_id ?? r.last_id;
   if (pid) {
     const steps = await sql<{ kind: string; round: number; detail: string | null; at: Date }[]>`
       select kind, round, detail, at from pipeline_steps where pipeline_id = ${Number(pid)} order by at, id`;
     for (const s of steps) out.push({ label: `${STEP_LABEL[s.kind] ?? s.kind}${(s.kind === 'relecture' || s.kind === 'relecture_croisee') && s.round > 1 ? ` (tour ${s.round})` : ''}`,
-      detail: s.detail ?? '', at: s.at, state: s.kind === 'bloque' || s.kind === 'refus' || s.kind === 'schemas_refus' ? 'alerte' : 'fait' });
+      detail: s.detail ?? '', at: s.at, state: s.kind === 'bloque' || s.kind === 'refus' || s.kind === 'schemas_refus' || s.kind === 'autrement_refus' ? 'alerte' : 'fait' });
   }
-  if (r.stage === 'claude' && r.pipe_purpose === 'schemas') {
-    out.push({ label: STEPS[r.step] === 'Correction' ? 'Schémas' : `${STEPS[r.step] ?? 'En cours'} des schémas`, detail: r.now.split(' : ').slice(1).join(' : ') || r.now, at: null, state: 'en-cours' });
-    if (r.step < 2) out.push({ label: 'Deux relectures des schémas', detail: 'Exacts, lisibles, utiles, sans thème exclu', at: null, state: 'a-venir' });
+  if (r.stage === 'claude' && (r.pipe_purpose === 'schemas' || r.pipe_purpose === 'autrement')) {
+    out.push({ label: STEPS[r.step] === 'Correction' ? (r.pipe_purpose === 'schemas' ? 'Schémas' : 'Explications « autrement »') : `${STEPS[r.step] ?? 'En cours'} ${added}`, detail: r.now.split(' : ').slice(1).join(' : ') || r.now, at: null, state: 'en-cours' });
+    if (r.step < 2) out.push({ label: `Deux relectures ${added}`, detail: r.pipe_purpose === 'schemas' ? 'Exacts, lisibles, utiles, sans thème exclu' : 'Exactes, vraiment différentes, sans la réponse, sans thème exclu', at: null, state: 'a-venir' });
     out.push({ label: 'Sortie de la nouvelle version', detail: 'Automatique si tout est vert, sinon « À trancher » ; la version en ligne reste visible des élèves', at: null, state: 'a-venir' });
   } else if (r.stage === 'claude') {
     out.push({ label: STEPS[r.step] ?? 'En cours', detail: r.now.split(' : ').slice(1).join(' : ') || r.now, at: null, state: 'en-cours' });

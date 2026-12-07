@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { requireUser } from '@/lib/auth';
 import { recheck, retire, gate } from '@/lib/quality';
-import { startPipeline, startSchemas, schemasMessage } from '@/lib/pipeline';
+import { startPipeline, startSchemas, startAutrement, schemasMessage } from '@/lib/pipeline';
 
 // Qualité des cours (maquette validée le 30/11/2026) : refaire les contrôles, faire corriger par le circuit, retirer
 const ids = (f: FormData) => f.getAll('ids').map(Number).filter(Number.isInteger);
@@ -44,4 +44,10 @@ export async function schemasAction(f: FormData) {
   const u = await requireUser('admin');
   const r = await startSchemas(ids(f), u.id, String(f.get('note') ?? ''));
   back(f, schemasMessage(r), !r.started);
+}
+/** Ajouter « autrement » (Claude) : circuit court sur des cours en ligne (RM-CRS-042). */
+export async function altAction(f: FormData) {
+  const u = await requireUser('admin');
+  const r = await startAutrement(ids(f), u.id, String(f.get('note') ?? ''));
+  back(f, schemasMessage(r, 'autrement'), !r.started);
 }

@@ -88,9 +88,9 @@ async function store(userId: string, tool: string, id: number, doc: Json): Promi
   const open = await openPipelineFor(id);
   const ctx = await promptContext(id);
   const fixed = { ...doc, code: ctx?.code ?? c.code, level: c.level, subject: c.subject, chapter: c.chapter, title: c.title };
-  // ajout de schémas (RM-CRS-033) : tout autre changement que des schémas ajoutés est refusé avant d'enregistrer quoi que ce soit
+  // ajout de schémas (RM-CRS-033) ou d'explications « autrement » (RM-CRS-042) : tout autre changement que des schémas ajoutés est refusé avant d'enregistrer quoi que ce soit
   const onlyFigures = await schemasRefusal(id, fixed);
-  if (onlyFigures) { await log(userId, tool, id, false, 'pas seulement des schémas'); return text(onlyFigures, true); }
+  if (onlyFigures) { await log(userId, tool, id, false, onlyFigures.includes('autrement') ? 'pas seulement des explications « autrement »' : 'pas seulement des schémas'); return text(onlyFigures, true); }
   const r = await importCourse(JSON.stringify(fixed), 'Rédigé par Claude (connecteur)', userId);
   if (!r.ok) { await log(userId, tool, id, false, r.errors.join(' · ')); await markRefused(id, r.errors.join(' · ')); await onRefused(id, r.errors.join(' · ')); return text(`Le validateur refuse le cours :\n- ${r.errors.join('\n- ')}\nCorrige puis redépose.`, true); }
   await sql`delete from mcp_parts where course_id = ${id}`;
@@ -110,7 +110,7 @@ export async function callTool(userId: string, name: string, a: Json): Promise<T
       if (!rows.length) return text('Rien en attente : le circuit est vide. Fin du travail.');
       const free = rows.filter(r => !r.claimed);
       return text(`${rows.length} tâche(s) dans le circuit${free.length < rows.length ? ` (${rows.length - free.length} déjà prise(s) par un agent)` : ''} :
-${rows.map(r => `- tâche ${r.id} · ${r.purpose === 'schemas' ? (r.status === 'correction' ? 'SCHÉMATISTE' : `${ROLE[r.status]} (schémas seulement)`) : ROLE[r.status]} · cours #${r.course_id} « ${r.title} »${r.status !== 'redaction' ? ` · tour ${r.round}/${r.max_rounds}` : ''}${r.claimed ? ` · déjà prise (libre seule à ${r.free_at})` : ''}`).join('\n')}
+${rows.map(r => `- tâche ${r.id} · ${r.purpose === 'schemas' ? (r.status === 'correction' ? 'SCHÉMATISTE' : `${ROLE[r.status]} (schémas seulement)`) : r.purpose === 'autrement' ? (r.status === 'correction' ? 'EXPLICATEUR' : `${ROLE[r.status]} (explications « autrement » seulement)`) : ROLE[r.status]} · cours #${r.course_id} « ${r.title} »${r.status !== 'redaction' ? ` · tour ${r.round}/${r.max_rounds}` : ''}${r.claimed ? ` · déjà prise (libre seule à ${r.free_at})` : ''}`).join('\n')}
 
 Méthode (obligatoire) :
 1. Pour chaque tâche libre, lance un AGENT SÉPARÉ (sous-agent, contexte neuf ; au plus 3 en même temps, jamais deux sur le même cours) avec ce message : « Tu es l'agent <RÔLE> de Syllig Study. Appelle l'outil mission avec tache_id=<id> et suis-la exactement jusqu'au dépôt accepté. »

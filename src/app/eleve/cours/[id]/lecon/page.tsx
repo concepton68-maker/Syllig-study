@@ -32,6 +32,7 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
     ...parts.map((p, i): BookPage => ({
       kind: 'part', index: i, title: p.title, passed: st.passed[i], hasCheckpoint: !!p.checkpoint,
       blocks: done || i <= st.current ? p.blocks : null,
+      alt: (done || i <= st.current) && p.autrement?.length ? p.autrement : null,   // « Explique-moi autrement » (RM-CRS-041)
     })),
     { kind: 'memo', title: 'Fiche mémo', memo: done ? (doc.lesson.memo ?? []) : null },
   ];

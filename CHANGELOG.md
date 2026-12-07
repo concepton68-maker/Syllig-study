@@ -882,6 +882,14 @@ Contre-audit de conformité des versions 0.43 à 0.45 : tout ce qui a été rele
 ## 1.09 — 07/12/2026
 - Téléphone : plus de défilement horizontal sur les pages de connexion, de mot de passe oublié et de nouveau mot de passe (les disques décoratifs dépassaient à droite et rendaient la zone du formulaire défilable de côté). L'accroche « Progresser. » ne laisse plus son point seul sur une ligne (RM-AFF-021).
 
+## 1.12 — 07/12/2026
+« Explique-moi autrement » (maquette validée le 07/12/2026).
+- Leçon : sous chaque partie, « Explique-moi autrement » ouvre une seconde explication (autre angle, exemple pas à pas, mots plus simples), puis on revient. Après deux erreurs au même point de contrôle, elle est proposée d'office. Rien n'est compté contre l'élève.
+- Explications écrites à l'avance par Claude et relues comme le reste du cours ; aucune IA en direct.
+- Cours déjà en ligne : action groupée « Ajouter « autrement » (Claude) », sur le modèle des schémas ; rien d'autre ne change, la version en ligne reste visible.
+- Contenu › Cours : part des lecteurs qui ont ouvert l'autre explication, par partie ; « trop tôt » sous 8 lecteurs ; précision préremplie pour « Faire relire par Claude ».
+- Parent : « autre explication ouverte (1 partie) » dans l'Activité.
+
 ## 1.11 — 07/12/2026
 Avis des élèves sur les cours (maquette validée le 07/12/2026).
 - Fin de leçon : « Tu as compris cette leçon ? » en 5 étoiles, une fois par version en ligne ; à 3 étoiles ou moins, quatre raisons à toucher ; « Plus tard » possible.

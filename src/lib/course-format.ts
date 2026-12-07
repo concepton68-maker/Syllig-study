@@ -98,6 +98,8 @@ export const CourseDocument = z.object({
       title: text,
       blocks: z.array(Block).min(1),
       checkpoint: Checkpoint.optional(),
+      // « Explique-moi autrement » (RM-CRS-041) : seconde explication de la même notion, écrite à l'avance et relue
+      autrement: z.array(Block).min(1).max(12).optional(),
     })).min(1),
     memo: z.array(z.object({ label: text, text })).optional(),
   }),
