@@ -19,6 +19,7 @@ async function wipe(tx: typeof sql, studentId: string, courseId: number | null, 
   };
   await tx`delete from eval_aborts where student_id = ${studentId} and ${byCourse}`;
   await tx`delete from course_ratings where student_id = ${studentId} and ${byCourse}`;
+  await tx`delete from lesson_alt_views where student_id = ${studentId} and ${byCourse}`;
   await tx`delete from course_progress where student_id = ${studentId} and ${byCourse}`;
   // révisions espacées : résultats, réponses, calendrier ; séances en cours (elles peuvent mêler plusieurs cours)
   await tx`delete from review_results where student_id = ${studentId} and ${byCourse}`;

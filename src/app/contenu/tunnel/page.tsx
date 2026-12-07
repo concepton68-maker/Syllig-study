@@ -17,8 +17,9 @@ import { STAGES, STEPS, tunnelRows, courseThread, type Stage, type TunnelRow } f
 import { LevelTabs, LevelSearch } from './LevelSelect';
 import { LEVEL_COOKIE } from './level-cookie';
 import { NoteField } from '@/components/NoteField';
-import { retainAction, rejectAction, orderAction, writeAction, undecideAction, stopAction, relaunchAction, publishAction, schemasAction } from './actions';
-import { SCHEMAS_ACTION, REVIEW_DETAILS, REVIEW_NOTE } from '@/lib/schemas-text';
+import { retainAction, rejectAction, orderAction, writeAction, undecideAction, stopAction, relaunchAction, publishAction, schemasAction, altAction } from './actions';
+import { altStats, altNote, ALT_DAYS, ALT_HIGH } from '@/lib/alt-stats';
+import { SCHEMAS_ACTION, ALT_ACTION, REVIEW_DETAILS, REVIEW_NOTE } from '@/lib/schemas-text';
 import type { BulkAction } from '@/components/Bulk';
 import { courseStats, shownAvg, shownPct, FRAGILE, RATING_DAYS, ratingNote, VERDICT, REASONS, MIN_STUDENTS, type Verdict } from '@/lib/ratings';
 
@@ -43,7 +44,7 @@ const ACTIONS: Record<View, BulkAction[]> = {
   trancher: [{ label: 'Publier', action: publishAction, tone: 'primary', confirm: 'Publier {n} ? Les élèves les verront aussitôt.' },
     { label: 'Relancer un tour', action: relaunchAction, confirm: 'Relancer {n} pour un tour de plus (nouvelle relecture par Claude) ?' },
     { label: 'Écarter', action: rejectAction, tone: 'danger', confirm: 'Écarter {n} ? Ils ne seront plus montrés aux élèves.' }],
-  'en-ligne': [{ ...SCHEMAS_ACTION, action: schemasAction }, { label: 'Faire relire par Claude', action: orderAction, confirm: 'Faire relire {n} par Claude ?', details: REVIEW_DETAILS, ...REVIEW_NOTE }],
+  'en-ligne': [{ ...SCHEMAS_ACTION, action: schemasAction }, { ...ALT_ACTION, action: altAction }, { label: 'Faire relire par Claude', action: orderAction, confirm: 'Faire relire {n} par Claude ?', details: REVIEW_DETAILS, ...REVIEW_NOTE }],
   ecarte: [{ label: 'Retenir', action: retainAction, tone: 'primary' }, UNDECIDE],
 };
 const STAGE_NAME: Record<View, string> = { ...Object.fromEntries(STAGES.map(x => [x.id, x.label])) as Record<Stage, string>, ecarte: 'Écarté' };
@@ -103,6 +104,7 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
     .sort((a, b) => recent ? (dateOf(b)?.getTime() ?? 0) - (dateOf(a)?.getTime() ?? 0) : 0);
   const sel: TunnelRow | undefined = rows.find(r => String(r.id) === sp.cours) ?? list[0];
   const thread = sel ? await courseThread(sel) : [];
+  const altParts = sel?.published ? await altStats(sel.id) : null;   // « Explique-moi autrement » ouvert, par partie (RM-CRS-043)
   const toOrder = rows.filter(r => r.stage === 'commander' && r.empty);
   const reported = rows.filter(r => r.stage === 'en-ligne' && r.reports > 0);
   const href = (p: Record<string, string>) => `/contenu/tunnel?${new URLSearchParams({ niveau: level.code, etape: stage, ...(searching ? { q } : {}), ...(recent ? { tri: 'sortie' } : {}), ...p })}`;
@@ -283,9 +285,21 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
                 <span className={`self-start pill-xs ${v === 'modele' ? 'bg-[#E7F8EE] text-[#1B5E3A]' : v === 'trop_tot' || v === 'exigeant' ? 'bg-soft text-ink-2' : 'bg-warm-soft text-warm-dark'}`} data-avis-verdict={v}
                   data-tip={VERDICT[v].tip}>{v === 'trop_tot' ? `Trop tôt pour conclure (il faut ${MIN_STUDENTS} élèves différents)` : VERDICT[v].label}</span>
               </section>; })()}
+            {altParts && <section aria-label="Explique-moi autrement" className="flex flex-col gap-2 rounded-xl border border-soft p-2.5" data-alt-stats>
+              <strong className="text-[13px]" data-tip={`Parmi les élèves différents qui ont répondu au point de contrôle de la partie (les lecteurs), part de ceux qui ont ouvert l’autre explication · version en ligne · ${ALT_DAYS} derniers jours. Rien n’est conclu sous ${MIN_STUDENTS} lecteurs ; un élève qui lit sans répondre n’est pas compté.`}>« Autrement » ouvert, par partie</strong>
+              <table className="w-full text-[13px]"><tbody>
+                {altParts.map(a => <tr key={a.index} data-alt-part={a.index + 1}>
+                  <td className="py-0.5 max-w-0 w-full"><span className="block truncate" data-tip={a.title}>{a.index + 1} · {a.title}</span></td>
+                  <td className="text-right whitespace-nowrap px-1">{!a.hasAlt ? <span className="text-ink-2" data-tip="Pas encore d’explication « autrement » pour cette partie">—</span> : a.often ? <span className="pill-xs bg-warm-soft text-warm-dark" data-alt-often data-tip={`${a.pct} % des lecteurs l’ont ouverte (au moins ${Math.round(ALT_HIGH * 100)} %, ${MIN_STUDENTS} lecteurs ou plus)`}>souvent ouvert</span> : null}</td>
+                  <td className="text-right whitespace-nowrap tabular-nums" data-alt-pct>{a.pct === null ? '—' : a.readers < MIN_STUDENTS ? <span className="text-ink-2" data-tip={`Moins de ${MIN_STUDENTS} lecteurs : rien n’est conclu`}>trop tôt</span> : `${a.pct} %`}</td>
+                  <td className="text-right muted whitespace-nowrap tabular-nums pl-1.5">{!a.hasCheckpoint ? <span data-tip="Pas de point de contrôle : on ne sait pas qui a lu la partie">{a.openedAll} élève{a.openedAll > 1 ? 's' : ''}</span>
+                    : <>{a.opened} / {a.readers}{a.hasAlt && a.readers >= MIN_STUDENTS && a.readers < FRAGILE && <span className="text-[11px]" data-tip={`Moins de ${FRAGILE} lecteurs : un ou deux élèves de plus peuvent changer ce chiffre`}> · estimation fragile</span>}</>}</td>
+                </tr>)}
+              </tbody></table>
+            </section>}
             {sel.stage === 'en-ligne' && <form action={orderAction} className="flex flex-col gap-2 rounded-xl bg-surface-2 p-2.5" data-review-note>
               <input type="hidden" name="ids" value={sel.id} /><input type="hidden" name="niveau" value={level.code} /><input type="hidden" name="etape" value={stage} /><input type="hidden" name="cours" value={sel.id} />
-              <NoteField key={sel.id} id={`note-${sel.id}`} placeholder="ex. « Exercice 6 : prendre le rat au lieu du cheval »" initial={stats.get(sel.id) ? ratingNote(stats.get(sel.id)!) : ''} />
+              <NoteField key={sel.id} id={`note-${sel.id}`} placeholder="ex. « Exercice 6 : prendre le rat au lieu du cheval »" initial={[stats.get(sel.id) ? ratingNote(stats.get(sel.id)!) : '', altParts ? altNote(altParts) : ''].filter(Boolean).join('\n\n')} />
               <button className="btn btn-sm btn-primary self-start" type="submit" data-review-send>Faire relire par Claude</button>
             </form>}
             <div className="flex flex-wrap gap-2">

@@ -1162,6 +1162,99 @@
       "reglage": null,
       "couverture": "partiel",
       "ecart": "Aucun contrôle automatique : la règle repose sur le rédacteur et les relecteurs ; les cours déjà en ligne gardent leurs chiffres jusqu'à leur prochaine relecture."
+    },
+    {
+      "id": "RM-CRS-041",
+      "titre": "« Explique-moi autrement » : seconde explication par partie, écrite à l'avance",
+      "enonce": "Chaque partie de la leçon peut porter une seconde explication (champ « autrement » : 1 à 12 blocs), écrite à l'avance par Claude dans le circuit et relue comme le reste ; aucune IA en direct. Le rédacteur en écrit une par partie (autre angle, exemple pas à pas, mots plus simples, sans notion nouvelle ni la réponse du point de contrôle) ; les relecteurs classent une explication fausse « bloquante », une partie sans explication ou une simple répétition « importante ». Côté élève : bouton « Explique-moi autrement » sous chaque partie qui en a une ; l'explication remplace la partie à l'écran, puis « J'ai compris, je réessaie » (ou « Retour à la leçon ») ; après deux erreurs au même point de contrôle, « On regarde autrement ? » est proposé (« Voir l'autre explication » ou « Réessayer »). Rien n'est compté contre l'élève. Chaque ouverture est gardée (élève, version, partie, bouton ou erreurs). Le parent voit dans l'Activité « autre explication ouverte (n parties) ».",
+      "code": [
+        "src/lib/course-format.ts",
+        "src/lib/prompt-builder.ts",
+        "src/lib/course-review.ts",
+        "src/app/eleve/cours/[id]/lecon/Book.tsx",
+        "src/app/eleve/cours/[id]/lecon/Checkpoint.tsx",
+        "src/app/eleve/cours/[id]/lecon/actions.ts",
+        "src/lib/review.ts",
+        "db/migrations/043_explique_autrement.sql"
+      ],
+      "ecrans": [
+        "Élève › Leçon",
+        "Parent › Activité",
+        "Contenu › Lire le cours"
+      ],
+      "test": {
+        "fichier": "tests/e2e-autrement.mjs",
+        "verifie": "bouton, explication puis retour au téléphone, proposée après deux erreurs, ouvertures gardées, Activité du parent ; format et règle dans tests/unit-autrement.ts"
+      },
+      "liees": [
+        "RM-CRS-040",
+        "RM-CRS-021"
+      ],
+      "fondement": "choix",
+      "source": "Proposition validée par le propriétaire (07/12/2026 : « des fois, l'élève a besoin d'une explication plus insistante, d'une autre manière ») ; maquette « Explique-moi autrement » validée le 07/12/2026.",
+      "decidee": "07/12/2026",
+      "reglage": null,
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-CRS-042",
+      "titre": "Ajouter « autrement » à un cours en ligne : circuit court",
+      "enonce": "Action groupée « Ajouter « autrement » (Claude) » (Contenu › Cours, étape En ligne, et Qualité) : sur le modèle de l'ajout de schémas, un agent EXPLICATEUR ajoute une seconde explication aux seules parties qui n'en ont pas ; la machine refuse tout dépôt qui change autre chose (dont une explication déjà là) ; deux relectures indépendantes limitées à ces explications ; sortie automatique si tout est vert, sinon « À trancher » ; la version en ligne reste visible pendant ce temps. Précision facultative donnée à Claude.",
+      "code": [
+        "src/lib/alt-add.ts",
+        "src/lib/pipeline.ts",
+        "src/lib/schemas-text.ts",
+        "src/app/contenu/tunnel/actions.ts",
+        "src/app/contenu/qualite/actions.ts",
+        "src/lib/tunnel.ts",
+        "src/lib/mcp-tools.ts"
+      ],
+      "ecrans": [
+        "Contenu › Cours",
+        "Contenu › Qualité"
+      ],
+      "test": {
+        "fichier": "tests/e2e-autrement.mjs",
+        "verifie": "commande groupée avec précision, mission de l'explicateur, dépôt refusé puis accepté, deux relectures, publication, fil du cours ; contrôle pur dans tests/unit-autrement.ts"
+      },
+      "liees": [
+        "RM-CRS-033",
+        "RM-CRS-041"
+      ],
+      "fondement": "choix",
+      "source": "Proposition validée par le propriétaire (07/12/2026 : « des fois, l'élève a besoin d'une explication plus insistante, d'une autre manière ») ; maquette « Explique-moi autrement » validée le 07/12/2026.",
+      "decidee": "07/12/2026",
+      "reglage": null,
+      "couverture": "oui",
+      "ecart": null
+    },
+    {
+      "id": "RM-CRS-043",
+      "titre": "« Autrement » ouvert, par partie : signal pour le propriétaire",
+      "enonce": "Dans le panneau d'un cours en ligne, par partie, version en ligne, 60 derniers jours : lecteurs = élèves différents qui ont répondu au point de contrôle ; part = ceux d'entre eux qui ont ouvert la seconde explication ÷ lecteurs, en pourcentage entier. Pas de part sans seconde explication ni sans point de contrôle (seul le nombre d'élèves qui l'ont ouverte). « Trop tôt » sous 8 lecteurs, « estimation fragile » sous 30 ; « souvent ouvert » à 30 % ou plus sur la valeur affichée. Ces parties sont reprises dans la précision préremplie de « Faire relire par Claude » (chiffres seulement, aucune donnée d'élève) ; rien ne part seul.",
+      "code": [
+        "src/lib/alt-core.ts",
+        "src/lib/alt-stats.ts",
+        "src/app/contenu/tunnel/page.tsx"
+      ],
+      "ecrans": [
+        "Contenu › Cours"
+      ],
+      "test": {
+        "fichier": "tests/e2e-autrement.mjs",
+        "verifie": "« trop tôt » à 1 lecteur, 33 % et « souvent ouvert » à 3 sur 9, précision préremplie sans prénom ; calcul dans tests/unit-autrement.ts"
+      },
+      "liees": [
+        "RM-CRS-038",
+        "RM-CRS-034"
+      ],
+      "fondement": "choix",
+      "source": "Proposition validée par le propriétaire (07/12/2026 : « des fois, l'élève a besoin d'une explication plus insistante, d'une autre manière ») ; maquette « Explique-moi autrement » validée le 07/12/2026. Calcul vérifié par l'agent de conformité ; seuils 8, 30 et 30 % : choix, sans base scientifique propre.",
+      "decidee": "07/12/2026",
+      "reglage": null,
+      "couverture": "oui",
+      "ecart": "Un élève qui lit une partie sans répondre à son point de contrôle n'est compté nulle part."
     }
   ]
 }

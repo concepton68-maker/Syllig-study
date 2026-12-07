@@ -58,3 +58,17 @@ export async function rateLesson(courseId: string, stars: number, reasons: strin
   const { recordRating } = await import('@/lib/ratings');
   return { ok: await recordRating(student.id, course.id, Number(stars), Array.isArray(reasons) ? reasons.map(String).slice(0, 4) : []) };
 }
+
+/** « Explique-moi autrement » (RM-CRS-041) : l'élève ouvre la seconde explication d'une partie (bouton, ou proposée après deux erreurs).
+ *  Gardé pour compter, par partie, les élèves qui en ont eu besoin ; jamais compté contre l'élève. */
+export async function openAlt(courseIdParam: string, partIndex: number, trigger: 'bouton' | 'erreurs') {
+  const { student, course, version, doc, progress } = await loadCourse(courseIdParam);
+  const part = Number.isInteger(partIndex) ? doc.lesson.parts[partIndex] : undefined;
+  if (!part?.autrement?.length) return { ok: false };
+  const st = await lessonState(student.id, course.id, version.id, doc, !!progress.lesson_done_at);
+  if (st.current !== -1 && partIndex > st.current) return { ok: false };
+  const t = trigger === 'erreurs' ? 'erreurs' : 'bouton';
+  await sql`insert into lesson_alt_views (student_id, course_id, version_id, part_index, trigger) values (${student.id}, ${course.id}, ${version.id}, ${partIndex}, ${t})`;
+  await logEvent(student.id, 'partie_autrement', { courseId: course.id, data: { partie: partIndex + 1, declencheur: t } });
+  return { ok: true };
+}

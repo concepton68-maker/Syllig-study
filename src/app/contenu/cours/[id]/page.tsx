@@ -170,6 +170,12 @@ export default async function CoursePreview({ params, searchParams }: { params: 
           <div key={i} className="flex flex-col gap-3 border-t border-line pt-4">
             <h3 className="text-xl font-semibold">Partie {i + 1} · {p.title}</h3>
             {p.blocks.map((b, j) => <BlockView key={j} block={b} />)}
+            {p.autrement?.length ? (
+              <div className="rounded-xl border-2 border-[#1B6E45]/40 p-4 flex flex-col gap-3" data-alt-admin>
+                <span className="lbl">Explique-moi autrement · seconde explication</span>
+                {p.autrement.map((b, j) => <BlockView key={j} block={b} />)}
+              </div>
+            ) : null}
             {p.checkpoint && (
               <div className="rounded-xl border-2 border-brand p-4 flex flex-col gap-3">
                 <span className="lbl">Point de contrôle · {p.checkpoint.variants.length} variantes</span>

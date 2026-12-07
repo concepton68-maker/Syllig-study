@@ -10,8 +10,8 @@ import { BulkBar, BulkCheck } from '@/components/Bulk';
 import { RowMenu, MenuAction, MenuPanel } from '@/components/RowMenu';
 import { AutoRefresh } from '@/components/AutoRefresh';
 import { qualityRows, retryCrossReviews, FLAG_DAYS, type QualityRow, type QualityStatus } from '@/lib/quality';
-import { recheckAction, relaunchAction, retireAction, schemasAction } from './actions';
-import { SCHEMAS_ACTION, REVIEW_DETAILS, REVIEW_NOTE } from '@/lib/schemas-text';
+import { recheckAction, relaunchAction, retireAction, schemasAction, altAction } from './actions';
+import { SCHEMAS_ACTION, ALT_ACTION, REVIEW_DETAILS, REVIEW_NOTE } from '@/lib/schemas-text';
 
 export const metadata = { title: 'Qualité' };
 export const dynamic = 'force-dynamic';
@@ -106,7 +106,7 @@ export default async function Qualite({ searchParams }: { searchParams: Promise<
                 <span className="q-state flex items-center gap-1 min-w-0">
                   <span className={`pill-xs shrink-0 ${PILL[r.status][1]}`} data-quality-status={r.status}
                     data-tip={r.status === 'retire' ? (r.approval_note ?? 'Écarté par le propriétaire') : inCircuit ? `Dans le circuit (${r.pipe_status})` : undefined}>{PILL[r.status][0]}</span>
-                  {inCircuit && <span className="pill-xs shrink-0 bg-brand-soft text-brand-dark" data-tip={r.pipe_purpose === 'schemas' ? 'Chez Claude pour des schémas : la version en ligne reste visible' : 'Dans le circuit : relecture, contrôles ou correction en cours'}>{r.pipe_purpose === 'schemas' ? 'schémas' : 'circuit'}</span>}
+                  {inCircuit && <span className="pill-xs shrink-0 bg-brand-soft text-brand-dark" data-tip={r.pipe_purpose === 'schemas' ? 'Chez Claude pour des schémas : la version en ligne reste visible' : r.pipe_purpose === 'autrement' ? 'Chez Claude pour les explications « autrement » : la version en ligne reste visible' : 'Dans le circuit : relecture, contrôles ou correction en cours'}>{r.pipe_purpose === 'schemas' ? 'schémas' : r.pipe_purpose === 'autrement' ? 'autrement' : 'circuit'}</span>}
                 </span>
                 <span className="q-menu justify-self-end"><RowMenu>
                   <Link role="menuitem" className="menu-item" href={`/contenu/qualite/${r.id}`}>Voir le dossier</Link>
@@ -130,6 +130,7 @@ export default async function Qualite({ searchParams }: { searchParams: Promise<
             actions={tab === 'retire' ? [] : [
               { label: 'Refaire les contrôles', action: recheckAction, tone: 'primary' },
               { ...SCHEMAS_ACTION, action: schemasAction },
+              { ...ALT_ACTION, action: altAction },
               { label: 'Faire corriger', action: relaunchAction, confirm: 'Faire corriger {n} par le circuit ? Relecture de la version actuelle, signalements compris.', details: REVIEW_DETAILS, ...REVIEW_NOTE },
               { label: 'Retirer', action: retireAction, tone: 'danger', confirm: 'Retirer {n} ? Ils ne seront plus visibles pour les élèves, et plus rien ne se rédige ni ne se relit.' },
             ]} />

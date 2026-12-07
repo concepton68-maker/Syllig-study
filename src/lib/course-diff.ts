@@ -4,6 +4,7 @@
 type Line = { group: string; field: string; value: string };
 
 const FIELD: Record<string, string> = {
+  autrement: 'explique-moi autrement',
   title: 'titre', prompt: 'énoncé', options: 'choix', answer: 'réponse', solution: 'corrigé', points: 'points', explanation: 'explication',
   quote: 'citation', text: 'texte', content: 'texte', items: 'liste', memo: 'fiche mémo', objectives: 'objectifs', essential: 'l’essentiel',
   duration_min: 'durée', total_points: 'barème total', conditions: 'conditions', tolerance: 'tolérance', type: 'type de question',

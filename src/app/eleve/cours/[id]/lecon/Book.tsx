@@ -9,12 +9,13 @@ import type { Block } from '@/lib/course-format';
 import { BlockView } from '@/components/CourseBlocks';
 import { RichText } from '@/components/RichText';
 import { Checkpoint } from './Checkpoint';
+import { openAlt } from './actions';
 import type { CheckpointPublic } from './state';
 import { scrollAreaToTop } from '@/lib/scroll-top';
 
 export type BookPage =
   | { kind: 'intro'; title: string; objectives: string[]; essential?: string }
-  | { kind: 'part'; index: number; title: string; blocks: Block[] | null; passed: boolean; hasCheckpoint: boolean }
+  | { kind: 'part'; index: number; title: string; blocks: Block[] | null; passed: boolean; hasCheckpoint: boolean; alt?: Block[] | null }
   | { kind: 'memo'; title: string; memo: { label: string; text: string }[] | null };
 
 // Leçon présentée comme un livre : une page à la fois, plan à gauche, Précédent / Suivant en bas.
@@ -27,7 +28,11 @@ export function LessonBook({ courseId, pages, startPage, current, checkpoint, to
   const router = useRouter();
   // point de contrôle réussi sur cette page : la barre du bas se débloque aussitôt (la page suivante arrive du serveur)
   const [justPassed, setJustPassed] = useState(false);
-  useEffect(() => { setJustPassed(false); }, [page]);
+  // « Explique-moi autrement » (RM-CRS-041) : la seconde explication remplace la partie à l'écran, puis on revient
+  const [alt, setAlt] = useState<number | null>(null);
+  useEffect(() => { setJustPassed(false); setAlt(null); }, [page]);
+  const showAlt = (index: number, trigger: 'bouton' | 'erreurs') => { setAlt(index); scrollAreaToTop(body.current); void openAlt(courseId, index, trigger); };
+  const closeAlt = (retry: boolean) => { setAlt(null); scrollAreaToTop(body.current); if (retry) router.refresh(); };
   const body = useRef<HTMLDivElement>(null);
   const art = useRef<HTMLElement>(null);
   const first = useRef(true);
@@ -88,13 +93,25 @@ export function LessonBook({ courseId, pages, startPage, current, checkpoint, to
               <p className="muted m-0">{totalParts} parties, chacune suivie d’une petite question pour vérifier que c’est compris.</p>
             </>
           )}
-          {p.kind === 'part' && p.blocks && (
+          {p.kind === 'part' && p.blocks && p.alt && alt === p.index && (
+            <section aria-label="Explication autrement" className="flex flex-col gap-5" data-alt-view>
+              <span className="self-start rounded-full bg-[#E3F6EC] text-[#1B6E45] px-3 py-1 text-sm font-bold">Autrement</span>
+              <h2 className="text-[28px] font-bold">{p.title}</h2>
+              {p.alt.map((b, j) => <BlockView key={j} block={b} />)}
+              <button className="btn btn-primary self-start" type="button" data-alt-close onClick={() => closeAlt(p.index === current && !!checkpoint)}>
+                {p.index === current && checkpoint ? 'J’ai compris, je réessaie' : 'Retour à la leçon'}</button>
+            </section>
+          )}
+          {p.kind === 'part' && p.blocks && alt !== p.index && (
             <>
               <span className="lbl spark">Partie {p.index + 1} sur {totalParts}</span>
               <h2 className="text-[28px] font-bold">{p.title}</h2>
               {p.blocks.map((b, j) => <BlockView key={j} block={b} />)}
+              {p.alt && <button type="button" className="self-start inline-flex items-center gap-2 rounded-full border-[1.5px] border-brand text-brand-dark bg-surface px-4 py-2 text-[15px] font-semibold" data-alt-open onClick={() => showAlt(p.index, 'bouton')}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h11l-3-3M20 17H9l3 3" /></svg>Explique-moi autrement</button>}
               {p.index === current && checkpoint && (
-                <Checkpoint key={`${p.index}-${checkpoint.attempt}`} courseId={courseId} partIndex={p.index} total={totalParts} initial={checkpoint} onPassed={() => setJustPassed(true)} />
+                <Checkpoint key={`${p.index}-${checkpoint.attempt}`} courseId={courseId} partIndex={p.index} total={totalParts} initial={checkpoint} onPassed={() => setJustPassed(true)}
+                  onAlt={p.alt ? () => showAlt(p.index, 'erreurs') : undefined} />
               )}
               {p.passed && p.hasCheckpoint && <p className="m-0 rounded-xl bg-brand-soft text-brand-ink px-4 py-3 text-sm">✓ Point de contrôle réussi pour cette partie.</p>}
             </>

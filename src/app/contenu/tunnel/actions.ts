@@ -62,6 +62,13 @@ export async function schemasAction(form: FormData) {
   const r = await startSchemas(courseIds(form), u.id, String(form.get('note') ?? ''));
   back(form, { [r.started ? 'fait' : 'erreur']: schemasMessage(r) });
 }
+/** En ligne › Ajouter « autrement » (Claude) : circuit court, la version en ligne reste visible (RM-CRS-042). */
+export async function altAction(form: FormData) {
+  const u = await requireUser('admin');
+  const { startAutrement, schemasMessage } = await import('@/lib/pipeline');
+  const r = await startAutrement(courseIds(form), u.id, String(form.get('note') ?? ''));
+  back(form, { [r.started ? 'fait' : 'erreur']: schemasMessage(r, 'autrement') });
+}
 /** « Faire écrire par Claude » (RM-CRS-035) : retient le cours et le commande en un geste, pour les cours cochés seulement.
  *  Un cours déjà en ligne ou déjà chez Claude n'est pas touché (pour un cours en ligne : « Faire relire par Claude »). */
 export async function writeAction(form: FormData) {
