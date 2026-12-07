@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { CoursNav } from '@/components/CoursNav';
+import { lessonsToCreate } from '@/lib/lesson-count';
 import { PageTitle } from '@/components/Shell';
 import { ListFilter } from '@/components/ListFilter';
 import { LevelSelect } from '../../tunnel/LevelSelect';
@@ -49,7 +50,7 @@ export default async function Couverture({ searchParams }: { searchParams: Promi
 
   return (
     <PaneScreen top={<div className="flex flex-col gap-2" data-couverture>
-      <CoursNav current="couverture" niveau={level?.code} />
+      <CoursNav lessons={await lessonsToCreate()} current="couverture" niveau={level?.code} />
       <PageTitle kicker="Cours" title={level ? (stats ? `${level.name} · ${stats.total.ecrit} % du programme écrit` : `${level.name} · couverture du programme`) : 'Couverture du programme'}>
         {level && <LevelSelect levels={levels} current={level.code} path="/contenu/qualite/couverture" />}
       </PageTitle>

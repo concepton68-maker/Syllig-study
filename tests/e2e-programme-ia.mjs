@@ -51,7 +51,7 @@ await ad.goto(BASE + '/connexion'); await ad.fill('input[name=login]', 'admin@te
 await ad.waitForURL(u => !u.pathname.startsWith('/connexion'));
 
 console.log('1. Niveau sans programme : la carte et ses deux chemins');
-await ad.goto(BASE + '/contenu');
+await ad.goto(BASE + '/contenu/catalogue');
 await ad.selectOption('select[aria-label="Niveau"]', 'premiere-generale');
 await ad.waitForSelector('[data-empty-level]');
 ok((await ad.locator('[data-empty-level] a:has-text("Préparer le programme")').getAttribute('href')).includes('niveau=premiere-generale'), 'catalogue : niveau vide → « Préparer le programme »');
@@ -98,7 +98,7 @@ ok(JSON.stringify(got.map(g => g.title)) === JSON.stringify(['Les formes poétiq
 ok(!(await ad.locator('[data-empty-programme]').count()), 'le niveau a un programme : la carte disparaît');
 await ad.goBack(); await ad.reload();
 ok((await ad.locator('[data-proposal-applied]').count()) === 1, 'revenir sur la proposition : « déjà été ajouté », pas de double ajout');
-await ad.goto(BASE + '/contenu');
+await ad.goto(BASE + '/contenu/catalogue');
 await ad.selectOption('select[aria-label="Niveau"]', 'premiere-generale');
 ok((await ad.locator('main').innerText()).includes('Les formes poétiques'), 'les cours sont dans le catalogue, à rédiger');
 

@@ -102,7 +102,9 @@ const [s3] = await sql`select status, final_score from eval_attempts where id = 
 ok(s3.status === 'cancelled' && s3.final_score === null && await pa.locator('button:has-text("Valider la note")').count() === 0, 'renvoyée sans note : plus rien à valider');
 await pa.goto(`${BASE}/parent/a-faire`);
 ok(!(await pa.locator('main').innerText()).includes(c3.title), '« À faire » : la copie n’attend plus de note');
-await pa.goto(`${BASE}/parent/journal`);
+// semaine de la copie (remise il y a 52 min : la veille si l'on est lundi juste après minuit)
+const [{ wk3 }] = await sql`select to_char(submitted_at at time zone 'Europe/Paris', 'YYYY-MM-DD') as wk3 from eval_attempts where id = ${att3.id}`;
+await pa.goto(`${BASE}/parent/journal?semaine=${wk3}`);
 ok((await pa.locator(`[data-course-row="${c3.title}"] [data-cell="Évaluation"]`).first().evaluate(e => e.textContent)).includes('non notée'), 'Activité : « non notée », à refaire');
 await el.goto(`${BASE}/eleve/cours/${c3.id}`);
 ok((await el.locator('[data-redo-banner]').innerText()).includes('Ton parent te demande de refaire ce test'), 'l’élève voit la demande');

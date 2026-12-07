@@ -69,7 +69,7 @@ await ad.locator('[data-chapter="Déclinaisons"] [data-add-course] > summary').c
 await ad.fill(`input[aria-label="Nouveau cours dans Déclinaisons"]`, 'La première déclinaison'); await ad.locator(`input[aria-label="Nouveau cours dans Déclinaisons"] + button`).click();
 await ad.waitForSelector('[data-done]:has-text("La première déclinaison")');
 ok((await sql`select 1 from courses where title = 'La première déclinaison'`).length === 1, 'chapitre et cours ajoutés');
-await ad.goto(BASE + '/contenu'); await ad.fill('input[type=search]', 'première déclinaison');
+await ad.goto(BASE + '/contenu/catalogue'); await ad.fill('input[type=search]', 'première déclinaison');
 ok(await ad.locator('[data-cat-row][data-title="La première déclinaison"]').count() === 1, 'le nouveau cours apparaît dans le catalogue, à rédiger');
 
 console.log('2. Renommer : rien ne revient au rechargement des programmes');
@@ -95,7 +95,7 @@ await el.goto(BASE + '/eleve/parcours?onglet=tous');
 ok(before.includes(tg1.title) && !(await el.locator('main').innerText()).includes(tg1.title), 'l’élève ne voit plus les cours de français');
 const r = await el.goto(`${BASE}/eleve/cours/${tg1.id}`);
 ok(r.status() === 404, 'adresse directe d’un cours désactivé : introuvable pour l’élève');
-await ad.goto(BASE + '/contenu'); await ad.fill('input[type=search]', 'TG001');
+await ad.goto(BASE + '/contenu/catalogue'); await ad.fill('input[type=search]', 'TG001');
 ok((await ad.locator('[data-cat-row]').first().innerText()).includes('Désactivé'), 'catalogue : le cours reste visible pour l’administrateur, marqué « Désactivé »');
 seed();
 ok((await sql`select active from subjects where id = ${fr.id}`)[0].active === false, 'toujours désactivée après rechargement des programmes');
@@ -123,7 +123,7 @@ await ad.check('form#add-levels input[data-pick="premiere-generale"]'); await ad
 await ad.click('form#add-levels [data-pick-submit]:has-text("Ajouter (2)")');
 await ad.waitForSelector('[data-level="premiere-generale"]'); await ad.waitForSelector('[data-level="cm2"]');
 ok(true, 'deux niveaux ajoutés en une fois (Première générale et CM2)');
-await ad.goto(BASE + '/contenu');
+await ad.goto(BASE + '/contenu/catalogue');
 await ad.selectOption('select[aria-label="Niveau"]', 'premiere-generale');
 ok(await ad.locator('[data-empty-level]').count() === 1 && (await ad.locator('[data-empty-level] a').first().getAttribute('href')).includes('niveau=premiere-generale'), 'catalogue : le niveau tout juste ajouté apparaît, avec la marche à suivre pour créer ses cours');
 await ad.goto(BASE + '/contenu/programmes?niveau=premiere-generale');

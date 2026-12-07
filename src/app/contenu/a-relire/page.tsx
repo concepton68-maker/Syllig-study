@@ -28,7 +28,7 @@ export default async function ToReview({ searchParams }: { searchParams: Promise
       {sp.refus && <p role="status" className="m-0 rounded-xl bg-warm-soft text-warm-dark px-4 py-3 text-sm">{sp.refus}</p>}
       {sp.ecarte && <p role="status" className="m-0 rounded-xl bg-soft text-ink-2 px-4 py-3 text-sm"><strong>{sp.ecarte === '1' ? 'Brouillon écarté.' : `${sp.ecarte} brouillons écartés.`}</strong> Ils restent dans l’historique du cours, invisibles des élèves.</p>}
       <section className="card flex flex-col">
-        {rows.length === 0 && <EmptyState title="Aucun brouillon en attente" text="Préparez une consigne depuis le catalogue, collez-la dans Claude, puis importez le JSON obtenu." action={<Link className="btn" href="/contenu">Ouvrir le catalogue</Link>} />}
+        {rows.length === 0 && <EmptyState title="Aucun brouillon en attente" text="Préparez une consigne depuis le catalogue, collez-la dans Claude, puis importez le JSON obtenu." action={<Link className="btn" href="/contenu/tunnel">Ouvrir Cours</Link>} />}
         {rows.length > 0 && <div className="mb-2"><BulkBar formId="bulk-publier" noun="cours"
           actions={[{ label: 'Écarter', action: discardBulkAction, tone: 'danger', confirm: 'Écarter {n} ? Ils ne seront jamais visibles des élèves.' },
             { label: 'Faire relire par Claude', action: reviewDraftsBulkAction, confirm: 'Confier {n} à Claude ? Deux relectures par des agents séparés, correction si besoin, puis publication quand tout est vert.' },

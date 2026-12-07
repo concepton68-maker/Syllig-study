@@ -26,7 +26,7 @@ await ad.goto(BASE + '/connexion'); await ad.fill('input[name=login]', 'admin@te
 await ad.waitForURL(u => !u.pathname.startsWith('/connexion'));
 
 console.log('1. Catalogue : cocher, « Faire relire par Claude » (le fichier se télécharge, le panneau guide)');
-await ad.goto(BASE + '/contenu');
+await ad.goto(BASE + '/contenu/catalogue');
 ok(await ad.locator('[data-pipeline] li').count() === 4, 'le circuit en 4 étapes est affiché en haut du catalogue');
 for (const c of cs) await ad.check(`input[data-bulk="bulk-catalogue"][value="${c.id}"]`);
 const pill = await ad.locator('[data-export-size]').innerText();
@@ -104,7 +104,7 @@ console.log('6. Le panneau : importer la réponse de Claude, voir ce qui a chang
 const v6 = { format: fixed.format, cours: [structuredClone(lot.cours[1]), structuredClone(fixed.cours[2])] };   // TG002 corrigé, TG034 identique à son brouillon actuel
 v6.cours[0].exercises.items[0].prompt += ' (précisé)';
 fs.writeFileSync(path.join(dir, 'reponse6.json'), JSON.stringify(v6));
-await ad.goto(BASE + '/contenu');
+await ad.goto(BASE + '/contenu/catalogue');
 await ad.click('[data-step-import]');
 await ad.setInputFiles('[data-lot-form] input[name=file]', path.join(dir, 'reponse6.json'));
 await ad.click('[data-lot-form] button[type=submit]');
@@ -122,7 +122,7 @@ await ad.click('[data-lot-publish]');
 await ad.waitForSelector('[data-lot-published]');
 const [pub] = await sql`select v.document->'exercises'->'items'->0->>'prompt' as p from course_versions v join courses c on c.id = v.course_id where c.code = 'TG002' and v.status = 'published'`;
 ok(pub.p.endsWith('(précisé)'), 'publié : les élèves voient la version corrigée de TG002');
-await ad.goto(BASE + '/contenu');
+await ad.goto(BASE + '/contenu/catalogue');
 await ad.click('[data-step-import]');
 await ad.fill('[data-lot-form] textarea', '{"pas": "un lot"}');
 await ad.click('[data-lot-form] button[type=submit]');

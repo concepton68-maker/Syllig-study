@@ -1,6 +1,7 @@
 import { requireUser, spacesFor } from '@/lib/auth';
 import { sql } from '@/lib/db';
 import { Shell } from '@/components/Shell';
+import { lessonsToCreate } from '@/lib/lesson-count';
 
 export default async function ContentLayout({ children }: { children: React.ReactNode }) {
   const u = await requireUser('admin');
@@ -8,13 +9,12 @@ export default async function ContentLayout({ children }: { children: React.Reac
   const [{ t }] = await sql<{ t: number }[]>`select (
       (select count(*) from (select distinct on (course_id) status from course_pipelines order by course_id, id desc) p where p.status in ('bloque', 'pret'))
     + (select count(distinct course_id) from course_reports where status = 'ouvert'))::int as t`;
-  const [{ c }] = await sql<{ c: number }[]>`select count(distinct (lower(trim(title)), lower(trim(level))))::int as c from lesson_suggestions where status in ('a_creer', 'en_redaction')`;
+  const c = await lessonsToCreate();
   return (
     <Shell showVersion={u.roles.includes('admin')} role="Contenu" spaces={spacesFor(u, 'admin')} nav={[
-      { href: '/contenu/tunnel', label: 'Cours', short: 'Cours', icon: 'review', badge: t, also: ['/contenu/qualite'] },
-      { href: '/contenu/a-creer', label: 'Leçons à créer', short: 'À créer', icon: 'tocreate', badge: c },
-      { href: '/contenu', label: 'Catalogue', short: 'Catalogue', icon: 'catalogue', exact: true },
-      { href: '/contenu/importer', label: 'Importer', icon: 'import' },
+      // une seule porte pour les cours (maquette validée le 06/12/2026, RM-AFF-020) : tout ce qui touche aux cours est rangé sous « Cours »
+      { href: '/contenu/tunnel', label: 'Cours', short: 'Cours', icon: 'review', badge: t + c,
+        also: ['/contenu/qualite', '/contenu/a-creer', '/contenu/importer', '/contenu/catalogue', '/contenu/cours', '/contenu/generer', '/contenu/a-relire', '/contenu/format', '/contenu/claude/circuit'] },
       { href: '/contenu/programmes', label: 'Programmes', short: 'Niveaux', icon: 'programmes' },
       { href: '/contenu/comptes', label: 'Comptes', icon: 'accounts' },
       { href: '/contenu/ia', label: 'IA', short: 'IA', icon: 'ai' },

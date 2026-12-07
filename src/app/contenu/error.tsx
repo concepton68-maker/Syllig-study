@@ -12,7 +12,7 @@ export default function ContentError({ error, reset }: { error: Error; reset: ()
     <section className="card max-w-[720px]">
       <EmptyState icon={<RefreshCw size={20} />} title="Oups, un petit souci technique"
         text="Rien n’a été perdu. Réessayez dans un instant."
-        action={<span className="flex gap-2"><button className="btn btn-primary" type="button" onClick={reset}>Réessayer</button><Link className="btn" href="/contenu">Retour au catalogue</Link></span>} />
+        action={<span className="flex gap-2"><button className="btn btn-primary" type="button" onClick={reset}>Réessayer</button><Link className="btn" href="/contenu/tunnel">Retour à Cours</Link></span>} />
     </section>
   );
 }

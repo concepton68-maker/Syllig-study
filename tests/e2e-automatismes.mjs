@@ -219,7 +219,7 @@ console.log('Catalogue : « Commander » à Claude');
 const [empty] = await sql`select c.id, c.title from courses c where c.code = 'TG002'`;
 await sql`delete from course_versions where course_id = ${empty.id}`;
 await sql`update courses set approval = 'retenu' where code in ('TG002', 'TG003')`;
-await ad.goto(BASE + '/contenu');
+await ad.goto(BASE + '/contenu/catalogue');
 await ad.fill('input[type=search]', 'TG002');
 await ad.locator(`[data-cat-row][data-title="${empty.title}"] button:has-text("Commander")`).click();
 await ad.locator(`[data-cat-row][data-title="${empty.title}"] >> text=/Claude ·/`).waitFor();

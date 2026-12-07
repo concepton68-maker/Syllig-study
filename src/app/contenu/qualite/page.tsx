@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { CoursNav } from '@/components/CoursNav';
+import { lessonsToCreate } from '@/lib/lesson-count';
 import { PageTitle } from '@/components/Shell';
 import { ListFilter } from '@/components/ListFilter';
 import { requireUser } from '@/lib/auth';
@@ -62,7 +63,7 @@ export default async function Qualite({ searchParams }: { searchParams: Promise<
   const C = ({ v, bad, l }: { v: string[]; bad?: boolean; l: string }) => <span data-l={l} className={`sm:text-center text-[13px] tabular-nums whitespace-nowrap ${bad ? 'text-[#B42318] font-semibold' : 'muted'}`} data-tip={v[1]} data-tip-pos="bottom">{v[0]}</span>;
   return (
     <PaneScreen top={<div className="flex flex-col gap-2" data-qualite>
-      <CoursNav current="qualite" />
+      <CoursNav lessons={await lessonsToCreate()} current="qualite" />
       <AutoRefresh active={busy} every={15000} />
       <PageTitle kicker="Cours" title={`Qualité · ${all.length} cours`} info="Cours qui ont du contenu, de tous les niveaux : contrôles de la machine, relectures, usage." />
       {sp.fait && <p role="status" className="m-0 rounded-xl bg-brand-soft text-brand-ink px-4 py-2 text-sm" data-done>{sp.fait}</p>}
