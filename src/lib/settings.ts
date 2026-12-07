@@ -8,6 +8,7 @@ export type StudentSettings = {
   retry_delay_days: number;      // délai avant une nouvelle tentative d'évaluation
   eval_requires_approval: boolean;
   eval_pause: boolean;           // pause demandée possible pendant une évaluation (chrono arrêté)
+  course_rating: boolean;        // « Tu as compris cette leçon ? » en étoiles à la fin de la leçon (RM-CRS-038)
   idle_seconds: number;          // sans aucun geste, page au premier plan : pause du temps compté (10 min par défaut : brouillon, réflexion…)
   theme: ThemeId;                // thème d'affichage de l'espace élève
   name_style: NameStyle;         // écriture du prénom (barre du haut, accueil) choisie par l'élève — RM-AFF-015
@@ -59,6 +60,7 @@ export const DEFAULT_SETTINGS: StudentSettings = {
   retry_delay_days: 3,
   eval_requires_approval: false,
   eval_pause: true,
+  course_rating: true,
   idle_seconds: 600,
   theme: 'classique',
   name_style: 'calligraphie',

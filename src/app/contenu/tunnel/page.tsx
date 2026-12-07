@@ -20,6 +20,7 @@ import { NoteField } from '@/components/NoteField';
 import { retainAction, rejectAction, orderAction, writeAction, undecideAction, stopAction, relaunchAction, publishAction, schemasAction } from './actions';
 import { SCHEMAS_ACTION, REVIEW_DETAILS, REVIEW_NOTE } from '@/lib/schemas-text';
 import type { BulkAction } from '@/components/Bulk';
+import { courseStats, shownAvg, shownPct, FRAGILE, RATING_DAYS, ratingNote, VERDICT, REASONS, MIN_STUDENTS, type Verdict } from '@/lib/ratings';
 
 export const metadata = { title: 'Cours' };
 export const dynamic = 'force-dynamic';
@@ -64,7 +65,7 @@ function Dots({ step }: { step: number }) {
 const writable = (r: TunnelRow) => r.stage === 'feu-vert' || (r.stage === 'commander' && r.empty) || (r.stage === 'ecarte' && !r.published);
 const Hidden = ({ h }: { h: Record<string, string | number> }) => <>{Object.entries(h).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}</>;
 
-export default async function Tunnel({ searchParams }: { searchParams: Promise<{ niveau?: string; etape?: string; cours?: string; signales?: string; fait?: string; erreur?: string; tri?: string; q?: string; f_matiere?: string; f_chapitre?: string; f_situation?: string }> }) {
+export default async function Tunnel({ searchParams }: { searchParams: Promise<{ niveau?: string; etape?: string; cours?: string; signales?: string; fait?: string; erreur?: string; tri?: string; q?: string; f_matiere?: string; f_chapitre?: string; f_situation?: string; avis?: string }> }) {
   await requireUser('admin');
   const sp = await searchParams;
   // niveaux en onglets, chacun avec son nombre de cours (non écartés) ; la page rouvre sur le dernier niveau choisi (RM-CRS-037)
@@ -91,8 +92,14 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
   const dateOf = (r: TunnelRow) => stage === 'en-ligne' ? r.published_at : r.draft_at;
   const recent = dated && sp.tri === 'sortie';
   const words = norm(q).split(/\s+/).filter(Boolean);
+  // avis des élèves croisés avec leurs résultats (RM-CRS-038), cours en ligne seulement ; rien conclu sous 8 élèves différents
+  const stats = await courseStats(rows.filter(r => r.published).map(r => r.id));
+  const verdict = (id: number): Verdict => stats.get(id)?.verdict ?? 'trop_tot';
+  const unclear = rows.filter(r => r.stage === 'en-ligne' && verdict(r.id) === 'peu_clair');
+  const tricky = rows.filter(r => r.stage === 'en-ligne' && verdict(r.id) === 'trompeur');
+  const avis = sp.avis === 'peu_clair' || sp.avis === 'trompeur' ? sp.avis : null;
   const list = (searching ? rows.filter(r => words.every(w => norm(`${r.code ?? ''} ${r.title} ${r.chapter} ${r.subject}`).includes(w)))
-    : by(stage).filter(r => !(stage === 'en-ligne' && sp.signales) || r.reports > 0))
+    : by(stage).filter(r => !(stage === 'en-ligne' && sp.signales) || r.reports > 0).filter(r => !(stage === 'en-ligne' && avis) || verdict(r.id) === avis))
     .sort((a, b) => recent ? (dateOf(b)?.getTime() ?? 0) - (dateOf(a)?.getTime() ?? 0) : 0);
   const sel: TunnelRow | undefined = rows.find(r => String(r.id) === sp.cours) ?? list[0];
   const thread = sel ? await courseThread(sel) : [];
@@ -107,6 +114,8 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
     count['feu-vert'] > 0 && { id: 'feu-vert', title: `${count['feu-vert']} cours à décider`, sub: 'retenir ou écarter', go: stageHref({ etape: 'feu-vert' }), on: here('feu-vert') },
     toOrder.length > 0 && { id: 'commander', title: `${toOrder.length} cours retenu${toOrder.length > 1 ? 's' : ''}, pas encore commandé${toOrder.length > 1 ? 's' : ''}`, sub: 'cochez ceux à faire écrire', go: stageHref({ etape: 'commander' }), on: here('commander') },
     count.trancher > 0 && { id: 'trancher', title: `Trancher ${count.trancher} cours`, sub: 'prêts à publier, ou encore des erreurs après plusieurs tours : publier, relancer ou écarter', go: stageHref({ etape: 'trancher' }), on: here('trancher') },
+    unclear.length > 0 && { id: 'peu-clairs', title: `${unclear.length} cours peu clair${unclear.length > 1 ? 's' : ''} d’après les élèves`, sub: 'mal notés et mal réussis : à faire relire', go: stageHref({ etape: 'en-ligne', avis: 'peu_clair' }), on: here('en-ligne') && avis === 'peu_clair' },
+    tricky.length > 0 && { id: 'trompeurs', title: `${tricky.length} cours trompeusement facile${tricky.length > 1 ? 's' : ''}`, sub: 'bien notés, mais mal réussis', go: stageHref({ etape: 'en-ligne', avis: 'trompeur' }), on: here('en-ligne') && avis === 'trompeur' },
     reported.length > 0 && { id: 'signales', title: `${reported.length} cours avec une erreur signalée`, sub: 'par un élève ou un parent : à faire relire', go: stageHref({ etape: 'en-ligne', signales: '1' }), on: here('en-ligne') && !!sp.signales },
   ].filter(Boolean) as { id: string; title: string; sub: string; go: string; on: boolean }[];
   const HELP: Record<View, string> = {
@@ -182,8 +191,8 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 id="liste" className="text-base font-bold m-0" data-stage-title>{searching
               ? `${list.length} cours trouvé${list.length > 1 ? 's' : ''} en ${level.name}`
-              : <>{num > 0 ? `${num} · ` : ''}{stageName} · {list.length} cours{stage === 'en-ligne' && sp.signales ? ' signalés' : ''}</>}</h2>
-            {!searching && stage === 'en-ligne' && sp.signales && <Link className="text-sm" href={stageHref({ etape: 'en-ligne' })}>Tous les cours en ligne</Link>}
+              : <>{num > 0 ? `${num} · ` : ''}{stageName} · {list.length} cours{stage === 'en-ligne' && sp.signales ? ' signalés' : ''}{stage === 'en-ligne' && avis ? ` · ${VERDICT[avis].label.toLowerCase()}` : ''}</>}</h2>
+            {!searching && stage === 'en-ligne' && (sp.signales || avis) && <Link className="text-sm" href={stageHref({ etape: 'en-ligne' })}>Tous les cours en ligne</Link>}
           </div>
           <LevelSearch key={level.code} niveau={level.code} q0={q} stage={stage} />
           <p className="m-0 text-[13px] text-ink-2" data-stage-help>{searching ? SEARCH_HELP : HELP[stage]}</p>
@@ -212,6 +221,8 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
                     {dated && <span className="w-[96px] shrink-0 text-xs tabular-nums text-right whitespace-nowrap" data-when tabIndex={0}
                       data-tip={stage === 'en-ligne' ? (r.history ?? []).map(h => `v${h.v} sortie le ${full(new Date(h.pub))}${h.arch ? `, retirée le ${full(new Date(h.arch))}` : ''}`).join(' · ') || 'Date inconnue'
                         : dateOf(r) ? `Version déposée le ${full(dateOf(r)!)}` : 'Date inconnue'}>{dateOf(r) ? short(dateOf(r)!) : '—'}</span>}
+                    {r.published && verdict(r.id) !== 'trop_tot' && <span className={`pill-xs shrink-0 ${verdict(r.id) === 'modele' ? 'bg-[#E7F8EE] text-[#1B5E3A]' : verdict(r.id) === 'exigeant' ? 'bg-soft text-ink-2' : 'bg-warm-soft text-warm-dark'}`}
+                      data-verdict={verdict(r.id)} data-tip={VERDICT[verdict(r.id)].tip}>{VERDICT[verdict(r.id)].label}</span>}
                     {searching && <span className="pill-xs bg-soft text-ink-2 shrink-0 hidden sm:inline-block" data-row-stage={r.stage}>{STAGE_NAME[r.stage]}</span>}
                     <Dots step={r.step} />
                     <span className={`w-[38%] sm:w-[190px] shrink-0 truncate text-xs font-semibold ${r.mine ? 'text-warm-dark' : /attend|Pas encore|prochain/.test(r.now) ? 'muted' : 'text-brand-dark'}`} data-tip={r.now} data-now>{r.now}</span>
@@ -259,9 +270,22 @@ export default async function Tunnel({ searchParams }: { searchParams: Promise<{
               {sel.stage !== 'ecarte' && <form action={rejectAction}><Hidden h={{ ...formHidden, ids: sel.id, cours: sel.id }} />
                 <ConfirmButton className="btn btn-sm text-warm-dark" confirmLabel="Écarter" danger message={`Écarter « ${sel.title} » ? Il ne sera ni rédigé, ni relu, ni montré aux élèves.`}>Écarter</ConfirmButton></form>}
             </div>}
+            {sel.published && (() => { const st = stats.get(sel.id); if (!st) return null; const v = st.verdict;
+              const pct = (x: number | null) => x === null ? '—' : `${shownPct(x)} %`;
+              const fragile = (n: number) => n > 0 && n < FRAGILE ? <span className="text-[11px] text-ink-2" data-tip={`Moins de ${FRAGILE} élèves : un ou deux élèves de plus peuvent changer ce chiffre`}> · estimation fragile</span> : null;
+              return <section aria-label="Avis des élèves" className="flex flex-col gap-2 rounded-xl border border-soft p-2.5" data-avis>
+                <strong className="text-[13px]">Avis des élèves · version en ligne</strong>
+                <table className="w-full text-[13px]"><tbody>
+                  <tr><td className="py-0.5">Compréhension (avis)</td><td className="text-right whitespace-nowrap" data-avis-avg>{st.avg === null ? '—' : <><span className="text-[#C98A0C]">{'★'.repeat(Math.round(st.avg))}{'☆'.repeat(5 - Math.round(st.avg))}</span> {shownAvg(st.avg).toFixed(1).replace('.', ',')} / 5</>}</td><td className="text-right muted w-16 whitespace-nowrap">{st.raters} élève{st.raters > 1 ? 's' : ''}{fragile(st.raters)}</td></tr>
+                  <tr><td className="py-0.5" data-tip={`Exercices, révisions, évaluations : part des bonnes réponses parmi les premières réponses de chaque élève à chaque question corrigée par la plateforme (réponse vide en évaluation = fausse), ${RATING_DAYS} derniers jours`}>Réussite au 1er essai</td><td className="text-right" data-avis-success>{pct(st.success)}</td><td className="text-right muted whitespace-nowrap">{st.answerers} élève{st.answerers > 1 ? 's' : ''}{fragile(st.answerers)}</td></tr>
+                </tbody></table>
+                {st.withReasons > 0 && <span className="text-xs text-ink-2" data-avis-reasons>Difficile : {REASONS.filter(x => st.reasons[x.id]).map(x => `${x.label.toLowerCase()} (${st.reasons[x.id]})`).join(', ')}</span>}
+                <span className={`self-start pill-xs ${v === 'modele' ? 'bg-[#E7F8EE] text-[#1B5E3A]' : v === 'trop_tot' || v === 'exigeant' ? 'bg-soft text-ink-2' : 'bg-warm-soft text-warm-dark'}`} data-avis-verdict={v}
+                  data-tip={VERDICT[v].tip}>{v === 'trop_tot' ? `Trop tôt pour conclure (il faut ${MIN_STUDENTS} élèves différents)` : VERDICT[v].label}</span>
+              </section>; })()}
             {sel.stage === 'en-ligne' && <form action={orderAction} className="flex flex-col gap-2 rounded-xl bg-surface-2 p-2.5" data-review-note>
               <input type="hidden" name="ids" value={sel.id} /><input type="hidden" name="niveau" value={level.code} /><input type="hidden" name="etape" value={stage} /><input type="hidden" name="cours" value={sel.id} />
-              <NoteField id={`note-${sel.id}`} placeholder="ex. « Exercice 6 : prendre le rat au lieu du cheval »" />
+              <NoteField key={sel.id} id={`note-${sel.id}`} placeholder="ex. « Exercice 6 : prendre le rat au lieu du cheval »" initial={stats.get(sel.id) ? ratingNote(stats.get(sel.id)!) : ''} />
               <button className="btn btn-sm btn-primary self-start" type="submit" data-review-send>Faire relire par Claude</button>
             </form>}
             <div className="flex flex-wrap gap-2">

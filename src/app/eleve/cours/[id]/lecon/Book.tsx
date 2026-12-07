@@ -1,4 +1,5 @@
 'use client';
+import { RateLesson } from './RateLesson';
 import { ConfirmButton } from '@/components/ConfirmButton';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -17,9 +18,10 @@ export type BookPage =
   | { kind: 'memo'; title: string; memo: { label: string; text: string }[] | null };
 
 // Leçon présentée comme un livre : une page à la fois, plan à gauche, Précédent / Suivant en bas.
-export function LessonBook({ courseId, pages, startPage, current, checkpoint, totalParts, lessonDone, exercisesHref, finishAction, pointsJustEarned = false }: {
+export function LessonBook({ courseId, pages, startPage, current, checkpoint, totalParts, lessonDone, exercisesHref, finishAction, pointsJustEarned = false, askRating = false }: {
   courseId: string; pages: BookPage[]; startPage: number; current: number; checkpoint: CheckpointPublic | null; totalParts: number;
   lessonDone: boolean; exercisesHref: string; finishAction: () => Promise<void>; pointsJustEarned?: boolean;
+  askRating?: boolean;   // « Tu as compris cette leçon ? » en étoiles (RM-CRS-038)
 }) {
   const [page, setPage] = useState(startPage);
   const router = useRouter();
@@ -102,11 +104,11 @@ export function LessonBook({ courseId, pages, startPage, current, checkpoint, to
               <span className="lbl spark">Fiche mémo</span>
               <h2 className="text-[28px] font-bold">À retenir en un coup d’œil</h2>
               <table className="tbl"><tbody>{p.memo.map((m, i) => <tr key={i}><td className="font-semibold w-48">{m.label}</td><td><RichText text={m.text} /></td></tr>)}</tbody></table>
-              {lessonDone ? (
+              {lessonDone ? (<RateLesson courseId={courseId} exercisesHref={exercisesHref} ask={askRating}>
                 <div className="rounded-xl bg-brand-soft border border-brand-mid px-5 py-4 flex flex-wrap justify-between items-center gap-3">
                   <span><strong>Leçon terminée, bravo !</strong> {pointsJustEarned && <strong className="text-brand-dark">+50 points de progrès. </strong>}Prochaine étape : t’entraîner.</span>
                   <Link className="btn btn-primary" href={exercisesHref}>② Faire les exercices</Link>
-                </div>
+                </div></RateLesson>
               ) : (
                 <form action={finishAction} className="flex justify-end"><ConfirmButton className="btn btn-primary">J’ai terminé la leçon</ConfirmButton></form>
               )}

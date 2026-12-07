@@ -56,7 +56,7 @@ export async function saveRulesAction(_: ResetState, form: FormData): Promise<Re
   else if (part === 'evaluations') {
     const r = z.coerce.number().int().min(1).max(30).safeParse(form.get('retry'));
     if (!r.success) return { error: 'Délai : entre 1 et 30 jours.' };
-    patch = { retry_delay_days: r.data, eval_requires_approval: form.get('approval') === 'on', eval_pause: form.get('eval_pause') === 'on' };
+    patch = { retry_delay_days: r.data, eval_requires_approval: form.get('approval') === 'on', eval_pause: form.get('eval_pause') === 'on', course_rating: form.get('course_rating') === 'on' };
   } else if (part === 'temps' && form.get('plan_mode') === 'planning') {
     // planning de travail (RM-TPS-015) : une séance par jour choisi ; l'objectif de la semaine = somme des durées
     let raw: unknown;

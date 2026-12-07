@@ -50,3 +50,11 @@ export async function completeLessonWithoutCheckpoint(courseIdParam: string) {
   const st = await lessonState(student.id, course.id, version.id, doc, !!progress.lesson_done_at);
   await finishIfComplete(student.id, course.id, version.id, st.current === -1);
 }
+
+/** « Tu as compris cette leçon ? » (RM-CRS-038) : une note par élève et par version en ligne ; jamais utilisée pour noter l'élève. */
+export async function rateLesson(courseId: string, stars: number, reasons: string[]) {
+  const { student, course, progress } = await loadCourse(courseId);
+  if (!progress.lesson_done_at || !student.settings.course_rating) return { ok: false };
+  const { recordRating } = await import('@/lib/ratings');
+  return { ok: await recordRating(student.id, course.id, Number(stars), Array.isArray(reasons) ? reasons.map(String).slice(0, 4) : []) };
+}

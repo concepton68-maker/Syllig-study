@@ -172,8 +172,12 @@ export async function mission(taskId: number): Promise<{ text: string[] } | { er
   if (p.purpose === 'schemas') return schemasMission(p, ctx.title, crossTodo);
   if (p.status === 'redaction') {
     const ex = pickExample(ctx.level.code, ctx.subject);
+    // cours modèles de la même matière (bien compris ET bien réussis par au moins 8 élèves, RM-CRS-039) : exemples de clarté
+    const [sub] = await sql<{ id: number }[]>`select ch.subject_id as id from courses c join chapters ch on ch.id = c.chapter_id where c.id = ${p.course_id}`;
+    const models = sub ? await (await import('./ratings')).modelCourses(sub.id, p.course_id) : [];
+    const modelsText = models.length ? `\n\nCours modèles de la même matière, jugés clairs par les élèves ET bien réussis (au moins 8 élèves) : ${models.map(m => `« ${m.title} » (cours_id ${m.id})`).join(', ')}. Lis-les avec lire_cours avant d'écrire et inspire-toi de leur façon d'expliquer (progression, exemples résolus, mots expliqués), sans en copier le contenu.` : '';
     return { text: [
-      `Tu es l'agent RÉDACTEUR de Syllig Study (tâche ${p.id}). Rédige le cours « ${ctx.title} » (cours_id ${p.course_id}) en suivant exactement la consigne ci-dessous. Un autre agent le relira ensuite : soigne surtout l'exactitude des règles, des exemples, des corrigés et des barèmes.\n\n${buildPrompt(ctx, suggestOptions(ctx).options)}${p.note ? `\n\nPrécision du propriétaire, à respecter : « ${p.note} »` : ''}\n\nRappels : ${FIGURE_RULE}\n${MATH_RULE}\n${EXCLUSION_RULE}\n\n${DEPOT(p.course_id)}`,
+      `Tu es l'agent RÉDACTEUR de Syllig Study (tâche ${p.id}). Rédige le cours « ${ctx.title} » (cours_id ${p.course_id}) en suivant exactement la consigne ci-dessous. Un autre agent le relira ensuite : soigne surtout l'exactitude des règles, des exemples, des corrigés et des barèmes.\n\n${buildPrompt(ctx, suggestOptions(ctx).options)}${p.note ? `\n\nPrécision du propriétaire, à respecter : « ${p.note} »` : ''}\n\nRappels : ${FIGURE_RULE}\n${MATH_RULE}\n${EXCLUSION_RULE}\n\n${DEPOT(p.course_id)}${modelsText}`,
       `Cours d'exemple (${ex.code}), à imiter pour la structure seulement :\n${ex.text}`,
     ] };
   }

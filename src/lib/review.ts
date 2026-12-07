@@ -126,12 +126,15 @@ export async function weekTimeline(studentId: string, monday: string): Promise<T
     items.push({ key: `tr-${t.id}`, courseId: t.course_id, at: t.at.getTime(), time: hhmm(t.at), kind: 'review', title: t.title, subject: t.subject,
       what: t.kind === 'rattrapage' ? 'petit entraînement (sans note)' : 'entraînement (sans note)', minutes: last ? take(day, t.course_id, 'review') : null, result: `${t.ok} juste${t.ok > 1 ? 's' : ''} sur ${t.total}`, warn: false, href: null });
   }
+  // avis donné à la fin de la leçon (RM-CRS-038) : rappelé sur la ligne de la leçon du même jour
+  const rated = await sql<{ course_id: number; stars: number; at: Date }[]>`select course_id, stars, at from course_ratings where student_id = ${studentId} and at >= ${start} and at < ${end}`;
+  const starsOf = (courseId: number | null, day: string) => { const r = rated.find(x => x.course_id === courseId && dayOf(x.at) === day); return r ? ` · notée ${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}` : ''; };
   for (const g of [...groups.values()].filter(g => g.sec > 0)) {   // une séance sans aucune seconde active n'est pas une activité
     const cp = g.course_id === null ? [] : cps.filter(c => c.course_id === g.course_id && dayOf(c.at) === g.day);
     const finished = g.kind === 'lesson' && done.some(d => d.course_id === g.course_id && dayOf(d.at) === g.day);
     const okN = cp.filter(c => c.ok).length;
     items.push({ key: `g-${g.day}-${g.course_id}-${g.kind}`, courseId: g.course_id, at: g.first.getTime(), time: hhmm(g.first), kind: g.kind, title: g.title, subject: g.subject,
-      what: g.kind === 'lesson' ? (finished ? 'leçon terminée' : 'leçon') : g.kind === 'exercises' ? 'exercices, pas encore remis' : g.kind === 'evaluation' ? 'évaluation, pas encore remise' : g.kind === 'review' ? (g.course_id === null ? 'temps de révision' : 'entraînement, pas terminé') : 'autre page',
+      what: g.kind === 'lesson' ? (finished ? 'leçon terminée' : 'leçon') + starsOf(g.course_id, g.day) : g.kind === 'exercises' ? 'exercices, pas encore remis' : g.kind === 'evaluation' ? 'évaluation, pas encore remise' : g.kind === 'review' ? (g.course_id === null ? 'temps de révision' : 'entraînement, pas terminé') : 'autre page',
       minutes: g.minutes, result: g.kind === 'lesson' && cp.length ? `contrôles ${okN}/${cp.length}` : null, warn: false, href: null });
   }
   // leçons passées par l'élève (fait neutre, sans sanction)

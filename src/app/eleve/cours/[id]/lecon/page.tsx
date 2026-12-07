@@ -43,6 +43,7 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   // « +50 points » annoncé seulement juste après les avoir gagnés (pas à chaque retour sur la page)
   const [{ fresh }] = await sql<{ fresh: boolean }[]>`select exists (select 1 from points_ledger where student_id = ${student.id} and course_id = ${course.id}
     and reason = 'Leçon terminée' and at > now() - interval '15 minutes') as fresh`;
+  const askRating = !!progress.lesson_done_at && await (await import('@/lib/ratings')).ratingAsked(student.id, course.id, version.id, student.settings.course_rating);
   return (
     <PaneScreen top={
       <WorkHeader back={`/eleve/cours/${course.id}`} guard={guard} kicker={`${course.subject} · ${course.chapter}${course.code ? ` · ${course.code}` : ''}`} title={course.title} step="① Leçon"
@@ -54,7 +55,7 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
     }>
       <LessonBook pointsJustEarned={fresh} courseId={id} pages={pages} startPage={startPage} current={st.current} checkpoint={st.checkpoint}
         totalParts={parts.length} lessonDone={!!progress.lesson_done_at} exercisesHref={`/eleve/cours/${course.id}/exercices`}
-        finishAction={completeLessonWithoutCheckpoint.bind(null, id)} />
+        finishAction={completeLessonWithoutCheckpoint.bind(null, id)} askRating={askRating} />
     </PaneScreen>
   );
 }
