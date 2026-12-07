@@ -106,6 +106,8 @@ for (const dev of ['iPhone 13', 'Pixel 7']) {
   let o = await overflow(p); ok(o.length === 0, `évaluation (TG034) : rien ne dépasse${o.length ? ' — ' + o.join(' ; ') : ''}`);
   const t = await traps(p); ok(t.length === 0, `évaluation (TG034) : le doigt fait défiler partout${t.length ? ' — piège : ' + t.join(' ; ') : ''}`);
   if (dev === 'Pixel 7') { const d = await swipe(p); ok(d > 100, `évaluation : un geste du doigt sur une question fait défiler (${Math.round(d)} px)`); }
+  // pendant une évaluation, révision et entraînement renvoient vers elle (RM-EVA-017) : on la retire pour les mesurer
+  await sql`delete from eval_attempts where status = 'in_progress'`;
   await p.goto(BASE + '/eleve/revision'); await p.waitForTimeout(900);
   o = await overflow(p); ok(o.length === 0, `révision du jour : rien ne dépasse${o.length ? ' — ' + o.join(' ; ') : ''}`);
   await p.goto(`${BASE}/eleve/cours/${ids.TG037}/entrainement`); await p.waitForTimeout(900);

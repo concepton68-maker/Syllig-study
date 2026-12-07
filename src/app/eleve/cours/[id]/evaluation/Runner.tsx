@@ -122,6 +122,13 @@ export function EvalRunner({ courseId, attemptId, remaining, sections, texts, in
     const t = setInterval(() => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); setOops(s); if (!s) clearInterval(t); }, 1000);
     return () => clearInterval(t);
   }, [abortLeft]);
+  // brouillon écrit ou dessiné : plus d'arrêt possible (les réponses, elles, sont suivies par `answered`)
+  useEffect(() => {
+    if (abortLeft <= 0) return;
+    const on = (e: Event) => { if ((e.target as Element | null)?.closest?.(e.type === 'input' ? '[data-scratch]' : '[data-scratch-canvas]')) setWrote(true); };
+    document.addEventListener('input', on, true); document.addEventListener('pointerdown', on, true);
+    return () => { document.removeEventListener('input', on, true); document.removeEventListener('pointerdown', on, true); };
+  }, [abortLeft]);
   const showOops = oops > 0 && !wrote && answered === 0 && !submitted.current;
   const abort = () => askConfirm({ title: 'Arrêter l’évaluation ?', message: 'Elle ne comptera pas : pas de note, pas d’attente. Tu la recommenceras quand tu voudras.', confirmLabel: 'Oui, arrêter', cancelLabel: 'Non, continuer' })
     .then(ok => { if (!ok) return; submitted.current = true; start(async () => { await abortEvaluation(courseId, attemptId); }); });
@@ -159,8 +166,7 @@ export function EvalRunner({ courseId, attemptId, remaining, sections, texts, in
   };
 
   return (
-    <div data-exam-focus className="flex flex-wrap gap-6 items-start lg:flex-nowrap lg:items-stretch lg:flex-1 lg:min-h-0"
-      onInputCapture={() => setWrote(true)} onPointerDownCapture={e => { if ((e.target as HTMLElement).closest('[data-scratch-canvas]')) setWrote(true); }}>
+    <div data-exam-focus className="flex flex-wrap gap-6 items-start lg:flex-nowrap lg:items-stretch lg:flex-1 lg:min-h-0">
       <TextsAside texts={texts} />
       <section className="card p-0 flex-[999_1_560px] min-w-0 flex flex-col lg:h-full lg:min-h-0 lg:overflow-hidden">
         <AnswerProgress answered={answered} total={all.length} onJump={jump} />

@@ -86,6 +86,8 @@ const [n] = await sql`select variant, status from eval_attempts where student_id
 ok(n && n.status === 'in_progress' && (c.nv < 2 || n.variant !== 0), 'la date venue : nouvelle évaluation, sur l’autre sujet');
 await pa.goto(`${BASE}/parent/copies/${att.id}`);
 ok(await pa.locator('[data-redo="demande"] button:has-text("Annuler")').count() === 0, 'l’élève a commencé : la demande ne peut plus être annulée');
+// l'évaluation commencée ci-dessus fermerait les exercices des autres cours (RM-EVA-017) : on la retire
+await sql`delete from eval_attempts where student_id = ${st.id} and status = 'in_progress'`;
 console.log('4. Copie pas encore notée : renvoyée sans note ; temps plafonné');
 const [c3] = await sql`select c.id, v.id as vid, c.title from courses c join course_versions v on v.course_id = c.id and v.status = 'published' where c.code = 'TG034'`;
 // commencée il y a 2 h, 30 min accordées, enregistrée 68 min après le début (fermeture automatique à la visite suivante)
